@@ -1,0 +1,8 @@
+id: HRN-SWE-AGENT
+kind: harness
+name: SWE-agent
+operating_mode: unattended
+scaffold: moderate
+archetype: '2'
+note: Near-fixed explore, reproduce, fix, verify loop
+source: SRC-PROMPTS-ARCHETYPES

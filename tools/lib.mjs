@@ -7,7 +7,7 @@ import * as yaml from 'js-yaml';
 export const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 export const FOLDERS = {
   evidence: 'source', evaluations: 'evaluation', hypotheses: 'hypothesis', decisions: 'decision',
-  implementation: 'feature', components: 'component', requirements: 'requirement', risks: 'risk',
+  implementation: 'feature', components: 'component', requirements: 'requirement', risks: 'risk', landscape: 'harness',
 };
 
 const read = (p) => fs.readFileSync(p, 'utf8');
@@ -24,7 +24,7 @@ export function load() {
   for (const [folder, schema] of Object.entries(FOLDERS)) {
     for (const f of files(path.join(ROOT, 'data', folder), '.yaml')) {
       const rec = yaml.load(read(f));
-      records.push({ rec, folder, schema: rec?.kind === 'edge-list' ? 'edges' : schema, file: path.relative(ROOT, f) });
+      records.push({ rec, folder, schema: rec?.kind === 'edge-list' ? 'edges' : rec?.kind === 'loop' ? 'loop' : schema, file: path.relative(ROOT, f) });
     }
   }
   const pages = {};

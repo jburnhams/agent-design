@@ -1,0 +1,15 @@
+id: SRC-PROMPTS-TRANSPORT
+kind: source
+title: Tool result transport and escaping cost (research note)
+type: research-synthesis
+origin:
+  repository: jburnhams/prompts
+  revision: 4fb1de8f67c5daa91484cdd88963a36e24bafff7
+  path: agent-tool-result-transport.md
+  locator: §1a escaping measured; §2 what MCP specifies
+access: private
+review_status: read
+synthesis: true
+note: 'A synthesis written by the author. It cites upstream sources and measurements; the measurements
+  it reports are reproduced from this repository''s evals/ folder where noted. Private research repository:
+  provenance only.'

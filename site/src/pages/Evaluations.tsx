@@ -47,7 +47,9 @@ export function EvaluationPage() {
   const e = byId(D.evaluations, id);
   if (!e) return <EmptyState title="No such evaluation"><TextLink to="/evaluations">Back to evaluations</TextLink></EmptyState>;
   const src = byId(D.sources, e.source);
-  const table = e.results.find((r: any) => r.table)?.table;
+  const table = e.results.find((r: any) => r.table?.[0] && 'arm_c' in r.table[0])?.table;
+  // Any other table is shown as it is recorded: one column per key, values untouched (null is a measurement not taken).
+  const plain = e.results.filter((r: any) => r.table && r.table !== table);
   return (
     <>
       <Back to="/evaluations">Evaluations</Back>
@@ -67,6 +69,15 @@ export function EvaluationPage() {
               { key: 'c', header: 'Direct', numeric: true, value: (r: any) => r.arm_c, cell: (r: any) => r.arm_c.toFixed(3) }, { key: 'cs', header: 'Direct segments', numeric: true, value: (r: any) => r.arm_c_segments, hideBelow: 'md' },
               { key: 'g', header: 'Harness', numeric: true, value: (r: any) => r.arm_g, cell: (r: any) => `${r.arm_g.toFixed(3)}${r.arm_g_note ? ` (${r.arm_g_note})` : ''}` }, { key: 'gs', header: 'Harness segments', numeric: true, value: (r: any) => r.arm_g_segments, hideBelow: 'md' },
               { key: 'p', header: 'Potrace', numeric: true, value: (r: any) => r.potrace, cell: (r: any) => r.potrace.toFixed(3) }] as any} /></div></>}
+        {plain.map((r: any) => { const keys = Object.keys(r.table[0]); return (
+          <div key={r.metric} className="mt-4 overflow-x-auto">
+            <table className="w-full min-w-[480px] border-collapse text-left text-sm">
+              <caption className="mb-1 text-left text-muted-foreground">{r.metric}{r.unit ? ` (${r.unit})` : ''}</caption>
+              <thead><tr className="text-muted-foreground">{keys.map((k) => <th key={k} className="py-1 pr-3 font-medium">{k.replace(/_/g, ' ')}</th>)}</tr></thead>
+              <tbody>{r.table.map((row: any, i: number) => <tr key={i} className="border-t border-border">{keys.map((k) => <td key={k} className="py-1 pr-3 tabular-nums">{row[k] === null || row[k] === undefined ? 'not measured' : String(row[k])}</td>)}</tr>)}</tbody>
+            </table>
+          </div>
+        ); })}
         <div className="mt-6 grid gap-6 md:grid-cols-2">
           {e.results.filter((r: any) => r.values && Object.keys(r.values).length > 1).map((r: any) => <PairBars key={r.metric} metric={r.metric} values={r.values} unit={r.unit} lowerBetter={r.direction === 'lower'} />)}
         </div>

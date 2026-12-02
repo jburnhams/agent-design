@@ -1,0 +1,50 @@
+id: EVAL-FMT-NULL-LITERAL
+title: 'What a null is written as: cost by delimiter on sparse tables'
+run_date: '2026-10-13'
+hypothesis: HYP-RESULT-FORMAT
+origin:
+  repository: jburnhams/prompts
+  revision: 4fb1de8f67c5daa91484cdd88963a36e24bafff7
+  path: agent-tabular-results.md
+  locator: §3 "The null literal costs more than the delimiter"
+artifacts:
+- evals/formats/tabular-formats.py
+workload:
+  dataset: 'synthetic 50-row tables: 8 columns at 8% null, and 30 columns at 60% and 90% null'
+  n: 50
+  split: none
+model: none (tokenizer count)
+arms:
+- empty
+- dash
+- 'NULL'
+- NA
+- empty_set_symbol
+intervention: Same data, null written five ways, under tab, pipe and comma delimiters.
+results:
+- metric: tokens_tsv_by_null_literal
+  unit: tokens (o200k_base)
+  direction: lower
+  table:
+  - table: 50x30, 60% null
+    empty: 3576
+    dash: 4743
+    null_word: 4040
+    na: 4771
+  - table: 50x30, 90% null
+    empty: 2210
+    dash: 4117
+    null_word: 3124
+    na: null
+failures: None.
+limitations:
+- Token counts use OpenAI tokenizers (o200k_base, cl100k_base), not Claude's; the direction transfers,
+  the margins may not.
+- The 90%-null NA cell was not reported in the research note and is left null here, not zero.
+- The cheapest non-empty literal differs by delimiter and is tokenizer-specific, so it should be re-measured
+  on the target model.
+reproducibility: Script in evals/formats/. Not yet re-run from this repository.
+kind: eval
+status: executed
+maturity: exploratory
+source: SRC-PROMPTS-TABULAR

@@ -1,0 +1,21 @@
+id: DEC-KEEL-RESPONDER-REISSUE
+kind: decision
+owner: jburnhams
+decided_by: owner
+origin:
+  ref: SRC-PROMPTS-KEEL-TOOLS
+  locator: §4e
+title: Under 2026-07-28 a responder may answer only for idempotent or read-only tools
+status: accepted
+date: '2026-11-11'
+chosen: In the stateless revision a server that needs input returns an input-required result, and answering
+  means sending the call again with the answers. A responder may therefore answer only for a tool marked
+  idempotent or read-only, by group setting first and the server's annotation second. Otherwise the request
+  is cancelled. A responder-answered request is recorded as a reissued call linked to the first.
+rejected:
+- option: Treating the answer as part of one call
+rationale: The protocol retries the call, so whatever the server did before asking can happen twice. Annotations
+  are server-supplied and not a trust boundary, so a group setting overrides them in both directions.
+basis: Follows from how the revision works as described in the design note; not tested against a server.
+features:
+- FEAT-MCP-CLIENT

@@ -50,7 +50,7 @@ const out = {
   scenarios: data.scenarios.map((s) => ({ ...s.meta, html: md(s.body) })),
   sources: list('source'), evaluations: list('eval'), hypotheses: list('hypothesis'), decisions: list('decision'),
   features: list('feature'), components: list('component'), requirements: list('requirement'), risks: list('risk'),
-  edges: list('edge-list')[0].edges,
+  edges: list('edge-list')[0].edges, harnesses: list('harness'), loop: list('loop')[0],
   titles: Object.fromEntries(Object.keys(records).map((id) => [id, title(id)])),
   usedBy: Object.fromEntries(Object.entries(usedBy).map(([k, v]) => [k, [...v].sort()])),
 };

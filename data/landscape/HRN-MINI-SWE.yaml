@@ -1,0 +1,8 @@
+id: HRN-MINI-SWE
+kind: harness
+name: mini-swe-agent
+operating_mode: unattended
+scaffold: minimal
+archetype: 2/3
+note: Bash plus sed
+source: SRC-PROMPTS-ARCHETYPES

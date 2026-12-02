@@ -1,0 +1,8 @@
+id: HRN-COPILOT
+kind: harness
+name: GitHub Copilot Chat
+operating_mode: interactive
+scaffold: maximal
+archetype: '1'
+note: Most granular per-model prompt variants
+source: SRC-PROMPTS-ARCHETYPES

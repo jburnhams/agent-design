@@ -1,0 +1,14 @@
+id: HYP-COUNT-BY-TOOL
+kind: hypothesis
+owner: jburnhams
+statement: A model should not be asked to count or aggregate by reading rows; a tool that computes the answer is
+  more reliable than any rendering of the rows.
+status: exploratory-evidence
+comparison: counting questions answered by reading vs by a tool
+measures:
+- count accuracy
+evidence:
+- ref: EVAL-FMT-ACCURACY
+  relation: supports
+  scope: three models got 0 of 130 two-filter counts right (0/45, 0/45, 0/40; calculated from the evaluation's per-question table); two others got 67 of 70. The result separates models, not formats
+validation: Compare reading with a computing tool for the same questions on the models Keel will actually run.

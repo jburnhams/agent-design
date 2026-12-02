@@ -1,0 +1,8 @@
+id: HRN-ROO
+kind: harness
+name: Roo Code
+operating_mode: interactive
+scaffold: maximal
+archetype: '1'
+note: ''
+source: SRC-PROMPTS-ARCHETYPES

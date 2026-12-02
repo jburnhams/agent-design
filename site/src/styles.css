@@ -25,7 +25,16 @@ a.cite:hover { border-color: var(--color-primary); }
 .node:focus-visible { outline: none; }
 .node.planned rect { stroke-dasharray: 5 4; }
 .edge { stroke: var(--color-muted-foreground); stroke-width: 1.25; fill: none; opacity: 0.7; }
-.edge.dim { opacity: 0.12; }
+.edge.dim { opacity: 0.5; }
 .edge.hot { stroke: var(--color-primary); opacity: 1; stroke-width: 2; }
 .lane { fill: var(--color-surface-sunken); }
 @media (prefers-reduced-motion: reduce) { .node rect { transition: none; } }
+.edge-label { fill: var(--color-muted-foreground); paint-order: stroke; stroke: var(--color-card); stroke-width: 4px; stroke-linejoin: round; }
+.node.surround rect { fill: var(--color-surface-sunken); }
+.node.surround[aria-pressed="true"] rect { fill: var(--color-info-subtle); }
+.node polygon { fill: var(--color-card); stroke: var(--color-border); stroke-width: 1.5; transition: stroke 120ms; }
+.node:hover polygon, .node:focus-visible polygon { stroke: var(--color-primary); }
+.node[aria-pressed="true"] polygon { stroke: var(--color-primary); stroke-width: 2.5; fill: var(--color-info-subtle); }
+.node.planned polygon { stroke-dasharray: 5 4; }
+.node.inloop rect { stroke-width: 1.75; }
+.node:focus-visible rect, .node:focus-visible polygon { stroke: var(--color-ring, var(--color-primary)); stroke-width: 3; }

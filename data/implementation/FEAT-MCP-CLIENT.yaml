@@ -6,6 +6,9 @@ implementation: prototype
 evidence_level: untested
 decisions:
 - DEC-KEEL-MCP-REVISION
+- DEC-KEEL-RESPONDER-REISSUE
+- DEC-KEEL-TASK-HANDLES
+- DEC-KEEL-ELICITATION
 last_verified: '2026-12-02'
 verified_by: read the code at the pinned revision; not executed
 note: Streamable HTTP client, wired into worker tool setup. It sends protocol version 2025-03-26, not

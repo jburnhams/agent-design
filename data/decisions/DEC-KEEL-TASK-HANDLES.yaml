@@ -1,0 +1,23 @@
+id: DEC-KEEL-TASK-HANDLES
+kind: decision
+owner: jburnhams
+decided_by: owner
+origin:
+  ref: SRC-PROMPTS-KEEL-TOOLS
+  locator: §4e
+title: A task handle is followed, never reissued; losing it is "unknown", not "failed"
+status: accepted
+date: '2026-11-09'
+chosen: 'When a call returns a task handle the harness records it (server, tool, arguments digest, task
+  id, TTL) and polls it. If it loses track the result is `outcome: unknown` with a do-not-reissue note.
+  A retried attempt gets `pending_tasks` and follows each handle first. An expired handle blocks the stage
+  with `expired_task_handle` so a person checks the outside system.'
+rejected:
+- option: Mapping a lost task to an error code that a retry or a monitor treats as a failure
+- option: Letting a retry call the tool again
+rationale: A second call may repeat a long external job. An expired handle cannot be checked at all, so
+  guessing whether it ran is worse than stopping.
+basis: The author's design reasoning, informed by how one reference harness treats a task it can no longer
+  follow; no measurement.
+features:
+- FEAT-MCP-CLIENT

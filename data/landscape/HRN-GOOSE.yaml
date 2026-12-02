@@ -1,0 +1,8 @@
+id: HRN-GOOSE
+kind: harness
+name: Goose
+operating_mode: interactive
+scaffold: maximal
+archetype: '1'
+note: ''
+source: SRC-PROMPTS-ARCHETYPES

@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026-12-02 (second pass)
+
+**Make the site concrete: loop, landscape, MCP and tool-result pages**
+
+Asked: less boring, show the survey of harnesses, a real agent loop, MCP in depth with measurements; later, less vague text, with concrete examples (ux-research's slop taxonomy).
+
+- **New** pages `Landscape` (21 harnesses on operating mode by scaffold, aim cell, radar of design/code/evaluation share per component group, computed from the records), `MCP` (stateless, elicitation, tasks as before/after call sequences, with what Keel does and what is in code), `Tool results` (12 renderings costed, null literal, escaping, 9-format accuracy, counting questions; example renderings built from made-up rows).
+- **New** `site/src/components/` `AgentLoop`, `Quadrant`, `Radar`, `Sequence`; Architecture now leads with the loop (data in `data/components/CMP-LOOP.yaml`), Overview rewritten around one run, the loop and a compared/chose table.
+- **New** records: 4 evaluations (`EVAL-FMT-*`), 2 hypotheses, 4 decisions (`DEC-KEEL-RESULT-RENDERING`, `-ELICITATION`, `-RESPONDER-REISSUE`, `-TASK-HANDLES`), 4 sources, 21 harness records (`data/landscape/`); `evals/formats/` scripts and results copied from the research repository (not re-run here).
+- Schemas for `harness` and `loop`; validator checks for them. Harness placement is qualitative and labelled so.
+- Follow-up evals filed as strata-models #221, #222, #223; component proposals as strata-react #465 to #469.
+
 ## 2026-12-02
 
 **Keel flagship site (first draft)**

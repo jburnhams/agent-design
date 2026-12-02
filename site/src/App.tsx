@@ -6,12 +6,15 @@ import { EvaluationPage, Evaluations } from './pages/Evaluations';
 import { Evidence, SourcePage } from './pages/Evidence';
 import { FindingPage, Findings } from './pages/Findings';
 import { FeaturePage, Implementation } from './pages/Implementation';
+import { Formats } from './pages/Formats';
+import { Landscape } from './pages/Landscape';
+import { Protocol } from './pages/Protocol';
 import { Overview } from './pages/Overview';
 import { Requirements } from './pages/Requirements';
 import { About } from './pages/About';
 
 const nav = [
-  { to: '/', label: 'Overview', end: true }, { to: '/architecture', label: 'Architecture' }, { to: '/decisions', label: 'Decisions' },
+  { to: '/', label: 'Overview', end: true }, { to: '/architecture', label: 'Architecture' }, { to: '/landscape', label: 'Landscape' }, { to: '/mcp', label: 'MCP' }, { to: '/tool-results', label: 'Tool results' }, { to: '/decisions', label: 'Decisions' },
   { to: '/evaluations', label: 'Evaluations' }, { to: '/findings', label: 'Findings' }, { to: '/requirements', label: 'Requirements & risks' },
   { to: '/implementation', label: 'Implementation' }, { to: '/evidence', label: 'Evidence' }, { to: '/about', label: 'About' },
 ];
@@ -22,7 +25,7 @@ const Shell = () => (
 );
 // Hash routes: GitHub Pages cannot rewrite unknown paths to the app, so a direct link has to live in the fragment.
 export const router = createHashRouter([{ element: <Shell />, children: [
-  { path: '/', element: <Overview /> }, { path: '/architecture', element: <Architecture /> },
+  { path: '/', element: <Overview /> }, { path: '/architecture', element: <Architecture /> }, { path: '/landscape', element: <Landscape /> }, { path: '/mcp', element: <Protocol /> }, { path: '/tool-results', element: <Formats /> },
   { path: '/decisions', element: <Decisions /> }, { path: '/decisions/:id', element: <DecisionPage /> },
   { path: '/evaluations', element: <Evaluations /> }, { path: '/evaluations/:id', element: <EvaluationPage /> },
   { path: '/findings', element: <Findings /> }, { path: '/findings/:id', element: <FindingPage /> },

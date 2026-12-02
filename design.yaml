@@ -31,3 +31,37 @@ scenarios:
   - id: chat-handoff
     title: A chat question starts cheap and hands over to a stronger agent
 published: true
+research:
+  as_of: 2026-12-02
+  provenance: Counted in the author's private research repository at the revision pinned under repositories (prompts). Counts are of folders and files there, not of independent studies.
+  counts:
+    - {n: 21, what: harnesses placed on the landscape, source: SRC-PROMPTS-ARCHETYPES}
+    - {n: 35, what: product system-prompt sets read}
+    - {n: 28, what: concept notes on agent mechanisms}
+    - {n: 7, what: proposal sets awaiting review}
+    - {n: 4, what: benchmark scripts}
+opinions:
+  - topic: Tool results
+    surveyed: 12 renderings of one 50-row table, costed in tokens; 9 formats put to 24 questions on 6 model endpoints.
+    chose: Tab-separated rows with an empty cell for null (1,789 tokens; pretty JSON is 4,230), and a tool that counts, because three models scored 0 on two-filter counts in every format.
+    refs: [DEC-KEEL-RESULT-RENDERING, EVAL-FMT-TOKENS, EVAL-FMT-ACCURACY]
+  - topic: MCP revision
+    surveyed: Wait for the Java SDK to reach 2026-07-28 (estimated early 2027), or carry our own client.
+    chose: Speak 2026-07-28. No session, so a server that needs input gets the call sent again with the answer; a long job returns a task handle that is polled, never repeated.
+    refs: [DEC-KEEL-MCP-REVISION, DEC-KEEL-ELICITATION, DEC-KEEL-RESPONDER-REISSUE, DEC-KEEL-TASK-HANDLES]
+  - topic: Ending a run
+    surveyed: A terminal flag on any tool, hand-written finish tools per agent, or a single fixed ending.
+    chose: The harness generates ending tools from a contract, so no tool server can end a run or pick its status.
+    refs: [DEC-KEEL-GENERATED-ENDINGS, DEC-KEEL-FINISHERS]
+  - topic: Acting for a user
+    surveyed: Service credentials everywhere, or running work as whoever caused the event.
+    chose: On-behalf-of token exchange and stored delegations, because a service credential in a user-run template is a confused deputy.
+    refs: [DEC-KEEL-OBO]
+  - topic: Tool errors
+    surveyed: Counting consecutive errors, comparing arguments, or a hard stop at the fourth step.
+    chose: Count model responses on the same failure, and nudge at three rather than stop.
+    refs: [DEC-KEEL-TOOL-ERROR-STREAKS]
+  - topic: Prompt cache
+    surveyed: Trust the bill as the signal.
+    chose: Keep the prefix still by construction and record every collapse as a run event. It caught a real defect.
+    refs: [DEC-KEEL-CACHE-COLLAPSE, EVAL-CACHE-FINAL-TURN]
