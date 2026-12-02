@@ -4,6 +4,36 @@ import { DataTable, EmptyState, MetricStrip, Metric, NativeSelect, Field, PageHe
 import { Back, Chips, Section, Triad } from '../components/bits';
 import { D, byId, designTone, evidenceTone, implTone, label } from '../data';
 
+// Every feature as a tile, grouped by where it sits in the architecture, so the gap between design and code is visible
+// before any table is read. Status is the marker and the word; the tile border is dashed when nothing was found in code.
+function FeatureMap() {
+  const groups = ['Configure', 'Start', 'Execute', 'Finish', 'Operate', 'External'];
+  const placed = new Map<string, string>();
+  for (const c of D.components) for (const f of c.features ?? []) if (!placed.has(f)) placed.set(f, c.group);
+  const word = (s: string) => (s === 'not-started' ? 'not in code' : s === 'prototype' ? 'prototype' : 'in code');
+  const dot = (s: string) => (s === 'not-started' ? 'bg-transparent border border-muted-foreground' : s === 'prototype' ? 'bg-warning' : 'bg-success');
+  return (
+    <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
+      {groups.map((g) => {
+        const fs = D.features.filter((f) => placed.get(f.id) === g);
+        if (!fs.length) return null;
+        return (
+          <section key={g} className="rounded-surface border border-border bg-card p-3" aria-label={g}>
+            <h3 className="text-sm font-medium text-muted-foreground">{g}</h3>
+            <ul className="mt-2 grid gap-1.5">
+              {fs.map((f) => (
+                <li key={f.id}><a href={`#/implementation/${f.id}`} className={`flex items-start gap-2 rounded-control border px-2 py-1.5 text-sm hover:bg-muted ${f.implementation === 'not-started' ? 'border-dashed border-border' : 'border-border'}`}>
+                  <span aria-hidden className={`mt-1.5 inline-block h-2.5 w-2.5 shrink-0 rounded-full ${dot(f.implementation)}`} /><span>{f.title}<span className="block text-xs text-muted-foreground">{word(f.implementation)}</span></span>
+                </a></li>
+              ))}
+            </ul>
+          </section>
+        );
+      })}
+    </div>
+  );
+}
+
 export function Implementation() {
   const [f, setF] = useState('all');
   const rows = useMemo(() => D.features.filter((x) => f === 'all' || x.implementation === f), [f]);
@@ -16,6 +46,7 @@ export function Implementation() {
       <div className="mt-4"><MetricStrip label="Features by implementation status">
         <Metric label="Implemented" value={`${n('implemented') + n('deployed')}`} /><Metric label="Prototype" value={`${n('prototype')}`} /><Metric label="Not found in code" value={`${n('not-started')}`} />
       </MetricStrip></div>
+      <Section title="Where the gaps are" lead="Each feature in the part of the architecture it belongs to. Dashed means nothing was found in code."><FeatureMap /></Section>
       <div className="mt-4"><Field label="Show"><NativeSelect value={f} onChange={(e) => setF(e.target.value)}><option value="all">All features</option><option value="implemented">Implemented</option><option value="prototype">Prototype</option><option value="not-started">Not found in code</option></NativeSelect></Field></div>
       <div className="mt-4">
         <DataTable caption="Features: design status, implementation status and evidence level" rows={rows as any[]} rowKey={(r: any) => r.id}
@@ -24,7 +55,6 @@ export function Implementation() {
             { key: 'd', header: 'Design', value: (r: any) => r.design_status, cell: (r: any) => <Status tone={designTone(r.design_status) as any}>{r.design_status}</Status>, hideBelow: 'sm' },
             { key: 'i', header: 'Code', value: (r: any) => r.implementation, cell: (r: any) => <Status tone={implTone(r.implementation) as any}>{label(r.implementation)}</Status> },
             { key: 'e', header: 'Evidence', value: (r: any) => r.evidence_level, cell: (r: any) => <Status tone={evidenceTone(r.evidence_level) as any}>{r.evidence_level}</Status>, hideBelow: 'md' },
-            { key: 'v', header: 'Checked', value: (r: any) => r.last_verified, hideBelow: 'md' },
           ] as any} />
         {!rows.length && <EmptyState title="Nothing in this status">Choose another filter.</EmptyState>}
       </div>

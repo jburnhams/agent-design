@@ -1,5 +1,18 @@
 # Changelog
 
+## 2026-12-02 (third pass)
+
+**Older pages: show the substance, not a description of it**
+
+Asked: improve all existing pages, with less vague text (ux-research's slop taxonomy: show, don't tell; precise, not vague).
+
+- `data/evaluations/*.yaml` and `schemas/evaluation.schema.json`: **new** optional `headline`, one line with the recorded numbers for each of the ten evaluations; shown as "What it found" on the Evaluations page, whose lead was corrected (four evaluations come from the table-format benchmark, not the progress log).
+- `site/src/pages/Decisions.tsx`: new "Chose" column (first sentence of what was chosen).
+- `site/src/pages/Implementation.tsx`: new feature map by architecture group (dashed where not in code); dropped the all-identical "Checked" column.
+- `site/src/pages/Findings.tsx`: each card leads with the result's first paragraph and its numbers.
+- `site/src/pages/Overview.tsx`: the opening names the four failure modes instead of a general claim.
+- `content/limitations.md`: **correction**: the evaluation count and description said six; there are ten (six harness trials, four table-format).
+
 ## 2026-12-02 (second pass)
 
 **Make the site concrete: loop, landscape, MCP and tool-result pages**

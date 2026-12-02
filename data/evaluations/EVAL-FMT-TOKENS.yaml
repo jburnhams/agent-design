@@ -80,6 +80,7 @@ limitations:
 - The ratios are reported by the research note; the script that produced them is in evals/formats/ but
   was not re-run for this publication.
 reproducibility: Script and synthetic data generator are in evals/formats/. Not yet re-run from this repository.
+headline: 'The same 50 rows: 1,789 tokens as TSV, 4,230 as pretty JSON (2.36 times).'
 kind: eval
 status: executed
 maturity: exploratory

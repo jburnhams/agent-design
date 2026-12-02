@@ -15,7 +15,7 @@ export function Overview() {
   return (
     <>
       <PageHeader title={d.title} scope={<Triad design="proposed" impl="prototype" evidence="exploratory" />} finding={{ text: d.tagline }} />
-      <p className="mt-4 max-w-[68ch] text-lg">{d.problem} Of {feats.length} designed features, {inCode} have any code in strata-agent and {evaluated} have been evaluated.</p>
+      <p className="mt-4 max-w-[68ch] text-lg">An unattended agent can run out of budget halfway, end without saying what it did, ask a person who is not there, or act for a user who never agreed. Keel makes the harness, not the prompt, prevent each of these. Of {feats.length} designed features, {inCode} have any code in strata-agent and {evaluated} have been evaluated.</p>
       {d.published === false && <p className="mt-3 text-sm text-warning">Draft, pending owner review.</p>}
 
       <Section title="One run" lead={`${sc.title}: what happens, step by step, and which steps exist in code.`}>
