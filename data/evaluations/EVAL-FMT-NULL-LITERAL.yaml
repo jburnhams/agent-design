@@ -44,6 +44,7 @@ limitations:
 - The cheapest non-empty literal differs by delimiter and is tokenizer-specific, so it should be re-measured
   on the target model.
 reproducibility: Script in evals/formats/. Not yet re-run from this repository.
+headline: 'The whole 50x30, 90%-null table costs 2,210 tokens with empty nulls and 4,117 with a dash.'
 kind: eval
 status: executed
 maturity: exploratory

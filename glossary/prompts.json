@@ -1,0 +1,231 @@
+{
+  "source": "https://github.com/jburnhams/taxonomies/blob/aba9264fc70d1f06ed7d0cac63952f06dca008a5/domains/prompts/glossary.md",
+  "commit": "aba9264fc70d1f06ed7d0cac63952f06dca008a5",
+  "domain": "prompts",
+  "terms": {
+    "agent": {
+      "label": "agent",
+      "definition": "An agent is a model configured to act, with a prompt and tools, in a loop that runs its tool calls and returns the results to it.",
+      "near_miss": "Claude Code: it is a harness that runs agents; calling it \"an agent\" is the product sense.",
+      "status": "approved",
+      "anchor": "agent-agent"
+    },
+    "harness": {
+      "label": "harness",
+      "definition": "A harness is a program that runs one or more agents: it builds each model request, executes tool calls, enforces limits and keeps the transcript.",
+      "near_miss": "An agent SDK such as Pydantic AI: it supplies the parts a harness is built from but is not itself a running program.",
+      "status": "approved",
+      "anchor": "harness-harness"
+    },
+    "run": {
+      "label": "run",
+      "definition": "A run is an execution of an agent configuration from its start to its ending.",
+      "near_miss": "A session in a chat UI, which may contain many runs.",
+      "status": "approved",
+      "anchor": "run-run"
+    },
+    "transcript": {
+      "label": "transcript",
+      "definition": "A transcript is a record of everything the model saw and did in a run, in order.",
+      "near_miss": "A trace: spans with timings, not the conversation.",
+      "status": "approved",
+      "anchor": "transcript-transcript"
+    },
+    "trace": {
+      "label": "trace",
+      "definition": "A trace is a record of a run as nested timed spans for monitoring.",
+      "near_miss": "A transcript: what the model saw, not how long each part took.",
+      "status": "approved",
+      "anchor": "trace-trace"
+    },
+    "agent-tool": {
+      "label": "tool",
+      "definition": "A tool is a capability an agent can call by name with arguments, defined by a name, a description and an input schema.",
+      "near_miss": "A skill: instructions and files the agent reads, not a callable function (though a skill may bring tools).",
+      "status": "approved",
+      "anchor": "tool-agent-tool"
+    },
+    "tool-surface": {
+      "label": "tool surface",
+      "definition": "A tool surface is a set of tools an agent is offered in a run.",
+      "near_miss": "Keel's tool group: a named, reusable set used to grant tools; a run's tool surface may combine several.",
+      "status": "approved",
+      "anchor": "tool-surface-tool-surface"
+    },
+    "tool-result": {
+      "label": "tool result",
+      "definition": "A tool result is a message that a harness returns to the model after a tool call.",
+      "near_miss": "The tool's side effect (a file written): the result is only what the model is told.",
+      "status": "approved",
+      "anchor": "tool-result-tool-result"
+    },
+    "mcp": {
+      "label": "MCP",
+      "definition": "MCP is a protocol by which a harness discovers and calls tools, resources and prompts offered by separate servers.",
+      "near_miss": "An agent SDK's own tool interface: in-process, not a protocol between programs.",
+      "status": "approved",
+      "anchor": "mcp-mcp"
+    },
+    "mcp-server": {
+      "label": "MCP server",
+      "definition": "An MCP server is a program that offers tools, resources or prompts to harnesses over MCP.",
+      "near_miss": "A plugin: a package that may bundle MCP servers with skills and hooks.",
+      "status": "approved",
+      "anchor": "mcp-server-mcp-server"
+    },
+    "sub-agent": {
+      "label": "sub-agent",
+      "definition": "A sub-agent is an agent started by another agent to do part of its task and report back.",
+      "near_miss": "A second model that checks an action: it decides rather than does work (`second-model`).",
+      "status": "approved",
+      "anchor": "sub-agent-sub-agent"
+    },
+    "system-prompt": {
+      "label": "system prompt",
+      "definition": "A system prompt is a block of fixed text that a harness puts before the conversation to configure an agent.",
+      "near_miss": "A context file: written by a repo's owners and loaded per repo, not part of the harness.",
+      "status": "approved",
+      "anchor": "system-prompt-system-prompt"
+    },
+    "context-file": {
+      "label": "context file",
+      "definition": "A context file is a file of instructions for agents that a harness finds by a fixed rule and loads into the context window.",
+      "near_miss": "A skill: loaded only when its description matches, not whenever the repo is open.",
+      "status": "approved",
+      "anchor": "context-file-context-file"
+    },
+    "compaction": {
+      "label": "compaction",
+      "definition": "A compaction is a happening in which a harness replaces older parts of the context window with a shorter form to stay within its limit.",
+      "near_miss": "Memory consolidation: between runs, for later runs, not to fit this one. A tool result cut to 30,000 characters when it is returned: that is a `truncation` and nothing older is replaced.",
+      "status": "approved",
+      "anchor": "compaction-compaction"
+    },
+    "memory": {
+      "label": "memory",
+      "definition": "A memory is a body of information that an agent system keeps across runs so that later runs can use it.",
+      "near_miss": "A transcript: a record of one run, which becomes memory only if something extracts from it.",
+      "status": "approved",
+      "anchor": "memory-memory"
+    },
+    "steer": {
+      "label": "steer",
+      "definition": "A steer is a message that a harness or second model adds during a run to redirect the agent.",
+      "near_miss": "An approval prompt: asks a person, does not redirect the model. A person's message typed while the agent works (which some harnesses call steering): it is the person's input, `person` deciding, not a steer. A `system-reminder` that only reports a fact, such as which tool calls were lost to a restart: it informs, and the agent decides what to do.",
+      "status": "approved",
+      "anchor": "steer-steer"
+    },
+    "approval": {
+      "label": "approval",
+      "definition": "An approval is a happening in which a person, a rule or a second model allows an action before it runs.",
+      "near_miss": "A review of finished work: after the fact, `code-review`. A reviewer approving a pull request: allows a change to merge, not an action to run.",
+      "status": "approved",
+      "anchor": "approval-approval"
+    },
+    "permission-mode": {
+      "label": "permission mode",
+      "definition": "A permission mode is a setting that fixes which actions need an approval.",
+      "near_miss": "Plan mode as a way of working: it also restricts tools, but its point is planning first. An approval policy file such as Cursor's `APPROVAL_POLICY.md`: it sets which pull requests need a person's review, not which of a run's actions need an approval ([agent-design/risk.md §12g](https://github.com/jburnhams/prompts/blob/e7d4fb2/agent-design/risk.md)).",
+      "status": "approved",
+      "anchor": "permission-mode-permission-mode"
+    },
+    "sandbox": {
+      "label": "sandbox",
+      "definition": "A sandbox is an isolated environment that limits what a run's tool calls can reach.",
+      "near_miss": "A permission mode: decides what is asked, not what can be reached. A git worktree per sub-agent (\"worktree isolation\"): keeps runs' file changes apart, but each can still reach everything its tools can.",
+      "status": "approved",
+      "anchor": "sandbox-sandbox"
+    },
+    "trigger": {
+      "label": "trigger",
+      "definition": "A trigger is a configured source of events that starts a run or a pipeline without a person starting it.",
+      "near_miss": "A hook: runs a command inside a run, does not start one.",
+      "status": "approved",
+      "anchor": "trigger-trigger"
+    },
+    "pipeline": {
+      "label": "pipeline",
+      "definition": "A pipeline is a defined graph of runs joined by edges, so that one run's outcome starts the next.",
+      "near_miss": "An orchestrator: an agent deciding at run time, not a defined graph.",
+      "status": "approved",
+      "anchor": "pipeline-pipeline"
+    },
+    "truncation": {
+      "label": "truncation",
+      "definition": "A truncation is a happening in which text is cut to a limit without being rewritten.",
+      "near_miss": "A compaction summary: rewrites the removed text instead of cutting it.",
+      "status": "approved",
+      "anchor": "truncation-truncation"
+    },
+    "gate": {
+      "label": "gate",
+      "definition": "Gate is a control response: the control settles the case itself, letting it through or refusing it.",
+      "near_miss": "`ask-person`: the control does not settle it.",
+      "status": "approved",
+      "anchor": "gate-gate"
+    },
+    "escalation": {
+      "label": "escalation",
+      "definition": "An escalation is a happening in which a control passes a decision to a stricter check or a higher risk tier instead of settling it.",
+      "near_miss": "A `handoff`: passes the work, not a decision. \"Escalation triggers\" in a design roadmap (agent-design/medium.md): conditions for upgrading a mechanism, not this term.",
+      "status": "approved",
+      "anchor": "escalation-escalation"
+    },
+    "authority": {
+      "label": "authority",
+      "definition": "Authority is a property of a run: the set of things a run may do on someone's behalf: its permissions, credentials and the principal it acts for.",
+      "near_miss": "A context file's authority posture (supreme, advisory, data): how much its text directs the model, not what the run may do (backlog).",
+      "status": "approved",
+      "anchor": "authority-authority"
+    },
+    "run-budget": {
+      "label": "run budget",
+      "definition": "A run budget is a limit on turns, tokens, cost or time that a run may spend before the harness warns or stops it.",
+      "near_miss": "A context budget: limits how much text goes into a request (`truncation`), not how long the run goes on.",
+      "status": "approved",
+      "anchor": "run-budget-run-budget"
+    },
+    "retry": {
+      "label": "retry",
+      "definition": "A retry is a happening in which the harness or the agent runs a failed call or step again.",
+      "near_miss": "A `replay`: the framework runs the step again on its own, often after it succeeded.",
+      "status": "approved",
+      "anchor": "retry-retry"
+    },
+    "resume": {
+      "label": "resume",
+      "definition": "A resume is a happening in which a stopped run or delegate carries on from its saved state instead of starting again.",
+      "near_miss": "A fresh attempt that is given the last attempt's report: a `retry`, because the state is not carried on.",
+      "status": "approved",
+      "anchor": "resume-resume"
+    },
+    "suspension": {
+      "label": "suspension",
+      "definition": "A suspension is a happening in which a run stops without ending and waits for a condition to wake it.",
+      "near_miss": "An `ending`: the run is over.",
+      "status": "approved",
+      "anchor": "suspension-suspension"
+    },
+    "completion-gate": {
+      "label": "completion gate",
+      "definition": "A completion gate is a check that refuses to let a run end until its work passes.",
+      "near_miss": "A merge gate on a finished change: decides whether it merges, not whether the run may end.",
+      "status": "approved",
+      "anchor": "completion-gate-completion-gate"
+    },
+    "prompt-injection": {
+      "label": "prompt injection",
+      "definition": "A prompt injection is a piece of incoming text that tries to make the agent follow instructions its principal did not give.",
+      "near_miss": "A forged steer: text that pretends to come from the harness ([agent-run-steering.md §2b](https://github.com/jburnhams/prompts/blob/e7d4fb2/agent-run-steering.md)); a kind of prompt injection when it arrives in a tool result.",
+      "status": "approved",
+      "anchor": "prompt-injection-prompt-injection"
+    },
+    "content-bound-approval": {
+      "label": "content-bound approval",
+      "definition": "A content-bound approval is an approval that names the approved content by digest or exact version, so that a run refuses that content or asks again when it no longer matches.",
+      "near_miss": "An `allow-list` entry or an approval remembered for the session: approves a pattern of actions, and stays good when the content behind it changes. A pinned image kept in context across turns (area `context`), a sub-agent's model pin (which `language-model` it runs) and a dependency's version pin that nobody approved: other senses of \"pin\" in the repo, which is why \"pin\" is only an alias.",
+      "status": "candidate",
+      "anchor": "content-bound-approval-content-bound-approval"
+    }
+  }
+}

@@ -1,8 +1,8 @@
 id: HRN-AUGMENT
 kind: harness
 name: Augment SWE-bench Agent
-operating_mode: unattended
-scaffold: moderate
+attendance: unattended
+richness: moderate
 archetype: '2'
 note: Shares instruction lineage with SWE-agent
 source: SRC-PROMPTS-ARCHETYPES

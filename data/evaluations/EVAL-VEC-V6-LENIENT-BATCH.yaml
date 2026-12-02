@@ -1,6 +1,7 @@
 kind: eval
 id: EVAL-VEC-V6-LENIENT-BATCH
 title: Six-fixture Haiku trial after lenient batch tool inputs and self-correcting errors
+headline: 'After lenient batch inputs, all 6 runs completed; total cost fell from $0.01563 to $0.01095.'
 status: executed
 maturity: exploratory
 run_date: '2026-12-02'

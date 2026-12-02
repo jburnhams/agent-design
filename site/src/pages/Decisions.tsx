@@ -11,6 +11,9 @@ const bestImpl = (d: any) => {
 };
 const evKind = (d: any) => (d.evidence ?? []).some((e: any) => e.ref.startsWith('EVAL-')) ? 'evaluation' : (d.evidence ?? []).length ? 'source only' : 'author reasoning';
 
+// The first sentence of what was chosen, cut at a word, so the table says what the decision is without opening it.
+const firstSentence = (t: string) => { const s = t.replace(/`/g, '').split(/(?<=[.:])\s/)[0]; return s.length > 130 ? `${s.slice(0, s.lastIndexOf(' ', 128))}…` : s; };
+
 export function Decisions() {
   const [q, setQ] = useState('');
   const [st, setSt] = useState('all');
@@ -28,6 +31,7 @@ export function Decisions() {
           rows={rows} rowKey={(r: any) => r.id} initialSort={{ key: 'date', direction: 'desc' } as any}
           columns={[
             { key: 'title', header: 'Decision', cell: (r: any) => <TextLink to={`/decisions/${r.id}`}>{r.title}</TextLink>, value: (r: any) => r.title },
+            { key: 'chose', header: 'Chose', value: (r: any) => r.chosen, cell: (r: any) => firstSentence(r.chosen), hideBelow: 'lg' },
             { key: 'date', header: 'Date', value: (r: any) => r.date, cell: (r: any) => r.date },
             { key: 'status', header: 'Design', value: (r: any) => r.status, cell: (r: any) => <Status tone={designTone(r.status) as any}>{r.status}</Status> },
             { key: 'ev', header: 'Rests on', value: (r: any) => evKind(r), cell: (r: any) => evKind(r), hideBelow: 'md' },

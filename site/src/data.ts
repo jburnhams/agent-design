@@ -4,7 +4,7 @@ import raw from './generated/design.json';
 export type Rec = Record<string, any>;
 export const D = raw as unknown as {
   design: Rec; generated: Rec; pages: Record<string, string>; findings: Rec[]; scenarios: Rec[]; sources: Rec[]; evaluations: Rec[]; hypotheses: Rec[];
-  decisions: Rec[]; features: Rec[]; components: Rec[]; requirements: Rec[]; risks: Rec[]; edges: Rec[]; harnesses: Rec[]; loop: Rec; titles: Record<string, string>; usedBy: Record<string, string[]>;
+  decisions: Rec[]; features: Rec[]; components: Rec[]; requirements: Rec[]; risks: Rec[]; edges: Rec[]; harnesses: Rec[]; loop: Rec; glossary: { source: string; commit: string; terms: Record<string, { label: string; definition: string; near_miss: string; status: string; anchor: string }> }; titles: Record<string, string>; usedBy: Record<string, string[]>;
 };
 export const byId = <T extends Rec>(list: T[], id?: string) => list.find((r) => r.id === id);
 export const feature = (id: string) => byId(D.features, id);

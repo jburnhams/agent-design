@@ -1,5 +1,27 @@
 # Changelog
 
+## 2026-12-02 (third pass)
+
+**Link to the taxonomies glossary instead of defining words** (same pass)
+
+Asked: check what `jburnhams/taxonomies` defines for agents and prompts and whether to link to it.
+
+- **New** `glossary/prompts.json` and `tools/sync-glossary.mjs`: the definitions of 32 terms the site uses, copied from the prompts glossary at a pinned commit (aba9264). `build-data` passes them to the site.
+- `site/src/components/bits.tsx` **new** `Term`: a word linked to its glossary entry, definition as tooltip. Used on Overview, Landscape and MCP; About gets a Vocabulary section listing every term and the words the glossary does not define.
+- **Renamed** the Landscape axes, because the glossary lists "scaffold" as an alias of harness: operating mode became attendance, scaffold became harness richness (fields `attendance` and `richness` in `data/landscape/` and its schema). Loop labels "Tool belt" and "hash-bound" became "Tool surface" and "content-bound approval".
+- Not in the glossary: attendance, harness richness, elicitation, task handle, responder, idempotent tool (listed on About; term requests not yet filed).
+
+**Older pages: show the substance, not a description of it**
+
+Asked: improve all existing pages, with less vague text (ux-research's slop taxonomy: show, don't tell; precise, not vague).
+
+- `data/evaluations/*.yaml` and `schemas/evaluation.schema.json`: **new** optional `headline`, one line with the recorded numbers for each of the ten evaluations; shown as "What it found" on the Evaluations page, whose lead was corrected (four evaluations come from the table-format benchmark, not the progress log).
+- `site/src/pages/Decisions.tsx`: new "Chose" column (first sentence of what was chosen).
+- `site/src/pages/Implementation.tsx`: new feature map by architecture group (dashed where not in code); dropped the all-identical "Checked" column.
+- `site/src/pages/Findings.tsx`: each card leads with the result's first paragraph and its numbers.
+- `site/src/pages/Overview.tsx`: the opening names the four failure modes instead of a general claim.
+- `content/limitations.md`: **correction**: the evaluation count and description said six; there are ten (six harness trials, four table-format).
+
 ## 2026-12-02 (second pass)
 
 **Make the site concrete: loop, landscape, MCP and tool-result pages**

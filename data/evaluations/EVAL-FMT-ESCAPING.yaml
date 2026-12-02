@@ -69,6 +69,7 @@ limitations:
   on code.
 reproducibility: 'Method is in the research note (a short tiktoken script). Not in evals/formats/ and
   not re-run from this repository: a provenance gap.'
+headline: 'A JSON string costs 11% to 22% more tokens than raw text; base64 costs 2.58 to 3.61 times.'
 kind: eval
 status: executed
 maturity: exploratory

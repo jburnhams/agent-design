@@ -150,6 +150,7 @@ limitations:
 - Models and hosts were whatever free tiers allowed; the chosen set is not a sample of anything.
 reproducibility: Script and the NVIDIA-hosted kimi-k3 result file are in evals/formats/; other usable
   result files are there too. Not re-run from this repository.
+headline: 'Format moved scores little; the model moved them a lot. Two-filter counts: 0 of 130 for three models, 67 of 70 for two.'
 kind: eval
 status: executed
 maturity: exploratory

@@ -1,6 +1,7 @@
 kind: eval
 id: EVAL-VEC-V8-V8B
 title: 'Haiku harness before/after: per-region quality gaps, ranking and paging in inspect_scene'
+headline: 'Per-region gaps and ranking: mean IoU 0.9459 to 0.9496, turns 16 to 13, cost $0.01163 to $0.0101, on 4 images.'
 status: executed
 maturity: exploratory
 run_date: '2026-12-02'

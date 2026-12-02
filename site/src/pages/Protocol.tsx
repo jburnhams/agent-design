@@ -1,5 +1,5 @@
 import { PageHeader, PropertyList, Status } from 'strata-react';
-import { Chips, Section } from '../components/bits';
+import { Chips, Section, Term } from '../components/bits';
 import { Sequence } from '../components/Sequence';
 import { D, byId, implTone } from '../data';
 
@@ -24,7 +24,7 @@ export function Protocol() {
   return (
     <>
       <PageHeader title="MCP" scope="Tool protocol: the 2026-07-28 revision" finding={{ text: 'Keel is designed for the stateless revision. The client in strata-agent sends 2025-03-26 and has no code for elicitation or tasks.' }} />
-      <p className="mt-4 max-w-[68ch]">Three changes in the revision decide how an unattended run behaves: no sessions, input requests that are answered by calling again, and long jobs that return a handle. Each is shown below as before and after, with the rule Keel puts on it. Message names are schematic, taken from the research notes, not captured from a server.</p>
+      <p className="mt-4 max-w-[68ch]">Three changes in the revision of <Term id="mcp">MCP</Term> decide how an unattended run behaves: no sessions, input requests that are answered by calling again, and long jobs that return a handle. Each is shown below as before and after, with the rule Keel puts on it. Message names are schematic, taken from the research notes, not captured from a server.</p>
       <Change n="1" title="Stateless: no session, no handshake" refs={['DEC-KEEL-MCP-REVISION']}
         before={<Sequence title="Before: handshake then session" lanes={['Client', 'Server']} msgs={[{ from: 0, to: 1, text: 'initialize' }, { from: 1, to: 0, text: 'Mcp-Session-Id: abc', reply: true }, { from: 0, to: 1, text: 'tools/call + session id', hot: true }, { from: 1, to: 0, text: 'result', reply: true }]} />}
         after={<Sequence title="After: each call stands alone" lanes={['Client', 'Server']} msgs={[{ from: 0, to: 1, text: 'server/discover' }, { from: 1, to: 0, text: 'tools, extensions', reply: true }, { from: 0, to: 1, text: 'tools/call + client capabilities', hot: true }, { from: 1, to: 0, text: 'result', reply: true }]} />}

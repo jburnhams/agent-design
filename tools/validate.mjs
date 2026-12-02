@@ -68,6 +68,7 @@ export function validate(data = load()) {
     ref(file, rec.source, 'SRC-');
     if (rec.status === 'executed') {
       if (!rec.origin.revision) err(file, 'executed evaluation needs a pinned revision');
+      if (!rec.headline) err(file, 'executed evaluation needs a headline (the one-line result shown on the Evaluations page)');
       for (const r of rec.results) {
         if (!r.unit) err(file, `result ${r.metric} lacks a unit`);
         const nums = [...Object.values(r.values ?? {}), ...(r.range ?? [])];

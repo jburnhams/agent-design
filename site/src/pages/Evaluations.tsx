@@ -12,12 +12,13 @@ export function Evaluations() {
   return (
     <>
       <PageHeader title="Evaluations" scope={`${D.evaluations.length} executed, ${D.hypotheses.filter((h) => h.status === 'untested').length} hypotheses untested`} finding={{ text: 'Every result is exploratory: small, unrepeated and not held out. Read each with its limitations.' }} />
-      <Section title="Executed evaluations" lead="Results come from the strata-agent progress log at a pinned revision. Run artifacts are not published.">
+      <Section title="Executed evaluations" lead="Six come from the strata-agent progress log, four from the table-format benchmark in the research repository. Each pinned to a revision; none re-run for this site. Open one for its arms, numbers and limits.">
         <DataTable caption="Executed evaluations" rows={D.evaluations as any[]} rowKey={(r: any) => r.id}
           columns={[
             { key: 't', header: 'Evaluation', cell: (r: any) => <TextLink to={`/evaluations/${r.id}`}>{r.title}</TextLink>, value: (r: any) => r.title },
+            { key: 'f', header: 'What it found', cell: (r: any) => r.headline, value: (r: any) => r.headline, hideBelow: 'lg' },
             { key: 'm', header: 'Maturity', cell: (r: any) => <Maturity e={r} />, value: (r: any) => r.maturity, hideBelow: 'sm' },
-            { key: 'd', header: 'Date', value: (r: any) => r.run_date, cell: (r: any) => r.run_date },
+            { key: 'd', header: 'Date', value: (r: any) => r.run_date, cell: (r: any) => r.run_date, hideBelow: 'md' },
             { key: 'h', header: 'Tests', cell: (r: any) => <Chips ids={[r.hypothesis]} />, value: (r: any) => r.hypothesis, hideBelow: 'md' },
           ] as any} />
       </Section>

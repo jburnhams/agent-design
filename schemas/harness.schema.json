@@ -6,8 +6,8 @@
     "id",
     "kind",
     "name",
-    "operating_mode",
-    "scaffold",
+    "attendance",
+    "richness",
     "archetype",
     "source"
   ],
@@ -23,14 +23,14 @@
     "name": {
       "type": "string"
     },
-    "operating_mode": {
+    "attendance": {
       "enum": [
         "interactive",
         "mixed",
         "unattended"
       ]
     },
-    "scaffold": {
+    "richness": {
       "enum": [
         "minimal",
         "moderate",

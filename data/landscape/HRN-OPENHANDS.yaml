@@ -1,8 +1,8 @@
 id: HRN-OPENHANDS
 kind: harness
 name: OpenHands
-operating_mode: unattended
-scaffold: moderate
+attendance: unattended
+richness: moderate
 archetype: '2'
 note: ''
 source: SRC-PROMPTS-ARCHETYPES
