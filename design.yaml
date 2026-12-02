@@ -30,4 +30,4 @@ scenarios:
     title: A ticket is assigned; plan, then implement
   - id: chat-handoff
     title: A chat question starts cheap and hands over to a stronger agent
-published: false
+published: true
