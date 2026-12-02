@@ -1,8 +1,8 @@
 id: HRN-PI
 kind: harness
 name: Pi
-operating_mode: interactive
-scaffold: minimal
+attendance: interactive
+richness: minimal
 archetype: 1/3
 note: Real file tools but a one-sentence base prompt
 source: SRC-PROMPTS-ARCHETYPES

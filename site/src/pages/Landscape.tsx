@@ -1,8 +1,8 @@
 import { DataTable, PageHeader, PropertyList } from 'strata-react';
 import { useSearchParams } from 'react-router';
 import { Radar } from '../components/Radar';
-import { AIM, MODES, Quadrant, SCAFFOLDS } from '../components/Quadrant';
-import { Chip, Section } from '../components/bits';
+import { AIM, ATTENDANCE, Quadrant, RICHNESS } from '../components/Quadrant';
+import { Chip, Section, Term } from '../components/bits';
 import { D } from '../data';
 
 // Share of each component group's features that are designed-and-accepted, in code at all, and have any executed evaluation.
@@ -20,33 +20,33 @@ function coverage() {
 export function Landscape() {
   const [sp, setSp] = useSearchParams();
   const sel = D.harnesses.find((h) => h.id === sp.get('h'));
-  const inAim = D.harnesses.filter((h) => h.operating_mode === AIM.operating_mode && h.scaffold === AIM.scaffold);
+  const inAim = D.harnesses.filter((h) => h.attendance === AIM.attendance && h.richness === AIM.richness);
   const cov = coverage();
   const src = D.design.research?.counts ?? {};
   return (
     <>
-      <PageHeader title="Landscape" scope="Where the surveyed harnesses sit, and where Keel aims" finding={{ text: `${D.harnesses.length} harnesses placed on two axes. ${inAim.length === 0 ? 'None sits in the unattended, maximal-scaffold cell.' : `${inAim.length} sit where Keel aims.`}` }} />
+      <PageHeader title="Landscape" scope="Where the surveyed harnesses sit, and where Keel aims" finding={{ text: `${D.harnesses.length} harnesses placed on two axes. ${inAim.length === 0 ? 'None sits in the unattended, maximal-richness cell.' : `${inAim.length} sit where Keel aims.`}` }} />
       <p className="mt-4 max-w-[68ch]">
-        The research folder holds {src.harnesses_placed ?? D.harnesses.length} harnesses read as prompts or code, from Claude Code and Codex to SWE-agent and mini-swe-agent. Each is placed by who is watching while it runs (operating mode) and how much it wraps around the model (scaffold). {D.harnesses.filter((h) => h.operating_mode === 'interactive').length} of {D.harnesses.length} are built for a person at the keyboard; Keel is built for the corner nobody occupies: unattended, with a rich scaffold.
+        The research folder holds {src.harnesses_placed ?? D.harnesses.length} <Term id="harness">harnesses</Term> read as prompts or code, from Claude Code and Codex to SWE-agent and mini-swe-agent. Each is placed by who is watching while it runs (attendance) and how much the harness does around the model (richness). {D.harnesses.filter((h) => h.attendance === 'interactive').length} of {D.harnesses.length} are built for a person at the keyboard; Keel is built for the corner nobody occupies: unattended, with a rich harness.
       </p>
       <Section title="Survey" lead="Select a harness. Placement is the author's reading of the research note on archetypes, in three steps per axis; it is not a measurement.">
         <Quadrant selected={sel?.id} onSelect={(id) => setSp({ h: id }, { replace: true })} />
         <div className="mt-3 rounded-surface border border-border bg-card p-4" aria-live="polite">
           {sel ? (
-            <PropertyList items={[{ term: 'Harness', value: sel.name }, { term: 'Operating mode', value: sel.operating_mode }, { term: 'Scaffold', value: sel.scaffold }, { term: 'Archetype', value: `${sel.archetype}` }, { term: 'Note', value: sel.note || 'None' }, { term: 'Source', value: <Chip id={sel.source} /> }]} />
+            <PropertyList items={[{ term: 'Harness', value: sel.name }, { term: 'Attendance', value: sel.attendance }, { term: 'Harness richness', value: sel.richness }, { term: 'Archetype', value: `${sel.archetype}` }, { term: 'Note', value: sel.note || 'None' }, { term: 'Source', value: <Chip id={sel.source} /> }]} />
           ) : <p className="text-muted-foreground">Select a mark to see why it sits there.</p>}
         </div>
         <div className="mt-4 overflow-x-auto">
           <table className="w-full text-sm">
             <caption className="mb-2 text-left text-muted-foreground">The same placement as counts</caption>
-            <thead><tr><th className="p-2 text-left font-medium"> </th>{MODES.map((m) => <th key={m} className="p-2 text-right font-medium">{m}</th>)}</tr></thead>
-            <tbody>{[...SCAFFOLDS].reverse().map((s) => (
-              <tr key={s} className="border-t border-border"><th className="p-2 text-left font-medium">{s} scaffold</th>
-                {MODES.map((m) => <td key={m} className="p-2 text-right tabular-nums">{D.harnesses.filter((h) => h.operating_mode === m && h.scaffold === s).length}</td>)}</tr>
+            <thead><tr><th className="p-2 text-left font-medium"> </th>{ATTENDANCE.map((m) => <th key={m} className="p-2 text-right font-medium">{m}</th>)}</tr></thead>
+            <tbody>{[...RICHNESS].reverse().map((s) => (
+              <tr key={s} className="border-t border-border"><th className="p-2 text-left font-medium">{s} richness</th>
+                {ATTENDANCE.map((m) => <td key={m} className="p-2 text-right tabular-nums">{D.harnesses.filter((h) => h.attendance === m && h.richness === s).length}</td>)}</tr>
             ))}</tbody>
           </table>
         </div>
-        <p className="mt-3 max-w-[68ch] text-muted-foreground">Nearest neighbours to the corner: OpenHands, SWE-agent, PR-Agent and Augment run unattended with a moderate scaffold; OpenCode and Codex have a headless path but are built around a person at a terminal. Why nobody sits in the corner is not answered by this research.</p>
+        <p className="mt-3 max-w-[68ch] text-muted-foreground">Nearest neighbours to the corner: OpenHands, SWE-agent, PR-Agent and Augment run unattended with a moderate richness; OpenCode and Codex have a headless path but are built around a person at a terminal. Why nobody sits in the corner is not answered by this research.</p>
       </Section>
       <Section title="Where the design stands" lead="Share of the features in each part of the architecture that are accepted in the design, present in code, and covered by at least one executed evaluation. Computed from the feature records; no weights.">
         <div className="grid items-center gap-6 md:grid-cols-[minmax(0,460px)_1fr]">

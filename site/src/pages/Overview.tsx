@@ -1,6 +1,6 @@
 import { ButtonLink, PageHeader, TextLink } from 'strata-react';
 import { AgentLoop, LoopLegend } from '../components/AgentLoop';
-import { Chips, Section, Triad } from '../components/bits';
+import { Chips, Section, Term, Triad } from '../components/bits';
 import { D } from '../data';
 
 // The screen's one question: what is Keel, and has the choosing been done on evidence? So it shows a run, then the loop
@@ -15,7 +15,7 @@ export function Overview() {
   return (
     <>
       <PageHeader title={d.title} scope={<Triad design="proposed" impl="prototype" evidence="exploratory" />} finding={{ text: d.tagline }} />
-      <p className="mt-4 max-w-[68ch] text-lg">An unattended agent can run out of budget halfway, end without saying what it did, ask a person who is not there, or act for a user who never agreed. Keel makes the harness, not the prompt, prevent each of these. Of {feats.length} designed features, {inCode} have any code in strata-agent and {evaluated} have been evaluated.</p>
+      <p className="mt-4 max-w-[68ch] text-lg">An unattended <Term id="agent">agent</Term> can exhaust its <Term id="run-budget">budget</Term> halfway, end without saying what it did, ask a person who is not there, or act for a user who never agreed. Keel is a <Term id="harness">harness</Term> that prevents each of these in code, not in the prompt. Of {feats.length} designed features, {inCode} have any code in strata-agent and {evaluated} have been evaluated.</p>
       {d.published === false && <p className="mt-3 text-sm text-warning">Draft, pending owner review.</p>}
 
       <Section title="One run" lead={`${sc.title}: what happens, step by step, and which steps exist in code.`}>

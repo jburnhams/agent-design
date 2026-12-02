@@ -2,6 +2,15 @@
 
 ## 2026-12-02 (third pass)
 
+**Link to the taxonomies glossary instead of defining words** (same pass)
+
+Asked: check what `jburnhams/taxonomies` defines for agents and prompts and whether to link to it.
+
+- **New** `glossary/prompts.json` and `tools/sync-glossary.mjs`: the definitions of 32 terms the site uses, copied from the prompts glossary at a pinned commit (aba9264). `build-data` passes them to the site.
+- `site/src/components/bits.tsx` **new** `Term`: a word linked to its glossary entry, definition as tooltip. Used on Overview, Landscape and MCP; About gets a Vocabulary section listing every term and the words the glossary does not define.
+- **Renamed** the Landscape axes, because the glossary lists "scaffold" as an alias of harness: operating mode became attendance, scaffold became harness richness (fields `attendance` and `richness` in `data/landscape/` and its schema). Loop labels "Tool belt" and "hash-bound" became "Tool surface" and "content-bound approval".
+- Not in the glossary: attendance, harness richness, elicitation, task handle, responder, idempotent tool (listed on About; term requests not yet filed).
+
 **Older pages: show the substance, not a description of it**
 
 Asked: improve all existing pages, with less vague text (ux-research's slop taxonomy: show, don't tell; precise, not vague).

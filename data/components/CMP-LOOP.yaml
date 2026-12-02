@@ -99,7 +99,7 @@ nodes:
   - DEC-KEEL-NO-PRS
 - id: L-GATE
   title: Human gate
-  sub: approve a hash-bound action
+  sub: content-bound approval
   x: 830
   y: 410
   w: 150
@@ -203,7 +203,7 @@ nodes:
   - DEC-KEEL-BUDGET-ADMISSION
   - DEC-KEEL-PARAMS
 - id: E
-  title: Tool belt
+  title: Tool surface
   sub: ''
   x: 430
   y: 250

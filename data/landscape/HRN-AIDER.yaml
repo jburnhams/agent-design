@@ -1,8 +1,8 @@
 id: HRN-AIDER
 kind: harness
 name: Aider
-operating_mode: interactive
-scaffold: moderate
+attendance: interactive
+richness: moderate
 archetype: '1'
 note: 'Edge case: no task-list tool or memory-file convention'
 source: SRC-PROMPTS-ARCHETYPES

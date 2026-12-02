@@ -1,8 +1,8 @@
 id: HRN-BOLT
 kind: harness
 name: Bolt.new
-operating_mode: interactive
-scaffold: moderate
+attendance: interactive
+richness: moderate
 archetype: '6'
 note: App generator in a sandbox
 source: SRC-PROMPTS-ARCHETYPES

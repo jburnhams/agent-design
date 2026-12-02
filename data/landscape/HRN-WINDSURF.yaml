@@ -1,8 +1,8 @@
 id: HRN-WINDSURF
 kind: harness
 name: Windsurf
-operating_mode: interactive
-scaffold: maximal
+attendance: interactive
+richness: maximal
 archetype: '1'
 note: ''
 source: SRC-PROMPTS-ARCHETYPES

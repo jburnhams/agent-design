@@ -39,3 +39,11 @@ export const Chips = ({ ids }: { ids?: string[] }) => (
 );
 
 export const Back = ({ to, children }: { to: string; children: string }) => <TextLink to={to}>{`← ${children}`}</TextLink>;
+
+// A word the prompts glossary defines: shown as written, linked to its entry at the pinned commit, with the glossary's
+// definition as the tooltip. The site never defines these words itself (see glossary/prompts.json, tools/sync-glossary.mjs).
+export function Term({ id, children }: { id: string; children?: React.ReactNode }) {
+  const t = D.glossary.terms[id];
+  if (!t) throw new Error(`Term "${id}" is not in glossary/prompts.json`);
+  return <a className="underline decoration-dotted underline-offset-2" href={`${D.glossary.source}#${t.anchor}`} title={t.definition} target="_blank" rel="noreferrer">{children ?? t.label}</a>;
+}

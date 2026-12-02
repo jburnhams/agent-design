@@ -1,8 +1,8 @@
 id: HRN-LIVE-SWE
 kind: harness
 name: Live-SWE-agent
-operating_mode: unattended
-scaffold: minimal
+attendance: unattended
+richness: minimal
 archetype: 2/3
 note: Writes its own tools mid-task
 source: SRC-PROMPTS-ARCHETYPES

@@ -1,8 +1,8 @@
 id: HRN-COMPOSIO
 kind: harness
 name: Composio SWE-Kit
-operating_mode: unattended
-scaffold: moderate
+attendance: unattended
+richness: moderate
 archetype: 2/4/5
 note: Role-scoped pipelines
 source: SRC-PROMPTS-ARCHETYPES

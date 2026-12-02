@@ -1,8 +1,8 @@
 id: HRN-OPENCODE
 kind: harness
 name: OpenCode
-operating_mode: mixed
-scaffold: maximal
+attendance: mixed
+richness: maximal
 archetype: '1'
 note: Also runs unattended through its GitHub Action
 source: SRC-PROMPTS-ARCHETYPES
