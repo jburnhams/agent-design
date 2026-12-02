@@ -1,0 +1,22 @@
+id: DEC-KEEL-NO-LEDGER
+kind: decision
+title: The pipeline run is the durable record of work; there is no separate ledger
+status: accepted
+date: '2026-10-23'
+decided_by: owner
+owner: jburnhams
+chosen: Every run belongs to a pipeline run; a template run on its own is a one-stage pipeline run. Stage
+  records carry attempts, retry policy, `waiting_on`, a `settle` wait on the PR, spinoffs and concurrency.
+rejected:
+- option: A ledger beside pipelines, with a pipeline run deciding the next stage and a task deciding whether
+    and when it runs
+rationale: 'Two durable stores with overlapping states would have had to agree, and the examples showed
+  the seam: a trigger "creating a task" for a pipeline had no defined meaning. It also moved the end-of-work
+  Jira update to when the PR merges, not when the agent stops.'
+origin:
+  ref: SRC-KEEL-DECISION-LOG
+  locator: §14a row "No ledger"
+basis: Author-owned design reasoning. The decision log records no external source or evaluation for it.
+features:
+- FEAT-PIPELINES
+supersedes_note: Supersedes the earlier orchestration ledger as a mechanism; its rules are kept and mapped.

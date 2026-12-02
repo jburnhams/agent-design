@@ -1,0 +1,13 @@
+id: FEAT-DELEGATION-OBO
+kind: feature
+title: On-behalf-of authority and delegations
+design_status: accepted
+implementation: not-started
+evidence_level: untested
+decisions:
+- DEC-KEEL-OBO
+last_verified: '2026-12-02'
+verified_by: searched the code at the pinned revision; not executed
+note: No principal, delegation or token-exchange code found. strata-agent is a local-first single-owner
+  platform today, which is the reason, not an oversight. (Absence established by searching the source
+  at the pinned revision on 2026-12-02; an unreferenced file would be missed.)

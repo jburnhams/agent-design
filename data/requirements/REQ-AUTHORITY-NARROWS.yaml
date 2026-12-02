@@ -1,0 +1,13 @@
+id: REQ-AUTHORITY-NARROWS
+kind: requirement
+title: Configuration can narrow authority and never widen it
+requirement_kind: product-requirement
+priority: must
+origin: Author-owned security stance, motivated by the confused-deputy risk the decision log names.
+acceptance: A param, delegation or tool override can only remove or fix a capability; a test per binding
+  site proves it.
+verification: Schema rules (R4, R12) checked at publish; not yet verified in an implementation.
+decisions:
+- DEC-KEEL-PARAMS
+- DEC-KEEL-OBO
+note: ''

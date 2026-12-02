@@ -1,0 +1,11 @@
+id: CMP-DEPLOYMENT
+kind: component
+title: Deployment
+group: Operate
+summary: 'The ceiling: tier→model map, provider capabilities, global limits and mandatory checks. Operators
+  change it; it applies to runs that start afterwards.'
+decisions: []
+features:
+- FEAT-DEPLOYMENT-TIERS
+contract: contracts/schemas/deployment.schema.json
+trust: operator-controlled; the widest authority any run can have

@@ -1,0 +1,14 @@
+id: REQ-STABLE-PREFIX
+kind: requirement
+title: The prompt prefix is identical on every turn of a run
+requirement_kind: observed-constraint
+priority: should
+origin: 'Observed: a cache collapse caused by changing the tools array (EVAL-CACHE-FINAL-TURN); provider
+  caching behaviour itself is documented by the provider.'
+acceptance: Zero unexpected cache collapses across a run set; each collapse has a recorded reason.
+verification: cache_collapse events; a larger run set is planned.
+decisions:
+- DEC-KEEL-CACHE-COLLAPSE
+- DEC-KEEL-PARAMS
+note: The provider-side caching rule is an external constraint not cited here; cite it before relying
+  on this requirement.

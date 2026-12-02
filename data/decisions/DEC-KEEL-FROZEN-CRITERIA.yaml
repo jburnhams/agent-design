@@ -1,0 +1,22 @@
+id: DEC-KEEL-FROZEN-CRITERIA
+kind: decision
+title: Plan acceptance criteria are frozen and checked at completion
+status: accepted
+date: '2026-11-11'
+decided_by: owner
+owner: jburnhams
+chosen: A plan's `acceptance_criteria` is fixed at plan time; the implement report accounts for each;
+  the completion check fails unless there is one `met` entry per plan criterion with text unchanged.
+rejected:
+- option: A stop-time grader model
+- option: A count check only
+rationale: 'The completion audit''s hardest rule, not narrowing the task, becomes something the harness
+  checks for free: it compares strings rather than counts.'
+origin:
+  ref: SRC-KEEL-DECISION-LOG
+  locator: §14a row "Frozen acceptance criteria"
+basis: Author-owned design reasoning. The decision log records no external source or evaluation for it.
+features:
+- FEAT-FROZEN-CRITERIA
+hypotheses:
+- HYP-COMPLETION-CHECKS

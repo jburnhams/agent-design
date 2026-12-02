@@ -1,0 +1,31 @@
+@import "tailwindcss";
+@import "strata-react/strata.css";
+
+/* Site-only rules: prose from the Markdown content, citation chips, and the SVG diagrams, all on theme roles. */
+.prose-keel { max-width: 68ch; }
+.prose-keel p, .prose-keel ul, .prose-keel ol, .prose-keel table { margin-block: 0.75em; }
+.prose-keel h1 { display: none; }
+.prose-keel h2 { margin-block: 1.5em 0.5em; font-weight: 600; }
+.prose-keel ul { list-style: disc; padding-inline-start: 1.25em; }
+.prose-keel ol { list-style: decimal; padding-inline-start: 1.25em; }
+.prose-keel li { margin-block: 0.25em; }
+.prose-keel a { color: var(--color-primary); text-decoration: underline; text-underline-offset: 2px; }
+.prose-keel table { width: 100%; border-collapse: collapse; font-size: 0.9em; }
+.prose-keel th, .prose-keel td { text-align: left; padding: 0.4em 0.6em; border-bottom: 1px solid var(--color-border); vertical-align: top; }
+.prose-keel th { color: var(--color-muted-foreground); font-weight: 500; }
+.prose-keel code { font-family: var(--font-mono, monospace); font-size: 0.9em; background: var(--color-muted); padding: 0.05em 0.3em; border-radius: 4px; }
+a.cite { font-family: var(--font-mono, monospace); font-size: 0.78em; text-decoration: none !important; background: var(--color-muted); color: var(--color-foreground) !important; padding: 0.1em 0.4em; border-radius: 999px; border: 1px solid var(--color-border); white-space: nowrap; }
+a.cite:hover { border-color: var(--color-primary); }
+.diagram text { font-family: inherit; fill: var(--color-foreground); }
+.diagram .muted { fill: var(--color-muted-foreground); }
+.node { cursor: pointer; }
+.node rect { fill: var(--color-card); stroke: var(--color-border); stroke-width: 1.25; transition: stroke 120ms, fill 120ms; }
+.node:hover rect, .node:focus-visible rect { stroke: var(--color-primary); }
+.node[aria-pressed="true"] rect { stroke: var(--color-primary); stroke-width: 2.5; fill: var(--color-info-subtle); }
+.node:focus-visible { outline: none; }
+.node.planned rect { stroke-dasharray: 5 4; }
+.edge { stroke: var(--color-muted-foreground); stroke-width: 1.25; fill: none; opacity: 0.7; }
+.edge.dim { opacity: 0.12; }
+.edge.hot { stroke: var(--color-primary); opacity: 1; stroke-width: 2; }
+.lane { fill: var(--color-surface-sunken); }
+@media (prefers-reduced-motion: reduce) { .node rect { transition: none; } }

@@ -1,0 +1,21 @@
+kind: hypothesis
+owner: jburnhams
+id: HYP-TOOL-BATCHING
+statement: Tools that accept a single item or a batch, and return self-correcting errors, cut turns and
+  cost for a small model without raising invalid calls.
+status: exploratory-evidence
+comparison: identical model and tasks; single-item tools vs lenient batch tools
+measures:
+- turns
+- cost per completed task
+- invalid or rejected calls
+- quality
+evidence:
+- ref: EVAL-VEC-V6-LENIENT-BATCH
+  relation: supports
+  scope: six synthetic fixtures; bundled with other changes
+- ref: EVAL-VEC-V8-V8B
+  relation: motivates
+  scope: four engravings; a different change set
+validation: 'Controlled ablation: one change at a time on the same corpus, repeated runs, held-out split
+  fixed before running; decision rule written first.'

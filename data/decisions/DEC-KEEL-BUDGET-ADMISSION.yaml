@@ -1,0 +1,24 @@
+id: DEC-KEEL-BUDGET-ADMISSION
+kind: decision
+title: Check hard budgets against one ledger at four admission points
+status: proposed
+date: '2026-11-16'
+decided_by: weekly-pass
+owner: jburnhams
+chosen: 'Hard budgets are checked against one ledger for the run and its children before each model request,
+  tool handler start, MCP handoff and sub-agent spawn. Refused calls get `aborted: budget_exhausted`;
+  running work finishes; the run ends `budget_exhausted` through the steer where it fits.'
+rejected:
+- option: A check when a call is scheduled
+- option: Model tokens as the only cost
+rationale: Another harness found work starting after exhaustion from calls waiting on slots and callbacks,
+  and a data query's bill is usually larger than its tokens.
+origin:
+  ref: SRC-KEEL-DECISION-LOG
+  locator: §14a row "Budget admission points"
+evidence:
+- ref: SRC-CODEX-BUDGET-ISSUES
+  relation: motivates
+  scope: cited by the log; not re-read here
+features:
+- FEAT-BUDGET-LEDGER

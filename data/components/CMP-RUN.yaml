@@ -1,0 +1,25 @@
+id: CMP-RUN
+kind: component
+title: Run
+group: Execute
+summary: One template version with the holes filled, under one principal. A resolved spec snapshot, a
+  state machine and a usage record.
+decisions:
+- DEC-KEEL-GENERATED-ENDINGS
+- DEC-KEEL-FROZEN-CRITERIA
+- DEC-KEEL-CONTEXT-OVERFLOW
+- DEC-KEEL-CACHE-COLLAPSE
+- DEC-KEEL-TOOL-ERROR-STREAKS
+- DEC-KEEL-BUDGET-ADMISSION
+features:
+- FEAT-RUN-ENGINE
+- FEAT-BATCH-PARKING
+- FEAT-ENDING-TOOLS
+- FEAT-FROZEN-CRITERIA
+- FEAT-CONTEXT-OVERFLOW
+- FEAT-CACHE-COLLAPSE
+- FEAT-TOOL-ERROR-MONITOR
+- FEAT-BUDGET-LEDGER
+- FEAT-SUBAGENTS
+contract: contracts/schemas/run.schema.json
+trust: every call is checked at the executor; model output is data, never authority

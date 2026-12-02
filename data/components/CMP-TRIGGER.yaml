@@ -1,0 +1,9 @@
+id: CMP-TRIGGER
+kind: component
+title: Trigger
+group: Start
+summary: Schedule, event, run outcome or manual start. Decides who the run acts as.
+decisions: []
+features:
+- FEAT-TRIGGERS
+contract: contracts/schemas/trigger.schema.json

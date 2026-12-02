@@ -1,0 +1,8 @@
+id: CMP-ARTIFACTS
+kind: component
+title: Artifact store
+group: Execute
+summary: Content-addressed images, SVGs and oversized tool results kept out of context and passed by reference.
+decisions: []
+features:
+- FEAT-ARTIFACT-STORE

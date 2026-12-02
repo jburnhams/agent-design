@@ -1,0 +1,71 @@
+import { Disclosure, PageHeader, PropertyList, Status, TextLink } from 'strata-react';
+import { useSearchParams } from 'react-router';
+import { ArchitectureMap, EdgeTable } from '../components/ArchitectureMap';
+import { Chips, Prose, Section, Triad } from '../components/bits';
+import { StateMachines } from '../components/StateMachine';
+import { D, byId, feature, implTone, label } from '../data';
+
+function Detail({ id }: { id: string }) {
+  const c = byId(D.components, id)!;
+  return (
+    <aside className="mt-4 rounded-surface border border-border bg-card p-5" aria-live="polite">
+      <h3 className="type-heading">{c.title}</h3>
+      <p className="mt-1 max-w-[68ch]">{c.summary}</p>
+      <div className="mt-4 grid gap-6 md:grid-cols-2">
+        <div>
+          <h4 className="text-sm font-medium text-muted-foreground">In code today</h4>
+          {(c.features ?? []).length ? (
+            <ul className="mt-2 grid gap-1.5">{c.features.map((f: string) => { const ft = feature(f)!; return (
+              <li key={f} className="flex flex-wrap items-center gap-2"><Status tone={implTone(ft.implementation) as any}>{label(ft.implementation)}</Status><TextLink to={`/implementation/${f}`}>{ft.title}</TextLink></li>
+            ); })}</ul>
+          ) : <p className="mt-2 text-muted-foreground">No feature record.</p>}
+        </div>
+        <div>
+          <h4 className="text-sm font-medium text-muted-foreground">Decisions</h4>
+          <div className="mt-2">{(c.decisions ?? []).length ? <Chips ids={c.decisions} /> : <span className="text-muted-foreground">None recorded for this component.</span>}</div>
+          <PropertyList className="mt-4" items={[{ term: 'Contract', value: c.contract ? <TextLink href={`./${c.contract}`}>{c.contract.replace('contracts/schemas/', '')}</TextLink> : null }, { term: 'Trust boundary', value: c.trust ?? null }]} />
+        </div>
+      </div>
+    </aside>
+  );
+}
+
+export function Architecture() {
+  const [sp, setSp] = useSearchParams();
+  const sel = sp.get('c') ?? undefined;
+  return (
+    <>
+      <PageHeader title="Architecture" scope="Components, run lifecycle and scenarios" finding={{ text: 'Twelve components; the designed ones around the engine are mostly not yet in code.' }} />
+      <Section title="Component map" lead="Left to right: configuration, what starts a run, the run itself, what it leads to. A dashed outline means nothing for that component was found in code.">
+        <ArchitectureMap selected={sel} onSelect={(id) => setSp({ c: id }, { replace: true })} />
+        <EdgeTable />
+        {sel && byId(D.components, sel) ? <Detail id={sel} /> : <p className="mt-3 text-muted-foreground">Select a component.</p>}
+      </Section>
+      <Section title="Authority and boundaries"><Prose html={D.pages.architecture} /></Section>
+      <Section title="Run lifecycle" lead="The design and the engine, side by side. Filter by the kind of transition.">
+        <StateMachines />
+      </Section>
+      <Section title="Scenarios" lead="End-to-end behaviour for two designed use cases. Each step shows what exists in code.">
+        {D.scenarios.map((s) => (
+          <Disclosure key={s.id} summary={s.title} defaultOpen={s.id === 'plan-implement'}>
+            <p className="mb-3 text-muted-foreground">{s.summary}</p>
+            <ol className="grid gap-3">
+              {s.steps.map((st: any, i: number) => {
+                const impl = (st.features ?? []).map((f: string) => feature(f)?.implementation);
+                const best = impl.includes('implemented') ? 'implemented' : impl.includes('prototype') ? 'prototype' : 'not-started';
+                return (
+                  <li key={i} className="grid gap-1 rounded-surface border border-border p-3 md:grid-cols-[6rem_1fr_auto] md:items-start md:gap-4">
+                    <span className="text-sm font-medium text-muted-foreground">{i + 1}. {st.actor}</span>
+                    <span>{st.action}<span className="mt-1 block"><Chips ids={[...(st.decisions ?? []), ...(st.features ?? [])]} /></span></span>
+                    <Status tone={implTone(best) as any}>{best === 'not-started' ? 'not in code' : best === 'prototype' ? 'partly in code' : 'in code'}</Status>
+                  </li>
+                );
+              })}
+            </ol>
+            <Prose html={s.html} />
+          </Disclosure>
+        ))}
+      </Section>
+    </>
+  );
+}

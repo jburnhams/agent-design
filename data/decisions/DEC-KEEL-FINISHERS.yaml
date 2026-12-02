@@ -1,0 +1,25 @@
+id: DEC-KEEL-FINISHERS
+kind: decision
+title: A template names the real tools that may end a run
+status: accepted
+date: '2026-10-23'
+decided_by: owner
+owner: jburnhams
+chosen: '`completion.finishers` lists tools or harness actions as endings (`complete: false` drops the
+  generic `Complete`). The harness generates a separate tool per finisher and runs the completion checks
+  before the action; a failed action returns to the model.'
+rejected:
+- option: A `terminal` flag on the tool
+- option: Keeping `Complete` the only ending, with Jira and PR updates as sinks
+rationale: The use case is the model choosing how to end (open a PR, update the ticket, or hand to a person),
+  which a fixed sink cannot express. Marking the ending in the contract keeps every reason of DEC-KEEL-GENERATED-ENDINGS,
+  and running checks before the action makes an irreversible ending safe.
+origin:
+  ref: SRC-KEEL-DECISION-LOG
+  locator: §14a row "Finishers"
+basis: Author-owned design reasoning. The decision log records no external source or evaluation for it.
+features:
+- FEAT-ENDING-TOOLS
+amended_by: DEC-KEEL-NO-PRS
+supersedes_note: 'Narrows DEC-KEEL-GENERATED-ENDINGS: termination is still never a tool property, but
+  the author chooses which actions end a run.'

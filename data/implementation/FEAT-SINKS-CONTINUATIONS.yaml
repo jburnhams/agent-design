@@ -1,0 +1,12 @@
+id: FEAT-SINKS-CONTINUATIONS
+kind: feature
+title: Sinks and continuations
+design_status: accepted
+implementation: not-started
+evidence_level: untested
+decisions:
+- DEC-KEEL-OUTPUTS
+last_verified: '2026-12-02'
+verified_by: searched the code at the pinned revision; not executed
+note: No sink or continuation code found; pipeline stages are wired in Python. (Absence established by
+  searching the source at the pinned revision on 2026-12-02; an unreferenced file would be missed.)

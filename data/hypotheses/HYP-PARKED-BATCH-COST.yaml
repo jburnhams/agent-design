@@ -1,0 +1,14 @@
+kind: hypothesis
+owner: jburnhams
+id: HYP-PARKED-BATCH-COST
+statement: Parking a run on a provider batch between turns lowers cost per completed task enough to justify
+  the added completion time.
+status: untested
+comparison: 'identical multi-turn tasks: synchronous vs batch runtime'
+measures:
+- cost per completed task
+- completion time
+- throughput
+- cache behaviour
+evidence: []
+validation: 'Not yet evaluated: the log records one batch-routed run ($0.0006) with no synchronous comparison.'

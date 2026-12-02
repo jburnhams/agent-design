@@ -1,0 +1,13 @@
+id: REQ-UNATTENDED
+kind: requirement
+title: Runs finish without a person watching
+requirement_kind: product-requirement
+priority: must
+origin: 'Author-owned: the target use cases (plan and implement a ticket, review a PR, answer a data question)
+  run hands-off.'
+acceptance: A run ends in a named status with a report, including when budgets, the model or a tool fail.
+verification: Integration runs of the engine; planned fault-injection scenarios.
+decisions:
+- DEC-KEEL-GENERATED-ENDINGS
+- DEC-KEEL-CONTEXT-OVERFLOW
+note: ''

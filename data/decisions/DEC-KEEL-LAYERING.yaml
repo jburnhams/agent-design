@@ -1,0 +1,23 @@
+id: DEC-KEEL-LAYERING
+kind: decision
+title: Layer the platform as Template@version → Run, with triggers starting runs and outputs leading from
+  them
+status: accepted
+date: '2026-10-23'
+decided_by: owner
+owner: jburnhams
+chosen: AgentSpec → Template@version → Run. Published template versions are immutable; `mode` stops being
+  a field.
+rejected:
+- option: One spec with a `mode` switch inside it
+- option: A template language over prompt text
+rationale: Every way the two Forge modes differ (tools, statuses, report schema, gates) already had its
+  own field, so a switch carried nothing a separate template does not. Immutable versions extend "fixed
+  for a run" to "fixed for every run of a version".
+origin:
+  ref: SRC-KEEL-DECISION-LOG
+  locator: §14a row "Platform layering"
+basis: Author-owned design reasoning. The decision log records no external source or evaluation for it.
+features:
+- FEAT-TEMPLATES
+amended_by: DEC-KEEL-NO-MODE

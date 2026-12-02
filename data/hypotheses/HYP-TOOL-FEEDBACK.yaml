@@ -1,0 +1,17 @@
+kind: hypothesis
+owner: jburnhams
+id: HYP-TOOL-FEEDBACK
+statement: Exposing per-region quality gaps and a ranked list of what is improvable lets a small model
+  spend its turns where they matter.
+status: exploratory-evidence
+comparison: same model and images; inspect_scene without vs with gaps, ranking and paging
+measures:
+- IoU
+- turns
+- cost
+evidence:
+- ref: EVAL-VEC-V8-V8B
+  relation: supports
+  scope: n=4, not held out, three changes bundled
+validation: Ablate gaps, ranking and paging separately; add held-out engravings; repeat runs to estimate
+  variance.

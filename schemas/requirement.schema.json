@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/jburnhams/agent-design/schemas/requirement.schema.json",
+  "type": "object",
+  "required": [
+    "id",
+    "kind",
+    "title",
+    "requirement_kind",
+    "priority",
+    "origin",
+    "acceptance",
+    "verification",
+    "decisions"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^REQ-[A-Z0-9][A-Z0-9-]*$"
+    },
+    "kind": {
+      "const": "requirement"
+    },
+    "title": {
+      "type": "string"
+    },
+    "requirement_kind": {
+      "enum": [
+        "external-constraint",
+        "observed-constraint",
+        "product-requirement",
+        "assumption"
+      ]
+    },
+    "priority": {
+      "enum": [
+        "must",
+        "should",
+        "could"
+      ]
+    },
+    "origin": {
+      "type": "string"
+    },
+    "acceptance": {
+      "type": "string"
+    },
+    "verification": {
+      "type": "string"
+    },
+    "decisions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^DEC-[A-Z0-9][A-Z0-9-]*$"
+      },
+      "uniqueItems": true
+    },
+    "note": {
+      "type": "string"
+    }
+  }
+}

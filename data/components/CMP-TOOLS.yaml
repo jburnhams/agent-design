@@ -1,0 +1,15 @@
+id: CMP-TOOLS
+kind: component
+title: Tool surface and MCP client
+group: Execute
+summary: Typed tools, groups, overrides and visibility; MCP servers bound to a run or a workspace.
+decisions:
+- DEC-KEEL-MCP-REVISION
+- DEC-KEEL-NO-PRS
+features:
+- FEAT-TOOL-GROUPS
+- FEAT-MCP-CLIENT
+- FEAT-WORKSPACE-BINDING
+- FEAT-UNREAD
+contract: contracts/schemas/tools.schema.json
+trust: everything a tool returns is untrusted input

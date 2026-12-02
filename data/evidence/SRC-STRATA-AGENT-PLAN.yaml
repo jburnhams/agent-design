@@ -1,0 +1,13 @@
+id: SRC-STRATA-AGENT-PLAN
+kind: source
+title: strata-agent implementation plan
+type: project-plan
+origin:
+  repository: jburnhams/strata-agent
+  revision: 73e5934f7eb28c06d3c777aaa63a11257f302045
+  path: docs/implementation-plan.md
+  locator: milestones M0-M3
+uri: https://github.com/jburnhams/strata-agent/blob/73e5934f7eb28c06d3c777aaa63a11257f302045/docs/implementation-plan.md
+access: public
+review_status: read
+synthesis: false

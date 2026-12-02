@@ -1,0 +1,33 @@
+id: keel
+title: Keel
+tagline: A resumable execution platform for tool-using agents
+status:
+  design: proposal, partly implemented
+  last_reviewed: 2026-12-02
+owner: jburnhams
+problem: >-
+  Long-running agents need explicit rules for what they may do, how they end, how they resume and
+  what they cost. A prompt cannot guarantee any of those; the harness has to.
+contribution:
+  - Authority, completion and budgets are contracts the harness enforces, not instructions the model is trusted to follow.
+  - Runs park on provider batches and resume from stored state, so background work costs less and survives restarts.
+  - Every design decision records its rejected alternatives, its evidence or the lack of it, and where it is implemented.
+repositories:
+  - id: strata-agent
+    role: implementation (Keel Core)
+    url: https://github.com/jburnhams/strata-agent
+    pinned: 73e5934f7eb28c06d3c777aaa63a11257f302045
+  - id: strata-models
+    role: model execution platform (GPU, cloud keys, spend, batches)
+    url: https://github.com/jburnhams/strata-models
+    pinned: e85ecefc9fd16532c87c365af98147efb8926b82
+  - id: prompts
+    role: private research and processing ground this design was extracted from
+    url: null
+    pinned: 4fb1de8f67c5daa91484cdd88963a36e24bafff7
+scenarios:
+  - id: plan-implement
+    title: A ticket is assigned; plan, then implement
+  - id: chat-handoff
+    title: A chat question starts cheap and hands over to a stronger agent
+published: true

@@ -1,0 +1,8 @@
+id: RISK-UNVERIFIED-SOURCES
+kind: risk
+title: Some cited external sources were not re-read
+description: Four evidence records are known through the private research notes and are marked needs-verification.
+mitigation: Their citations render with that status; none supports a published finding on its own.
+verification: Read each upstream source and record its URI before promoting.
+decisions: []
+features: []

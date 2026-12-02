@@ -1,0 +1,147 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/jburnhams/agent-design/schemas/decision.schema.json",
+  "type": "object",
+  "required": [
+    "id",
+    "kind",
+    "title",
+    "status",
+    "date",
+    "decided_by",
+    "owner",
+    "chosen",
+    "rejected",
+    "rationale",
+    "origin"
+  ],
+  "additionalProperties": false,
+  "oneOf": [
+    {
+      "required": [
+        "evidence"
+      ]
+    },
+    {
+      "required": [
+        "basis"
+      ]
+    }
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^DEC-[A-Z0-9][A-Z0-9-]*$"
+    },
+    "kind": {
+      "const": "decision"
+    },
+    "title": {
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "proposed",
+        "accepted",
+        "superseded",
+        "rejected"
+      ]
+    },
+    "date": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "decided_by": {
+      "enum": [
+        "owner",
+        "interview",
+        "weekly-pass"
+      ]
+    },
+    "owner": {
+      "type": "string"
+    },
+    "chosen": {
+      "type": "string"
+    },
+    "rejected": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "option"
+        ]
+      }
+    },
+    "rationale": {
+      "type": "string"
+    },
+    "origin": {
+      "type": "object",
+      "required": [
+        "ref",
+        "locator"
+      ]
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "ref",
+          "relation",
+          "scope"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "ref": {
+            "type": "string",
+            "pattern": "^(SRC|EVAL)-[A-Z0-9-]+$"
+          },
+          "relation": {
+            "enum": [
+              "supports",
+              "contradicts",
+              "constrains",
+              "motivates"
+            ]
+          },
+          "scope": {
+            "type": "string",
+            "minLength": 8
+          }
+        }
+      }
+    },
+    "basis": {
+      "type": "string"
+    },
+    "features": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^FEAT-[A-Z0-9][A-Z0-9-]*$"
+      },
+      "uniqueItems": true
+    },
+    "hypotheses": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^HYP-[A-Z0-9][A-Z0-9-]*$"
+      },
+      "uniqueItems": true
+    },
+    "amended_by": {
+      "type": "string",
+      "pattern": "^DEC-[A-Z0-9][A-Z0-9-]*$"
+    },
+    "superseded_by": {
+      "type": "string",
+      "pattern": "^DEC-[A-Z0-9][A-Z0-9-]*$"
+    },
+    "supersedes_note": {
+      "type": "string"
+    }
+  }
+}

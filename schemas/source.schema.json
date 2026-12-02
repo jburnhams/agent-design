@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/jburnhams/agent-design/schemas/source.schema.json",
+  "type": "object",
+  "required": [
+    "id",
+    "kind",
+    "title",
+    "origin",
+    "access",
+    "review_status",
+    "synthesis"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^SRC-[A-Z0-9][A-Z0-9-]*$"
+    },
+    "kind": {
+      "const": "source"
+    },
+    "title": {
+      "type": "string"
+    },
+    "type": {
+      "type": "string"
+    },
+    "origin": {
+      "type": "object",
+      "required": [
+        "repository",
+        "path",
+        "locator"
+      ],
+      "properties": {
+        "repository": {
+          "type": "string"
+        },
+        "revision": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "path": {
+          "type": "string"
+        },
+        "locator": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      }
+    },
+    "uri": {
+      "type": "string",
+      "format": "uri"
+    },
+    "access": {
+      "enum": [
+        "public",
+        "private"
+      ]
+    },
+    "review_status": {
+      "enum": [
+        "read",
+        "needs-verification"
+      ]
+    },
+    "synthesis": {
+      "type": "boolean"
+    },
+    "note": {
+      "type": "string"
+    }
+  }
+}

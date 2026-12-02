@@ -1,0 +1,9 @@
+id: CMP-MEMORY
+kind: component
+title: Memory and feedback
+group: Finish
+summary: Candidate learnings and problem reports from runs, promoted by a person and injected into later
+  runs. Memory stores are a proposal (§16).
+decisions: []
+features:
+- FEAT-FEEDBACK-TOOLS

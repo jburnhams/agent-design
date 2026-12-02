@@ -1,0 +1,62 @@
+kind: eval
+id: EVAL-VEC-V6-LENIENT-BATCH
+title: Six-fixture Haiku trial after lenient batch tool inputs and self-correcting errors
+status: executed
+maturity: exploratory
+run_date: '2026-12-02'
+hypothesis: HYP-TOOL-BATCHING
+source: SRC-STRATA-AGENT-PROGRESS
+origin:
+  repository: jburnhams/strata-agent
+  revision: 73e5934f7eb28c06d3c777aaa63a11257f302045
+  path: docs/progress.md
+  locator: '2026-12-02: Lenient-batch & self-correcting errors across all harness tools'
+workload:
+  dataset: six synthetic starter fixtures
+  n: 6
+  split: none; not held out
+model: claude-haiku-5-5-api
+arms:
+- step1_baseline
+- v6
+intervention: propose_reconstructions, detect_hatching and split_region accept one id or a batch; apply_candidate
+  accepts an atomic ordered batch; rollback errors list available versions.
+results:
+- metric: total_cost
+  unit: USD
+  direction: lower
+  values:
+    step1_baseline: 0.01563
+    v6: 0.01095
+  derived: -29.9%, calculated from the two reported totals
+- metric: total_turns
+  unit: turns
+  direction: lower
+  values:
+    v6: 24
+- metric: completed_runs
+  unit: runs of 6
+  direction: higher
+  values:
+    v6: 6
+- metric: mean_iou
+  unit: proportion (IoU, as reported)
+  direction: higher
+  values:
+    v6: 0.9437
+- metric: tool_errors
+  unit: count
+  direction: lower
+  values:
+    v6: 0
+per_item:
+- item: near_parallel
+  note: budget_exhausted, 7 turns, $0.00423 -> done, 4 turns, $0.00188 (-56%, calculated)
+failures: None reported in this trial.
+limitations:
+- The baseline is the log's earlier "Step 1" run, not a rerun, and other changes landed in between; the
+  cost difference cannot be attributed to batching alone.
+- Six synthetic fixtures, one run each; no interval.
+- Batch use was observed on 4 of 6 fixtures (propose_reconstructions) and 2 of 6 (apply_candidate), so
+  the other items cannot show an effect.
+reproducibility: Narrative log only.

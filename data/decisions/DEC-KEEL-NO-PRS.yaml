@@ -1,0 +1,22 @@
+id: DEC-KEEL-NO-PRS
+kind: decision
+title: Keel has no pull-request concept; opening one is an MCP tool
+status: accepted
+date: '2026-10-23'
+decided_by: owner
+owner: jburnhams
+chosen: No PR concept and no harness actions. A PR is opened by an MCP tool (for example `mcp:scm/open_pull_request`)
+  granted mid-run, as an ending, or called by a pipeline sink. An MCP server can be bound to the workspace,
+  and a tool result can write stage links for the settle wait.
+rejected:
+- option: Harness actions (`action/open_pull_request`) owned by Keel
+rationale: A platform that knows about PRs is shaped by its first use case. Binding a server to the checkout
+  keeps the push supervised by a declared, pinned, credentialed tool, and the model's `Bash` still cannot
+  push.
+origin:
+  ref: SRC-KEEL-DECISION-LOG
+  locator: §14a row "No pull requests in Keel"
+basis: Author-owned design reasoning. The decision log records no external source or evaluation for it.
+features:
+- FEAT-WORKSPACE-BINDING
+supersedes_note: Supersedes the harness actions of DEC-KEEL-FINISHERS.

@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/jburnhams/agent-design/schemas/feature.schema.json",
+  "type": "object",
+  "required": [
+    "id",
+    "kind",
+    "title",
+    "design_status",
+    "implementation",
+    "evidence_level",
+    "decisions",
+    "last_verified",
+    "verified_by",
+    "note"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^FEAT-[A-Z0-9][A-Z0-9-]*$"
+    },
+    "kind": {
+      "const": "feature"
+    },
+    "title": {
+      "type": "string"
+    },
+    "design_status": {
+      "enum": [
+        "proposed",
+        "accepted",
+        "superseded",
+        "rejected"
+      ]
+    },
+    "implementation": {
+      "enum": [
+        "not-started",
+        "prototype",
+        "implemented",
+        "deployed"
+      ]
+    },
+    "evidence_level": {
+      "enum": [
+        "untested",
+        "exploratory",
+        "controlled",
+        "independently-reproduced"
+      ]
+    },
+    "decisions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^DEC-[A-Z0-9][A-Z0-9-]*$"
+      },
+      "uniqueItems": true
+    },
+    "hypotheses": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^HYP-[A-Z0-9][A-Z0-9-]*$"
+      },
+      "uniqueItems": true
+    },
+    "last_verified": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "verified_by": {
+      "type": "string"
+    },
+    "note": {
+      "type": "string"
+    },
+    "code": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "repository",
+          "revision",
+          "path",
+          "url"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/jburnhams/agent-design/schemas/edges.schema.json",
+  "type": "object",
+  "required": [
+    "id",
+    "kind",
+    "edges"
+  ],
+  "properties": {
+    "id": {
+      "const": "CMP-EDGES"
+    },
+    "kind": {
+      "const": "edge-list"
+    },
+    "edges": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "source",
+          "target",
+          "type"
+        ]
+      }
+    }
+  }
+}

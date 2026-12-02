@@ -1,0 +1,15 @@
+id: SRC-STRATA-AGENT-CODE
+kind: source
+title: strata-agent source (Keel Core)
+type: source-code-observation
+origin:
+  repository: jburnhams/strata-agent
+  revision: 73e5934f7eb28c06d3c777aaa63a11257f302045
+  path: src/strataagent/
+  locator: engine.py, tools.py, pipelines.py, builtins.py, llm.py, mcp_client.py, models.py
+uri: https://github.com/jburnhams/strata-agent/tree/73e5934f7eb28c06d3c777aaa63a11257f302045/src/strataagent
+access: public
+review_status: read
+synthesis: false
+note: Implementation status in data/implementation/ comes from reading this code at this revision on 2026-12-02.
+  Nothing was executed for that purpose.

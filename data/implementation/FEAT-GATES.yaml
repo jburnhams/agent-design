@@ -1,0 +1,12 @@
+id: FEAT-GATES
+kind: feature
+title: Human gates and approvals
+design_status: accepted
+implementation: not-started
+evidence_level: untested
+decisions: []
+last_verified: '2026-12-02'
+verified_by: searched the code at the pinned revision; not executed
+note: waiting_human exists as a status name, but no code was found that enters it and no gate record exists.
+  (Absence established by searching the source at the pinned revision on 2026-12-02; an unreferenced file
+  would be missed.)

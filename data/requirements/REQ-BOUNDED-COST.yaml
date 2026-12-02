@@ -1,0 +1,11 @@
+id: REQ-BOUNDED-COST
+kind: requirement
+title: A run cannot spend past its budget
+requirement_kind: product-requirement
+priority: must
+origin: Author-owned.
+acceptance: No model request, tool start or sub-agent spawn is admitted after the ledger is exhausted.
+verification: 'Not verified: the shared ledger is not implemented.'
+decisions:
+- DEC-KEEL-BUDGET-ADMISSION
+note: ''

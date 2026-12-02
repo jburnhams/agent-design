@@ -1,0 +1,23 @@
+id: DEC-KEEL-CACHE-COLLAPSE
+kind: decision
+title: Observe prompt-cache collapses as run events
+status: accepted
+date: '2026-11-11'
+decided_by: owner
+owner: jburnhams
+chosen: A `cache_collapse` run event for `unexpected` and `unknown` collapses, with cache read ratio and
+  collapses by reason as eval diagnostics. Observe only.
+rejected:
+- option: No check; the bill as the signal
+rationale: Keel keeps the prefix still by construction and nothing verified it.
+origin:
+  ref: SRC-KEEL-DECISION-LOG
+  locator: §14a row "Prompt-cache collapse detection"
+evidence:
+- ref: EVAL-CACHE-FINAL-TURN
+  relation: supports
+  scope: the detector's value shown by one real collapse the final-turn steer caused
+features:
+- FEAT-CACHE-COLLAPSE
+hypotheses:
+- HYP-STABLE-PREFIX

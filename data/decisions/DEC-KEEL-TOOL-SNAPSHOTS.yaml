@@ -1,0 +1,19 @@
+id: DEC-KEEL-TOOL-SNAPSHOTS
+kind: decision
+title: Pin each MCP server's tool list by digest per template version
+status: accepted
+date: '2026-10-23'
+decided_by: owner
+owner: jburnhams
+chosen: A template version pins each MCP server's `tools/list` by digest; a changed input schema or annotation
+  refuses the run.
+rejected:
+- option: Trusting the live list at run start
+rationale: A server redeploy would otherwise change a published, reviewed template's tool surface with
+  nobody publishing anything.
+origin:
+  ref: SRC-KEEL-DECISION-LOG
+  locator: §14a row "Tool snapshots"
+basis: Author-owned design reasoning. The decision log records no external source or evaluation for it.
+features:
+- FEAT-TOOL-SNAPSHOTS

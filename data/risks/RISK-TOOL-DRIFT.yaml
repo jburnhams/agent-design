@@ -1,0 +1,10 @@
+id: RISK-TOOL-DRIFT
+kind: risk
+title: A tool server changes under a published template
+description: A redeployed MCP server could change a reviewed template's tool surface.
+mitigation: Pin tool lists by digest and refuse on drift (DEC-KEEL-TOOL-SNAPSHOTS).
+verification: Not implemented.
+decisions:
+- DEC-KEEL-TOOL-SNAPSHOTS
+features:
+- FEAT-TOOL-SNAPSHOTS
