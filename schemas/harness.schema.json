@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/jburnhams/agent-design/schemas/harness.schema.json",
+  "type": "object",
+  "required": [
+    "id",
+    "kind",
+    "name",
+    "operating_mode",
+    "scaffold",
+    "archetype",
+    "source"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^HRN-[A-Z0-9-]+$"
+    },
+    "kind": {
+      "const": "harness"
+    },
+    "name": {
+      "type": "string"
+    },
+    "operating_mode": {
+      "enum": [
+        "interactive",
+        "mixed",
+        "unattended"
+      ]
+    },
+    "scaffold": {
+      "enum": [
+        "minimal",
+        "moderate",
+        "maximal"
+      ]
+    },
+    "archetype": {
+      "type": "string"
+    },
+    "note": {
+      "type": "string"
+    },
+    "source": {
+      "type": "string",
+      "pattern": "^SRC-"
+    }
+  }
+}

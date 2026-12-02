@@ -1,0 +1,8 @@
+id: HRN-PR-AGENT
+kind: harness
+name: PR-Agent
+operating_mode: unattended
+scaffold: moderate
+archetype: '5'
+note: 'Narrow: diff in, findings out'
+source: SRC-PROMPTS-ARCHETYPES

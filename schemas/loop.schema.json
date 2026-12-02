@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/jburnhams/agent-design/schemas/loop.schema.json",
+  "type": "object",
+  "required": [
+    "id",
+    "kind",
+    "title",
+    "viewbox",
+    "nodes",
+    "edges"
+  ],
+  "properties": {
+    "id": {
+      "const": "CMP-LOOP"
+    },
+    "kind": {
+      "const": "loop"
+    },
+    "nodes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "x",
+          "y",
+          "w",
+          "h",
+          "kind",
+          "group",
+          "features",
+          "decisions"
+        ],
+        "properties": {
+          "kind": {
+            "enum": [
+              "step",
+              "decision",
+              "tool",
+              "surround"
+            ]
+          }
+        }
+      }
+    },
+    "edges": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "source",
+          "target",
+          "path"
+        ]
+      }
+    }
+  }
+}

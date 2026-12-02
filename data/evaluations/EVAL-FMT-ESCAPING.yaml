@@ -1,0 +1,74 @@
+id: EVAL-FMT-ESCAPING
+title: What JSON string-escaping and base64 cost on common payloads
+source: SRC-PROMPTS-TRANSPORT
+run_date: '2026-10-13'
+hypothesis: HYP-RESULT-FORMAT
+origin:
+  repository: jburnhams/prompts
+  revision: 4fb1de8f67c5daa91484cdd88963a36e24bafff7
+  path: agent-tool-result-transport.md
+  locator: §1a "What escaping costs, measured"
+workload:
+  dataset: files from the research repository (prose, a grammar, synthetic JSON records, TypeScript)
+  n: 7
+  split: none
+model: none (tokenizer count)
+arms:
+- raw
+- json_escaped
+- double_escaped
+- base64
+intervention: Each payload counted raw and after each encoding.
+results:
+- metric: tokens_raw_vs_encoded
+  unit: tokens (o200k_base)
+  direction: lower
+  table:
+  - payload: Markdown prose
+    raw: 4833
+    encoded: 5352
+    ratio: 1.11
+    encoding: JSON string
+  - payload: Lark grammar
+    raw: 248
+    encoded: 287
+    ratio: 1.16
+    encoding: JSON string
+  - payload: Synthetic JSON records, 50 rows
+    raw: 2302
+    encoded: 2803
+    ratio: 1.22
+    encoding: JSON string
+  - payload: TypeScript with tabs, regex, template literals
+    raw: 1512
+    encoded: 1838
+    ratio: 1.22
+    encoding: JSON string
+  - payload: the same TypeScript
+    raw: 1512
+    encoded: 2235
+    ratio: 1.48
+    encoding: double-encoded JSON
+  - payload: the same TypeScript
+    raw: 1512
+    encoded: 3904
+    ratio: 2.58
+    encoding: base64
+  - payload: Markdown prose
+    raw: 4833
+    encoded: 17456
+    ratio: 3.61
+    encoding: base64
+failures: None.
+limitations:
+- Token counts use OpenAI tokenizers (o200k_base, cl100k_base), not Claude's; the direction transfers,
+  the margins may not.
+- Seven payloads from one repository; the character mix drives the ratio and a different corpus would
+  move it.
+- Line-number framing, measured at 1.13x on prose, is the comparison the design uses; it was not measured
+  on code.
+reproducibility: 'Method is in the research note (a short tiktoken script). Not in evals/formats/ and
+  not re-run from this repository: a provenance gap.'
+kind: eval
+status: executed
+maturity: exploratory

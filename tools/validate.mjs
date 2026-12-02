@@ -64,6 +64,7 @@ export function validate(data = load()) {
   }
   for (const { rec, file } of eachRec('eval')) {
     ref(file, rec.hypothesis, 'HYP-');
+    for (const h of rec.also_tests ?? []) ref(file, h, 'HYP-');
     ref(file, rec.source, 'SRC-');
     if (rec.status === 'executed') {
       if (!rec.origin.revision) err(file, 'executed evaluation needs a pinned revision');
@@ -85,6 +86,14 @@ export function validate(data = load()) {
   for (const { rec, file } of data.records.filter((r) => r.rec.kind === 'edge-list')) {
     for (const e of rec.edges) { ref(file, e.source, 'CMP-'); ref(file, e.target, 'CMP-'); }
   }
+  for (const { rec, file } of eachRec('harness')) ref(file, rec.source, 'SRC-');
+  for (const { rec, file } of eachRec('loop')) {
+    const ids = new Set(rec.nodes.map((n) => n.id));
+    for (const n of rec.nodes) { for (const f of n.features) ref(`${file} ${n.id}`, f, 'FEAT-'); for (const d of n.decisions) ref(`${file} ${n.id}`, d, 'DEC-'); }
+    for (const e of rec.edges) { if (!ids.has(e.source) || !ids.has(e.target)) err(file, `edge ${e.source}->${e.target} names an unknown node`); if (e.path.length < 2) err(file, 'edge path needs two points'); }
+  }
+  for (const { rec, file } of eachRec('eval')) for (const a of rec.artifacts ?? []) if (!fs.existsSync(path.join(ROOT, a))) err(file, `artifact ${a} missing`);
+  for (const o of data.design.opinions ?? []) for (const r of o.refs) ref('design.yaml opinions', r);
   for (const { rec, file } of [...eachRec('requirement'), ...eachRec('risk')]) {
     for (const d of rec.decisions ?? []) ref(file, d, 'DEC-');
     for (const f of rec.features ?? []) ref(file, f, 'FEAT-');
@@ -121,7 +130,7 @@ export function validate(data = load()) {
   // Every hypothesis cited as evaluated must be one the evaluation names.
   for (const { rec, file } of eachRec('hypothesis')) for (const e of rec.evidence) {
     const ev = byId.get(e.ref)?.rec;
-    if (ev?.kind === 'eval' && ev.hypothesis !== rec.id && e.relation === 'supports') warn.push(`${file}: ${e.ref} targets ${ev.hypothesis}, cited as supporting ${rec.id}`);
+    if (ev?.kind === 'eval' && ev.hypothesis !== rec.id && !(ev.also_tests ?? []).includes(rec.id) && e.relation === 'supports') warn.push(`${file}: ${e.ref} targets ${ev.hypothesis}, cited as supporting ${rec.id}`);
   }
   // A private source must not carry a uri a reader would expect to open.
   for (const { rec, file } of eachRec('source')) if (rec.access === 'private' && rec.uri) err(file, 'private source must not have a uri');

@@ -1,0 +1,86 @@
+id: EVAL-FMT-TOKENS
+title: Token cost of eleven ways to render a table
+run_date: '2026-10-13'
+hypothesis: HYP-RESULT-FORMAT
+origin:
+  repository: jburnhams/prompts
+  revision: 4fb1de8f67c5daa91484cdd88963a36e24bafff7
+  path: agent-tabular-results.md
+  locator: §3 Measurement one; bench/tabular-formats.py
+artifacts:
+- evals/formats/tabular-formats.py
+workload:
+  dataset: 'synthetic rows: 8 columns, ids, names with commas and quotes, categoricals, timestamps, a
+    nullable float, a bool and free text with commas, quotes, newlines and tabs; about 8% null revenue'
+  n: 50
+  split: none; deterministic measurement, not a model run
+model: none (tokenizer count)
+arms:
+- tsv
+- csv
+- columnar_json
+- jsonl_arrays
+- pipe
+- markdown_table
+- fixed_width
+- kv_blocks
+- json_minified
+- jsonl
+- record_blocks
+- json_pretty
+intervention: Same 50 rows rendered each way; tokens counted with o200k_base.
+results:
+- metric: tokens_by_format
+  unit: tokens (o200k_base)
+  direction: lower
+  table:
+  - format: csv (RFC 4180 quoting, empty null)
+    tokens: 1758
+    vs_tsv: 0.98
+  - format: tsv (sanitised, "-" for null)
+    tokens: 1789
+    vs_tsv: 1.0
+  - format: pipe-delimited
+    tokens: 1854
+    vs_tsv: 1.04
+  - format: columnar json
+    tokens: 1908
+    vs_tsv: 1.07
+  - format: jsonl, header array then one array per row
+    tokens: 1916
+    vs_tsv: 1.07
+  - format: markdown table
+    tokens: 2092
+    vs_tsv: 1.17
+  - format: fixed-width, space-padded
+    tokens: 1993
+    vs_tsv: 1.11
+  - format: 'key: value blocks, nulls omitted'
+    tokens: 2936
+    vs_tsv: 1.64
+  - format: json, array of objects, minified
+    tokens: 2919
+    vs_tsv: 1.63
+  - format: jsonl, one object per row
+    tokens: 2967
+    vs_tsv: 1.66
+  - format: record blocks (## Record N)
+    tokens: 3264
+    vs_tsv: 1.82
+  - format: json, array of objects, pretty-printed
+    tokens: 4230
+    vs_tsv: 2.36
+failures: 'None; a count cannot fail. One earlier claim was corrected: quoted CSV was 2% cheaper than
+  sanitised TSV, not dearer.'
+limitations:
+- Token counts use OpenAI tokenizers (o200k_base, cl100k_base), not Claude's; the direction transfers,
+  the margins may not.
+- One synthetic table shape. Ratios held at 5, 50 and 500 rows (pretty JSON 2.22x to 2.36x), but other
+  column mixes were not tried.
+- The ratios are reported by the research note; the script that produced them is in evals/formats/ but
+  was not re-run for this publication.
+reproducibility: Script and synthetic data generator are in evals/formats/. Not yet re-run from this repository.
+kind: eval
+status: executed
+maturity: exploratory
+source: SRC-PROMPTS-TABULAR

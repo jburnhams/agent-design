@@ -139,6 +139,19 @@
     "source": {
       "type": "string",
       "pattern": "^SRC-[A-Z0-9-]+$"
+    },
+    "artifacts": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "also_tests": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^HYP-"
+      }
     }
   }
 }

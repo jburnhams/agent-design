@@ -1,0 +1,156 @@
+id: EVAL-FMT-ACCURACY
+title: Does the table format change what a model gets right? 24 questions, 9 formats, 6 models
+run_date: '2026-10-13'
+hypothesis: HYP-RESULT-FORMAT
+also_tests:
+- HYP-COUNT-BY-TOOL
+origin:
+  repository: jburnhams/prompts
+  revision: 4fb1de8f67c5daa91484cdd88963a36e24bafff7
+  path: agent-tabular-results.md
+  locator: §5 Measurement two
+artifacts:
+- evals/formats/tabular-accuracy.py
+- evals/formats/results-nvidia-moonshotai_kimi-k3-s1.json
+workload:
+  dataset: one synthetic table, 120 rows x 8 columns; 24 questions with Python-computed answers (6 numeric
+    lookups, 4 categorical lookups, 5 two-filter counts, 3 null counts, 3 argmax-in-group, 3 filtered
+    bool counts)
+  n: 24
+  split: none; same table for every cell
+model: command-a-03-2025, gemma-4-31b (two hosts), laguna-s-2.1, glm-5.3-flash, kimi-k3
+arms:
+- tsv_dash
+- tsv_empty
+- csv
+- pipe
+- md_table
+- json_min
+- json_columnar
+- kv_blocks
+- aligned
+intervention: Each format given as the table, all 24 questions in one request, temperature 0, one run
+  per cell.
+results:
+- metric: correct_by_model_and_format
+  unit: questions correct of 24
+  direction: higher
+  table:
+  - format: tsv, "-" null
+    command_a: 10
+    gemma_nvidia: 15
+    gemma_ollama: 15
+    laguna: 10
+    glm: 23
+    kimi: 23
+  - format: tsv, empty null
+    command_a: 13
+    gemma_nvidia: 15
+    gemma_ollama: null
+    laguna: 10
+    glm: 24
+    kimi: 21
+  - format: csv
+    command_a: 13
+    gemma_nvidia: 14
+    gemma_ollama: 15
+    laguna: 11
+    glm: null
+    kimi: 24
+  - format: pipe
+    command_a: 15
+    gemma_nvidia: 15
+    gemma_ollama: 15
+    laguna: 11
+    glm: 23
+    kimi: 21
+  - format: markdown table
+    command_a: 12
+    gemma_nvidia: 15
+    gemma_ollama: 15
+    laguna: null
+    glm: null
+    kimi: 24
+  - format: json, minified
+    command_a: 10
+    gemma_nvidia: 14
+    gemma_ollama: 14
+    laguna: 12
+    glm: null
+    kimi: 24
+  - format: json, columnar
+    command_a: 11
+    gemma_nvidia: 16
+    gemma_ollama: 15
+    laguna: 10
+    glm: 23
+    kimi: 24
+  - format: 'key: value blocks'
+    command_a: 12
+    gemma_nvidia: 15
+    gemma_ollama: 15
+    laguna: 11
+    glm: 24
+    kimi: 24
+  - format: fixed-width
+    command_a: 12
+    gemma_nvidia: 14
+    gemma_ollama: 14
+    laguna: 14
+    glm: null
+    kimi: 24
+- metric: correct_by_question_type
+  unit: correct / asked, summed over formats a model answered
+  direction: higher
+  table:
+  - question: numeric lookup
+    command_a: 52/54
+    gemma_nvidia: 54/54
+    laguna: 48/48
+    glm: 30/30
+    kimi: 54/54
+  - question: categorical lookup
+    command_a: 36/36
+    gemma_nvidia: 36/36
+    laguna: 31/32
+    glm: 20/20
+    kimi: 36/36
+  - question: argmax in a group
+    command_a: 6/27
+    gemma_nvidia: 18/27
+    laguna: 8/24
+    glm: 15/15
+    kimi: 25/27
+  - question: null count in a group
+    command_a: 5/27
+    gemma_nvidia: 16/27
+    laguna: 1/24
+    glm: 14/15
+    kimi: 27/27
+  - question: filtered bool count
+    command_a: 9/27
+    gemma_nvidia: 9/27
+    laguna: 1/24
+    glm: 13/15
+    kimi: 25/27
+  - question: two-filter count
+    command_a: 0/45
+    gemma_nvidia: 0/45
+    laguna: 0/40
+    glm: 25/25
+    kimi: 42/45
+failures: 'A missing value (null in the table) is a batch that returned no reply, not a wrong answer:
+  of the 54 cells, 6 are missing for the six models shown. Other free-tier runs returned nothing usable
+  and are not shown (quota exhaustion, HTTP 403 from this environment, empty replies).'
+limitations:
+- 'One dataset, one run per cell, 24 questions: a 1-question difference is noise.'
+- None of the models is an Anthropic model.
+- Strong models were near ceiling (96 to 97.5%), leaving little room to see a format effect.
+- 'Batched questions: an answer can be affected by the other 23 in the request.'
+- Models and hosts were whatever free tiers allowed; the chosen set is not a sample of anything.
+reproducibility: Script and the NVIDIA-hosted kimi-k3 result file are in evals/formats/; other usable
+  result files are there too. Not re-run from this repository.
+kind: eval
+status: executed
+maturity: exploratory
+source: SRC-PROMPTS-TABULAR

@@ -1,0 +1,38 @@
+id: DEC-KEEL-RESULT-RENDERING
+kind: decision
+title: Render structured tool results as line-oriented tables with bare-scalar or compact-JSON cells
+status: proposed
+date: '2026-10-13'
+decided_by: owner
+owner: jburnhams
+chosen: A header line then one tab-separated row per line; every cell a bare scalar or compact JSON (a string is
+  JSON-quoted only where bare would be ambiguous); empty cell for null with the convention stated in a one-line
+  preamble; a row count and a next-call line on truncation. The model gets a tool that counts and aggregates rather
+  than rows to count.
+rejected:
+- option: 'JSON array of objects, pretty-printed (what two reference MCP servers return): 2.36 times the tokens
+    of TSV'
+- option: 'Markdown table: 1.17 times the tokens'
+- option: 'A single delimiter chosen on accuracy grounds: no reliable accuracy difference was found'
+rationale: 'Cost is where formats differ: array-of-objects JSON repeats every key on every row, and the null literal
+  is a bigger lever on sparse tables than the delimiter. Accuracy did not separate the formats at the measured sample
+  size, so the choice is made on tokens and on a simpler contract, and counting is moved out of the model.'
+origin:
+  ref: SRC-PROMPTS-TABULAR
+  locator: §6 recommendation, as revised by the later one-rendering-rule decision for nested data
+evidence:
+- ref: EVAL-FMT-TOKENS
+  relation: supports
+  scope: tokens on one synthetic table
+- ref: EVAL-FMT-NULL-LITERAL
+  relation: supports
+  scope: sparse synthetic tables
+- ref: EVAL-FMT-ACCURACY
+  relation: constrains
+  scope: no format effect found; counting depends on the model
+- ref: EVAL-FMT-ESCAPING
+  relation: motivates
+  scope: why cells are not JSON-escaped strings
+hypotheses:
+- HYP-RESULT-FORMAT
+- HYP-COUNT-BY-TOOL

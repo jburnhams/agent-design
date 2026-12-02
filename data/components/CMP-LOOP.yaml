@@ -1,0 +1,516 @@
+id: CMP-LOOP
+kind: loop
+title: The agent loop and its surround
+viewbox:
+- 1000
+- 690
+nodes:
+- id: L-TRIGGER
+  title: Trigger
+  sub: schedule · event · chat
+  x: 240
+  y: 14
+  w: 150
+  h: 52
+  kind: surround
+  group: start
+  features:
+  - FEAT-TRIGGERS
+  decisions: []
+- id: L-AUTH
+  title: Authority
+  sub: principal · on behalf of
+  x: 400
+  y: 14
+  w: 170
+  h: 52
+  kind: surround
+  group: start
+  features:
+  - FEAT-DELEGATION-OBO
+  decisions:
+  - DEC-KEEL-OBO
+- id: L-MODELS
+  title: strata-models
+  sub: sync · batch · limits
+  x: 610
+  y: 14
+  w: 200
+  h: 52
+  kind: surround
+  group: external
+  features:
+  - FEAT-BATCH-PARKING
+  decisions: []
+- id: L-TEMPLATE
+  title: Template@version
+  sub: immutable once published
+  x: 20
+  y: 120
+  w: 180
+  h: 52
+  kind: surround
+  group: configure
+  features:
+  - FEAT-TEMPLATES
+  decisions:
+  - DEC-KEEL-LAYERING
+  - DEC-KEEL-NO-MODE
+  - DEC-KEEL-PARAMS
+- id: L-REGISTRY
+  title: Registry
+  sub: MCP servers pinned by digest · tool groups · prompts
+  x: 20
+  y: 184
+  w: 180
+  h: 60
+  kind: surround
+  group: configure
+  features:
+  - FEAT-TOOL-SNAPSHOTS
+  - FEAT-TOOL-GROUPS
+  decisions:
+  - DEC-KEEL-TOOL-SNAPSHOTS
+- id: L-DEPLOY
+  title: Deployment
+  sub: tier → model map · ceilings
+  x: 20
+  y: 256
+  w: 180
+  h: 52
+  kind: surround
+  group: configure
+  features:
+  - FEAT-DEPLOYMENT-TIERS
+  decisions: []
+- id: L-OUT
+  title: Outputs
+  sub: sinks · continuations · pipeline edges
+  x: 830
+  y: 520
+  w: 150
+  h: 70
+  kind: surround
+  group: finish
+  features:
+  - FEAT-SINKS-CONTINUATIONS
+  decisions:
+  - DEC-KEEL-OUTPUTS
+  - DEC-KEEL-NO-PRS
+- id: L-GATE
+  title: Human gate
+  sub: approve a hash-bound action
+  x: 830
+  y: 410
+  w: 150
+  h: 60
+  kind: surround
+  group: finish
+  features:
+  - FEAT-GATES
+  decisions: []
+- id: L-ART
+  title: Artifact store
+  sub: big results and images by reference
+  x: 440
+  y: 610
+  w: 160
+  h: 56
+  kind: surround
+  group: execute
+  features:
+  - FEAT-ARTIFACT-STORE
+  decisions: []
+- id: L-TRACE
+  title: Run events and trace
+  sub: every turn, call and note
+  x: 610
+  y: 610
+  w: 160
+  h: 56
+  kind: surround
+  group: execute
+  features:
+  - FEAT-RUN-ENGINE
+  decisions:
+  - DEC-KEEL-CACHE-COLLAPSE
+- id: L-MEM
+  title: Memory and feedback
+  sub: learnings · problem reports
+  x: 260
+  y: 610
+  w: 170
+  h: 56
+  kind: surround
+  group: finish
+  features:
+  - FEAT-FEEDBACK-TOOLS
+  decisions: []
+- id: A
+  title: Assemble turn
+  sub: fixed prefix · inputs by trust
+  x: 260
+  y: 130
+  w: 150
+  h: 64
+  kind: step
+  group: loop
+  features:
+  - FEAT-CACHE-COLLAPSE
+  decisions:
+  - DEC-KEEL-PARAMS
+  - DEC-KEEL-CACHE-COLLAPSE
+- id: B
+  title: Model turn
+  sub: sync, or park on a batch
+  x: 470
+  y: 130
+  w: 150
+  h: 64
+  kind: step
+  group: loop
+  features:
+  - FEAT-BATCH-PARKING
+  - FEAT-CONTEXT-OVERFLOW
+  decisions:
+  - DEC-KEEL-CONTEXT-OVERFLOW
+- id: C
+  title: What came back?
+  sub: tool calls or a terminal call
+  x: 640
+  y: 112
+  w: 170
+  h: 100
+  kind: decision
+  group: loop
+  features:
+  - FEAT-RUN-ENGINE
+  decisions:
+  - DEC-KEEL-GENERATED-ENDINGS
+- id: D
+  title: Allowed?
+  sub: grant · pins · budget
+  x: 650
+  y: 250
+  w: 150
+  h: 84
+  kind: decision
+  group: loop
+  features:
+  - FEAT-TOOL-GROUPS
+  - FEAT-BUDGET-LEDGER
+  decisions:
+  - DEC-KEEL-BUDGET-ADMISSION
+  - DEC-KEEL-PARAMS
+- id: E
+  title: Tool belt
+  sub: ''
+  x: 430
+  y: 250
+  w: 190
+  h: 150
+  kind: tool
+  group: loop
+  features:
+  - FEAT-MCP-CLIENT
+  - FEAT-SUBAGENTS
+  - FEAT-FEEDBACK-TOOLS
+  decisions:
+  - DEC-KEEL-MCP-REVISION
+  - DEC-KEEL-NO-PRS
+  items:
+  - Read · Grep · InspectImage
+  - MCP tools, bound or pinned
+  - SpawnSubagent
+  - AskUser · RequestHelp
+  - Retrospect · ReportProblem
+- id: F
+  title: Handle the result
+  sub: cap and stub · repair · note
+  x: 260
+  y: 262
+  w: 150
+  h: 110
+  kind: step
+  group: loop
+  features:
+  - FEAT-TOOL-ERROR-MONITOR
+  - FEAT-UNREAD
+  decisions:
+  - DEC-KEEL-TOOL-ERROR-STREAKS
+  - DEC-KEEL-UNREAD
+  - DEC-KEEL-RESULT-RENDERING
+  items:
+  - render as a table
+  - stub big results
+  - error-streak note
+  - record failed reads
+- id: G
+  title: Budget left?
+  sub: else the final-turn steer
+  x: 260
+  y: 420
+  w: 150
+  h: 84
+  kind: decision
+  group: loop
+  features:
+  - FEAT-BUDGET-LEDGER
+  decisions:
+  - DEC-KEEL-BUDGET-ADMISSION
+- id: H
+  title: Checks pass?
+  sub: frozen criteria · report
+  x: 640
+  y: 420
+  w: 170
+  h: 84
+  kind: decision
+  group: loop
+  features:
+  - FEAT-FROZEN-CRITERIA
+  decisions:
+  - DEC-KEEL-FROZEN-CRITERIA
+  - DEC-KEEL-GENERATED-ENDINGS
+- id: I
+  title: End
+  sub: a named status and a report
+  x: 650
+  y: 545
+  w: 150
+  h: 50
+  kind: step
+  group: loop
+  features:
+  - FEAT-RUN-ENGINE
+  decisions:
+  - DEC-KEEL-NO-RETRY-FAILED
+edges:
+- source: L-TEMPLATE
+  target: A
+  path:
+  - - 200
+    - 148
+  - - 245
+    - 148
+  - - 245
+    - 150
+  - - 260
+    - 150
+  dashed: false
+  label: spec
+  label_at:
+  - 222
+  - 140
+- source: L-TRIGGER
+  target: A
+  path:
+  - - 315
+    - 66
+  - - 315
+    - 130
+  dashed: false
+  label: start
+  label_at:
+  - 330
+  - 100
+- source: L-AUTH
+  target: A
+  path:
+  - - 420
+    - 66
+  - - 420
+    - 98
+  - - 390
+    - 98
+  - - 390
+    - 130
+  dashed: false
+- source: A
+  target: B
+  path:
+  - - 410
+    - 162
+  - - 470
+    - 162
+  dashed: false
+  label: prompt
+  label_at:
+  - 440
+  - 154
+- source: B
+  target: L-MODELS
+  path:
+  - - 570
+    - 130
+  - - 570
+    - 100
+  - - 690
+    - 100
+  - - 690
+    - 66
+  dashed: false
+  label: a turn
+  label_at:
+  - 630
+  - 94
+- source: B
+  target: C
+  path:
+  - - 620
+    - 162
+  - - 640
+    - 162
+  dashed: false
+- source: C
+  target: D
+  path:
+  - - 725
+    - 212
+  - - 725
+    - 250
+  dashed: false
+  label: tool calls
+  label_at:
+  - 725
+  - 232
+- source: C
+  target: H
+  path:
+  - - 810
+    - 162
+  - - 828
+    - 162
+  - - 828
+    - 380
+  - - 825
+    - 380
+  - - 825
+    - 462
+  - - 810
+    - 462
+  dashed: false
+  label: terminal call
+  label_at:
+  - 829
+  - 300
+- source: D
+  target: E
+  path:
+  - - 650
+    - 300
+  - - 620
+    - 300
+  dashed: false
+  label: ok
+  label_at:
+  - 635
+  - 292
+- source: E
+  target: F
+  path:
+  - - 430
+    - 325
+  - - 410
+    - 325
+  dashed: false
+- source: F
+  target: G
+  path:
+  - - 335
+    - 372
+  - - 335
+    - 420
+  dashed: false
+- source: G
+  target: A
+  path:
+  - - 260
+    - 462
+  - - 236
+    - 462
+  - - 236
+    - 172
+  - - 260
+    - 172
+  dashed: false
+  label: next turn
+  label_at:
+  - 214
+  - 320
+- source: H
+  target: G
+  path:
+  - - 640
+    - 444
+  - - 410
+    - 444
+  dashed: true
+  label: 'checks fail: back to the model'
+  label_at:
+  - 525
+  - 438
+- source: G
+  target: H
+  path:
+  - - 410
+    - 484
+  - - 640
+    - 484
+  dashed: true
+  label: 'out of budget: final-turn steer'
+  label_at:
+  - 525
+  - 500
+- source: H
+  target: I
+  path:
+  - - 725
+    - 504
+  - - 725
+    - 545
+  dashed: false
+  label: pass
+  label_at:
+  - 740
+  - 528
+- source: I
+  target: L-OUT
+  path:
+  - - 800
+    - 570
+  - - 830
+    - 570
+  dashed: false
+- source: L-OUT
+  target: L-GATE
+  path:
+  - - 905
+    - 520
+  - - 905
+    - 470
+  dashed: true
+  label: approval
+  label_at:
+  - 925
+  - 500
+- source: E
+  target: L-ART
+  path:
+  - - 520
+    - 400
+  - - 520
+    - 610
+  dashed: true
+  label: by reference
+  label_at:
+  - 545
+  - 520
+- source: I
+  target: L-TRACE
+  path:
+  - - 700
+    - 595
+  - - 700
+    - 610
+  dashed: true

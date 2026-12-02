@@ -1,0 +1,8 @@
+id: HRN-CODEX
+kind: harness
+name: Codex CLI
+operating_mode: mixed
+scaffold: maximal
+archetype: 1/2
+note: Interactive persona plus a headless exec path
+source: SRC-PROMPTS-ARCHETYPES

@@ -1,0 +1,8 @@
+id: HRN-GEMINI-CLI
+kind: harness
+name: Gemini CLI
+operating_mode: interactive
+scaffold: maximal
+archetype: '1'
+note: Most parameterised runtime prompt assembly
+source: SRC-PROMPTS-ARCHETYPES

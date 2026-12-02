@@ -1,0 +1,24 @@
+id: DEC-KEEL-ELICITATION
+kind: decision
+owner: jburnhams
+decided_by: owner
+origin:
+  ref: SRC-PROMPTS-KEEL-TOOLS
+  locator: §4e
+title: An MCP elicitation is cancelled at once unless a deployment responder answers it
+status: accepted
+date: '2026-11-09'
+chosen: 'The harness answers an MCP server''s request for input with `cancel`, unless the deployment configures
+  a responder for that server (a fixed rule answering from configuration or the run''s own params). The
+  model is never asked to answer; it gets a note saying the request was cancelled and the call may have
+  done nothing. No setting makes a run wait on an elicitation: `AskUser` is the only way to suspend for
+  a person.'
+rejected:
+- option: Showing the elicitation to the model to answer
+- option: Letting the run wait for a person on an elicitation
+- option: A responder that comes from a template param, a repository file or a sub-agent
+rationale: A model answering would be the model speaking for a person; waiting would hang an unattended
+  run on a request nobody sees. The responder is deployment-only so a repository cannot decide who answers
+  for its own run.
+basis: The author's design reasoning, informed by how one reference harness treats the same case (reported
+  in the design note); no measurement.

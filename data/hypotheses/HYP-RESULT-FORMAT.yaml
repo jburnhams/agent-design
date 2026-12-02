@@ -1,0 +1,25 @@
+id: HYP-RESULT-FORMAT
+kind: hypothesis
+owner: jburnhams
+statement: Rendering a tool result as a line-oriented delimited table costs far fewer tokens than JSON arrays of
+  objects, and does not lower the accuracy of what the model reads from it.
+status: exploratory-evidence
+comparison: the same table in eleven renderings; nine of them answered by six models
+measures:
+- tokens
+- questions answered correctly
+evidence:
+- ref: EVAL-FMT-TOKENS
+  relation: supports
+  scope: tokens only; synthetic table, OpenAI tokenizers
+- ref: EVAL-FMT-NULL-LITERAL
+  relation: supports
+  scope: tokens only; sparse synthetic tables
+- ref: EVAL-FMT-ESCAPING
+  relation: motivates
+  scope: cost of JSON escaping on five payloads
+- ref: EVAL-FMT-ACCURACY
+  relation: constrains
+  scope: no reliable format effect at n=24 per cell; none of the models is a Claude model
+validation: Repeat the accuracy run on Claude models with repeated runs, several tables and a Claude tokenizer;
+  see the issues filed in strata-models.

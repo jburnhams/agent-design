@@ -1,0 +1,15 @@
+id: SRC-PROMPTS-TABULAR
+kind: source
+title: 'Tabular tool results: which text format, measured (research note)'
+type: research-synthesis
+origin:
+  repository: jburnhams/prompts
+  revision: 4fb1de8f67c5daa91484cdd88963a36e24bafff7
+  path: agent-tabular-results.md
+  locator: §2 survey of servers, §3 token cost, §4 external studies, §5 accuracy
+access: private
+review_status: read
+synthesis: true
+note: 'A synthesis written by the author. It cites upstream sources and measurements; the measurements
+  it reports are reproduced from this repository''s evals/ folder where noted. Private research repository:
+  provenance only.'

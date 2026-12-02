@@ -1,0 +1,8 @@
+id: HRN-CURSOR
+kind: harness
+name: Cursor
+operating_mode: interactive
+scaffold: maximal
+archetype: '1'
+note: Most elaborate mid-task narration protocol of any source
+source: SRC-PROMPTS-ARCHETYPES

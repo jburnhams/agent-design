@@ -1,0 +1,14 @@
+id: SRC-PROMPTS-KEEL-TOOLS
+kind: source
+title: 'Keel tools and agents design, section 4e: server requests and deferred results (design note)'
+type: research-synthesis
+origin:
+  repository: jburnhams/prompts
+  revision: 4fb1de8f67c5daa91484cdd88963a36e24bafff7
+  path: agent-design/keel/tools-and-agents.md
+  locator: §4e
+access: private
+review_status: read
+synthesis: true
+note: 'The author''s design note. Private research repository: provenance only. It records decisions and
+  their reasons; it is not an external measurement.'
