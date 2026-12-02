@@ -4,7 +4,7 @@ owner: jburnhams
 statement: Rendering a tool result as a line-oriented delimited table costs far fewer tokens than JSON arrays of
   objects, and does not lower the accuracy of what the model reads from it.
 status: exploratory-evidence
-comparison: the same table in eleven renderings; nine of them answered by six models
+comparison: the same table in twelve renderings; nine of them answered by six models
 measures:
 - tokens
 - questions answered correctly
