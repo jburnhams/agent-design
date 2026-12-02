@@ -1,0 +1,42 @@
+kind: eval
+id: EVAL-RETROSPECT-AB
+title: Retrospect tool wording A/B on two light models
+status: executed
+maturity: exploratory
+run_date: '2026-12-01'
+hypothesis: HYP-LEARNINGS-REUSE
+source: SRC-STRATA-AGENT-PROGRESS
+origin:
+  repository: jburnhams/strata-agent
+  revision: 73e5934f7eb28c06d3c777aaa63a11257f302045
+  path: docs/progress.md
+  locator: '2026-12-01: Live Haiku v3 trial, Retrospect light-model eval, promoted-learning injection'
+workload:
+  dataset: 'scripted situations: signal-capture and routine-skip cases, run on two models (12 calls over
+    three variants; the split into situations is inferred from the reported 4/4 and 2/2 counts)'
+  n: 12
+  split: none
+model: claude-haiku-5-5-api and gemini-3.5-flash-lite-api
+arms:
+- V0_current
+- caveat_in_tool_description
+- caveat_in_system_prompt
+intervention: Adding "only if / skip" caveats to the tool description or the system prompt.
+results:
+- metric: correct_calls
+  unit: calls of 4 (V0)
+  direction: higher
+  values:
+    V0_current: 4
+- metric: signal_recall
+  unit: calls of 2 per variant
+  direction: higher
+  values:
+    caveat_variants_both_models: 0
+    V0_current: 2
+failures: Both caveat variants dropped signal recall to 0 of 2 on both models.
+limitations:
+- 12 calls total, $0.00352; a toy-sized test that supports keeping the current wording and nothing broader.
+- The log does not record the exact scripted situations; the per-variant call counts above are inferred
+  from 12 calls over three variants and two models.
+reproducibility: Narrative log only.

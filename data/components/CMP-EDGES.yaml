@@ -1,0 +1,59 @@
+id: CMP-EDGES
+kind: edge-list
+edges:
+- source: CMP-REGISTRY
+  target: CMP-TEMPLATE
+  type: pins
+  note: by digest
+- source: CMP-TEMPLATE
+  target: CMP-PIPELINE
+  type: composes
+  note: ''
+- source: CMP-DEPLOYMENT
+  target: CMP-RUN
+  type: caps
+  note: ceiling applied at resolve
+- source: CMP-TRIGGER
+  target: CMP-RUN
+  type: starts
+  note: ''
+- source: CMP-AUTHORITY
+  target: CMP-RUN
+  type: authorises
+  note: ''
+- source: CMP-TEMPLATE
+  target: CMP-RUN
+  type: instantiates
+  note: ''
+- source: CMP-PIPELINE
+  target: CMP-RUN
+  type: schedules
+  note: ''
+- source: CMP-RUN
+  target: CMP-TOOLS
+  type: calls
+  note: ''
+- source: CMP-TOOLS
+  target: CMP-ARTIFACTS
+  type: offloads to
+  note: ''
+- source: CMP-RUN
+  target: CMP-OUTPUTS
+  type: produces
+  note: ''
+- source: CMP-OUTPUTS
+  target: CMP-PIPELINE
+  type: continues into
+  note: ''
+- source: CMP-RUN
+  target: CMP-MEMORY
+  type: records to
+  note: ''
+- source: CMP-MEMORY
+  target: CMP-RUN
+  type: feeds
+  note: ''
+- source: CMP-RUN
+  target: CMP-STRATA-MODELS
+  type: requests turns from
+  note: sync or parked batch

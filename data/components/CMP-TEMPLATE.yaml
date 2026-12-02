@@ -1,0 +1,14 @@
+id: CMP-TEMPLATE
+kind: component
+title: Template@version
+group: Configure
+summary: A run spec with named holes, immutable once published. Plan and implement are sibling templates,
+  not modes.
+decisions:
+- DEC-KEEL-LAYERING
+- DEC-KEEL-NO-MODE
+- DEC-KEEL-PARAMS
+features:
+- FEAT-TEMPLATES
+contract: contracts/schemas/template.schema.json
+trust: params may narrow, never widen

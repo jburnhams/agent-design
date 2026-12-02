@@ -1,0 +1,12 @@
+id: CMP-AUTHORITY
+kind: component
+title: Authority and delegation
+group: Start
+summary: Principal, requester and actor identities; on-behalf-of exchange; stored delegations for absent
+  users.
+decisions:
+- DEC-KEEL-OBO
+features:
+- FEAT-DELEGATION-OBO
+contract: contracts/schemas/principal.schema.json
+trust: a service credential never stands in for a user without an entitlement check

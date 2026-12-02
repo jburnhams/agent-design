@@ -1,0 +1,23 @@
+id: DEC-KEEL-UNREAD
+kind: decision
+title: Record failed reads and never show them as empty results
+status: proposed
+date: '2026-11-30'
+decided_by: weekly-pass
+owner: jburnhams
+chosen: 'The harness records every failed read by a read-only or `source: true` tool in `Run.outcome.unread`;
+  a failed read reaches the model as a failure, never as an empty result; every sink render gets an unremovable
+  "Not read: ..." line.'
+rejected:
+- option: Leaving it to each prompt
+- option: Reporting only in the transcript
+rationale: A report built on a source that failed looks like one where the source was quiet.
+origin:
+  ref: SRC-KEEL-DECISION-LOG
+  locator: §14a row "Unread sources"
+evidence:
+- ref: SRC-ANTHROPIC-2026-POSTS
+  relation: motivates
+  scope: cited by the log as the same fix in two other tools; not re-read here
+features:
+- FEAT-UNREAD

@@ -1,0 +1,22 @@
+id: DEC-KEEL-PARAMS
+kind: decision
+title: Params are typed placeholders whose trust level decides where they bind
+status: accepted
+date: '2026-10-23'
+decided_by: owner
+owner: jburnhams
+chosen: '`external` and `principal` text binds to envelope inputs only; `config` params bind to config
+  slots with a declared ceiling; grant-bearing fields take no params (rule R4).'
+rejected:
+- option: String interpolation into the spec or prompt
+- option: Untyped params
+rationale: Params can then narrow authority and never widen it, and because they never reach prompt text
+  every run of a version shares one cacheable prefix.
+origin:
+  ref: SRC-KEEL-DECISION-LOG
+  locator: §14a row "Params"
+basis: Author-owned design reasoning. The decision log records no external source or evaluation for it.
+features:
+- FEAT-TOOL-GROUPS
+hypotheses:
+- HYP-STABLE-PREFIX

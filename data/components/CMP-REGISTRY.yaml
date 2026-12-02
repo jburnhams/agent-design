@@ -1,0 +1,14 @@
+id: CMP-REGISTRY
+kind: component
+title: Registry
+group: Configure
+summary: MCP servers with pinned tool snapshots, saved tool groups, prompts and report schemas. Referenced
+  by digest from template versions.
+decisions:
+- DEC-KEEL-TOOL-SNAPSHOTS
+- DEC-KEEL-ONE-VOCABULARY
+features:
+- FEAT-TOOL-SNAPSHOTS
+- FEAT-TOOL-GROUPS
+contract: contracts/schemas/registry.schema.json
+trust: changed by registry owners; a template version pins what it saw

@@ -1,0 +1,41 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { load } from '../lib.mjs';
+import { validate } from '../validate.mjs';
+
+const fresh = () => structuredClone(load());
+const find = (d, id) => d.records.find((r) => r.rec.id === id).rec;
+
+test('the committed records validate', () => assert.deepEqual(validate().errors, []));
+test('a dangling decision feature is rejected', () => {
+  const d = fresh(); find(d, 'DEC-KEEL-OBO').features.push('FEAT-NOPE');
+  assert.ok(validate(d).errors.some((e) => e.includes('FEAT-NOPE')));
+});
+test('a result without a unit is rejected', () => {
+  const d = fresh(); delete find(d, 'EVAL-VEC-V8-V8B').results[0].unit;
+  assert.ok(validate(d).errors.some((e) => e.includes('unit')));
+});
+test('an executed evaluation needs a pinned revision', () => {
+  const d = fresh(); find(d, 'EVAL-VEC-V8-V8B').origin.revision = null;
+  assert.ok(validate(d).errors.length > 0);
+});
+test('a decision needs evidence or an honest basis', () => {
+  const d = fresh(); delete find(d, 'DEC-KEEL-OBO').basis;
+  assert.ok(validate(d).errors.length > 0);
+});
+test('a hypothesis cannot be confirmed without a controlled evaluation', () => {
+  const d = fresh(); find(d, 'HYP-TOOL-BATCHING').status = 'confirmed';
+  assert.ok(validate(d).errors.some((e) => e.includes('confirmed')));
+});
+test('an unresolved citation in prose is rejected', () => {
+  const d = fresh(); d.pages.overview.body += ' See [@EVAL-MADE-UP].';
+  assert.ok(validate(d).errors.some((e) => e.includes('EVAL-MADE-UP')));
+});
+test('a private source cannot carry a uri', () => {
+  const d = fresh(); find(d, 'SRC-KEEL-SPEC').uri = 'https://example.com/x';
+  assert.ok(validate(d).errors.some((e) => e.includes('private source')));
+});
+test('a not-started feature cannot claim evidence', () => {
+  const d = fresh(); find(d, 'FEAT-TRIGGERS').evidence_level = 'exploratory';
+  assert.ok(validate(d).errors.some((e) => e.includes('not started')));
+});

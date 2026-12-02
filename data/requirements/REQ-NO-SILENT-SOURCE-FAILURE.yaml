@@ -1,0 +1,11 @@
+id: REQ-NO-SILENT-SOURCE-FAILURE
+kind: requirement
+title: A failed read is never presented as an empty result
+requirement_kind: assumption
+priority: should
+origin: Assumption motivated by the cited vendor posts; unverified.
+acceptance: Every sink render lists the sources that failed to read.
+verification: Planned test per tool class.
+decisions:
+- DEC-KEEL-UNREAD
+note: ''

@@ -1,0 +1,17 @@
+id: DEC-KEEL-ONE-VOCABULARY
+kind: decision
+title: Keel owns one shared vocabulary of integrations; use cases never extend it
+status: accepted
+date: '2026-10-23'
+decided_by: owner
+owner: jburnhams
+chosen: Events, channels, harness actions, input builders, checks and monitor signals are Keel's. A name
+  says what it integrates, not which use case first needed it.
+rejected:
+- option: Per-deployment catalogues with each use case's vocabulary as a pack
+rationale: The same tools, events and actions serve coding and data-analysis use cases alike, and pipelines
+  mix them; per-use-case vocabularies would make mixing a matter of reconciling packs.
+origin:
+  ref: SRC-KEEL-DECISION-LOG
+  locator: §14a row "One vocabulary"
+basis: Author-owned design reasoning. The decision log records no external source or evaluation for it.

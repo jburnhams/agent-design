@@ -1,0 +1,10 @@
+id: RISK-THIN-EVIDENCE
+kind: risk
+title: Evaluation evidence is small and exploratory
+description: Every executed evaluation is a handful of runs without repetition or a held-out set, and
+  the author developed the harness against the same items.
+mitigation: Every result is labelled exploratory with its n; hypotheses carry the controlled design that
+  would settle them.
+verification: Run the planned ablation and held-out comparison before any claim is promoted to a finding.
+decisions: []
+features: []

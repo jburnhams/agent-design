@@ -1,0 +1,22 @@
+id: DEC-KEEL-NO-MODE
+kind: decision
+title: Plan and implement are sibling templates, not modes
+status: accepted
+date: '2026-10-23'
+decided_by: owner
+owner: jburnhams
+chosen: Mode is not a concept. Plan and implement are sibling templates on a shared, non-runnable base,
+  each with its own grant, prompt, model and completion contract, linked only by a pipeline.
+rejected:
+- option: Plan as a variant of implement (the layering row's first form)
+- option: A `mode` field or `<mode>` envelope tag
+rationale: A run's behaviour should follow from what it was given, not from a label that can disagree
+  with its tools. Extending one template from the other read as exactly such a label.
+origin:
+  ref: SRC-KEEL-DECISION-LOG
+  locator: §14a row "Mode"
+basis: Author-owned design reasoning. The decision log records no external source or evaluation for it.
+features:
+- FEAT-TEMPLATES
+- FEAT-PIPELINES
+supersedes_note: Supersedes the "extends" clause of DEC-KEEL-LAYERING.

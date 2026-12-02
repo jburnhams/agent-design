@@ -1,0 +1,14 @@
+id: SRC-KEEL-SPEC
+kind: source
+title: Keel platform specification (run, template, pipeline, authority, outputs, memory)
+type: design-specification
+origin:
+  repository: jburnhams/prompts
+  revision: 4fb1de8f67c5daa91484cdd88963a36e24bafff7
+  path: agent-design/keel/
+  locator: README.md §0-§2; each file names its sections
+access: private
+review_status: read
+synthesis: false
+note: The authoritative text now lives in this repository (content/ and contracts/). The research repository
+  is private, so this reference is provenance only; readers cannot open it.

@@ -1,0 +1,21 @@
+id: FEAT-FROZEN-CRITERIA
+kind: feature
+title: Frozen completion criteria gate
+design_status: accepted
+implementation: implemented
+evidence_level: exploratory
+decisions:
+- DEC-KEEL-FROZEN-CRITERIA
+- DEC-KEEL-GENERATED-ENDINGS
+last_verified: '2026-12-02'
+verified_by: read the code at the pinned revision; not executed
+note: The implementation plan names a frozen-criteria completion gate (M2c) and tools.py references it.
+  The 2026-11-30 trial found that the frozen criteria were never shown to the model, so no run could finish
+  done; that was fixed the same day. No controlled evaluation of the gate exists.
+code:
+- repository: jburnhams/strata-agent
+  revision: 73e5934f7eb28c06d3c777aaa63a11257f302045
+  path: src/strataagent/tools.py
+  url: https://github.com/jburnhams/strata-agent/blob/73e5934f7eb28c06d3c777aaa63a11257f302045/src/strataagent/tools.py
+hypotheses:
+- HYP-COMPLETION-CHECKS

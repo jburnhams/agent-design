@@ -1,0 +1,12 @@
+id: FEAT-TOOL-SNAPSHOTS
+kind: feature
+title: Tool snapshot pinning
+design_status: accepted
+implementation: not-started
+evidence_level: untested
+decisions:
+- DEC-KEEL-TOOL-SNAPSHOTS
+last_verified: '2026-12-02'
+verified_by: searched the code at the pinned revision; not executed
+note: No snapshot digests of tool lists found. (Absence established by searching the source at the pinned
+  revision on 2026-12-02; an unreferenced file would be missed.)

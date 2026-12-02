@@ -1,0 +1,14 @@
+id: SRC-CODEX-BUDGET-ISSUES
+kind: source
+title: 'Codex issues #61578 and #61582: work starting after budget exhaustion'
+type: issue-report
+origin:
+  repository: jburnhams/prompts
+  revision: 4fb1de8f67c5daa91484cdd88963a36e24bafff7
+  path: agent-design/keel/decisions.md
+  locator: §14a row "Budget admission points"
+access: private
+review_status: needs-verification
+synthesis: true
+note: Cited by the decision log only. Upstream issues not re-read for this publication; no canonical URI
+  recorded.

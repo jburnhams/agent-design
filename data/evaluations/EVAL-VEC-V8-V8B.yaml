@@ -1,0 +1,80 @@
+kind: eval
+id: EVAL-VEC-V8-V8B
+title: 'Haiku harness before/after: per-region quality gaps, ranking and paging in inspect_scene'
+status: executed
+maturity: exploratory
+run_date: '2026-12-02'
+hypothesis: HYP-TOOL-FEEDBACK
+source: SRC-STRATA-AGENT-PROGRESS
+origin:
+  repository: jburnhams/strata-agent
+  revision: 73e5934f7eb28c06d3c777aaa63a11257f302045
+  path: docs/progress.md
+  locator: '2026-12-02: Live v8 hard trial on 4 real Punch & Judy wood engravings + inspect_scene top_improvable_regions
+    & paging'
+workload:
+  dataset: four 19th-century wood engravings from a scanned book (figures 115, 118, 121, 122)
+  resolution: 512 px
+  n: 4
+  split: none; not held out
+model: claude-haiku-5-5-api
+arms:
+- v8
+- v8b
+intervention: v8b added per-region IoU gaps, a ranked top_improvable_regions list and paging to inspect_scene;
+  v8 and v8b ran on the same four images.
+results:
+- metric: mean_iou
+  unit: proportion (IoU, as reported)
+  direction: higher
+  values:
+    v8: 0.9459
+    v8b: 0.9496
+  derived: difference +0.0037, calculated from the two reported means
+- metric: total_cost
+  unit: USD
+  direction: lower
+  values:
+    v8: 0.01163
+    v8b: 0.0101
+  derived: -13.2%, calculated from the two reported totals
+- metric: total_turns
+  unit: turns
+  direction: lower
+  values:
+    v8: 16
+    v8b: 13
+  derived: -18.8%, calculated from the two reported totals
+- metric: completed_runs
+  unit: runs of 4
+  direction: higher
+  values:
+    v8: 4
+    v8b: 4
+per_item:
+- item: engraving_118
+  note: IoU 0.8949 -> 0.9073 (+0.0124); 116 regions, the case that exposed the missing per-region gap
+    data
+- item: engraving_115
+  note: IoU 0.9880 -> 0.9899; cost down 32%
+- item: engraving_121
+  note: turns 5 -> 3; cost down 46%
+comparators:
+- item: engraving_121
+  note: 'v8: IoU 0.9550 in 211 s; Potrace baseline 0.9614 in 326 s. The harness did not beat Potrace on
+    IoU.'
+- item: engraving_122
+  note: 'v8: IoU 0.9455 in 210 s; Potrace baseline 0.9531 in 390 s. The harness did not beat Potrace on
+    IoU.'
+failures: 0 errors and 0 cache collapses reported in both runs.
+limitations:
+- 'Four images, one run each: no repetition, no variance estimate, no interval.'
+- Both runs used the same four images the change was developed against; nothing was held out.
+- The v8b change bundles three tool changes (per-region gaps, ranking, paging); their contributions are
+  not separated.
+- Per-image outputs and run artifacts are not published, so only the summary and the three items above
+  can be inspected.
+- IoU measures raster overlap, not editability or simplicity of the SVG.
+- Haiku was compared with itself and with Potrace, not with a frontier model.
+reproducibility: Narrative log only. No run manifest or artifact links were recorded; this is a provenance
+  gap.

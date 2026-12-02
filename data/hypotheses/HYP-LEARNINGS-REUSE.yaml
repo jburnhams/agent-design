@@ -1,0 +1,20 @@
+kind: hypothesis
+owner: jburnhams
+id: HYP-LEARNINGS-REUSE
+statement: Learnings recorded by earlier runs and promoted by a person reduce turns and cost for later
+  runs of similar tasks.
+status: exploratory-evidence
+comparison: with vs without promoted learnings; same tasks
+measures:
+- turns
+- cost
+- quality
+evidence:
+- ref: EVAL-MEMORY-LOOP-V4
+  relation: supports
+  scope: six runs; learnings drawn from the same fixtures
+- ref: EVAL-RETROSPECT-AB
+  relation: constrains
+  scope: tool wording only; caveats hurt recall
+validation: Held-out tasks the learnings were not written from; measure harmful learnings as well as helpful
+  ones.

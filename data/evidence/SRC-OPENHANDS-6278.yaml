@@ -1,0 +1,14 @@
+id: SRC-OPENHANDS-6278
+kind: source
+title: 'OpenHands SDK issue #6278: stuck-detector measurements'
+type: issue-report
+origin:
+  repository: jburnhams/prompts
+  revision: 4fb1de8f67c5daa91484cdd88963a36e24bafff7
+  path: agent-run-recovery.md
+  locator: §4, as cited by the decision log row "Tool error streaks"
+access: private
+review_status: needs-verification
+synthesis: true
+note: Known only through the decision log and a private research note. The upstream issue itself was not
+  re-read for this publication, and no canonical URI is recorded; do not treat as confirmed until it is.

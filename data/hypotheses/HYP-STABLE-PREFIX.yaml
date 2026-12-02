@@ -1,0 +1,16 @@
+kind: hypothesis
+owner: jburnhams
+id: HYP-STABLE-PREFIX
+statement: Keeping the tools array and system prompt byte-identical for a whole run keeps the prompt cache
+  warm, and a detector can catch the cases where it does not.
+status: exploratory-evidence
+comparison: before and after the final-turn fix
+measures:
+- cache read ratio
+- collapse count by reason
+evidence:
+- ref: EVAL-CACHE-FINAL-TURN
+  relation: supports
+  scope: one incident and one clean re-run
+validation: Count collapses across a larger run set by reason; compare cost with and without the fix on
+  identical tasks.

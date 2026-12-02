@@ -1,0 +1,12 @@
+id: FEAT-DEPLOYMENT-TIERS
+kind: feature
+title: Deployment resource and tier→model map
+design_status: accepted
+implementation: not-started
+evidence_level: untested
+decisions: []
+last_verified: '2026-12-02'
+verified_by: searched the code at the pinned revision; not executed
+note: Model choice goes through strata-models roles; no Deployment resource or tier map found. (Absence
+  established by searching the source at the pinned revision on 2026-12-02; an unreferenced file would
+  be missed.)

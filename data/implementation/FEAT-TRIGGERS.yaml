@@ -1,0 +1,12 @@
+id: FEAT-TRIGGERS
+kind: feature
+title: Triggers and events
+design_status: accepted
+implementation: not-started
+evidence_level: untested
+decisions: []
+last_verified: '2026-12-02'
+verified_by: searched the code at the pinned revision; not executed
+note: Runs start from the CLI, the API and the worker; no trigger or event dispatcher found. (Absence
+  established by searching the source at the pinned revision on 2026-12-02; an unreferenced file would
+  be missed.)

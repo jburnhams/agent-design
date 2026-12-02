@@ -1,0 +1,14 @@
+id: SRC-KEEL-DECISION-LOG
+kind: source
+title: Keel decision log (§14a)
+type: design-record
+origin:
+  repository: jburnhams/prompts
+  revision: 4fb1de8f67c5daa91484cdd88963a36e24bafff7
+  path: agent-design/keel/decisions.md
+  locator: §14a, one row per decision
+access: private
+review_status: read
+synthesis: false
+note: Rows are the original record of each decision, its rejected alternatives and rationale; data/decisions/
+  is the canonical copy from this repository onward.

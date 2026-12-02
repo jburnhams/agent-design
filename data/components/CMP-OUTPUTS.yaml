@@ -1,0 +1,13 @@
+id: CMP-OUTPUTS
+kind: component
+title: 'Outputs: sinks, continuations, gates'
+group: Finish
+summary: Deliveries, edges into further runs and the human decisions in between. The model picks among
+  declared edges and never names a target.
+decisions:
+- DEC-KEEL-OUTPUTS
+- DEC-KEEL-FINISHERS
+features:
+- FEAT-SINKS-CONTINUATIONS
+- FEAT-GATES
+contract: contracts/schemas/gate.schema.json

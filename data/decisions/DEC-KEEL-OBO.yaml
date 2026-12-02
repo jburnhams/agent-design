@@ -1,0 +1,21 @@
+id: DEC-KEEL-OBO
+kind: decision
+title: Run on behalf of a user through token exchange and stored delegations
+status: accepted
+date: '2026-10-23'
+decided_by: owner
+owner: jburnhams
+chosen: Three identities per run (principal, requested_by, actor); on-behalf-of by per-call token exchange;
+  a stored, versioned, revocable Delegation for absent users; no write tool on a service credential in
+  a user-runnable template without a harness entitlement check (rule R12).
+rejected:
+- option: Service credentials everywhere
+- option: Running event-triggered work as whoever caused the event
+rationale: A service credential in a user-run template is a confused deputy, and mapping an event's author
+  to an account says who they are, not that they consented.
+origin:
+  ref: SRC-KEEL-DECISION-LOG
+  locator: §14a row "On-behalf-of"
+basis: Author-owned design reasoning. The decision log records no external source or evaluation for it.
+features:
+- FEAT-DELEGATION-OBO

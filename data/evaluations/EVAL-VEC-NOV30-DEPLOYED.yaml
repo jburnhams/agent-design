@@ -1,0 +1,85 @@
+kind: eval
+id: EVAL-VEC-NOV30-DEPLOYED
+title: 'Deployed trial: direct SVG (arm C) vs Arm B harness steered by Haiku (arm G) vs Potrace, six items'
+status: executed
+maturity: exploratory
+run_date: '2026-11-30'
+hypothesis: HYP-HARNESS-VS-DIRECT
+source: SRC-STRATA-AGENT-PROGRESS
+origin:
+  repository: jburnhams/strata-agent
+  revision: 73e5934f7eb28c06d3c777aaa63a11257f302045
+  path: docs/progress.md
+  locator: '2026-11-30: deployed trial, synthetic items and four scanned engravings'
+workload:
+  dataset: two synthetic fixtures and four scanned engraving figures (scaled to 768 px)
+  n: 6
+  split: none; not held out
+model: claude-haiku-5-5-api
+arms:
+- arm_c_direct
+- arm_g_harness
+- potrace_tight
+intervention: Same items, three ways of producing an SVG; at most 10 turns, priority high, after the day's
+  bug fixes.
+results:
+- metric: iou_by_item
+  unit: proportion (IoU)
+  direction: higher
+  table:
+  - item: junction_cross
+    arm_c: 0.279
+    arm_g: 0.817
+    potrace: 0.939
+    arm_c_segments: 11
+    arm_g_segments: 74
+  - item: circle_and_arc
+    arm_c: 0.656
+    arm_g: 0.957
+    potrace: 0.973
+    arm_c_segments: 6
+    arm_g_segments: 32
+  - item: punch_fig145
+    arm_c: 0.194
+    arm_g: 0.794
+    potrace: 0.898
+    arm_c_segments: 65
+    arm_g_segments: 40688
+  - item: punch_fig88
+    arm_c: 0.136
+    arm_g: 0.742
+    potrace: 0.839
+    arm_c_segments: 78
+    arm_g_segments: 44059
+    arm_g_note: blocked
+  - item: punch_fig110
+    arm_c: 0.113
+    arm_g: 0.7
+    potrace: 0.819
+    arm_c_segments: 60
+    arm_g_segments: 36609
+    arm_g_note: blocked
+  - item: punch_fig221
+    arm_c: 0.474
+    arm_g: 0.927
+    potrace: 0.965
+    arm_c_segments: 43
+    arm_g_segments: 14496
+- metric: cost_per_run
+  unit: USD
+  direction: lower
+  range:
+  - 0.0008
+  - 0.0049
+  derived: range over runs as reported; per-run values not recorded
+failures: Two engraving runs ended blocked. Arm G output on the scans had 14,496 to 44,059 segments, against
+  32 to 74 on the synthetic items.
+limitations:
+- One run per cell; no repetition or interval.
+- Potrace beat arm G on every item, so in this trial the harness did not reach the traditional baseline.
+- Segment counts of tens of thousands mean the arm G SVGs are not simple or editable; IoU alone flatters
+  them.
+- Faults found earlier the same day were fixed before this table; it is a snapshot of that day's build,
+  not of a stable system.
+- Opus arms (D, H) are not in this table.
+reproducibility: Narrative log only. No run manifest recorded.

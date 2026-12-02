@@ -1,0 +1,21 @@
+id: DEC-KEEL-MCP-REVISION
+kind: decision
+title: Speak MCP revision 2026-07-28 as the primary protocol
+status: accepted
+date: '2026-11-11'
+decided_by: owner
+owner: jburnhams
+chosen: Keel speaks MCP `2026-07-28`, the stateless revision, as its primary protocol and keeps support
+  for servers on older revisions. An elicitation is answered by reissuing the call; protocol sessions
+  are gone.
+rejected:
+- option: Waiting for the MCP Java SDK and ADK to reach that revision (estimated early 2027)
+rationale: The owner's decision. Keel carries its own MCP client where its base framework lags, so the
+  framework's pin no longer sets the ceiling.
+origin:
+  ref: SRC-KEEL-DECISION-LOG
+  locator: §14a row "MCP revision"
+basis: A product decision by the owner; no evidence supports it as better than waiting. The consequence
+  is that the implemented client currently speaks an older revision (see FEAT-MCP-CLIENT).
+features:
+- FEAT-MCP-CLIENT

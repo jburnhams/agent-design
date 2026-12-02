@@ -1,0 +1,11 @@
+id: CMP-PIPELINE
+kind: component
+title: Pipeline
+group: Configure
+summary: Templates wired exit to entry, with sinks of its own. Its run is the durable record of the work.
+decisions:
+- DEC-KEEL-NO-LEDGER
+- DEC-KEEL-NO-RETRY-FAILED
+features:
+- FEAT-PIPELINES
+contract: contracts/schemas/pipeline.schema.json

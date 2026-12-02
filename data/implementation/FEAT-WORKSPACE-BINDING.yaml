@@ -1,0 +1,13 @@
+id: FEAT-WORKSPACE-BINDING
+kind: feature
+title: Workspace with a bound MCP server
+design_status: accepted
+implementation: not-started
+evidence_level: untested
+decisions:
+- DEC-KEEL-NO-PRS
+last_verified: '2026-12-02'
+verified_by: searched the code at the pinned revision; not executed
+note: No workspace or sandbox provisioning found; the first workload (vectorisation) needs none. (Absence
+  established by searching the source at the pinned revision on 2026-12-02; an unreferenced file would
+  be missed.)

@@ -1,0 +1,11 @@
+id: REQ-RESUMABLE
+kind: requirement
+title: A run survives restarts and long waits
+requirement_kind: product-requirement
+priority: must
+origin: 'Author-owned: background runs wait on provider batches and on people.'
+acceptance: State is persisted each step; a parked run resumes from stored state when its job finishes.
+verification: Engine unit and integration tests in strata-agent (not re-run for this publication).
+decisions:
+- DEC-KEEL-NO-LEDGER
+note: ''

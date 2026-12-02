@@ -1,0 +1,14 @@
+id: SRC-ANTHROPIC-2026-POSTS
+kind: source
+title: 'Anthropic 2026 engineering posts and OpenCode issue #66819 (failed reads reported as quiet sources)'
+type: vendor-engineering-post
+origin:
+  repository: jburnhams/prompts
+  revision: 4fb1de8f67c5daa91484cdd88963a36e24bafff7
+  path: anthropic-posts-2026.md
+  locator: §5, as cited by the decision log row "Unread sources"
+access: private
+review_status: needs-verification
+synthesis: true
+note: Vendor claim, known through a private research note. Upstream posts not re-read for this publication;
+  no canonical URI recorded.

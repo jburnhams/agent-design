@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/jburnhams/agent-design/schemas/design.schema.json",
+  "type": "object",
+  "required": [
+    "id",
+    "title",
+    "tagline",
+    "status",
+    "owner",
+    "contribution",
+    "repositories",
+    "scenarios",
+    "published"
+  ],
+  "properties": {
+    "id": {
+      "type": "string"
+    }
+  }
+}

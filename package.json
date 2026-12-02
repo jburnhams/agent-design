@@ -1,0 +1,39 @@
+{
+  "name": "agent-design",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "validate": "node tools/validate.mjs",
+    "data": "node tools/build-data.mjs",
+    "dev": "npm run data && vite --config site/vite.config.ts",
+    "build": "npm run validate && npm run data && vite build --config site/vite.config.ts",
+    "preview": "vite preview --config site/vite.config.ts",
+    "typecheck": "tsc --noEmit -p site/tsconfig.json",
+    "test": "node --test tools/tests/*.test.mjs"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^5.2.0",
+    "ajv": "^8.20.0",
+    "ajv-formats": "^3.0.1",
+    "js-yaml": "^5.5.0",
+    "marked": "^18.4.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.8"
+  },
+  "dependencies": {
+    "@tanstack/react-query": "^5.108.4",
+    "lucide-react": "^1.86.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router": "^7.18.7",
+    "strata-react": "^2.2.0"
+  }
+}

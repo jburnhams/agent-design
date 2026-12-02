@@ -1,0 +1,40 @@
+kind: eval
+id: EVAL-CACHE-FINAL-TURN
+title: Final-turn steer mutated the tool list and collapsed the prompt cache; fixed and re-run
+status: executed
+maturity: exploratory
+run_date: '2026-12-02'
+hypothesis: HYP-STABLE-PREFIX
+source: SRC-STRATA-AGENT-PROGRESS
+origin:
+  repository: jburnhams/strata-agent
+  revision: 73e5934f7eb28c06d3c777aaa63a11257f302045
+  path: docs/progress.md
+  locator: '2026-12-02: Live v5 Haiku trial, final-turn prompt-cache fix, and lenient batch apply_candidate'
+workload:
+  dataset: three synthetic fixtures (near_parallel, dots_and_specks, hatch_patch)
+  n: 3
+  split: none
+model: claude-haiku-5-5-api
+arms:
+- before_fix
+- after_fix
+intervention: engine.py kept the tools array byte-identical on every turn and enforced endings-only at
+  execution time instead of by changing the schema list.
+results:
+- metric: cache_collapse_tokens
+  unit: tokens
+  direction: lower
+  values:
+    before_fix: 2158
+  derived: one observed collapse on near_parallel; after-fix count reported as 0 collapses
+- metric: cache_collapses_after_fix
+  unit: count
+  direction: lower
+  values:
+    after_fix: 0
+failures: 'The defect itself: one 2,158-token cache collapse on near_parallel.'
+limitations:
+- One observed incident and one verification run; shows the detector and fix work in one case, nothing
+  about frequency.
+reproducibility: Narrative log only.

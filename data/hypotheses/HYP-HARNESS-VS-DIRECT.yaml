@@ -1,0 +1,21 @@
+kind: hypothesis
+owner: jburnhams
+id: HYP-HARNESS-VS-DIRECT
+statement: A small model steering a deterministic-hybrid harness beats the same model drawing SVG directly,
+  and approaches a traditional tracing baseline at lower SVG complexity.
+status: exploratory-evidence
+comparison: direct vs harnessed, for a cheap and a frontier model, against Potrace and the deterministic
+  hybrid
+measures:
+- IoU
+- segment count
+- cost
+- latency
+- editability
+evidence:
+- ref: EVAL-VEC-NOV30-DEPLOYED
+  relation: constrains
+  scope: harness beat direct drawing on all six items but lost to Potrace on all six, with very high segment
+    counts on scans
+validation: The comparison planned in SRC-VECTORISATION-SPEC, with frontier arms, repeats and a frozen
+  held-out set; score geometry and editability as well as raster overlap.

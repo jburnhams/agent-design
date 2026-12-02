@@ -1,0 +1,20 @@
+id: DEC-KEEL-NO-RETRY-FAILED
+kind: decision
+title: A genuine failure is not retried by default
+status: accepted
+date: '2026-10-23'
+decided_by: owner
+owner: jburnhams
+chosen: Retries cover running out of budget, infrastructure failure and a lost lease. A genuine failure
+  blocks the stage for a human; templates and stages may opt in.
+rejected:
+- option: Retrying a failure once by default
+rationale: More of the same rarely fixes a real failure, and an attempt spent on it is lost to a budget
+  retry.
+origin:
+  ref: SRC-KEEL-DECISION-LOG
+  locator: §14a row "Retrying failed"
+basis: Author-owned reasoning carried over from the earlier ledger design; the log records no measurement
+  of retry outcomes.
+features:
+- FEAT-PIPELINES

@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/jburnhams/agent-design/schemas/hypothesis.schema.json",
+  "type": "object",
+  "required": [
+    "id",
+    "kind",
+    "statement",
+    "status",
+    "comparison",
+    "measures",
+    "evidence",
+    "validation",
+    "owner"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^HYP-[A-Z0-9][A-Z0-9-]*$"
+    },
+    "kind": {
+      "const": "hypothesis"
+    },
+    "statement": {
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "untested",
+        "exploratory-evidence",
+        "confirmed",
+        "refuted"
+      ]
+    },
+    "comparison": {
+      "type": "string"
+    },
+    "measures": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "ref",
+          "relation",
+          "scope"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "ref": {
+            "type": "string",
+            "pattern": "^(SRC|EVAL)-[A-Z0-9-]+$"
+          },
+          "relation": {
+            "enum": [
+              "supports",
+              "contradicts",
+              "constrains",
+              "motivates"
+            ]
+          },
+          "scope": {
+            "type": "string",
+            "minLength": 8
+          }
+        }
+      }
+    },
+    "validation": {
+      "type": "string"
+    },
+    "owner": {
+      "type": "string"
+    }
+  }
+}

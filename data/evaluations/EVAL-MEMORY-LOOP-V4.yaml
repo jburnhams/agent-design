@@ -1,0 +1,37 @@
+kind: eval
+id: EVAL-MEMORY-LOOP-V4
+title: 'Promoted learnings injected into later runs: turns and cost'
+status: executed
+maturity: exploratory
+run_date: '2026-12-01'
+hypothesis: HYP-LEARNINGS-REUSE
+source: SRC-STRATA-AGENT-PROGRESS
+origin:
+  repository: jburnhams/strata-agent
+  revision: 73e5934f7eb28c06d3c777aaa63a11257f302045
+  path: docs/progress.md
+  locator: '2026-12-01: Live v4 memory-loop trial, strata-models HTTP eval bridge, and SpawnSubagent tool'
+workload:
+  dataset: junction_cross and hatch_patch fixtures
+  n: 6
+  split: none
+model: claude-haiku-5-5-api and gemini-3.5-flash-lite-api
+arms:
+- without_learnings
+- with_promoted_learnings
+intervention: Promoted learnings written by earlier runs were injected into the prompt of later runs.
+results:
+- metric: turns_and_cost_reduction
+  unit: percent
+  direction: higher
+  range:
+  - 33
+  - 39
+  derived: range as reported across the two fixtures and two models; per-run values not recorded
+failures: 0 errors, 0 cache collapses reported.
+limitations:
+- 'Six runs in total across two models and two fixtures: roughly one run per cell.'
+- Which learnings were promoted, and by whom, is not recorded in the summary, so selection effects cannot
+  be ruled out.
+- The learnings were drawn from the same fixtures they were then tested on.
+reproducibility: Narrative log only.

@@ -1,0 +1,15 @@
+id: SRC-STRATA-AGENT-PROGRESS
+kind: source
+title: strata-agent progress log
+type: project-log
+origin:
+  repository: jburnhams/strata-agent
+  revision: 73e5934f7eb28c06d3c777aaa63a11257f302045
+  path: docs/progress.md
+  locator: dated sections, newest first
+uri: https://github.com/jburnhams/strata-agent/blob/73e5934f7eb28c06d3c777aaa63a11257f302045/docs/progress.md
+access: public
+review_status: read
+synthesis: false
+note: Author-written narrative log of live trials. Primary record of the pilot numbers; run artifacts
+  are not published.

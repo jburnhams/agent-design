@@ -1,0 +1,22 @@
+id: DEC-KEEL-OUTPUTS
+kind: decision
+title: 'Split outputs by who decides: effects, result, sinks, continuations'
+status: accepted
+date: '2026-10-23'
+decided_by: owner
+owner: jburnhams
+chosen: Effects are tools (the model decides mid-run); the result is the terminal call; sinks are template-declared
+  deliveries; continuations are template-declared edges to more runs. The model picks among declared edges
+  and never names a target.
+rejected:
+- option: Outputs as tools only
+- option: Chaining by the model naming a next agent
+rationale: Five inter-run edges had been specified separately, each with its own carry and gate rules.
+  One structure gives them one rule set (declared, carried by typed blocks, depth- and tier-bounded, gated
+  by a hash-bound Gate) and keeps "may file, may not dispatch" a schema property.
+origin:
+  ref: SRC-KEEL-DECISION-LOG
+  locator: §14a row "Outputs"
+basis: Author-owned design reasoning. The decision log records no external source or evaluation for it.
+features:
+- FEAT-SINKS-CONTINUATIONS

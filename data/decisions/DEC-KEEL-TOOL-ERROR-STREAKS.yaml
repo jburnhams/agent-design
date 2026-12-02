@@ -1,0 +1,25 @@
+id: DEC-KEEL-TOOL-ERROR-STREAKS
+kind: decision
+title: Count tool-error streaks per model response, on the same failure
+status: accepted
+date: '2026-11-02'
+decided_by: weekly-pass
+owner: jburnhams
+chosen: '`consecutive_tool_errors` counts model responses, not calls, and continues a streak only on the
+  same failure (same validation pairs, or same error code and argument digest). A smaller set of failing
+  fields starts a new streak. Default threshold 3 with a `note` action; no hard stop.'
+rejected:
+- option: The undefined "consecutive errors on a tool"
+- option: Comparing arguments, as OpenHands did earlier
+- option: A hard stop at the fourth step
+rationale: Comparing arguments misses a model that rewords a free-text field each time and stops one that
+  is repairing a call field by field. A hard stop would duplicate the turn budget with a different count.
+origin:
+  ref: SRC-KEEL-DECISION-LOG
+  locator: §14a row "Tool error streaks"
+evidence:
+- ref: SRC-OPENHANDS-6278
+  relation: motivates
+  scope: the log says it measured both failure modes on OpenHands' detector; unverified here
+features:
+- FEAT-TOOL-ERROR-MONITOR

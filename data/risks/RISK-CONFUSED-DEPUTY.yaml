@@ -1,0 +1,10 @@
+id: RISK-CONFUSED-DEPUTY
+kind: risk
+title: Service credentials used for user-triggered writes
+description: A template running under a service credential could act for a user who did not consent.
+mitigation: Design rule R12 and stored delegations (DEC-KEEL-OBO).
+verification: Not implemented, so not verified. Safe today only because strata-agent is single-owner.
+decisions:
+- DEC-KEEL-OBO
+features:
+- FEAT-DELEGATION-OBO
