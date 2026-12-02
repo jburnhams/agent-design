@@ -1,6 +1,7 @@
 kind: eval
 id: EVAL-MEMORY-LOOP-V4
 title: 'Promoted learnings injected into later runs: turns and cost'
+headline: 'Injecting promoted learnings cut turns and cost by 33% to 39% across two fixtures and two models.'
 status: executed
 maturity: exploratory
 run_date: '2026-12-01'

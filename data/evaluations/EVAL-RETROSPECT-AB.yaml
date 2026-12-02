@@ -1,6 +1,7 @@
 kind: eval
 id: EVAL-RETROSPECT-AB
 title: Retrospect tool wording A/B on two light models
+headline: 'Adding "only if" caveats to the tool wording dropped signal recall from 2 of 2 to 0 of 2 on both models.'
 status: executed
 maturity: exploratory
 run_date: '2026-12-01'

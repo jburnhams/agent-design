@@ -69,7 +69,7 @@ export function Formats() {
             <tr key={r.table} className="border-t border-border"><td className="p-2">{r.table}</td>{[r.empty, r.dash, r.null_word, r.na].map((v: any, i: number) => <td key={i} className={`p-2 text-right tabular-nums ${i === 0 ? 'font-semibold' : ''}`}>{v === null ? 'not measured' : v.toLocaleString('en-US')}</td>)}</tr>
           ))}</tbody>
         </table>
-        <p className="mt-2 max-w-[68ch] text-sm text-muted-foreground">At 90% null an empty cell costs 2,210 tokens and a dash 4,117: 1.9× for choosing a visible marker. Keel's rule is an empty cell, with the convention stated in a one-line preamble.</p>
+        <p className="mt-2 max-w-[68ch] text-sm text-muted-foreground">The whole 50×30, 90%-null table costs 2,210 tokens with empty cells and 4,117 with a dash: 1.9× for choosing a visible marker. Keel's rule is an empty cell, with the convention stated in a one-line preamble.</p>
       </Section>
       <Section title="Escaping tax" lead={<>Putting text inside a JSON string, or base64, costs tokens before the model reads a word. <Chip id="EVAL-FMT-ESCAPING" /></>}>
         <Bars rows={esc.results[0].table.map((r: any) => ({ label: `${r.payload.length > 28 ? r.payload.slice(0, 26) + '…' : r.payload} · ${r.encoding}`, value: r.ratio * 100 }))} max={400} unit="percent of raw tokens" />

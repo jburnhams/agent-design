@@ -1,6 +1,7 @@
 kind: eval
 id: EVAL-CACHE-FINAL-TURN
 title: Final-turn steer mutated the tool list and collapsed the prompt cache; fixed and re-run
+headline: 'One 2,158-token cache collapse traced to the final-turn steer changing the tool list; after the fix, 0 collapses.'
 status: executed
 maturity: exploratory
 run_date: '2026-12-02'
