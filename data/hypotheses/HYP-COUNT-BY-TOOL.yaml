@@ -10,6 +10,5 @@ measures:
 evidence:
 - ref: EVAL-FMT-ACCURACY
   relation: supports
-  scope: three mid-tier models got 0 of 170 two-filter counts right in every format; two strong models got 67 of
-    70. The result separates models, not formats
+  scope: three models got 0 of 130 two-filter counts right (0/45, 0/45, 0/40; calculated from the evaluation's per-question table); two others got 67 of 70. The result separates models, not formats
 validation: Compare reading with a computing tool for the same questions on the models Keel will actually run.

@@ -1,5 +1,5 @@
 """Reference renderer for the value-rendering rule in agent-design/data.md §2h.
-Every example in that section is produced by `python3 bench/render.py`.
+Every example in that section is produced by `python3 evals/formats/render.py`.
 
 One rule: the OUTER structure is line-oriented text (tab-separated rows, `key: value`
 lines); every CELL is either a bare scalar or compact JSON. Nothing is ever backslash-

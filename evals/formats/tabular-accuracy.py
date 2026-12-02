@@ -1,13 +1,13 @@
 """Does the text format of a table change how well a model reads it?
 Same rows, nine renderings, deterministic questions with computed answers.
-Run: python3 bench/tabular-accuracy.py PROVIDER:MODEL [SEEDS] [ROWS] [FIRST_SEED]
+Run: python3 evals/formats/tabular-accuracy.py PROVIDER:MODEL [SEEDS] [ROWS] [FIRST_SEED]
   gemini:gemini-3.8-flash   (GEMINI_API_KEY)     openrouter:google/gemma-4-31b-it:free (OPENROUTER_API_KEY)
   groq:openai/gpt-oss-120b  (GROQ_API_KEY)       ollama:gpt-oss:120b (OLLAMA_API_KEY, ollama.com cloud)
   cohere:command-a-03-2025  (COHERE_API_KEY)     zai:glm-5.3 (ZAI_API_KEY)
   nvidia:mistralai/mistral-large-2-instruct (NVIDIA_API_KEY, build.nvidia.com)
 BATCHED: one request per (format, dataset) carrying all 24 questions, because the free tier
 allows only ~20 requests per model per day. 10 formats x 1 dataset = 10 requests per model (FORMATS=a,b limits it).
-Key is read from the environment only. Results go to bench/results-<provider>-<model>-s<first seed>.json.
+Key is read from the environment only. Results go to evals/formats/results-<provider>-<model>-s<first seed>.json.
 """
 import sys, os, re, json, io, csv, random, time, urllib.request, urllib.error, concurrent.futures as cf
 
@@ -154,7 +154,7 @@ res = []
 with cf.ThreadPoolExecutor(2) as ex:
     for i, r in enumerate(ex.map(run, jobs)):
         res.extend(r); print(i + 1, "/", len(jobs), flush=True)
-        json.dump(res, open(f"bench/results-{SLUG}-s{FIRST}.json", "w"), ensure_ascii=False)
+        json.dump(res, open(os.path.join(os.path.dirname(os.path.abspath(__file__)), f"results-{SLUG}-s{FIRST}.json"), "w"), ensure_ascii=False)
 out = [r for r in res if r["kind"] != "_raw"]
 print(f"\n{PROVIDER}:{MODEL}  {SEEDS} dataset(s) x {NROWS} rows; questions per format = {len(out)//len(FORMATS)}")
 kinds = sorted({r['kind'] for r in out})

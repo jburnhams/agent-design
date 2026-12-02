@@ -1,5 +1,5 @@
 """Token cost of the same rows in eleven text formats, and of the null literal.
-Run: pip install tiktoken && python3 bench/tabular-formats.py
+Run: pip install tiktoken && python3 evals/formats/tabular-formats.py
 Tokenizers are OpenAI o200k_base / cl100k_base, NOT Claude's: trust direction, not margins.
 Synthetic data (seeded): commas, quotes, newlines, tabs in text cells; ~8% nulls.
 """

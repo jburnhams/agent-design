@@ -75,7 +75,7 @@ export function Formats() {
         <Bars rows={esc.results[0].table.map((r: any) => ({ label: `${r.payload.length > 28 ? r.payload.slice(0, 26) + '…' : r.payload} · ${r.encoding}`, value: r.ratio * 100 }))} max={400} unit="percent of raw tokens" />
         <p className="mt-2 max-w-[68ch] text-sm text-muted-foreground">Values are percent of the raw text's tokens (100 is no overhead). Code in a JSON string costs 22% more; base64 of the same code costs 2.58×.</p>
       </Section>
-      <Section title="Does the format change what a model gets right?" lead={<>One 120-row table, 24 questions with computed answers, 9 formats, 5 models shown. Cells are questions correct of 24. <Chip id="EVAL-FMT-ACCURACY" /></>}>
+      <Section title="Does the format change what a model gets right?" lead={<>Exploratory: one 120-row table, 24 questions with computed answers, 9 formats, 5 models shown, one run per cell. Cells are questions correct of 24. <Chip id="EVAL-FMT-ACCURACY" /></>}>
         <div className="overflow-x-auto">
           <table className="w-full min-w-[560px] text-sm">
             <thead><tr><th className="p-2 text-left font-medium">Format</th>{models.map(([, n]) => <th key={n} className="p-2 text-right font-medium">{n}</th>)}</tr></thead>
@@ -87,7 +87,7 @@ export function Formats() {
         </div>
         <p className="mt-2 max-w-[68ch] text-sm text-muted-foreground">Read down a column and little moves; read across a row and the model decides. A dash is a batch that returned nothing, not a wrong answer. Differences of one question are noise at this size.</p>
       </Section>
-      <Section title="What separates the models: the counting questions" lead="Correct of asked, summed over the formats each model answered.">
+      <Section title="What separates the models: the counting questions" lead="Exploratory, n as above. Correct of asked, summed over the formats each model answered.">
         <div className="overflow-x-auto">
           <table className="w-full min-w-[560px] text-sm">
             <thead><tr><th className="p-2 text-left font-medium">Question</th>{models.map(([, n]) => <th key={n} className="p-2 text-right font-medium">{n}</th>)}</tr></thead>
@@ -97,7 +97,7 @@ export function Formats() {
             ))}</tbody>
           </table>
         </div>
-        <p className="mt-3 max-w-[68ch]">Lookups are solved everywhere. Two-filter counts are 0 of 130 for three models in this table and 67 of 70 for the other two. No rendering rescues a model that cannot count rows, so Keel gives the model a tool that counts, and sends rows only when it needs to read them. <Chip id="HYP-COUNT-BY-TOOL" /> <Chip id="DEC-KEEL-RESULT-RENDERING" /></p>
+        <p className="mt-3 max-w-[68ch]">Lookups are solved everywhere. Two-filter counts are 0 of 130 for three models and 67 of 70 for the other two (sums calculated from this table; exploratory, n as above). No rendering rescues a model that cannot count rows, so Keel gives the model a tool that counts, and sends rows only when it needs to read them. <Chip id="HYP-COUNT-BY-TOOL" /> <Chip id="DEC-KEEL-RESULT-RENDERING" /></p>
         <p className="mt-3 max-w-[68ch] text-sm text-muted-foreground">Limits: one table, one run per cell, no Claude model in the set, one request carrying all 24 questions. The follow-up runs are filed as issues on strata-models.</p>
       </Section>
     </>

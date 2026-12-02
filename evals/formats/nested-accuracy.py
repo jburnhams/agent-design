@@ -1,7 +1,7 @@
 """Accuracy on NESTED and ESCAPED values: does the cell rule in agent-design/data.md §2h
 (TSV, bare scalars, compact JSON in a cell, JSON-quoted when unsafe) read as well as the
 usual alternatives? Same orders rendered three ways, 14 questions with computed answers.
-Run: NVIDIA_API_KEY=... python3 bench/nested-accuracy.py MODEL   (e.g. moonshotai/kimi-k3)
+Run: NVIDIA_API_KEY=... python3 evals/formats/nested-accuracy.py MODEL   (e.g. moonshotai/kimi-k3)
 """
 import sys, os, re, json, random, time, urllib.request, urllib.error
 sys.path.insert(0, os.path.dirname(__file__)); import render
@@ -46,4 +46,4 @@ for f in ["tsv_json_cells", "json_min", "json_pretty"]:
     ok = [str(got.get(i + 1, "")).strip(" .*`").lower() == str(g).lower() for i, (_, g) in enumerate(qs)]
     res[f] = {"ptok": ptok, "answered": len(got), "ok": ok, "raw": text}
     print(f"{MODEL}  {f:15} prompt_tokens={ptok}  correct={sum(ok)}/{len(qs)}  answered={len(got)}", flush=True)
-json.dump(res, open(f"bench/results-nested-{re.sub('[^A-Za-z0-9.-]+','_',MODEL)}.json", "w"), ensure_ascii=False)
+json.dump(res, open(os.path.join(os.path.dirname(os.path.abspath(__file__)), f"results-nested-{re.sub('[^A-Za-z0-9.-]+','_',MODEL)}.json"), "w"), ensure_ascii=False)
