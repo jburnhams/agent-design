@@ -4,7 +4,7 @@ Evidence-led designs for agent systems, published as a static site. The first de
 
 - **Site:** built from the records in this repository and deployed to GitHub Pages by `.github/workflows/pages.yml`.
 - **Implementation:** [strata-agent](https://github.com/jburnhams/strata-agent) (Keel Core) on [strata-models](https://github.com/jburnhams/strata-models). The design is larger than the code; `data/implementation/` says which parts exist, from reading the code at a pinned revision.
-- **Status:** draft pending owner review (`published: false` in `design.yaml`). All evaluations are exploratory.
+- **Status:** published (the site is live; `published: true` in `design.yaml`). All evaluations are exploratory.
 - **Standard:** repository layout and evidence rules follow the design repository standard; see [AGENTS.md](./AGENTS.md).
 
 ```bash

@@ -6,12 +6,12 @@ implementation: implemented
 evidence_level: untested
 decisions:
 - DEC-KEEL-TOOL-ERROR-STREAKS
-last_verified: '2026-12-02'
+last_verified: '2026-12-03'
 verified_by: read the code at the pinned revision; not executed
 note: Per-tool error streaks with a steer note at a threshold (default 3). Implemented 2026-12-02; the
   log reports no evaluation.
 code:
 - repository: jburnhams/strata-agent
-  revision: 73e5934f7eb28c06d3c777aaa63a11257f302045
+  revision: 44fac6475e3f70d426ae5e00366a8dc5690fa5c3
   path: src/strataagent/engine.py
-  url: https://github.com/jburnhams/strata-agent/blob/73e5934f7eb28c06d3c777aaa63a11257f302045/src/strataagent/engine.py
+  url: https://github.com/jburnhams/strata-agent/blob/44fac6475e3f70d426ae5e00366a8dc5690fa5c3/src/strataagent/engine.py
