@@ -6,7 +6,7 @@ date: '2026-11-11'
 decided_by: owner
 owner: jburnhams
 chosen: On a length refusal, stub the trailing batch's tool results above a floor as artifacts and retry
-  once; then the final-turn nudge with `budget_exhausted`.
+  once; then the final-turn steer with `budget_exhausted`.
 rejected:
 - option: An infrastructure failure with no `Complete` (the unspecified default)
 rationale: Turns an unspecified failure into existing mechanisms (artifact refs, the steer) and touches

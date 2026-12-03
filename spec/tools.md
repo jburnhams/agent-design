@@ -776,7 +776,7 @@ one has tested:
 - **The refused-path list**, which a deployment may extend and may never
   empty — it is the only defence against a read that never returns, and a
   configurable-to-zero denial of service is not a tunable.
-- **The fetch host allowlist**, which a deployment may narrow and may
+- **The fetch host allow list**, which a deployment may narrow and may
   never empty, and which fails loudly rather than open when
   unconfigured ([`cloudflare.md`](./cloudflare.md) §2d). Same shape as
   the rule above and the same reason: an empty allow list is not a

@@ -71,8 +71,19 @@ after prompts #58.)
 ### Vocabulary
 
 Words for agent concepts (agent, harness, run, turn, tool surface, skill, sub-agent, approval, steer,
-...) come from the `prompts` glossary in `jburnhams/taxonomies`
-([`domains/prompts/glossary.md`](https://github.com/jburnhams/taxonomies/blob/main/domains/prompts/glossary.md)).
-Use each entry's heading word, not its aliases; look terms up and request missing ones with
-`tools/term.py` there (`lookup prompts "<words>"`). Keel's schema identifiers and words inside stored
-prompts keep their own wording. `glossary/prompts.json` is the site's pinned copy (`tools/sync-glossary.mjs`).
+...) come from the `agents` glossary in `jburnhams/taxonomies`
+([`domains/agents/glossary.md`](https://github.com/jburnhams/taxonomies/blob/main/domains/agents/glossary.md);
+named `prompts` until 2026-12-03). Use each entry's heading word, not its aliases. With no checkout:
+
+```bash
+T=https://raw.githubusercontent.com/jburnhams/taxonomies/main/tools/term.py
+curl -fsSL $T | python3 - lookup agents "words for the concept"   # the term to use
+curl -fsSL $T | python3 - changes agents --since <date>           # what changed; BREAKING marked
+curl -fsSL $T | python3 - audit agents spec content               # aliases used in this repo's prose
+```
+
+`audit` flags every alias, so most hits are quotes, product names or a different sense of a common
+word; change the ones that mean the glossary's concept. Request a missing term with a `term-request`
+issue in `jburnhams/taxonomies` (domain `agents`). Keel's schema identifiers and words inside stored
+prompts and quoted sources keep their own wording. `glossary/agents.json` is the site's pinned copy
+(`tools/sync-glossary.mjs <commit>`).

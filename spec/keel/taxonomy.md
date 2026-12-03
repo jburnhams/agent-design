@@ -345,9 +345,9 @@ the run actually ending: the first-`done` checklist,
 Keel).
 
 **Budget.** A limit on turns, context, wall time, tokens by tier, cost
-or sub-agents. Turns and context end in the **final-turn nudge**.
+or sub-agents. Turns and context end in the **final-turn steer**.
 
-**Final-turn nudge.** An injected last turn that allows only the
+**Final-turn steer.** An injected last turn that allows only the
 endings that exist, so every run ends with a report.
 
 **Hatch.** Either of the two tools a quick run uses to get more than it
