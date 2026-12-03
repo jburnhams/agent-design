@@ -10,7 +10,7 @@ Asked: move the agent design out of `jburnhams/prompts` into this repository, sh
 - `spec/keel/check.py` reads `contracts/`; CI runs it (`.github/workflows/pages.yml`).
 - `spec/keel/decisions.md` §14a: **new** row "Design home"; "Name and layout" row notes where its folders now live.
 - `AGENTS.md`: **new** section on `spec/`: the design-evolution rules (adopt or reject in the same pass, ask only on goals, best of breed, evidence decides, retire as well as add, fit the platform, proposal files as records) and the vocabulary rule, moved from `prompts/CLAUDE.md`. **New** `CLAUDE.md` importing it.
-- `tools/validate.mjs`: the placeholder rule skips `spec/` (it discusses placeholder tokens as a subject); `::ffff:10.x` examples and the `invoke_agent.internal` span name are no longer flagged. Every other safety rule scans `spec/`.
+- `tools/validate.mjs`: the placeholder rule skips `spec/` (it discusses placeholder tokens as a subject); the exact strings `::ffff:10.0.0.1` (an SSRF example) and `invoke_agent.internal` (a span name) are exempt, nothing else. Every other safety rule scans `spec/`. The rules are now `safetyIssues()`, with a test that other mapped private addresses and `.internal` hosts still fail.
 - `design.yaml`: the seven proposal sets are no longer "awaiting review" (all decided 2026-12-03).
 
 ## 2026-12-02 (third pass)
