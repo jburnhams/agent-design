@@ -20,7 +20,7 @@ repositories:
   - id: strata-models
     role: model execution platform (GPU, cloud keys, spend, batches)
     url: https://github.com/jburnhams/strata-models
-    pinned: 7af34cd9ca7e5f41543b851ac777213b375599a9
+    pinned: aa89b2bb85eb4085ff921a78b2b82006e8c9fa30
   - id: prompts
     role: private research and processing ground this design was extracted from
     url: null
