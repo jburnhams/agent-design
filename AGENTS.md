@@ -22,8 +22,7 @@ Authoring notes: AI assistance was used to extract records and draft text; the o
 `spec/` is the full design text for Forge, Keel and Lens: system prompts, tools, wire formats, Keel's
 platform docs and decision log (`spec/keel/decisions.md` §14a), and the Forge and Lens configurations.
 It moved here from the private research repository `jburnhams/prompts` on 2026-12-03
-([`spec/SOURCE.md`](./spec/SOURCE.md)). The records in `data/` are extracted from it; when a design
-change alters a decision, feature or contract, update the record in the same pull request.
+([`spec/SOURCE.md`](./spec/SOURCE.md)). The records in `data/` are extracted from it.
 
 Check it with `python3 -I spec/keel/check.py` (needs `jsonschema` and `PyYAML`): it validates
 `contracts/examples/`, `spec/forge-on-keel/` and `spec/lens-on-keel/` against `contracts/schemas/` and
@@ -32,26 +31,42 @@ safety too: it is a public repository.
 
 ### The design evolves with the research
 
-Research happens in `jburnhams/prompts`; it exists to keep this design as good as the best published
-practice. A research pass that finds a better approach opens a pull request **here**, written as a
-design change, not a note.
+Research happens in `jburnhams/prompts`; it exists to keep Keel, Forge and Lens as good as the best
+published practice. A finding that should change the design is written as a design change in a pull
+request **here**, not left as a note there. (Moved from `prompts/CLAUDE.md` on 2026-12-03, as it stood
+after prompts #58.)
 
-- **Adopt or reject in the same pass.** Each change is decided on the evidence in the pass that finds
-  it: an adopted change goes into `spec/` as design text with a row in `spec/keel/decisions.md` §14a
-  (what it changes, the alternatives, why, and what it **supersedes**); a rejected one gets a row with
-  the reason. No "proposed" or "candidate" limbo and no new `proposals-*.md` files. The pull request is
-  the review gate: Jonathan overrides there, and merging adopts. Ask him only when a choice changes
-  what Keel, Forge or Lens are for.
-- **Best of breed, not first found.** Compare how the strongest sources solve it (harnesses read as
-  code, lab engineering posts with measurements, the spec) and take the best mechanism, or combine
-  them. Say which sources were weighed and why the chosen one wins; link the research in `prompts`.
+- **Research and decide in the same pass: adopt or reject, never park.** When research bears on the
+  design, the same pass decides each change on the evidence and writes the outcome. An adopted change
+  goes straight into the relevant `spec/` file as design text (not a "proposed" note beside it), with a
+  row in the decision log (`spec/keel/decisions.md` §14a): what it changes, the alternatives, why, and
+  what it **supersedes**. A rejected one gets a row too, with the reason, so the next pass does not
+  re-argue it without new evidence. The pull request is the review gate: Jonathan overrides any call
+  there, and merging it adopts what it says. No "candidate for later", no "nothing until X is
+  decided", no "discuss" sections, and no new `proposals-*.md` files: the backlog of those was cleared
+  on 2026-12-03 and must not be rebuilt. An unadopted parent design is not a reason to defer; decide
+  the parent in the same pass.
+- **Ask only when it is a goal, not a mechanism.** If a choice would change what Keel, Forge or Lens
+  are for (a new product surface, a scope cut), put that one question to Jonathan and decide
+  everything else. Thin evidence is not a reason to ask: decide, say the evidence is thin, and name
+  what would reverse the decision.
+- **Best of breed, not first found.** Before deciding, compare how the strongest sources solve it
+  (harnesses read as code, lab engineering posts with measurements, the spec), and take the best
+  mechanism, or combine them, rather than the first one met. Say which sources were weighed and why
+  the chosen one wins, linking the research in `prompts`.
 - **Evidence decides.** Prefer measured results and code over docs and opinion. Say what is inferred.
-  If the evidence is thin, still decide, say so and name what would settle it.
-- **Retire as well as add.** Every change names what it supersedes, and a mechanism the evidence says
-  no longer helps is removed. Correct earlier claims explicitly.
-- **Fit the platform.** Keel runs unattended on MCP and containers: translate interactive patterns
-  (approval at publish rather than run time, enforcement in the harness or container rather than in
-  the prompt) and say how.
+  If the evidence is thin, still decide, but say so and name what would settle it.
+- **Retire as well as add.** Every amendment names what it supersedes, and a mechanism that the
+  evidence says no longer helps (for example a rule newer models do better without) is removed in the
+  same way. Correct earlier claims explicitly.
+- **Fit the platform.** Keel runs unattended on MCP and containers. Translate interactive patterns to
+  that (approval at publish rather than run time, enforcement in the harness or container rather than
+  in the prompt) and say how.
+- **Older proposal files are records, not a queue.** Each `spec/proposals-*.md` states its outcome
+  per proposal (adopted, with where it landed, or rejected, with why). When new research bears on a
+  rejected item, reopen it with a new decision row.
+- **Keep `data/` in step.** When a change alters a decision, feature or contract that has a record in
+  `data/` or a file in `contracts/`, update it in the same pull request.
 
 ### Vocabulary
 
