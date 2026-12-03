@@ -148,13 +148,18 @@ export function validate(data = load()) {
     [/\bTODO\b|\bTBD\b|\bFIXME\b|<[a-z][a-z -]*to-complete>|lorem ipsum/i, 'placeholder text'],
     [/gh[pousr]_[A-Za-z0-9]{30,}|AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY-----|sk-[A-Za-z0-9]{20,}/, 'secret-like string'],
     [/[A-Za-z0-9._%+-]+@(?!example\.)[A-Za-z0-9-]+\.[A-Za-z]{2,}/, 'email address'],
-    [/\b(?:10|192\.168|172\.(?:1[6-9]|2\d|3[01]))\.\d{1,3}\.\d{1,3}(?:\.\d{1,3})?\b/, 'private network address'],
-    [/\.internal\b|\.corp\b|\/home\/[a-z]+\/|\/Users\/[A-Za-z]+\//, 'internal host or local path'],
+    // An IPv4-mapped IPv6 example (::ffff:10.0.0.1) in an SSRF rule is documentation, not a host.
+    [/(?<!::ffff:)\b(?:10|192\.168|172\.(?:1[6-9]|2\d|3[01]))\.\d{1,3}\.\d{1,3}(?:\.\d{1,3})?\b/, 'private network address'],
+    // invoke_agent.internal is an OpenTelemetry span name (span kind INTERNAL), not a host.
+    [/(?<!invoke_agent)\.internal\b|\.corp\b|\/home\/[a-z]+\/|\/Users\/[A-Za-z]+\//, 'internal host or local path'],
   ];
   for (const f of texts) {
     if (f.endsWith('validate.mjs')) continue; // the rules themselves
     const t = fs.readFileSync(f, 'utf8');
-    for (const [re, label] of rules) if (re.test(t) && !/^.*\.(ts|tsx|mjs|css)$/.test(f)) err(path.relative(ROOT, f), label);
+    // spec/ is the working design; it discusses placeholder tokens as a subject (placeholder checks, todo tools),
+    // so only the safety rules apply there.
+    const inSpec = path.relative(ROOT, f).split(path.sep)[0] === 'spec';
+    for (const [re, label] of rules) if (!(inSpec && label === 'placeholder text') && re.test(t) && !/^.*\.(ts|tsx|mjs|css)$/.test(f)) err(path.relative(ROOT, f), label);
   }
   return { errors, warn, counts: Object.fromEntries([...byId.values()].reduce((m, { rec }) => (m.set(rec.kind, (m.get(rec.kind) ?? 0) + 1), m), new Map())) };
 }
