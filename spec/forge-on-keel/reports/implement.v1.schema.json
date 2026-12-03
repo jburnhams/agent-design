@@ -1,0 +1,218 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://keel.example/registry/report_schema/forge.report.implement/1",
+  "title": "Forge implement report",
+  "description": "Complete.report for forge.implement. From ../../formats.md §3a.",
+  "type": "object",
+  "properties": {
+    "ticket": {
+      "type": "string"
+    },
+    "target_branch": {
+      "type": "string",
+      "description": "The branch the working tree was left on."
+    },
+    "files_changed": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "change_type": {
+            "enum": [
+              "added",
+              "modified",
+              "deleted",
+              "renamed"
+            ]
+          },
+          "additions": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "deletions": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "path",
+          "change_type"
+        ],
+        "additionalProperties": false
+      },
+      "description": "The model's self-report. The harness compares it with git status after the run."
+    },
+    "verification": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "check": {
+            "type": "string"
+          },
+          "command": {
+            "type": "string"
+          },
+          "result": {
+            "enum": [
+              "pass",
+              "fail",
+              "not_run"
+            ]
+          },
+          "detail": {
+            "type": "string",
+            "description": "Only when result is not pass."
+          }
+        },
+        "required": [
+          "check",
+          "command",
+          "result"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "regression_evidence": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "How a test this run added was shown to fail on the unfixed code. null when no regression test was added."
+    },
+    "suggested_commit_message": {
+      "type": "string",
+      "description": "Summary line and body for whatever commits this branch."
+    },
+    "criteria": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "criterion": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Verbatim from the plan's acceptance_criteria, or derived by the completion audit when there is no plan."
+          },
+          "status": {
+            "enum": [
+              "met",
+              "not_met",
+              "not_verified"
+            ]
+          },
+          "evidence": {
+            "type": "string",
+            "description": "The command, file or ref that shows it."
+          }
+        },
+        "required": [
+          "criterion",
+          "status"
+        ],
+        "additionalProperties": false,
+        "if": {
+          "properties": {
+            "status": {
+              "const": "met"
+            }
+          }
+        },
+        "then": {
+          "required": [
+            "criterion",
+            "status",
+            "evidence"
+          ]
+        }
+      },
+      "description": "One entry per acceptance criterion. With a plan, the completion gate checks one entry per plan criterion with the text unchanged (generative.md §2c)."
+    },
+    "judgment_calls": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Ambiguities resolved without asking, and why."
+    },
+    "open_questions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Must be empty when status is done."
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Refs to artifacts that should outlive the run."
+    },
+    "spun_off": {
+      "type": "array",
+      "maxItems": 2,
+      "items": {
+        "type": "object",
+        "properties": {
+          "relation": {
+            "enum": [
+              "blocks_this",
+              "follows_this"
+            ]
+          },
+          "title": {
+            "type": "string"
+          },
+          "rationale": {
+            "type": "string"
+          },
+          "paths": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "tags": {
+            "description": "Conventions tags the follow-up work needs; they become the spun-off run's context.conventions.tags.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "relation",
+          "title",
+          "rationale",
+          "paths"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "follow_ups": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Follow-up work the run noticed and did not do. Rendered as suggestions or filed as tickets; never a question to the user (formats.md §3, added 2026-12-03)."
+    }
+  },
+  "required": [
+    "ticket",
+    "target_branch",
+    "files_changed",
+    "verification",
+    "regression_evidence",
+    "suggested_commit_message",
+    "criteria",
+    "judgment_calls",
+    "open_questions",
+    "evidence",
+    "spun_off"
+  ],
+  "additionalProperties": false
+}

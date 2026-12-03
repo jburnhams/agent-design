@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { load } from '../lib.mjs';
-import { validate } from '../validate.mjs';
+import { validate, safetyIssues } from '../validate.mjs';
 
 const fresh = () => structuredClone(load());
 const find = (d, id) => d.records.find((r) => r.rec.id === id).rec;
@@ -38,4 +38,12 @@ test('a private source cannot carry a uri', () => {
 test('a not-started feature cannot claim evidence', () => {
   const d = fresh(); find(d, 'FEAT-TRIGGERS').evidence_level = 'exploratory';
   assert.ok(validate(d).errors.some((e) => e.includes('not started')));
+});
+test('only the listed documentation strings are exempt from the safety scan', () => {
+  assert.deepEqual(safetyIssues('spec/artifacts.md', 'mapped `::ffff:10.0.0.1` and span `invoke_agent.internal`'), []);
+  assert.ok(safetyIssues('content/x.md', 'host ::ffff:192.168.50.23').includes('private network address'));
+  assert.ok(safetyIssues('spec/x.md', 'host ::ffff:10.0.0.2').includes('private network address'));
+  assert.ok(safetyIssues('spec/x.md', 'see mcp.warehouse.internal').includes('internal host or local path'));
+  assert.ok(safetyIssues('content/x.md', 'TODO later').includes('placeholder text'));
+  assert.deepEqual(safetyIssues('spec/x.md', 'a TODO tool'), []);
 });

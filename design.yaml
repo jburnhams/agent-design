@@ -38,7 +38,7 @@ research:
     - {n: 21, what: harnesses placed on the landscape, source: SRC-PROMPTS-ARCHETYPES}
     - {n: 35, what: product system-prompt sets read}
     - {n: 28, what: concept notes on agent mechanisms}
-    - {n: 7, what: proposal sets awaiting review}
+    - {n: 7, what: proposal sets, all adopted or rejected on 2026-12-03}
     - {n: 4, what: benchmark scripts}
 opinions:
   - topic: Tool results
