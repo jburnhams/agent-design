@@ -8,7 +8,7 @@ Asked: the taxonomies domain `prompts` is now `agents`; run it against this repo
 
 - `glossary/prompts.json` → `glossary/agents.json`, re-synced at taxonomies `8ab676c` (the rename commit; definitions unchanged); `tools/sync-glossary.mjs`, `tools/build-data.mjs`, `site/src/components/bits.tsx` and the About page follow.
 - `AGENTS.md` "Vocabulary": the `agents` glossary, with `lookup`, `changes` and the new `audit` command.
-- Wording fixed by `term.py audit agents spec content` (the rename list `prompts` adopted on 2026-11-27, which text written since had missed): "final-turn nudge" → "final-turn steer" (`formats.md` §7, `keel/taxonomy.md`, `keel/decisions.md`, `keel/run-spec.md`), "allowlist" → "allow list" (3), and "LLM judge" → "second model" in Forge's own prose (9). Left as written: quotes, headings (anchors), product names, the API's "system message" role, Codex's "hand-off required".
+- Wording fixed by `term.py audit agents spec content` (the rename list `prompts` adopted on 2026-11-27, which text written since had missed): "final-turn nudge" → "final-turn steer" (`formats.md` §7, `keel/taxonomy.md`, `keel/decisions.md`, `keel/run-spec.md`, and the record `DEC-KEEL-CONTEXT-OVERFLOW`), "allowlist" → "allow list" (3), and "LLM judge" → "second model" in Forge's own prose (9). Left as written: quotes, headings (anchors), product names, the API's "system message" role, Codex's "hand-off required".
 
 **Move the full design here from `prompts`**
 
