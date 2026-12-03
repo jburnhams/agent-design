@@ -21,7 +21,7 @@ jobs:
       - run: npm run build
         env: { GITHUB_SHA: "${{ github.sha }}" }
       - run: npm run typecheck
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with: { path: dist }
   deploy:
     if: github.ref == 'refs/heads/main'
