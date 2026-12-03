@@ -500,7 +500,7 @@ credentials:
   id; the id maps to a URL the *harness* recorded at ingest from the
   tracker's own API response. This is why there is no `http://` scheme
   (§2a) — the property is structural, not a validation rule.
-- **Host allowlist before connection**, credentials attached per-host and
+- **Host allow list before connection**, credentials attached per-host and
   never carried across a redirect.
 - **Redirects followed manually, revalidating each hop** against the host
   allow list and an IP block-list (loopback, private, link-local, multicast,

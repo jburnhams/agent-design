@@ -9,7 +9,7 @@ export function About() {
       <Section title="Limitations"><Prose html={D.pages.limitations} /></Section>
       <Section title="Authorship and boundaries"><Prose html={D.pages.about} /></Section>
       <Section title="Scope: goals, non-goals and constraints"><Prose html={D.pages.overview} /></Section>
-      <Section title="Vocabulary" lead={<>Words for agent concepts are defined once, in the prompts glossary of the taxonomies repository, at commit {D.glossary.commit.slice(0, 7)}. This site uses those words and links to them instead of defining its own. <TextLink href={D.glossary.source}>Full glossary</TextLink></>}>
+      <Section title="Vocabulary" lead={<>Words for agent concepts are defined once, in the agents glossary of the taxonomies repository, at commit {D.glossary.commit.slice(0, 7)}. This site uses those words and links to them instead of defining its own. <TextLink href={D.glossary.source}>Full glossary</TextLink></>}>
         <dl className="grid gap-x-6 gap-y-3 md:grid-cols-2">
           {Object.entries(D.glossary.terms).map(([id, t]) => (<div key={id}><dt className="font-medium"><Term id={id} /></dt><dd className="text-sm text-muted-foreground">{t.definition}</dd></div>))}
         </dl>

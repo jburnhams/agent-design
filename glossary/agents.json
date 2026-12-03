@@ -1,7 +1,7 @@
 {
-  "source": "https://github.com/jburnhams/taxonomies/blob/aba9264fc70d1f06ed7d0cac63952f06dca008a5/domains/prompts/glossary.md",
-  "commit": "aba9264fc70d1f06ed7d0cac63952f06dca008a5",
-  "domain": "prompts",
+  "source": "https://github.com/jburnhams/taxonomies/blob/8ab676c145b814e164e7ed2aa70186826b5ffa30/domains/agents/glossary.md",
+  "commit": "8ab676c145b814e164e7ed2aa70186826b5ffa30",
+  "domain": "agents",
   "terms": {
     "agent": {
       "label": "agent",

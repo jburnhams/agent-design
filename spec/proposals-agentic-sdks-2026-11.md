@@ -233,7 +233,7 @@ effect today.
 
 ## 5. Two model judges, recorded for `future.md`
 
-Forge decided against an LLM judge at completion for v1 (`README.md`,
+Forge decided against a second model at completion for v1 (`README.md`,
 "Completion integrity"). The SDKs supply two concrete shapes, and if
 either is ever added, the details below are the ones that matter. See
 [`../agent-run-steering.md`](https://github.com/jburnhams/prompts/blob/main/agent-run-steering.md) §2.

@@ -127,8 +127,8 @@ The fields, with the reason each is shaped the way it is:
   - A response whose own bill crossed the budget is kept in the
     transcript, not discarded. It was paid for, and the report needs it.
   - The run then ends through the final-turn steer with
-    `budget_exhausted` if the nudge turn still fits in what remains of the
-    run's wall time. The nudge turn is the one model request admitted past
+    `budget_exhausted` if the steer turn still fits in what remains of the
+    run's wall time. The steer turn is the one model request admitted past
     a token or cost budget, and it allows no tools but the endings;
     otherwise the harness ends it as
     `budget_exhausted` with the last report it has. A pipeline retry

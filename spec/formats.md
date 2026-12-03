@@ -544,7 +544,7 @@ the first-call checklist gate (`tools.md`), these are the design's
 answer to the false-completion-claim failure mode
 `agent-self-verification.md` documents as real and measured —
 deterministic checks that can't be talked out of firing, not a second
-LLM judge (which stays out of v1, per the README's leanness rule).
+model (which stays out of v1, per the README's leanness rule).
 
 ### 3b. Review mode
 
@@ -1010,7 +1010,7 @@ explicit position on what happens at each:
    whatever a worst-case final `Complete` report costs, since the steer
    turn still has to fit. Crossing either budget doesn't kill the run —
    it triggers
-   a **final-turn nudge**: an injected message stating that this is the
+   a **final-turn steer**: an injected message stating that this is the
    last turn and the only acceptable actions are `AskUser` or
    `Complete`, with whatever status honestly describes the state —
    `Complete(status: "failed")` carrying a partial report (what was

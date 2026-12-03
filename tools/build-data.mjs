@@ -46,7 +46,7 @@ const out = {
   design: data.design,
   generated: { revision: process.env.GITHUB_SHA ?? 'local', note: 'Built from data/ and content/ at this revision.' },
   pages,
-  glossary: JSON.parse(fs.readFileSync(path.join(ROOT, 'glossary', 'prompts.json'), 'utf8')),
+  glossary: JSON.parse(fs.readFileSync(path.join(ROOT, 'glossary', 'agents.json'), 'utf8')),
   findings: data.findings.map((f) => ({ ...f.meta, html: md(f.body) })),
   scenarios: data.scenarios.map((s) => ({ ...s.meta, html: md(s.body) })),
   sources: list('source'), evaluations: list('eval'), hypotheses: list('hypothesis'), decisions: list('decision'),
