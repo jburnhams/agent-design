@@ -21,7 +21,7 @@ An agent that runs unattended for minutes or hours fails in ways a chat session 
 
 ## What exists
 
-The design in this repository is larger than the code. The [Implementation](#/implementation) page lists each feature with its design status, implementation status and evidence level separately, from a reading of the code at a pinned revision. In short: the run engine, tool groups, completion checks, batch parking, artifact store and the feedback tools exist in [strata-agent](https://github.com/jburnhams/strata-agent), whose own milestone list ([@SRC-STRATA-AGENT-PLAN]) is narrower than this design; triggers, delegations, gates, sinks, tool snapshot pinning and the deployment resource do not ([@SRC-STRATA-AGENT-CODE]).
+The design in this repository is larger than the code. The [Implementation](#/implementation) page lists each feature with its design status, implementation status and evidence level separately, from a reading of the code at a pinned revision. In short: the run engine, tool groups, completion checks, batch parking, artifact store and the feedback tools exist in [strata-agent](https://github.com/jburnhams/strata-agent) ([@SRC-STRATA-AGENT-CODE]). Its milestone list covers a narrower scope ([@SRC-STRATA-AGENT-PLAN]). Recent runtime work adds per-run MCP tool snapshots, a shared budget ledger and an approval edge in the vectorisation gallery ([@FEAT-TOOL-SNAPSHOTS], [@FEAT-BUDGET-LEDGER], [@FEAT-GATES]).
 
 ## Constraints
 

@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-05
+
+**Record the vectorisation approval edge**
+
+- `design.yaml` pins strata-agent at `3f630e9`.
+- The implementation records note the vectorisation approval prototype, per-run tool snapshots, and the shared budget ledger.
+- The overview and limitations describe the new implementation boundaries.
+
 ## 2026-12-03
 
 **Follow the glossary's rename to `agents` and audit the moved text against it** (branch `claude/project-thread-vtwsas`)
