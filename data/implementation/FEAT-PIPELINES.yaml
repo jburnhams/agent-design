@@ -9,16 +9,17 @@ decisions:
 - DEC-KEEL-NO-RETRY-FAILED
 - DEC-KEEL-NO-MODE
 last_verified: '2026-12-05'
-verified_by: read pinned code and exercised the vectorisation review pipeline in backend tests
+verified_by: read pinned code and exercised pipeline approval and interrupted-task recovery in backend tests
 note: >-
   The generic runner supports linear chains of deterministic and agent stages. Vectorisation
-  has a dedicated approval edge. General edge gates, CEL conditions, settle waits, spinoffs,
-  and retry policies remain open.
+  has a dedicated approval edge. Explicit interrupted-agent-stage retries inherit an acknowledged
+  MCP task and block on an expired or missing handle. General edge gates, CEL conditions, settle
+  waits, spinoffs, and automatic retry policies remain open.
 code:
 - repository: jburnhams/strata-agent
-  revision: 73e5934f7eb28c06d3c777aaa63a11257f302045
+  revision: 214c88cfc47c5c9015d6ef60b92ef69919640bae
   path: src/strataagent/pipelines.py
-  url: https://github.com/jburnhams/strata-agent/blob/73e5934f7eb28c06d3c777aaa63a11257f302045/src/strataagent/pipelines.py
+  url: https://github.com/jburnhams/strata-agent/blob/214c88cfc47c5c9015d6ef60b92ef69919640bae/src/strataagent/pipelines.py
 - repository: jburnhams/strata-agent
   revision: 3f630e91bb3f37443972a468310688ae57dea329
   path: src/strataagent/vectorise/agent_harness.py

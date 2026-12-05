@@ -14,11 +14,12 @@ verified_by: read the pinned code and exercised restart recovery against a loopb
 note: >-
   The shared strata-python client handles MCP 2026-07-28. Keel Core records acknowledged task
   handles and parks the calling turn. A restarted worker polls the original handle. Lost or expired
-  handles produce an unknown outcome in the run report and trace. Pipeline retries that inherit
-  handles, harness/FollowTask, and configured responders remain open. Large tool catalogs support
+  handles produce an unknown outcome in the run report and trace. An explicit interrupted-stage
+  retry follows its inherited handle before the model runs. Model-invoked harness/FollowTask and
+  configured responders remain open. Large tool catalogs support
   progressive disclosure through SearchMcpTools and CallMcpTool.
 code:
 - repository: jburnhams/strata-agent
-  revision: 1caeba4d640142913383a74b234ec50e0a39d52e
+  revision: 214c88cfc47c5c9015d6ef60b92ef69919640bae
   path: src/strataagent/mcp_client.py
-  url: https://github.com/jburnhams/strata-agent/blob/1caeba4d640142913383a74b234ec50e0a39d52e/src/strataagent/mcp_client.py
+  url: https://github.com/jburnhams/strata-agent/blob/214c88cfc47c5c9015d6ef60b92ef69919640bae/src/strataagent/mcp_client.py

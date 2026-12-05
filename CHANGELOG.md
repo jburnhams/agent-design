@@ -2,6 +2,11 @@
 
 ## 2026-12-05
 
+**Record explicit pipeline task retry**
+
+- `design.yaml` pins strata-agent at `214c88c`.
+- The pipeline and MCP implementation records cover inherited task handles and expiry. Automatic retry policy and model-invoked FollowTask remain open.
+
 **Record MCP task recovery**
 
 - `design.yaml` pins strata-agent at `1caeba4`.
