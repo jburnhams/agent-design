@@ -9,14 +9,16 @@ decisions:
 - DEC-KEEL-RESPONDER-REISSUE
 - DEC-KEEL-TASK-HANDLES
 - DEC-KEEL-ELICITATION
-last_verified: '2026-12-03'
-verified_by: read the code at the pinned revision; not executed
-note: The 2025-03-26 disagreement is closed — the client is now backed by shared `strata_python.mcp.McpHttpClient`
-  speaking MCP `2026-07-28` + Tasks (slow tools run as durable MCP Tasks), and `RunSpec.mcp_defer_threshold`
-  (default 8) auto-switches large remote catalogs onto SearchMcpTools/CallMcpTool progressive disclosure.
-  Keel-specific stubs (artifact refs, description capping, deferred tools) remain in strata-agent.
+last_verified: '2026-12-05'
+verified_by: read the pinned code and exercised restart recovery against a loopback MCP server
+note: >-
+  The shared strata-python client handles MCP 2026-07-28. Keel Core records acknowledged task
+  handles and parks the calling turn. A restarted worker polls the original handle. Lost or expired
+  handles produce an unknown outcome in the run report and trace. Pipeline retries that inherit
+  handles, harness/FollowTask, and configured responders remain open. Large tool catalogs support
+  progressive disclosure through SearchMcpTools and CallMcpTool.
 code:
 - repository: jburnhams/strata-agent
-  revision: 44fac6475e3f70d426ae5e00366a8dc5690fa5c3
+  revision: 1caeba4d640142913383a74b234ec50e0a39d52e
   path: src/strataagent/mcp_client.py
-  url: https://github.com/jburnhams/strata-agent/blob/44fac6475e3f70d426ae5e00366a8dc5690fa5c3/src/strataagent/mcp_client.py
+  url: https://github.com/jburnhams/strata-agent/blob/1caeba4d640142913383a74b234ec50e0a39d52e/src/strataagent/mcp_client.py

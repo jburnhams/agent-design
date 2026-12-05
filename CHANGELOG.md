@@ -2,6 +2,11 @@
 
 ## 2026-12-05
 
+**Record MCP task recovery**
+
+- `design.yaml` pins strata-agent at `1caeba4`.
+- The MCP implementation record describes restart recovery and unknown outcomes. Pipeline retry inheritance and responders remain open.
+
 **Record the vectorisation approval edge**
 
 - `design.yaml` pins strata-agent at `3f630e9`.
