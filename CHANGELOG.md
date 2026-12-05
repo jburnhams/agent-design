@@ -1,5 +1,28 @@
 # Changelog
 
+## 2026-12-05
+
+**Record bounded automatic stage retries**
+
+- `design.yaml` pins strata-agent at `b2d8ea8`.
+- The pipeline and MCP implementation records cover opt-in retry policy, attempt caps, and recovery of acknowledged tasks. Template defaults, budget multipliers, and API controls remain open.
+
+**Record explicit pipeline task retry**
+
+- `design.yaml` pins strata-agent at `214c88c`.
+- The pipeline and MCP implementation records cover inherited task handles and expiry. Automatic retry policy and model-invoked FollowTask remain open.
+
+**Record MCP task recovery**
+
+- `design.yaml` pins strata-agent at `1caeba4`.
+- The MCP implementation record describes restart recovery and unknown outcomes. Pipeline retry inheritance and responders remain open.
+
+**Record the vectorisation approval edge**
+
+- `design.yaml` pins strata-agent at `3f630e9`.
+- The implementation records note the vectorisation approval prototype, per-run tool snapshots, and the shared budget ledger.
+- The overview and limitations describe the new implementation boundaries.
+
 ## 2026-12-03
 
 **Follow the glossary's rename to `agents` and audit the moved text against it** (branch `claude/project-thread-vtwsas`)

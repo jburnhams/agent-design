@@ -2,7 +2,7 @@ id: RISK-SPEC-AHEAD
 kind: risk
 title: Specification runs ahead of the implementation
 description: Most of Keel is a proposed design; the implemented Keel Core covers a narrower set and differs
-  from it in places (run states, MCP revision).
+  from it in its run states.
 mitigation: The Implementation page states status per feature from code at a pinned revision; the site
   never derives it from the design.
 verification: Quarterly re-check of data/implementation/ against the code; CI checks that every feature
