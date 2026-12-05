@@ -11,15 +11,16 @@ decisions:
 last_verified: '2026-12-05'
 verified_by: read pinned code and exercised pipeline approval and interrupted-task recovery in backend tests
 note: >-
-  The generic runner supports linear chains of deterministic and agent stages. Vectorisation
-  has a dedicated approval edge. Explicit interrupted-agent-stage retries inherit an acknowledged
-  MCP task and block on an expired or missing handle. General edge gates, CEL conditions, settle
-  waits, spinoffs, and automatic retry policies remain open.
+  The generic runner supports linear chains of deterministic and agent stages. Python agent stages
+  can opt into automatic retries with a total attempt cap. A classified interruption follows its
+  inherited MCP handle before the model runs, and repeated interruptions at the same call block.
+  Template defaults, budget multipliers, API controls, general edge gates, settle waits, and spinoffs
+  remain open. Vectorisation has a dedicated approval edge.
 code:
 - repository: jburnhams/strata-agent
-  revision: 214c88cfc47c5c9015d6ef60b92ef69919640bae
+  revision: b2d8ea83be376824fdefaa995b8d02cb71703cf9
   path: src/strataagent/pipelines.py
-  url: https://github.com/jburnhams/strata-agent/blob/214c88cfc47c5c9015d6ef60b92ef69919640bae/src/strataagent/pipelines.py
+  url: https://github.com/jburnhams/strata-agent/blob/b2d8ea83be376824fdefaa995b8d02cb71703cf9/src/strataagent/pipelines.py
 - repository: jburnhams/strata-agent
   revision: 3f630e91bb3f37443972a468310688ae57dea329
   path: src/strataagent/vectorise/agent_harness.py

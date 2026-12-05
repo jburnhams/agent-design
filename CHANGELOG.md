@@ -2,6 +2,11 @@
 
 ## 2026-12-05
 
+**Record bounded automatic stage retries**
+
+- `design.yaml` pins strata-agent at `b2d8ea8`.
+- The pipeline and MCP implementation records cover opt-in retry policy, attempt caps, and recovery of acknowledged tasks. Template defaults, budget multipliers, and API controls remain open.
+
 **Record explicit pipeline task retry**
 
 - `design.yaml` pins strata-agent at `214c88c`.

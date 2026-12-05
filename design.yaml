@@ -16,7 +16,7 @@ repositories:
   - id: strata-agent
     role: implementation (Keel Core)
     url: https://github.com/jburnhams/strata-agent
-    pinned: 214c88cfc47c5c9015d6ef60b92ef69919640bae
+    pinned: b2d8ea83be376824fdefaa995b8d02cb71703cf9
   - id: strata-models
     role: model execution platform (GPU, cloud keys, spend, batches)
     url: https://github.com/jburnhams/strata-models
