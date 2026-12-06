@@ -212,7 +212,10 @@ procedure:
    and stats are visible; if one looks load-bearing (a hand-edited file
    matching a generated-file glob), that's a finding about the PR
    ("generated file edited by hand?"), not something to reconstruct
-   via Read.
+   via Read. Such a finding, and any finding about a deleted file, has
+   no new-file line to anchor to, so it is a **file-level finding**: it
+   names the path only, skips the anchor check (which applies to inline
+   findings), and posts in the review body, never as a line comment.
 5. **Whitespace changes are kept** (no `-w`): whitespace is semantic in
    enough of the target languages (Python, YAML, Makefiles) that
    hiding it hides real bugs.
@@ -228,8 +231,10 @@ Line-number convention, restated once here because every downstream
 schema inherits it: findings, anchors, and thread positions all use
 **new-file (post-change) line numbers at Head SHA** — except inside a
 stale thread, whose numbers belong to its own `at_sha` (§3a states
-this precisely). The diff is `numbered` by default (each line carries its
-new-file number, the PR-Agent convention) with `unified` as the option;
+this precisely). The diff is `numbered` by default (each added and context line carries its
+new-file number, the PR-Agent convention; a removed line has no new-file number, so it is
+rendered with blank padding to keep the columns aligned, and hunk headers and `\ No newline`
+markers are left as git writes them) with `unified` as the option;
 this supersedes the earlier plain-unified-only rule that deferred line
 numbers as an upgrade (`medium.md` escalation entry), and a back-test on
 merged pull requests that already have reviews reverses the default if
@@ -1006,8 +1011,8 @@ review simply omits both, which is exactly the v1 envelope:
 </review_state>
 
 <incremental_diff base="{{last_reviewed_head_sha}}">
-{{ unified diff, last_reviewed_head_sha..head_sha, built by the exact
-   §2 algorithm — same flags, same elision rules }}
+{{ diff in the format §2 selects (`numbered` by default), last_reviewed_head_sha..head_sha,
+   built by the exact §2 algorithm — same flags, same format, same elision rules }}
 </incremental_diff>
 ```
 
