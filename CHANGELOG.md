@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-06
+
+**Decide GitHub pull-request review for Keel** (branch `claude/project-thread-75abj1`)
+
+Asked: review every GitHub pull request automatically with strata-agent, from the exact commit, with carefully chosen tools and diff format, and post from day one.
+
+- `spec/keel/decisions.md` §14a: two rows, "GitHub pull-request review" (polling trigger, in-process client, exact-SHA checkout, confined reads plus `RunCheck`, `numbered` diff default with thin evidence and a back-test to decide, line-anchor completion gate) and "Posting policy for review" (post from day one, Jonathan).
+- `data/decisions/DEC-KEEL-GITHUB-REVIEW.yaml` (**new**): the record, linked to FEAT-TRIGGERS and FEAT-WORKSPACE-BINDING.
+- Not done: the `design.yaml` pin bump (after jburnhams/strata-agent#34 merges), and the back-test that settles `numbered` against `unified`.
+
 ## 2026-12-03
 
 **Follow the glossary's rename to `agents` and audit the moved text against it** (branch `claude/project-thread-vtwsas`)

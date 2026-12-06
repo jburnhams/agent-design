@@ -1,0 +1,25 @@
+id: DEC-KEEL-GITHUB-REVIEW
+kind: decision
+title: Review GitHub pull requests from the exact head SHA, with confined tools and a line-anchor gate
+status: accepted
+date: '2026-12-06'
+decided_by: owner
+owner: jburnhams
+chosen: A polling GitHub trigger starts one review run per head SHA; the run reads an exact-SHA checkout through
+  confined read tools and owner-named checks (no Bash), and its completion gate refuses findings on lines the
+  diff does not show. Reviews post from day one.
+rejected:
+- option: Reading only the diff, with no checkout
+- option: Bash in the review roles
+- option: GitHub through an MCP server
+- option: A shadow period with a person approving each post
+rationale: Context from the whole tree at the reviewed commit, no arbitrary execution, and no comments on untouched
+  lines. The diff format default (numbered) is chosen on PR-Agent's documented numbering and is unmeasured here;
+  a back-test on merged pull requests with existing reviews decides it.
+origin:
+  ref: SRC-KEEL-DECISION-LOG
+  locator: §14a rows "GitHub pull-request review" and "Posting policy for review"
+basis: Author-owned design reasoning. The decision log records no external source or evaluation for it yet.
+features:
+- FEAT-TRIGGERS
+- FEAT-WORKSPACE-BINDING
