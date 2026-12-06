@@ -228,11 +228,13 @@ Line-number convention, restated once here because every downstream
 schema inherits it: findings, anchors, and thread positions all use
 **new-file (post-change) line numbers at Head SHA** — except inside a
 stale thread, whose numbers belong to its own `at_sha` (§3a states
-this precisely). The diff is plain unified format in v1 — no injected
-line numbers; finders confirm numbers by Reading the file, per §1's
-rule, and PR-Agent's per-hunk line-number injection stays the
-documented upgrade if mis-anchoring shows up in practice (`medium.md`
-escalation entry).
+this precisely). The diff is `numbered` by default (each line carries its
+new-file number, the PR-Agent convention) with `unified` as the option;
+this supersedes the earlier plain-unified-only rule that deferred line
+numbers as an upgrade (`medium.md` escalation entry), and a back-test on
+merged pull requests that already have reviews reverses the default if
+`unified` finds as much (decisions §14a, "GitHub pull-request review").
+Finders still confirm numbers by Reading the file, per §1's rule.
 
 Worked example: `examples/review-envelope-initial.md`.
 
@@ -1140,7 +1142,7 @@ design's answers are deliberately asymmetric:
   fuzzy dedup inside the harness — puts an LLM-shaped similarity
   judgment into harness code, the one place it can't be reviewed or
   validated. Not worth it for a rare, self-healing case.
-- **The head moves mid-run (new push).** Detected structurally: every
+- **The head moves mid-run (new push).** (This is the incremental `AddComment` path. A provider that posts one batch review at the end of the run, as the GitHub pipeline does, re-reads the head just before posting and drops the review if it moved, since the next head gets its own run; decisions §14a, "Posting policy for review".) Detected structurally: every
   `AddComment` call against a PR compares the PR's current head with
   the envelope's `Head SHA`. On mismatch the comment **still posts** —
   it's anchored to the reviewed commit, which is exactly what a human
@@ -1206,7 +1208,7 @@ covers it.
 
 | Capability | v1 | Phase 2 (`medium.md` §3f) | Later (tracked) |
 |---|---|---|---|
-| Diff | §2 algorithm: merge-base, `-U5 -M`, visible elisions | unchanged | Per-hunk line-number injection; diff-as-file (`medium.md` §3b) |
+| Diff | §2 algorithm: merge-base, `-U5 -M`, visible elisions; `numbered` default, `unified` option (§2, decisions §14a 2026-12-06) | unchanged | Diff-as-file (`medium.md` §3b) |
 | Comment context | §3 threaded model, full set inline; transcluded into every brief as intent context under §4's discussion rules | unchanged | — |
 | Stale threads | `at_sha` attribute + `@ sha` comment markers (§3a) | + `<code_then>`/`<changed_since>` blocks and the `<format_notes>` stale note (§3a–3b, same plumbing as the interdiff) | — |
 | Run shapes | Both specified (§6); multi-stage is the reference default, single-stage selectable by harness config — identical formats either way | unchanged | Per-role model selection (`medium.md` §3d) |
