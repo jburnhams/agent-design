@@ -2,11 +2,18 @@ id: FEAT-TRIGGERS
 kind: feature
 title: Triggers and events
 design_status: accepted
-implementation: not-started
+implementation: prototype
 evidence_level: untested
-decisions: []
-last_verified: '2026-12-02'
-verified_by: searched the code at the pinned revision; not executed
-note: Runs start from the CLI, the API and the worker; no trigger or event dispatcher found. (Absence
-  established by searching the source at the pinned revision on 2026-12-02; an unreferenced file would
-  be missed.)
+decisions:
+- DEC-KEEL-GITHUB-REVIEW
+last_verified: '2026-12-06'
+verified_by: read the code at the pinned revision; its unit and integration tests pass in CI on that revision
+note: One trigger provider exists, GitHub pull requests, as a polling dispatcher keyed on (repo, number, head_sha)
+  that skips drafts, bots and forks and supersedes a run when the head moves (review/dispatcher.py). Webhooks,
+  other providers and general event rules were not found. No evaluation of review quality yet beyond the first
+  back-test in docs/review.md (20 pull requests, exploratory).
+code:
+- repository: jburnhams/strata-agent
+  revision: 6decf146221733f3539ca22def85344ba689f525
+  path: src/strataagent/review/dispatcher.py
+  url: https://github.com/jburnhams/strata-agent/blob/6decf146221733f3539ca22def85344ba689f525/src/strataagent/review/dispatcher.py

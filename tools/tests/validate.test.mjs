@@ -36,7 +36,7 @@ test('a private source cannot carry a uri', () => {
   assert.ok(validate(d).errors.some((e) => e.includes('private source')));
 });
 test('a not-started feature cannot claim evidence', () => {
-  const d = fresh(); find(d, 'FEAT-TRIGGERS').evidence_level = 'exploratory';
+  const d = fresh(); find(d, 'FEAT-DELEGATION-OBO').evidence_level = 'exploratory';
   assert.ok(validate(d).errors.some((e) => e.includes('not started')));
 });
 test('only the listed documentation strings are exempt from the safety scan', () => {

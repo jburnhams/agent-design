@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-06 (implementation status)
+
+**Move FEAT-TRIGGERS and FEAT-WORKSPACE-BINDING to prototype** (branch `claude/project-thread-75abj1`)
+
+strata-agent #34 (the GitHub review pipeline) merged at 6decf14, with strata-python #144 released as 0.5.5. Only the two features that pass moves are re-pinned; the other 17 stay at their older pins.
+
+- `data/implementation/FEAT-TRIGGERS.yaml`, `FEAT-WORKSPACE-BINDING.yaml`: `implementation: prototype`, code pinned at 6decf14 (`review/dispatcher.py`, `review/tools.py`), linked to DEC-KEEL-GITHUB-REVIEW, verified 2026-12-06 by reading the code, with the tests passing in CI. Evidence level stays `untested`: the only evaluation is the exploratory 20-PR back-test in strata-agent `docs/review.md`.
+
 ## 2026-12-06
 
 **Decide GitHub pull-request review for Keel** (branch `claude/project-thread-75abj1`)

@@ -2,12 +2,18 @@ id: FEAT-WORKSPACE-BINDING
 kind: feature
 title: Workspace with a bound MCP server
 design_status: accepted
-implementation: not-started
+implementation: prototype
 evidence_level: untested
 decisions:
 - DEC-KEEL-NO-PRS
-last_verified: '2026-12-02'
-verified_by: searched the code at the pinned revision; not executed
-note: No workspace or sandbox provisioning found; the first workload (vectorisation) needs none. (Absence
-  established by searching the source at the pinned revision on 2026-12-02; an unreferenced file would
-  be missed.)
+- DEC-KEEL-GITHUB-REVIEW
+last_verified: '2026-12-06'
+verified_by: read the code at the pinned revision; its unit tests pass in CI on that revision
+note: The review pipeline checks out the exact head SHA of a pull request (strata-python gitrepo, blobless clone)
+  and gives the run confined in-process read tools and named checks (review/tools.py). A workspace bound to an
+  MCP server, and sandboxing of the checks beyond a scratch copy and network isolation, were not found.
+code:
+- repository: jburnhams/strata-agent
+  revision: 6decf146221733f3539ca22def85344ba689f525
+  path: src/strataagent/review/tools.py
+  url: https://github.com/jburnhams/strata-agent/blob/6decf146221733f3539ca22def85344ba689f525/src/strataagent/review/tools.py
