@@ -1208,7 +1208,7 @@ covers it.
 
 | Capability | v1 | Phase 2 (`medium.md` §3f) | Later (tracked) |
 |---|---|---|---|
-| Diff | §2 algorithm: merge-base, `-U5 -M`, visible elisions | unchanged | Per-hunk line-number injection; diff-as-file (`medium.md` §3b) |
+| Diff | §2 algorithm: merge-base, `-U5 -M`, visible elisions; `numbered` default, `unified` option (§2, decisions §14a 2026-12-06) | unchanged | Diff-as-file (`medium.md` §3b) |
 | Comment context | §3 threaded model, full set inline; transcluded into every brief as intent context under §4's discussion rules | unchanged | — |
 | Stale threads | `at_sha` attribute + `@ sha` comment markers (§3a) | + `<code_then>`/`<changed_since>` blocks and the `<format_notes>` stale note (§3a–3b, same plumbing as the interdiff) | — |
 | Run shapes | Both specified (§6); multi-stage is the reference default, single-stage selectable by harness config — identical formats either way | unchanged | Per-role model selection (`medium.md` §3d) |

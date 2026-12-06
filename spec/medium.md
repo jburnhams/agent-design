@@ -1899,8 +1899,10 @@ each of these is a case where v1 deliberately shipped the simple
 mechanism, with a named, more expensive upgrade to reach for only if
 the simple version measurably falls short.
 
-- **PR-Agent-style per-hunk line-number injection**, if mis-anchored
-  review comments show up in practice. V1 bakes a plain unified diff
+- **PR-Agent-style per-hunk line-number injection** — adopted for GitHub
+  review on 2026-12-06 as the `numbered` default (decisions §14a, "GitHub
+  pull-request review"; `spec/review.md` §2), pending a back-test; the
+  rest of this entry records the original v1 reasoning. V1 baked a plain unified diff
   and validates anchors after the fact, degrading a bad anchor to a
   visible `file:line`-prefixed general comment rather than silently
   mis-posting (`formats.md` §1b). PR-Agent's custom

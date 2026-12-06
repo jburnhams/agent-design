@@ -8,7 +8,7 @@ Asked: review every GitHub pull request automatically with strata-agent, from th
 
 - `spec/keel/decisions.md` §14a: two rows, "GitHub pull-request review" (polling trigger, in-process client, exact-SHA checkout, confined reads plus `RunCheck`, `numbered` diff default with thin evidence and a back-test to decide, line-anchor completion gate) and "Posting policy for review" (post from day one, Jonathan).
 - `data/decisions/DEC-KEEL-GITHUB-REVIEW.yaml` (**new**): the record, linked to FEAT-TRIGGERS and FEAT-WORKSPACE-BINDING.
-- `spec/review.md` §2 (`numbered` default, `unified` option, supersedes the plain-unified-only rule) and §8 (the head-moved rule is the incremental `AddComment` path; a batch-review provider drops the review), and the row's anchor wording (context lines in a hunk are allowed), after CodeRabbit's three findings.
+- `spec/review.md` §2 (`numbered` default, `unified` option, supersedes the plain-unified-only rule) and §8 (the head-moved rule is the incremental `AddComment` path; a batch-review provider drops the review), and the row's anchor wording (context lines in a hunk are allowed), after CodeRabbit's three findings, and the two remaining "line-number injection is later work" entries in `review.md` (phasing table) and `medium.md` (escalation list).
 - Not done: the `design.yaml` pin bump (after jburnhams/strata-agent#34 merges), and the back-test that settles `numbered` against `unified`.
 
 ## 2026-12-03
