@@ -65,6 +65,27 @@
         "type": "string"
       },
       "description": "Follow-up work the run noticed and did not do. Rendered as suggestions or filed as tickets; never a question to the user (formats.md §3, added 2026-12-03)."
+    },
+    "review_rules": {
+      "type": "object",
+      "description": "How the base conventions file's subtractive rules (skip, lower, limit) were applied at selection (../../review.md §4b, added 2026-12-07). A finding a rule dropped is in filtered, with filtered_reason naming the file and quoting the rule.",
+      "properties": {
+        "subtractive": {
+          "enum": [
+            "applied",
+            "not_applied",
+            "none_present"
+          ]
+        },
+        "reason": {
+          "type": "string",
+          "description": "Why not_applied: truncated, read_failed or refused."
+        }
+      },
+      "required": [
+        "subtractive"
+      ],
+      "additionalProperties": false
     }
   },
   "required": [

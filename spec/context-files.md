@@ -1048,6 +1048,11 @@ So, three rules for review mode:
    with its own hunks, never silently absorbed into the rules.
 3. **`<conventions>` carries a nonce** (§4), like `<existing_comments>`.
    The §1 table row that says it doesn't is superseded.
+4. **Additions at every stage, subtractions once** *(added 2026-12-07)*.
+   Finders and the validator use the file's checks and severity raises
+   only; its rules to skip, lower or limit apply once, at selection,
+   from the root file, and not at all if it was not fully read
+   (`review.md` §4b).
 
 **Which sections a review run gets.** §1's walk is "cwd up to the
 repository root", and a review run has no cwd — it has a set of changed
