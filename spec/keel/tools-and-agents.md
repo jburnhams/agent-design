@@ -63,6 +63,31 @@ ending, or both. Two generic mechanisms are what make that work:
   folders git reads and refusing to suggest a command in a submodule
   whose git folder the sandbox could write
   (`../../agent-git-vcs.md` §8).
+  *(Amended 2026-12-07.)* **Hardening is forced, and config is judged
+  by an allow list.** Every git command Keel runs outside the sandbox
+  (the bound server, and the review dispatcher's checkout and diff,
+  §14a "GitHub pull-request review") gets its settings through the
+  environment (`GIT_CONFIG_COUNT`), which outranks every config file and
+  reaches submodules: `core.fsmonitor=false`, `core.hooksPath=/dev/null`
+  and `safe.bareRepository=explicit` (a committed directory holding
+  `HEAD`, `objects/`, `refs/` and `config` is otherwise a repository whose
+  config the committer wrote), plus `GIT_NO_LAZY_FETCH=1` (a partial
+  clone's lazy fetch runs `core.sshCommand`) and `GIT_NO_REPLACE_OBJECTS=1`
+  (replace refs and grafts change the history git shows, so the reviewed
+  diff could differ from what merges). No command recurses into
+  submodules. Before each command the process lists the config git would
+  load and **refuses** (`git_config_untrusted`) if any key falls outside
+  a fixed allow list of keys that cannot name a program (Crush's
+  `inertGitKeys`: `core` format and checkout keys, `remote.*.url` and
+  `fetch`, `branch.*.remote` and `merge`, `user.*`, and similar); the
+  allow list, not a list of known-dangerous keys, is what keeps a key
+  nobody thought of (`diff.external`, a filter driver,
+  `lfs.customtransfer.*.path`) from running. This supersedes "hooks and
+  fsmonitor disabled, `include` ignored" above as the mechanism; the
+  read-only mount stays. Sources: Crush #4492 (`internal/shell/gitconfig.go`,
+  read as code) and Claude Code `/steward`'s merge refusals for replace
+  refs, grafts and unreadable `.gitattributes` (2.1.333–2.1.337), in
+  [research](https://github.com/jburnhams/prompts/blob/main/agent-git-vcs.md) §9.
 - **A tool's result can write stage links** (`ToolRef.links`, e.g.
   `pull_request: result.url`). A stage's settle wait then watches that
   link, whoever opened the PR.

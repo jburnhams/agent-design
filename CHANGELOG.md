@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026-12-07 (weekly research)
+
+**Weekly research pass: three design changes adopted, two items rejected** (branch `claude/project-thread-yfs9v2`; research in jburnhams/prompts, same branch)
+
+Asked: the weekly pass over tracked sources and new work, deciding each design change in the same pass.
+
+- `spec/review.md` §4b (**new**), `spec/context-files.md` §5 rule 4: a base conventions file's additions apply at every review stage; its subtractions apply once, at selection, from the root file only, and not at all if it was not fully read; rules say what to check, never what to run. `review.v1` gains `review_rules.subtractive`. From Claude Code 2.1.333–2.1.337's default-branch `REVIEW.md` instructions.
+- `spec/eval.md` Suite 3: a match rule for grading findings against labelled defects (cause, never location; unsure is no match; hindsight stated; closest miss recorded) and a repeat-rate diagnostic. From Claude Code 2.1.337's review graders.
+- `spec/keel/tools-and-agents.md` §4a: git run outside the sandbox forces `safe.bareRepository=explicit`, `GIT_NO_LAZY_FETCH`, `GIT_NO_REPLACE_OBJECTS` and the earlier hook and fsmonitor settings through the environment, skips submodules, and refuses config keys outside an allow list (`git_config_untrusted` in `contracts/schemas/common.schema.json`). Supersedes the deny-list wording of 2026-10-26. From Crush #4492.
+- `spec/keel/decisions.md` §14a: four rows (three adopted, one rejecting OpenCode's reconnect-resend guard and Claude Code's nested `AGENTS.md` loading as already covered).
+- No `data/` record is altered by these rows.
+
 ## 2026-12-06 (implementation status)
 
 **Move FEAT-TRIGGERS and FEAT-WORKSPACE-BINDING to prototype** (branch `claude/project-thread-75abj1`)

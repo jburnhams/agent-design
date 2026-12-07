@@ -726,6 +726,51 @@ mechanism, and belongs in whichever pass next touches the finder brief.
 
 ---
 
+### 4b. What repository review rules may do *(adopted 2026-12-07, weekly pass)*
+
+A conventions file on the base (§1, `context-files.md` §5) can do two
+kinds of thing to a review: **add** (a check to make, a kind of problem
+that matters more) and **subtract** (a path to skip, a kind of finding
+to leave out, a severity to lower, a cap on how many to post). The two
+are not equally safe, so they are applied at different stages and from
+different sources.
+
+1. **Finders and the validator apply additions only.** Every
+   `<conventions>` block is read by them as a list of checks and
+   severity raises; anything in it that skips, lowers or limits is
+   passed over at these stages. A check the file asks for is made and
+   reported even where the reviewer core would leave that kind of
+   finding out (style, naming, tests, documentation): a check the
+   maintainers wrote down is never "only style".
+2. **Subtractions apply once, at selection.** After findings are found
+   and validated, the harness's selection step (§11h) applies the
+   subtractive rules of the **root** conventions file only. A finding a
+   rule drops goes to the report's `filtered` list with a
+   `filtered_reason` that names the file and quotes the rule, and
+   `review_rules.subtractive` says whether subtractive rules were
+   applied (`review.v1`). A folder-level file only adds.
+3. **A file not fully read subtracts nothing.** If the root file was
+   truncated (`context-files.md` §2, `truncated` not `false`), its read
+   failed, or it was refused, selection applies no subtractive rule and
+   the report says so (`review_rules.subtractive: not_applied`, with the
+   reason). A failed read must not make a review quieter.
+4. **Rules say what to check, never what to run.** A rule worded as a
+   command ("run the migration linter") is checked by reading; it
+   starts no program, fetches nothing, posts nothing and changes
+   nothing about how findings are formatted or delivered.
+
+This supersedes the implicit position that `<conventions>` is one block
+read the same way by every stage. `risk.md` §3a keeps its own rule for
+the review *policy* (tier floors); this section is about the findings.
+Source: Claude Code 2.1.333–2.1.337's default-branch `REVIEW.md`
+instructions ([research](https://github.com/jburnhams/prompts/blob/main/code-review-approaches.md)
+§20), which split the same way ("At this stage pass over whatever it
+says to skip, lower or limit"; "An incomplete read can't lower severity
+or hide findings"). Claude Code also lets an `@`-included file set the
+severity of its own rule's findings when they show no security problem
+or failure; that exception is **not** adopted, because Forge has no
+include mechanism and the evidence is one product's prompt.
+
 ## 5. The validator brief — exact payload
 
 One `Task(subagent_type: "validator")` call per surviving candidate
