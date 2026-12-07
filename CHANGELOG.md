@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026-12-07 (second models)
+
+**Decide second models that judge for Keel** (branch `claude/project-thread-e0zn1l`; implementation proposal in jburnhams/strata-agent, same branch)
+
+Asked: strata-agent should be a full harness built from this design that supports many kinds of tools and judges; the first new task (redrawing a colour still as a clean SVG) needs a model, not a number, to decide whether a step improved the picture.
+
+- `spec/keel/tools-and-agents.md` §4h (**new**): a second model that judges is a sub-agent with a rubric, a read-only grant, a different model from the author and a verdict report; pairwise, both orders when it decides a keep or revert, a disagreement is `unverified`, calibrated by `eval.md` measurement rule 3, and it never ends a run. No schema change.
+- `spec/keel/decisions.md` §14a: one row, adopted with thin evidence and what would reverse it.
+- `spec/future.md`: the "second model over completed work" entry says what moved; the stop-time grader and the trajectory judge stay.
+- `spec/keel/README.md`: the file table names §4g and §4h.
+- No `data/` record is altered.
+
 ## 2026-12-07 (weekly research)
 
 **Weekly research pass: three design changes adopted, two items rejected** (branch `claude/project-thread-yfs9v2`; research in jburnhams/prompts, same branch)
