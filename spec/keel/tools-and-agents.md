@@ -630,4 +630,6 @@ Some work has no computed check: whether a redrawn picture reads as the same fra
 6. **It never ends a run.** `done: yes` is evidence for the author; ending stays with the completion contract (§5) and its checks. Frozen `acceptance_criteria` (`../formats.md` §3c) are the rubric a judge is given when the task has them.
 7. **It costs against the run's budget.** Its calls count in the tree's ledger like any sub-agent's, and the template sets how many verdicts a run may ask for.
 
+*(Amended 2026-12-08, Jonathan.)* A verdict is one model call per ordering that answers in a fixed JSON shape, with no tools, recorded as a child run. A judge that cannot be asked, or answers outside the shape twice, is an error shown to the author, not a verdict: nothing is kept or reverted (`decisions.md` §14a).
+
 **Not built here:** the stop-time rubric grader that runs when the agent would stop (`../future.md`). This section is its building block; the grader stays in `future.md` until false `done` claims show up in `../eval.md`. A live trajectory judge is also still there.
