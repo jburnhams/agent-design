@@ -6,7 +6,7 @@ implementation: prototype
 evidence_level: untested
 decisions: []
 last_verified: '2026-12-09'
-verified_by: read pinned code (clarify.py, engine.py, builtins.py) and ran its unit, HTTP and web tests, which CI runs on Linux, macOS and Windows, and on Postgres
+verified_by: vectorisation gate checked 2026-12-05 by reading pinned code at e057f6f and exercising the review in SQLite, Postgres and the gallery tests; clarify gate checked 2026-12-09 by reading pinned code (clarify.py, engine.py, builtins.py) and ran its unit, HTTP and web tests, which CI runs on Linux, macOS and Windows, and on Postgres
 note: >-
   Vectorisation supports a single-owner edge approval bound to the candidate SVG digest.
   It parks the pipeline, expires after seven days, and commits the reply with the pipeline transition.
