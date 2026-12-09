@@ -10,7 +10,7 @@ measures:
 - cost per review at list price
 - cache read share
 evidence:
-- ref: EVAL-REVIEWBENCH-PROMPT-V2
+- ref: EVAL-REVIEWBENCH-PROMPT-V3
   relation: supports
   scope: 43 pull requests, one run each, one reviewer model; scope and turn wording changed together
 validation: 'Repeat each arm at least four times; change scope and turn wording separately; add a posting-quality check (how many minor comments reviewers would keep), because the benchmark rewards low-severity findings.'
