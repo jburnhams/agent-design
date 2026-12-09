@@ -1,0 +1,24 @@
+id: HYP-REVIEW-CALLERS
+kind: hypothesis
+owner: jburnhams
+statement: Conditional caller checks increase high-severity recall at the same review token ceiling.
+status: untested
+comparison: Single-stage small model with the current finder versus the same finder with only the changed-contract instruction added.
+measures:
+- High-severity grounded recall and precision
+- Median and p95 total input plus output tokens per attempted PR, including retries and validation
+- Cache-read tokens within input, and cost per attempted PR
+- Distinct confirmed defects per million total tokens, and incomplete or skipped reviews
+evidence:
+- ref: SRC-REVENGINE-CONTEXT
+  relation: motivates
+  scope: Bounded caller context in a public swarm prototype. It does not isolate the effect of caller lookup.
+- ref: EVAL-REVIEWBENCH-PROMPT-V3
+  relation: motivates
+  scope: Existing exploratory small-model baseline changed both prompt scope and read batching.
+validation: >-
+  Freeze held-out heads including changed-contract regressions, guarded callers and clean changes.
+  Use identical model, judge, budget, tools, cache policy and posting rules. Pair at least four
+  runs per arm per head. Count incomplete runs in coverage and token totals. Report paired
+  uncertainty by PR. Retain the instruction if recall improves beyond run variation without
+  lowering precision or raising p95 tokens or incompletion. Otherwise revert it.
