@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-09 (Approve gates implemented)
+
+**Record that strata-agent builds the approve_action gate** (branch `claude/project-thread-pg4c8c`; strata-agent PR 69)
+
+Asked by Jonathan: pick up the other gate slices. The second slice is built; spinoff approvals and channels are not, and the first needs template continuations that strata-agent lacks.
+
+- `data/implementation/FEAT-GATES.yaml`: approve_action recorded as built, the `clarify.py` code entry moved to `2e64e27`, and three gaps against `formats.md` §5 named (staged file bytes not hashed, no approval from a pipeline stage, no principal check).
+
 ## 2026-12-09 (Clarify gate implemented)
 
 **Record that strata-agent builds the clarify gate** (branch `claude/project-thread-pg4c8c`; strata-agent PR 66 and PR 67)
