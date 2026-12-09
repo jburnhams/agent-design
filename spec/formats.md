@@ -126,8 +126,8 @@ included here purely so Forge can reference the branch name in its
 </gates>
 
 <diff>
-  {{ plain unified diff, git diff -U5 style, all changed files
-     concatenated in the order listed above }}
+  {{ the diff in the format review.md §2 selects (`numbered` by default; `unified` is git's
+     own `-U5` text), all changed files concatenated in the order listed above }}
 </diff>
 
 <existing_comments nonce="{{ run_nonce }}">
@@ -271,16 +271,15 @@ accuracy matters more when comments post with no human catching a
 mis-anchored one). The exact construction algorithm — merge-base
 three-dot semantics, `-U5 -M`, file ordering, and the visible-elision
 rules for generated/binary/oversized files — is specified in
-`review.md` §2. Plain unified diff rather than a custom hunk format,
-to keep the format lean; the orchestrator transcludes this same diff
-text verbatim into each specialist's `Task` prompt (the brief format
-in `review.md` §4) rather than re-fetching or paraphrasing per
-specialist. (If mis-anchored comments show up in
-practice, PR-Agent's per-hunk new-file line-number injection is the
-documented upgrade path — see `medium.md`'s "PR-Agent-style per-hunk
-line-number injection" escalation entry — since deriving new-file line numbers by
-hunk arithmetic is the error-prone step; `AddComment`'s harness-side
-anchor validation in `tools.md` is the v1 backstop.)
+`review.md` §2. The diff is `numbered` by default (PR-Agent's new-file
+line numbers on each added and context line, adopted 2026-12-06,
+`spec/keel/decisions.md` §14a) with git's plain unified text as the
+option, because deriving new-file line numbers by hunk arithmetic is
+the error-prone step; `AddComment`'s harness-side anchor validation in
+`tools.md` stays as the backstop. The orchestrator transcludes this same
+diff text verbatim into each specialist's `Task` prompt (the brief
+format in `review.md` §4) rather than re-fetching or paraphrasing per
+specialist.
 
 **Cache behaviour, per block.** Prompt-cache interaction is discussed
 across `../agent-context-compaction.md` but never tracked per component;

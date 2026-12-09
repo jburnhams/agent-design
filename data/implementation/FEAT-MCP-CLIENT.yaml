@@ -20,6 +20,6 @@ note: >-
   progressive disclosure through SearchMcpTools and CallMcpTool.
 code:
 - repository: jburnhams/strata-agent
-  revision: b2d8ea83be376824fdefaa995b8d02cb71703cf9
+  revision: e057f6f37742a4da76a8d6d04bc7b0ddaaf20a55
   path: src/strataagent/mcp_client.py
-  url: https://github.com/jburnhams/strata-agent/blob/b2d8ea83be376824fdefaa995b8d02cb71703cf9/src/strataagent/mcp_client.py
+  url: https://github.com/jburnhams/strata-agent/blob/e057f6f37742a4da76a8d6d04bc7b0ddaaf20a55/src/strataagent/mcp_client.py

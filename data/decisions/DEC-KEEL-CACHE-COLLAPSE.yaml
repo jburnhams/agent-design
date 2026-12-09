@@ -21,3 +21,4 @@ features:
 - FEAT-CACHE-COLLAPSE
 hypotheses:
 - HYP-STABLE-PREFIX
+amended_by: DEC-KEEL-ROLLING-CACHE

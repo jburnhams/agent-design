@@ -212,7 +212,10 @@ procedure:
    and stats are visible; if one looks load-bearing (a hand-edited file
    matching a generated-file glob), that's a finding about the PR
    ("generated file edited by hand?"), not something to reconstruct
-   via Read.
+   via Read. Such a finding, and any finding about a deleted file, has
+   no new-file line to anchor to, so it is a **file-level finding**: it
+   names the path only, skips the anchor check (which applies to inline
+   findings), and posts in the review body, never as a line comment.
 5. **Whitespace changes are kept** (no `-w`): whitespace is semantic in
    enough of the target languages (Python, YAML, Makefiles) that
    hiding it hides real bugs.
@@ -228,11 +231,15 @@ Line-number convention, restated once here because every downstream
 schema inherits it: findings, anchors, and thread positions all use
 **new-file (post-change) line numbers at Head SHA** — except inside a
 stale thread, whose numbers belong to its own `at_sha` (§3a states
-this precisely). The diff is plain unified format in v1 — no injected
-line numbers; finders confirm numbers by Reading the file, per §1's
-rule, and PR-Agent's per-hunk line-number injection stays the
-documented upgrade if mis-anchoring shows up in practice (`medium.md`
-escalation entry).
+this precisely). The diff is `numbered` by default (each added and context line carries its
+new-file number, the PR-Agent convention; a removed line has no new-file number, so it is
+rendered with blank padding to keep the columns aligned, and hunk headers and `\ No newline`
+markers are left as git writes them) with `unified` as the option;
+this supersedes the earlier plain-unified-only rule that deferred line
+numbers as an upgrade (`medium.md` escalation entry), and a back-test on
+merged pull requests that already have reviews reverses the default if
+`unified` finds as much (decisions §14a, "GitHub pull-request review").
+Finders still confirm numbers by Reading the file, per §1's rule.
 
 Worked example: `examples/review-envelope-initial.md`.
 
@@ -719,6 +726,51 @@ mechanism, and belongs in whichever pass next touches the finder brief.
 
 ---
 
+### 4b. What repository review rules may do *(adopted 2026-12-07, weekly pass)*
+
+A conventions file on the base (§1, `context-files.md` §5) can do two
+kinds of thing to a review: **add** (a check to make, a kind of problem
+that matters more) and **subtract** (a path to skip, a kind of finding
+to leave out, a severity to lower, a cap on how many to post). The two
+are not equally safe, so they are applied at different stages and from
+different sources.
+
+1. **Finders and the validator apply additions only.** Every
+   `<conventions>` block is read by them as a list of checks and
+   severity raises; anything in it that skips, lowers or limits is
+   passed over at these stages. A check the file asks for is made and
+   reported even where the reviewer core would leave that kind of
+   finding out (style, naming, tests, documentation): a check the
+   maintainers wrote down is never "only style".
+2. **Subtractions apply once, at selection.** After findings are found
+   and validated, the harness's selection step (§11h) applies the
+   subtractive rules of the **root** conventions file only. A finding a
+   rule drops goes to the report's `filtered` list with a
+   `filtered_reason` that names the file and quotes the rule, and
+   `review_rules.subtractive` says whether subtractive rules were
+   applied (`review.v1`). A folder-level file only adds.
+3. **A file not fully read subtracts nothing.** If the root file was
+   truncated (`context-files.md` §2, `truncated` not `false`), its read
+   failed, or it was refused, selection applies no subtractive rule and
+   the report says so (`review_rules.subtractive: not_applied`, with the
+   reason). A failed read must not make a review quieter.
+4. **Rules say what to check, never what to run.** A rule worded as a
+   command ("run the migration linter") is checked by reading; it
+   starts no program, fetches nothing, posts nothing and changes
+   nothing about how findings are formatted or delivered.
+
+This supersedes the implicit position that `<conventions>` is one block
+read the same way by every stage. `risk.md` §3a keeps its own rule for
+the review *policy* (tier floors); this section is about the findings.
+Source: Claude Code 2.1.333–2.1.337's default-branch `REVIEW.md`
+instructions ([research](https://github.com/jburnhams/prompts/blob/main/code-review-approaches.md)
+§20), which split the same way ("At this stage pass over whatever it
+says to skip, lower or limit"; "An incomplete read can't lower severity
+or hide findings"). Claude Code also lets an `@`-included file set the
+severity of its own rule's findings when they show no security problem
+or failure; that exception is **not** adopted, because Forge has no
+include mechanism and the evidence is one product's prompt.
+
 ## 5. The validator brief — exact payload
 
 One `Task(subagent_type: "validator")` call per surviving candidate
@@ -1004,8 +1056,8 @@ review simply omits both, which is exactly the v1 envelope:
 </review_state>
 
 <incremental_diff base="{{last_reviewed_head_sha}}">
-{{ unified diff, last_reviewed_head_sha..head_sha, built by the exact
-   §2 algorithm — same flags, same elision rules }}
+{{ diff in the format §2 selects (`numbered` by default), last_reviewed_head_sha..head_sha,
+   built by the exact §2 algorithm — same flags, same format, same elision rules }}
 </incremental_diff>
 ```
 
@@ -1140,7 +1192,7 @@ design's answers are deliberately asymmetric:
   fuzzy dedup inside the harness — puts an LLM-shaped similarity
   judgment into harness code, the one place it can't be reviewed or
   validated. Not worth it for a rare, self-healing case.
-- **The head moves mid-run (new push).** Detected structurally: every
+- **The head moves mid-run (new push).** (This is the incremental `AddComment` path. A provider that posts one batch review at the end of the run, as the GitHub pipeline does, re-reads the head just before posting and drops the review if it moved, since the next head gets its own run; decisions §14a, "Posting policy for review".) Detected structurally: every
   `AddComment` call against a PR compares the PR's current head with
   the envelope's `Head SHA`. On mismatch the comment **still posts** —
   it's anchored to the reviewed commit, which is exactly what a human
@@ -1206,7 +1258,7 @@ covers it.
 
 | Capability | v1 | Phase 2 (`medium.md` §3f) | Later (tracked) |
 |---|---|---|---|
-| Diff | §2 algorithm: merge-base, `-U5 -M`, visible elisions | unchanged | Per-hunk line-number injection; diff-as-file (`medium.md` §3b) |
+| Diff | §2 algorithm: merge-base, `-U5 -M`, visible elisions; `numbered` default, `unified` option (§2, decisions §14a 2026-12-06) | unchanged | Diff-as-file (`medium.md` §3b) |
 | Comment context | §3 threaded model, full set inline; transcluded into every brief as intent context under §4's discussion rules | unchanged | — |
 | Stale threads | `at_sha` attribute + `@ sha` comment markers (§3a) | + `<code_then>`/`<changed_since>` blocks and the `<format_notes>` stale note (§3a–3b, same plumbing as the interdiff) | — |
 | Run shapes | Both specified (§6); multi-stage is the reference default, single-stage selectable by harness config — identical formats either way | unchanged | Per-role model selection (`medium.md` §3d) |

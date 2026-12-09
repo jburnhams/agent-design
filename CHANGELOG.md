@@ -1,25 +1,82 @@
 # Changelog
 
+## 2026-12-09 (ReviewBench evidence pin)
+
+**Pin the ReviewBench evals to the merged strata-agent commit** (branch `claude/reviewbench-pin`): `EVAL-REVIEWBENCH-PROMPT-V3` and `EVAL-REVIEWBENCH-ROLLING-CACHE` cite `docs/progress.md` at `50fe1bb`, where PR 57 merged, instead of the PR branch commit `081e351`; the review of PR 29 noted that the branch commit would not survive a squash.
+
+## 2026-12-09 (ReviewBench evidence)
+
+**Record what ReviewBench runs showed about the cache and the review prompt** (branch `claude/reviewbench-evidence`; strata-agent PR 57 holds the log entry the records cite)
+
+Asked by Jonathan: improve the review agent on ReviewBench (score, turns, request size, cache) and update agent-design where evaluation evidence extends or contradicts it.
+
+- `spec/keel/decisions.md` §14a: row "Conversation-tail cache breakpoint". Extends the cache-collapse row: a still prefix did not make the cache work, because the gateway marked only system and tools (Haiku review runs read 4.5 % from cache; 82 % after marking the tail).
+- `spec/eval.md`: the cache read ratio is also the check on the gateway.
+- `data/`: **new** `EVAL-REVIEWBENCH-ROLLING-CACHE`, `EVAL-REVIEWBENCH-PROMPT-V3`, `HYP-REVIEW-SINGLE-STAGE`, `DEC-KEEL-ROLLING-CACHE`; `HYP-STABLE-PREFIX` and `FEAT-CACHE-COLLAPSE` link them.
+- `content/findings/`: **new** `F-ROLLING-CACHE`, `F-REVIEW-SCOPE-TURNS`. The second says what the narrow "do not flag" policy of `spec/review.md` §4 costs on this benchmark (recall 24.5 % to 30.9 % when widened), not that the policy is wrong: the benchmark rewards low-severity findings.
+- Pin: the evals cite strata-agent commit `081e351` (the PR 57 branch); move the pin to the merge commit once PR 57 merges.
+
+## 2026-12-07 (second models)
+
+**Decide second models that judge for Keel** (branch `claude/project-thread-e0zn1l`; implementation proposal in jburnhams/strata-agent, same branch)
+
+Asked: strata-agent should be a full harness built from this design that supports many kinds of tools and judges; the first new task (redrawing a colour still as a clean SVG) needs a model, not a number, to decide whether a step improved the picture.
+
+- `spec/keel/tools-and-agents.md` §4h (**new**): a second model that judges is a sub-agent with a rubric, a read-only grant, a different model from the author and a verdict report; pairwise, both orders when it decides a keep or revert, a disagreement is `unverified`, calibrated by `eval.md` measurement rule 3, and it never ends a run. No schema change.
+- `spec/keel/decisions.md` §14a: one row, adopted with thin evidence and what would reverse it.
+- `spec/future.md`: the "second model over completed work" entry says what moved; the stop-time grader and the trajectory judge stay.
+- `spec/keel/README.md`: the file table names §4g and §4h.
+- No `data/` record is altered.
+
+## 2026-12-07 (weekly research)
+
+**Weekly research pass: three design changes adopted, two items rejected** (branch `claude/project-thread-yfs9v2`; research in jburnhams/prompts, same branch)
+
+Asked: the weekly pass over tracked sources and new work, deciding each design change in the same pass.
+
+- `spec/review.md` §4b (**new**), `spec/context-files.md` §5 rule 4: a base conventions file's additions apply at every review stage; its subtractions apply once, at selection, from the root file only, and not at all if it was not fully read; rules say what to check, never what to run. `review.v1` gains `review_rules.subtractive`. From Claude Code 2.1.333–2.1.337's default-branch `REVIEW.md` instructions.
+- `spec/eval.md` Suite 3: a match rule for grading findings against labelled defects (cause, never location; unsure is no match; hindsight stated; closest miss recorded) and a repeat-rate diagnostic. From Claude Code 2.1.337's review graders.
+- `spec/keel/tools-and-agents.md` §4a: git run outside the sandbox forces `safe.bareRepository=explicit`, `GIT_NO_LAZY_FETCH`, `GIT_NO_REPLACE_OBJECTS` and the earlier hook and fsmonitor settings through the environment, skips submodules, and refuses config keys outside an allow list (`git_config_untrusted` in `contracts/schemas/common.schema.json`). Supersedes the deny-list wording of 2026-10-26. From Crush #4492.
+- `spec/keel/decisions.md` §14a: four rows (three adopted, one rejecting OpenCode's reconnect-resend guard and Claude Code's nested `AGENTS.md` loading as already covered).
+- No `data/` record is altered by these rows.
+
+## 2026-12-06 (implementation status)
+
+**Move FEAT-TRIGGERS and FEAT-WORKSPACE-BINDING to prototype** (branch `claude/project-thread-75abj1`)
+
+strata-agent #34 (the GitHub review pipeline) merged at 6decf14, with strata-python #144 released as 0.5.5. Only the two features that pass moves are re-pinned; the other 17 stay at their older pins.
+
+- `data/implementation/FEAT-TRIGGERS.yaml`, `FEAT-WORKSPACE-BINDING.yaml`: `implementation: prototype`, code pinned at 6decf14 (`review/dispatcher.py`, `review/tools.py`), linked to DEC-KEEL-GITHUB-REVIEW, verified 2026-12-06 by reading the code, with the tests passing in CI. Evidence level stays `untested`: the only evaluation is the exploratory 20-PR back-test in strata-agent `docs/review.md`.
+
+## 2026-12-06
+
+**Decide GitHub pull-request review for Keel** (branch `claude/project-thread-75abj1`)
+
+Asked: review every GitHub pull request automatically with strata-agent, from the exact commit, with carefully chosen tools and diff format, and post from day one.
+
+- `spec/keel/decisions.md` §14a: two rows, "GitHub pull-request review" (polling trigger, in-process client, exact-SHA checkout, confined reads plus `RunCheck`, `numbered` diff default with thin evidence and a back-test to decide, line-anchor completion gate) and "Posting policy for review" (post from day one, Jonathan).
+- CodeRabbit review, fixed: `spec/review.md` (§2 says how removed lines and hunk headers render under `numbered`, and that a finding about a deleted or elided file is file-level and posts in the review body; §7a's interdiff uses the format §2 selects), `spec/keel/decisions.md` (same two points in the row), `spec/formats.md` (the envelope's `<diff>` and its prose now say `numbered` by default), `spec/medium.md` (batched delivery is adopted for GitHub; the condition applies to Bitbucket only).
+- `data/decisions/DEC-KEEL-GITHUB-REVIEW.yaml` (**new**): the record, linked to FEAT-TRIGGERS and FEAT-WORKSPACE-BINDING.
+- `spec/review.md` §2 (`numbered` default, `unified` option, supersedes the plain-unified-only rule) and §8 (the head-moved rule is the incremental `AddComment` path; a batch-review provider drops the review), and the row's anchor wording (context lines in a hunk are allowed), after CodeRabbit's three findings, and the two remaining "line-number injection is later work" entries in `review.md` (phasing table) and `medium.md` (escalation list).
+- Not done: the `design.yaml` pin bump (after jburnhams/strata-agent#34 merges), and the back-test that settles `numbered` against `unified`.
+
 ## 2026-12-05
 
 **Record bounded automatic stage retries**
 
-- `design.yaml` pins strata-agent at `b2d8ea8`.
+- `design.yaml` and the updated implementation records pin strata-agent at `e057f6f` (where strata-agent PR #33 merged; the earlier branch commits `3f630e9`, `1caeba4`, `214c88c`, and `b2d8ea8` were squashed on merge).
 - The pipeline and MCP implementation records cover opt-in retry policy, attempt caps, and recovery of acknowledged tasks. Template defaults, budget multipliers, and API controls remain open.
 
 **Record explicit pipeline task retry**
 
-- `design.yaml` pins strata-agent at `214c88c`.
 - The pipeline and MCP implementation records cover inherited task handles and expiry. Automatic retry policy and model-invoked FollowTask remain open.
 
 **Record MCP task recovery**
 
-- `design.yaml` pins strata-agent at `1caeba4`.
 - The MCP implementation record describes restart recovery and unknown outcomes. Pipeline retry inheritance and responders remain open.
 
 **Record the vectorisation approval edge**
 
-- `design.yaml` pins strata-agent at `3f630e9`.
 - The implementation records note the vectorisation approval prototype, per-run tool snapshots, and the shared budget ledger.
 - The overview and limitations describe the new implementation boundaries.
 

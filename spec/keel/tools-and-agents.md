@@ -63,6 +63,31 @@ ending, or both. Two generic mechanisms are what make that work:
   folders git reads and refusing to suggest a command in a submodule
   whose git folder the sandbox could write
   (`../../agent-git-vcs.md` §8).
+  *(Amended 2026-12-07.)* **Hardening is forced, and config is judged
+  by an allow list.** Every git command Keel runs outside the sandbox
+  (the bound server, and the review dispatcher's checkout and diff,
+  §14a "GitHub pull-request review") gets its settings through the
+  environment (`GIT_CONFIG_COUNT`), which outranks every config file and
+  reaches submodules: `core.fsmonitor=false`, `core.hooksPath=/dev/null`
+  and `safe.bareRepository=explicit` (a committed directory holding
+  `HEAD`, `objects/`, `refs/` and `config` is otherwise a repository whose
+  config the committer wrote), plus `GIT_NO_LAZY_FETCH=1` (a partial
+  clone's lazy fetch runs `core.sshCommand`) and `GIT_NO_REPLACE_OBJECTS=1`
+  (replace refs and grafts change the history git shows, so the reviewed
+  diff could differ from what merges). No command recurses into
+  submodules. Before each command the process lists the config git would
+  load and **refuses** (`git_config_untrusted`) if any key falls outside
+  a fixed allow list of keys that cannot name a program (Crush's
+  `inertGitKeys`: `core` format and checkout keys, `remote.*.url` and
+  `fetch`, `branch.*.remote` and `merge`, `user.*`, and similar); the
+  allow list, not a list of known-dangerous keys, is what keeps a key
+  nobody thought of (`diff.external`, a filter driver,
+  `lfs.customtransfer.*.path`) from running. This supersedes "hooks and
+  fsmonitor disabled, `include` ignored" above as the mechanism; the
+  read-only mount stays. Sources: Crush #4492 (`internal/shell/gitconfig.go`,
+  read as code) and Claude Code `/steward`'s merge refusals for replace
+  refs, grafts and unreadable `.gitattributes` (2.1.333–2.1.337), in
+  [research](https://github.com/jburnhams/prompts/blob/main/agent-git-vcs.md) §9.
 - **A tool's result can write stage links** (`ToolRef.links`, e.g.
   `pull_request: result.url`). A stage's settle wait then watches that
   link, whoever opened the PR.
@@ -592,3 +617,19 @@ over Lens's data sources [11] is rejected: its evidence is one abstract,
 and Lens's catalogue and metrics layer (`../data.md`) already tell the
 orchestrator which source holds what. Reopen it if Lens runs with many
 sources whose catalogues do not fit one context.
+
+### 4h. Second models that judge *(adopted 2026-12-07, Jonathan)*
+
+Some work has no computed check: whether a redrawn picture reads as the same frame, whether a rewrite is better than the draft it replaces. A deterministic gate cannot be written for it, which is the reason Forge's gates are deterministic (`README.md`, "Completion integrity"). A **second model** (the `agents` glossary's heading word; "judge" is its alias) is the layer for that residue. It is not a new mechanism: it is a sub-agent (§4c) with the rules below, so it needs no schema change, and a template that uses one declares it like `visual_reviewer` or the review validator.
+
+1. **Declared as a sub-agent.** Its own prompt, a `scope` that carries the rubric, a read-only grant (plus `vision` when it looks at images), and a `report_schema` the template owns. The judge looks at images, not at SVG or other source: the harness renders each candidate into a PNG artifact at the reference's size (the same renderer for every version, so a difference is the drawing's) and hands the judge artifact references to the reference and the renders, which `InspectImage` reads (PNG, JPEG, GIF, WebP). The verdict fields are `verdict` (`better`, `worse`, `same`, `unverified`) comparing the candidate with the baseline, `worst_part` (what most needs work), `reason` (words, capped), and `done` (`yes`, `no`, `unverified`).
+2. **Pairwise, not a score.** It compares the previous and the new version against the reference and says which is closer and better, and why. A number may be passed to it as a rough hint, and a harness check may use one as a guard, but the verdict decides. This is the owner's rule for qualitative tasks.
+3. **A different model from the author.** The author is `models.md`'s tier for the work; the judge is a different model, by default the cheaper one with the same role (a larger or paid model needs a stated reason). Independence is checked on the resolved model, not the tier: the judge's tier is not clamped to the author's (`clamp_to_parent` would turn an `economy` author with a `standard` judge into two `economy` runs), and the harness refuses to start a judge whose resolved model identity equals the author's, picking the next different model of the same role or failing the verdict as `unverified` when there is none. For an `economy` author the cheaper default would be the author's own model, so the judge takes the cheapest *different* model with the role. The basis is design reasoning, not a measurement read: whether a model favours its own output on this task is what the calibration in rule 5 measures.
+4. **Blind and bounded.** Its brief carries artifact references and the rubric, never the author's argument for its own work. Its report reaches the spawner as data (§4c). When its verdict decides a keep or a revert, it runs in both orders (`../eval.md` measurement rule 3), and a disagreement is `unverified`, which keeps the previous version.
+5. **Validated before its verdicts count.** `../eval.md` measurement rule 3 applies: labelled pairs where the better one is known, agreement with people recorded, self-agreement over two runs. A template names its calibration set. This is a recommendation, not a publish rule, until a template exists that shows what the check should refuse.
+6. **It never ends a run.** `done: yes` is evidence for the author; ending stays with the completion contract (§5) and its checks. Frozen `acceptance_criteria` (`../formats.md` §3c) are the rubric a judge is given when the task has them.
+7. **It costs against the run's budget.** Its calls count in the tree's ledger like any sub-agent's, and the template sets how many verdicts a run may ask for.
+
+*(Amended 2026-12-08, Jonathan.)* A verdict is one model call per ordering that answers in a fixed JSON shape, with no tools, recorded as a child run. A judge that cannot be asked, or answers outside the shape twice, is an error shown to the author, not a verdict: nothing is kept or reverted (`decisions.md` §14a).
+
+**Not built here:** the stop-time rubric grader that runs when the agent would stop (`../future.md`). This section is its building block; the grader stays in `future.md` until false `done` claims show up in `../eval.md`. A live trajectory judge is also still there.

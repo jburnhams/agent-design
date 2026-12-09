@@ -18,10 +18,10 @@ note: >-
   remain open. Vectorisation has a dedicated approval edge.
 code:
 - repository: jburnhams/strata-agent
-  revision: b2d8ea83be376824fdefaa995b8d02cb71703cf9
+  revision: e057f6f37742a4da76a8d6d04bc7b0ddaaf20a55
   path: src/strataagent/pipelines.py
-  url: https://github.com/jburnhams/strata-agent/blob/b2d8ea83be376824fdefaa995b8d02cb71703cf9/src/strataagent/pipelines.py
+  url: https://github.com/jburnhams/strata-agent/blob/e057f6f37742a4da76a8d6d04bc7b0ddaaf20a55/src/strataagent/pipelines.py
 - repository: jburnhams/strata-agent
-  revision: 3f630e91bb3f37443972a468310688ae57dea329
+  revision: e057f6f37742a4da76a8d6d04bc7b0ddaaf20a55
   path: src/strataagent/vectorise/agent_harness.py
-  url: https://github.com/jburnhams/strata-agent/blob/3f630e91bb3f37443972a468310688ae57dea329/src/strataagent/vectorise/agent_harness.py
+  url: https://github.com/jburnhams/strata-agent/blob/e057f6f37742a4da76a8d6d04bc7b0ddaaf20a55/src/strataagent/vectorise/agent_harness.py

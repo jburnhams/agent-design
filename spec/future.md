@@ -91,7 +91,7 @@ re-litigated later.
   attempt or are flagged hard — not a default. Forge's
   working-tree-is-the-deliverable design actually suits this well:
   N worktrees, one judged winner, no branch juggling inside the agent.
-- **A second model over completed work.** Claude Code's internal
+- **A second model over completed work.** *(2026-12-07: a second model that judges is now a sub-agent with fixed rules, `keel/tools-and-agents.md` §4h; what stays here is the stop-time grader below.)* Claude Code's internal
   adversarial verification sub-agent is the ceiling
   (`agent-self-verification.md` §3); v1's completion-integrity story
   is deterministic only (checklist gate + harness `git status`

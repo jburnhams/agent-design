@@ -13,6 +13,6 @@ note: >-
   Clarification, action approvals, spinoff approvals, principal sets, and channel adapters remain open.
 code:
 - repository: jburnhams/strata-agent
-  revision: 3f630e91bb3f37443972a468310688ae57dea329
+  revision: e057f6f37742a4da76a8d6d04bc7b0ddaaf20a55
   path: src/strataagent/gates.py
-  url: https://github.com/jburnhams/strata-agent/blob/3f630e91bb3f37443972a468310688ae57dea329/src/strataagent/gates.py
+  url: https://github.com/jburnhams/strata-agent/blob/e057f6f37742a4da76a8d6d04bc7b0ddaaf20a55/src/strataagent/gates.py

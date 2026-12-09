@@ -136,6 +136,43 @@ review only. Three uses:
    rule than Suite 3's current planted-or-not, and is adopted for the
    internal set.
 
+**Added 2026-12-07 — the match rule, and repeat rate.** Every Suite 3
+score depends on deciding whether a finding "is" a labelled defect, and
+until now the suite left that to the grader. It is fixed here, from
+Claude Code 2.1.337's known-bug grader
+([research](https://github.com/jburnhams/prompts/blob/main/code-review-approaches.md) §20b):
+
+- **A finding matches a defect when it says the defect exists and names
+  its cause**, so that an author acting on that diagnosis alone would
+  have prevented the failure. Other wording, hedging, another symptom of
+  the same cause, another fix, or a nearby line, caller or callee still
+  match.
+- **Location is never enough.** The same file or line, a symptom with no
+  cause, another cause, a general warning, or a change that would fix
+  the defect only by accident is not a match.
+- **When unsure, no match**, and many-to-many is allowed (one finding
+  may match several defects, several findings one defect).
+- **Labels are written with hindsight**, so the second model that grades
+  is told the reviewer saw only the change, and for each miss it records
+  what the closest finding lacked. Those reasons are read before a
+  prompt change, since they say whether misses are about cause or about
+  attention.
+- **Repeat rate** is a new diagnostic for sets with human review
+  history (ReviewBench, the internal golden set): the share of earlier
+  human comments that some finding repeats, judged by the same rule
+  ("one answer would settle both", whether or not the point is right).
+  On a PR whose earlier comments are in `<existing_comments>`, a repeat
+  is a dedup failure (`review.md` §3); on a first review with comments withheld, it
+  is a recall signal.
+
+This applies the measurement rules' grader validation (rule 3) to a
+stated rule rather than to the grader's own idea of a match. It
+supersedes "planted or not" for every set, as the true-positive rule
+above already did for the internal set. CR-Bench-v2 (arXiv 2611.02566,
+read as abstract only) reports its best agents finding about a third of
+known defects with three model judges, and gives no match rule in the
+abstract, which is the gap this closes.
+
 Caveats carried into the log: GitHub built it and the only
 offline-to-online evidence is GitHub's own product; the judge is a single
 model (Claude Sonnet 5) with 96.6% agreement against senior engineers on
@@ -348,7 +385,10 @@ Two more from the agentic-SDK pass *(added 2026-11-11,
   construction (a fixed tools array and system prompt, reveals as
   mid-conversation messages), and this is the number that checks the
   claim. A drop with no `ttl_expired` explanation is a regression in
-  whatever renders the request.
+  whatever renders the request. The ratio also checks the gateway: a
+  gateway that marks only system and tools caches no conversation, and
+  the ratio stays near 5 % while the prefix is perfectly still (Haiku
+  review runs, 2026-12-09; `DEC-KEEL-ROLLING-CACHE`).
 - **cache collapses by reason** — the count of `cache_collapse` events
   (`keel/triggers-and-runs.md` §10), split by `reason`. An `unexpected`
   collapse in a sandbox run is a bug report: something moved the prefix

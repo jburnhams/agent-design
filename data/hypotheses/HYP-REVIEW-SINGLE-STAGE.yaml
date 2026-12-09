@@ -1,0 +1,16 @@
+kind: hypothesis
+owner: jburnhams
+id: HYP-REVIEW-SINGLE-STAGE
+statement: A single-stage review agent with a wider finder scope and an explicit turn target finds more of a benchmark's known issues at fewer turns and lower cost than the narrow-scope default, at equal precision.
+status: exploratory-evidence
+comparison: same model, same pull requests, prompt before and after
+measures:
+- recall and precision against known issues (judge code unmodified)
+- turns per review
+- cost per review at list price
+- cache read share
+evidence:
+- ref: EVAL-REVIEWBENCH-PROMPT-V3
+  relation: supports
+  scope: 43 pull requests, one run each, one reviewer model; scope and turn wording changed together
+validation: 'Repeat each arm at least four times; change scope and turn wording separately; add a posting-quality check (how many minor comments reviewers would keep), because the benchmark rewards low-severity findings.'
