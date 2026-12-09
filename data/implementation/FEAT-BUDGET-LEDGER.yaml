@@ -2,7 +2,7 @@ id: FEAT-BUDGET-LEDGER
 kind: feature
 title: Shared budget ledger and admission points
 design_status: proposed
-implementation: implemented
+implementation: prototype
 evidence_level: untested
 decisions:
 - DEC-KEEL-BUDGET-ADMISSION

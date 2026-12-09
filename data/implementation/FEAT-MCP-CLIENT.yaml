@@ -13,8 +13,9 @@ last_verified: '2026-12-05'
 verified_by: read the pinned code and exercised restart recovery against a loopback MCP server
 note: >-
   The shared strata-python client handles MCP 2026-07-28. Keel Core records acknowledged task
-  handles and parks the calling turn. A restarted worker polls the original handle. Lost or expired
-  handles produce an unknown outcome in the run report and trace. Explicit retries and automatic retries of classified
+  handles and parks the calling turn. A restarted worker polls the original handle. Lost handles
+  produce an unknown outcome in the run report and trace; expired handles block the stage with
+  expired_task_handle so a person checks the outside system. Explicit retries and automatic retries of classified
   interruptions follow inherited handles before the model runs. Model-invoked harness/FollowTask and
   configured responders remain open. Large tool catalogs support
   progressive disclosure through SearchMcpTools and CallMcpTool.

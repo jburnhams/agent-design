@@ -64,7 +64,7 @@ Asked: review every GitHub pull request automatically with strata-agent, from th
 
 **Record bounded automatic stage retries**
 
-- `design.yaml` and the updated implementation records pin strata-agent at `e057f6f` (where strata-agent PR #33 merged; the earlier branch commits `3f630e9`, `1caeba4`, `214c88c`, and `b2d8ea8` were squashed on merge).
+- `design.yaml`, `FEAT-GATES`, `FEAT-MCP-CLIENT`, and `FEAT-PIPELINES` pin strata-agent at `e057f6f` (where strata-agent PR #33 merged; the earlier branch commits `3f630e9`, `1caeba4`, `214c88c`, and `b2d8ea8` were squashed on merge); `FEAT-BUDGET-LEDGER` and `FEAT-TOOL-SNAPSHOTS` pin `50ffb49`.
 - The pipeline and MCP implementation records cover opt-in retry policy, attempt caps, and recovery of acknowledged tasks. Template defaults, budget multipliers, and API controls remain open.
 
 **Record explicit pipeline task retry**

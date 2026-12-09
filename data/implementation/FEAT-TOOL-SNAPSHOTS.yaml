@@ -2,7 +2,7 @@ id: FEAT-TOOL-SNAPSHOTS
 kind: feature
 title: Tool snapshot pinning
 design_status: accepted
-implementation: implemented
+implementation: prototype
 evidence_level: untested
 decisions:
 - DEC-KEEL-TOOL-SNAPSHOTS
