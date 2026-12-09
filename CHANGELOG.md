@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026-12-09 (ReviewBench evidence)
+
+**Record what ReviewBench runs showed about the cache and the review prompt** (branch `claude/reviewbench-evidence`; strata-agent PR 57 holds the log entry the records cite)
+
+Asked by Jonathan: improve the review agent on ReviewBench (score, turns, request size, cache) and update agent-design where evaluation evidence extends or contradicts it.
+
+- `spec/keel/decisions.md` §14a: row "Conversation-tail cache breakpoint". Extends the cache-collapse row: a still prefix did not make the cache work, because the gateway marked only system and tools (Haiku review runs read 4.5 % from cache; 82 % after marking the tail).
+- `spec/eval.md`: the cache read ratio is also the check on the gateway.
+- `data/`: **new** `EVAL-REVIEWBENCH-ROLLING-CACHE`, `EVAL-REVIEWBENCH-PROMPT-V3`, `HYP-REVIEW-SINGLE-STAGE`, `DEC-KEEL-ROLLING-CACHE`; `HYP-STABLE-PREFIX` and `FEAT-CACHE-COLLAPSE` link them.
+- `content/findings/`: **new** `F-ROLLING-CACHE`, `F-REVIEW-SCOPE-TURNS`. The second says what the narrow "do not flag" policy of `spec/review.md` §4 costs on this benchmark (recall 24.5 % to 30.9 % when widened), not that the policy is wrong: the benchmark rewards low-severity findings.
+- Pin: the evals cite strata-agent commit `081e351` (the PR 57 branch); move the pin to the merge commit once PR 57 merges.
+
 ## 2026-12-07 (second models)
 
 **Decide second models that judge for Keel** (branch `claude/project-thread-e0zn1l`; implementation proposal in jburnhams/strata-agent, same branch)

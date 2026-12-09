@@ -1,0 +1,49 @@
+kind: eval
+id: EVAL-REVIEWBENCH-ROLLING-CACHE
+title: A cache breakpoint on the conversation tail raised Haiku's cache-read share on review runs from 4.5 % to 82 %
+headline: 'The stable prefix was kept still but never marked cacheable beyond system and tools; marking the conversation tail cut cost per review by 32 %.'
+status: executed
+maturity: exploratory
+run_date: '2026-12-09'
+hypothesis: HYP-STABLE-PREFIX
+source: SRC-STRATA-AGENT-PROGRESS
+origin:
+  repository: jburnhams/strata-agent
+  revision: 081e3517babf38431cd83dac7598e0749c1541a0
+  path: docs/progress.md
+  locator: '2026-12-09: Improving the review agent on ReviewBench, Prompt cache'
+workload:
+  dataset: ReviewBench test corpus, 19 of 25 PRs reviewed (6 skipped by the size limit)
+  n: 19
+  split: none
+model: claude-haiku-5-5-api
+arms:
+- before_conversation_breakpoint
+- after_conversation_breakpoint
+intervention: The model gateway marked cache_control on the last block of the last message of every multi-message request (system and last tool were already marked).
+results:
+- metric: cache_read_share
+  unit: share of input tokens
+  direction: higher
+  values:
+    before_conversation_breakpoint: 0.045
+    after_conversation_breakpoint: 0.82
+  derived: before is 3,443,641 of 77,216,309 input tokens over 224 earlier Haiku review runs (a different run set from the 19 PRs); after is one 19-PR run
+- metric: cache_read_share_provider_automatic
+  unit: share of input tokens
+  direction: higher
+  values:
+    muse_ember_no_explicit_breakpoint: 0.70
+  derived: the same 19 test PRs reviewed by Muse Ember 1.1, which caches by itself (strata-agent progress log, 2026-12-09); a different model, so context only
+- metric: cost_per_review
+  unit: USD
+  direction: lower
+  values:
+    before_conversation_breakpoint: 0.0238
+    after_conversation_breakpoint: 0.0161
+  derived: -32 % (calculated)
+failures: 'None in the cost. Recall moved 14.3 % to 12.9 % in the same two runs; that is within the run-to-run noise measured elsewhere in the log.'
+limitations:
+- One run per arm on 19 PRs; the baseline cache share comes from a larger earlier run set, not from a rerun of the same PRs.
+- Turns also rose from 6.4 to 7.7 between the two runs, so part of the cost change is the cache and part is the run.
+reproducibility: Scripts and per-run numbers are in the owner's private results repository; the log entry cited above copies them.
