@@ -147,7 +147,9 @@ support it yet; ChatGPT is reported to support webhook delivery only
 [`run.schema.json`](../../contracts/schemas/run.schema.json).
 
 ```
-queued → provisioning → running ⇄ finalizing → ended
+queued → provisioning → running ⇄ waiting_human
+                          │  ⇅
+                          │ finalizing → ended
                           │
                           └→ suspended ──(principal reply)──► a resume run, or an execute continuation
 ```
@@ -156,12 +158,19 @@ queued → provisioning → running ⇄ finalizing → ended
   deployment, checks tool snapshots, takes the concurrency slot,
   provisions the checkout, resolves context, and pre-fetches inputs. A
   failure here ends the run with a refusal code, before any model call.
+- **`waiting_human`** parks the same run while an open `clarify` gate
+  waits for a reply (first gate slice: one open clarify gate per run, no
+  model call while parked). The run view shows the question and its
+  options and sends one reply bound to `bound_digest`; the reply resumes
+  the same run (`running`) with the answer as a message. If the gate
+  expires after 7 days under `defaults.policy`, the run is blocked.
 - **`finalizing`** is between the model's terminal call and the end:
   report validation, completion checks (the first-`done` checklist sends
   the run back to `running`), integrity cross-checks, sinks and
   continuations.
-- **`suspended`** holds a gate. The run itself has ended. The suspended
-  record keeps envelope and transcript for a resume.
+- **`suspended`** holds a later-slice gate where the run itself has
+  ended. The suspended record keeps envelope and transcript for a resume
+  run or an execute continuation.
 - **Stopping**: `:stop` is graceful by default. It injects the
   final-turn steer at the next turn boundary, so even a cancelled run
   ends through `Complete` with an honest report. `abort` exists, and

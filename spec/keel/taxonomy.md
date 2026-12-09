@@ -561,7 +561,7 @@ principal.
 params bound, and per agent the model id and the fixed tools array.
 Immutable for the run.
 
-**Run state.** `queued`, `provisioning`, `running`, `finalizing`,
+**Run state.** `queued`, `provisioning`, `running`, `waiting_human`, `finalizing`,
 `suspended`, `ended`.
 
 **Transcript.** Everything the model saw and did in a run. It has its

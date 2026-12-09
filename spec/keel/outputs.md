@@ -150,6 +150,15 @@ me" across every template. `POST /v1/gates/{id}/replies` is the single
 reply path for the UI and for every channel adapter, which is
 `../medium.md` §5c's multi-channel delivery without a new tool.
 
+The first gate slice is `clarify` only: one open clarify gate per run,
+parking the same run as `waiting_human` (`triggers-and-runs.md` §10)
+with no model call. The run view shows the question and its options and
+sends one reply bound to `bound_digest` (refusing an answer to a changed
+question); the reply resumes the same run with the answer as a message.
+The gate expires after 7 days under `defaults.policy` and then blocks
+the run. Approval gates, edge approvals, spinoffs and channels wait for
+later slices.
+
 ### 7g. Where a PR gets opened
 
 Keel doesn't know what a pull request is. A configuration grants a tool
