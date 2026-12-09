@@ -2,11 +2,17 @@ id: FEAT-GATES
 kind: feature
 title: Human gates and approvals
 design_status: accepted
-implementation: not-started
+implementation: prototype
 evidence_level: untested
 decisions: []
-last_verified: '2026-12-02'
-verified_by: searched the code at the pinned revision; not executed
-note: waiting_human exists as a status name, but no code was found that enters it and no gate record exists.
-  (Absence established by searching the source at the pinned revision on 2026-12-02; an unreferenced file
-  would be missed.)
+last_verified: '2026-12-05'
+verified_by: read pinned code and exercised the vectorisation review in SQLite, Postgres, and the gallery tests
+note: >-
+  Vectorisation supports a single-owner edge approval bound to the candidate SVG digest.
+  It parks the pipeline, expires after seven days, and commits the reply with the pipeline transition.
+  Clarification, action approvals, spinoff approvals, principal sets, and channel adapters remain open.
+code:
+- repository: jburnhams/strata-agent
+  revision: e057f6f37742a4da76a8d6d04bc7b0ddaaf20a55
+  path: src/strataagent/gates.py
+  url: https://github.com/jburnhams/strata-agent/blob/e057f6f37742a4da76a8d6d04bc7b0ddaaf20a55/src/strataagent/gates.py

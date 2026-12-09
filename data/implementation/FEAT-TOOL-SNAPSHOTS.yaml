@@ -2,11 +2,16 @@ id: FEAT-TOOL-SNAPSHOTS
 kind: feature
 title: Tool snapshot pinning
 design_status: accepted
-implementation: not-started
+implementation: prototype
 evidence_level: untested
 decisions:
 - DEC-KEEL-TOOL-SNAPSHOTS
-last_verified: '2026-12-02'
-verified_by: searched the code at the pinned revision; not executed
-note: No snapshot digests of tool lists found. (Absence established by searching the source at the pinned
-  revision on 2026-12-02; an unreferenced file would be missed.)
+last_verified: '2026-12-05'
+verified_by: read the implementation at the pinned revision
+note: >-
+  The worker pins each MCP tool catalog per run, refuses a changed catalog after reattachment, and exposes explicit repinning. Template-version and deployment pins are still open.
+code:
+- repository: jburnhams/strata-agent
+  revision: 50ffb4929d8f611a12389730729bfa1d4296989c
+  path: src/strataagent/worker.py
+  url: https://github.com/jburnhams/strata-agent/blob/50ffb4929d8f611a12389730729bfa1d4296989c/src/strataagent/worker.py

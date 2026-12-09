@@ -60,6 +60,26 @@ Asked: review every GitHub pull request automatically with strata-agent, from th
 - `spec/review.md` §2 (`numbered` default, `unified` option, supersedes the plain-unified-only rule) and §8 (the head-moved rule is the incremental `AddComment` path; a batch-review provider drops the review), and the row's anchor wording (context lines in a hunk are allowed), after CodeRabbit's three findings, and the two remaining "line-number injection is later work" entries in `review.md` (phasing table) and `medium.md` (escalation list).
 - Not done: the `design.yaml` pin bump (after jburnhams/strata-agent#34 merges), and the back-test that settles `numbered` against `unified`.
 
+## 2026-12-05
+
+**Record bounded automatic stage retries**
+
+- `design.yaml`, `FEAT-GATES`, `FEAT-MCP-CLIENT`, and `FEAT-PIPELINES` pin strata-agent at `e057f6f` (where strata-agent PR #33 merged; the earlier branch commits `3f630e9`, `1caeba4`, `214c88c`, and `b2d8ea8` were squashed on merge); `FEAT-BUDGET-LEDGER` and `FEAT-TOOL-SNAPSHOTS` pin `50ffb49`.
+- The pipeline and MCP implementation records cover opt-in retry policy, attempt caps, and recovery of acknowledged tasks. Template defaults, budget multipliers, and API controls remain open.
+
+**Record explicit pipeline task retry**
+
+- The pipeline and MCP implementation records cover inherited task handles and expiry. Automatic retry policy and model-invoked FollowTask remain open.
+
+**Record MCP task recovery**
+
+- The MCP implementation record describes restart recovery and unknown outcomes. Pipeline retry inheritance and responders remain open.
+
+**Record the vectorisation approval edge**
+
+- The implementation records note the vectorisation approval prototype, per-run tool snapshots, and the shared budget ledger.
+- The overview and limitations describe the new implementation boundaries.
+
 ## 2026-12-03
 
 **Follow the glossary's rename to `agents` and audit the moved text against it** (branch `claude/project-thread-vtwsas`)
