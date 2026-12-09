@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-09 (Changed contracts in review)
+
+Forge checks a changed contract against its consumers using the existing finder. The design records a paired small-model test for recall and total tokens [@HYP-REVIEW-CALLERS].
+
 ## 2026-12-09 (ReviewBench evidence pin)
 
 **Pin the ReviewBench evals to the merged strata-agent commit** (branch `claude/reviewbench-pin`): `EVAL-REVIEWBENCH-PROMPT-V3` and `EVAL-REVIEWBENCH-ROLLING-CACHE` cite `docs/progress.md` at `50fe1bb`, where PR 57 merged, instead of the PR branch commit `081e351`; the review of PR 29 noted that the branch commit would not survive a squash.
