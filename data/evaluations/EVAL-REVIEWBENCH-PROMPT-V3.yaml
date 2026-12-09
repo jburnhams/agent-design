@@ -9,7 +9,7 @@ hypothesis: HYP-REVIEW-SINGLE-STAGE
 source: SRC-STRATA-AGENT-PROGRESS
 origin:
   repository: jburnhams/strata-agent
-  revision: 081e3517babf38431cd83dac7598e0749c1541a0
+  revision: 50fe1bb742e78154cea02d3cefb6a016f9f3d244
   path: docs/progress.md
   locator: '2026-12-09: Improving the review agent on ReviewBench, Prompt v3'
 workload:
