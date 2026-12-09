@@ -6,6 +6,7 @@ implementation: implemented
 evidence_level: exploratory
 decisions:
 - DEC-KEEL-CACHE-COLLAPSE
+- DEC-KEEL-ROLLING-CACHE
 last_verified: '2026-12-02'
 verified_by: read the code at the pinned revision; not executed
 note: Detects a collapse and records a run event. It caught a real one on 2026-12-02 (EVAL-CACHE-FINAL-TURN).

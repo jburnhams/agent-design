@@ -1,0 +1,22 @@
+id: DEC-KEEL-ROLLING-CACHE
+kind: decision
+title: Mark the conversation tail cacheable, not just the system prompt and tools
+status: accepted
+date: '2026-12-09'
+decided_by: owner
+owner: jburnhams
+chosen: The model gateway puts one cache breakpoint on the last block of the last message of every request that has history (system, last tool and the tail make three of the four allowed). The cache read ratio of eval.md is checked per model key, so a gateway that never caches the conversation shows as a low ratio instead of passing unseen.
+rejected:
+- option: Rely on a byte-stable prefix alone
+rationale: Keel kept the system prompt and tools still, and the cache-collapse detector watches that; but only the prefix the gateway marks is cached, and the growing conversation was not marked, so Haiku review runs read 4.5 % of input from cache. Provider-side automatic caching (Muse, Gemini) already showed 70 %.
+origin:
+  ref: SRC-KEEL-DECISION-LOG
+  locator: §14a row "Conversation-tail cache breakpoint"
+evidence:
+- ref: EVAL-REVIEWBENCH-ROLLING-CACHE
+  relation: supports
+  scope: one 19-PR Haiku run against an earlier 224-run baseline
+features:
+- FEAT-CACHE-COLLAPSE
+hypotheses:
+- HYP-STABLE-PREFIX

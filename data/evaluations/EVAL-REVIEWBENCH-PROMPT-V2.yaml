@@ -1,0 +1,54 @@
+kind: eval
+id: EVAL-REVIEWBENCH-PROMPT-V2
+title: A wider finder scope with batched reads raised ReviewBench recall by about a quarter and cut turns by about a third
+headline: 'On the held-out test PRs the composite score went from 0.332 to 0.403 (recall 24.5 % to 30.9 %, turns 18.1 to 11.2) with precision unchanged.'
+status: executed
+maturity: exploratory
+run_date: '2026-12-09'
+hypothesis: HYP-REVIEW-SINGLE-STAGE
+source: SRC-STRATA-AGENT-PROGRESS
+origin:
+  repository: jburnhams/strata-agent
+  revision: 081e3517babf38431cd83dac7598e0749c1541a0
+  path: docs/progress.md
+  locator: '2026-12-09: Improving the review agent on ReviewBench, Prompt v2'
+workload:
+  dataset: ReviewBench dev set (24 PRs of the full corpus) and its 25-PR test corpus (19 reviewed)
+  n: 43
+  split: dev for iterating, test held out
+model: muse-ember-1.1-api (reviewer and judge)
+arms:
+- prompt_before
+- prompt_v2
+intervention: 'The reviewer core also asks for missing declarations, reliability gaps, false docs, maintainability and test gaps (minor when small), a pass over every changed file, batched reads and a turn target of about 12.'
+results:
+- metric: composite_score_test
+  unit: score
+  direction: higher
+  values:
+    prompt_before: 0.332
+    prompt_v2: 0.403
+- metric: recall_test
+  unit: share of known issues
+  direction: higher
+  values:
+    prompt_before: 0.245
+    prompt_v2: 0.309
+- metric: turns_test
+  unit: turns per review
+  direction: lower
+  values:
+    prompt_before: 18.1
+    prompt_v2: 11.2
+- metric: composite_score_dev
+  unit: score
+  direction: higher
+  values:
+    prompt_before: 0.351
+    prompt_v2: 0.430
+failures: 'Precision did not move on the test set (91.2 % to 90.6 %). The benchmark rewards small findings (about three quarters of its known issues are low severity); a product that posts every comment may not want them.'
+limitations:
+- One run per arm and set; four repeats of three dev PRs gave a score spread of about 0.05 to 0.08, so gains under about 10 % are inside the noise.
+- Scope and turn wording changed together, so neither effect is attributable alone.
+- The judge is the same model family as the reviewer; on the baseline findings it agreed with a Haiku judge on 44 of 46.
+reproducibility: Scripts and per-run numbers are in the owner's private results repository; the log entry cited above copies them.

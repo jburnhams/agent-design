@@ -12,5 +12,8 @@ evidence:
 - ref: EVAL-CACHE-FINAL-TURN
   relation: supports
   scope: one incident and one clean re-run
+- ref: EVAL-REVIEWBENCH-ROLLING-CACHE
+  relation: constrains
+  scope: a still prefix with no collapses still read 4.5 % from cache until the conversation tail was marked
 validation: Count collapses across a larger run set by reason; compare cost with and without the fix on
   identical tasks.

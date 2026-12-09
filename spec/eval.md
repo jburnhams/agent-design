@@ -385,7 +385,10 @@ Two more from the agentic-SDK pass *(added 2026-11-11,
   construction (a fixed tools array and system prompt, reveals as
   mid-conversation messages), and this is the number that checks the
   claim. A drop with no `ttl_expired` explanation is a regression in
-  whatever renders the request.
+  whatever renders the request. The ratio also checks the gateway: a
+  gateway that marks only system and tools caches no conversation, and
+  the ratio stays near 5 % while the prefix is perfectly still (Haiku
+  review runs, 2026-12-09; `DEC-KEEL-ROLLING-CACHE`).
 - **cache collapses by reason** — the count of `cache_collapse` events
   (`keel/triggers-and-runs.md` §10), split by `reason`. An `unexpected`
   collapse in a sandbox run is a bug report: something moved the prefix
