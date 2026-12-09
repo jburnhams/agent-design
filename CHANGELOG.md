@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-09 (Clarify gate implemented)
+
+**Record that strata-agent builds the clarify gate** (branch `claude/project-thread-pg4c8c`; strata-agent PR 66 and PR 67)
+
+Asked by Jonathan: see what changed here and implement what strata-agent lacks. PR 66 builds the first clarify slice; PR 67 adds the changed-contract check to the review prompt (the benefit stays the untested [@HYP-REVIEW-CALLERS]).
+
+- `data/implementation/FEAT-GATES.yaml`: clarify gate recorded as built, with a code entry at `4af7fda`; says the reply routes differ from the design's path and why. Action approvals, spinoffs, principal sets and channels stay open.
+- `design.yaml` pin not moved: the other implementation records were not re-read at the new commit.
+
 ## 2026-12-09 (Changed contracts in review)
 
 Forge checks a changed contract against its consumers using the existing finder. The design records a paired small-model test for recall and total tokens [@HYP-REVIEW-CALLERS].

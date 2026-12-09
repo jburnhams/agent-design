@@ -5,14 +5,22 @@ design_status: accepted
 implementation: prototype
 evidence_level: untested
 decisions: []
-last_verified: '2026-12-05'
-verified_by: read pinned code and exercised the vectorisation review in SQLite, Postgres, and the gallery tests
+last_verified: '2026-12-09'
+verified_by: vectorisation gate checked 2026-12-05 by reading pinned code at e057f6f and exercising the review in SQLite, Postgres and the gallery tests; clarify gate checked 2026-12-09 by reading pinned code (clarify.py, engine.py, builtins.py) and ran its unit, HTTP and web tests, which CI runs on Linux, macOS and Windows, and on Postgres
 note: >-
   Vectorisation supports a single-owner edge approval bound to the candidate SVG digest.
   It parks the pipeline, expires after seven days, and commits the reply with the pipeline transition.
-  Clarification, action approvals, spinoff approvals, principal sets, and channel adapters remain open.
+  Clarify gates, first slice (strata-agent PR 66): AskUser parks the run as waiting_human with no model call,
+  one open gate per run (a partial unique index), the reply is bound to the question digest, expiry after seven
+  days blocks the run, and a run screen shows the question. The reply routes are GET /api/runs/{id}/questions and
+  POST /api/questions/{id}/replies, not the design's /v1/gates/{id}/replies, because that id space is taken by the
+  vectorisation gate. Action approvals, spinoff approvals, principal sets, and channel adapters remain open.
 code:
 - repository: jburnhams/strata-agent
   revision: e057f6f37742a4da76a8d6d04bc7b0ddaaf20a55
   path: src/strataagent/gates.py
   url: https://github.com/jburnhams/strata-agent/blob/e057f6f37742a4da76a8d6d04bc7b0ddaaf20a55/src/strataagent/gates.py
+- repository: jburnhams/strata-agent
+  revision: 4af7fda0d6295fad2250a9b37efeb0a8c6f6f136
+  path: src/strataagent/clarify.py
+  url: https://github.com/jburnhams/strata-agent/blob/4af7fda0d6295fad2250a9b37efeb0a8c6f6f136/src/strataagent/clarify.py
