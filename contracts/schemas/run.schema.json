@@ -374,6 +374,7 @@
             "queued",
             "provisioning",
             "running",
+            "waiting_human",
             "finalizing",
             "suspended",
             "ended"
@@ -393,7 +394,7 @@
         },
         "gate_id": {
           "$ref": "common.schema.json#/$defs/Id",
-          "description": "Set while suspended."
+          "description": "Set while waiting_human or suspended."
         },
         "follow_ons": {
           "type": "array",
