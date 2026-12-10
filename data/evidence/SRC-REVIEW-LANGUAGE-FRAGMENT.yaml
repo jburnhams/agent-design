@@ -1,0 +1,15 @@
+id: SRC-REVIEW-LANGUAGE-FRAGMENT
+kind: source
+title: Captured Claude Code language-pitfall review instruction
+type: source-text
+origin:
+  repository: Piebald-AI/claude-code-system-prompts
+  revision: 4d6fb3d5cf75a108799b25c8d33dff1d578afdb7
+  path: system-prompts/skill-code-review-angle-d-language-pitfall-specialist.md
+  locator: Angle D, ccVersion 2.1.173
+uri: https://github.com/Piebald-AI/claude-code-system-prompts/blob/4d6fb3d5cf75a108799b25c8d33dff1d578afdb7/system-prompts/skill-code-review-angle-d-language-pitfall-specialist.md
+access: public
+review_status: read
+synthesis: false
+note: Third-party extraction. The fragment lists examples across languages. It does not establish a
+  per-language router.

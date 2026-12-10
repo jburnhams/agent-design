@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-10 (Review tooling and dynamic prompts)
+
+Suite 3 adds six untested hypotheses covering evidence tools and prompt selection. The paired protocol compares full-corpus high-severity grounded F1 and measures tool–prompt interactions separately.
+
 ## 2026-12-10 (Review quality and tool evaluation)
 
 Suite 3 compares final reviews on high-severity grounded F1 and adds a paired base-file-read experiment. It reports review cost alongside quality.

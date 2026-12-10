@@ -1,0 +1,21 @@
+id: HYP-REVIEW-FOCUSED-TEST
+kind: hypothesis
+owner: jburnhams
+status: untested
+statement: Access to a focused existing test can improve the accuracy of a review when a claim depends
+  on runtime behavior.
+comparison: Same diff, head reads and CI evidence in both arms. Only the treatment may request an existing
+  test by identifier in an isolated runner.
+measures:
+- High-severity grounded F1, precision and recall on final reviews across the held-out corpus
+- Confirmed runtime defects, false findings from pre-existing failures, timeouts and flaky outcomes
+- Completion, tokens and cost per attempted PR under the Suite 3 paired protocol
+evidence:
+- ref: SRC-DEEPSEEK-REVIEW-TASK
+  relation: motivates
+  scope: The adapter asks for evidence of actual execution when feasible. A bounded existing-test tool
+    is the proposed intervention.
+validation: Use deterministic behavioral regressions, guarded clean changes, an already failing test
+  and an unrelated passing test. Pin test selection and dependencies. Compare base and head where the
+  same test exists. Record missing tests, timeouts and ambiguous results as inconclusive. Count execution
+  time alongside model tokens.

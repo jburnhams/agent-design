@@ -1,0 +1,22 @@
+id: HYP-REVIEW-CONTENT-PROMPT
+kind: hypothesis
+owner: jburnhams
+status: untested
+statement: Choosing a review question from the changed operation improves recall beyond choosing one
+  from language and path alone.
+comparison: Use the same versioned fragment catalog, token allocation, tools and finder. Compare path-and-language
+  selection with selection that also inspects edited syntax and changed configuration keys.
+measures:
+- High-severity grounded F1, precision and recall on final reviews across the held-out corpus
+- Recall by operation, missing or spurious fragment activations and false findings on matched clean
+  controls
+- Completion, tokens and cost per attempted PR under the Suite 3 paired protocol
+evidence:
+- ref: SRC-KLAUSSY-REVIEW-ROUTING
+  relation: motivates
+  scope: Klaussy uses path and content signals to select lenses. This experiment varies prompt text
+    within one finder.
+validation: Pair same-path changes in the same language. A queue acknowledgement moved ahead of a write
+  selects “What happens if the write fails after acknowledgement?” A log-message edit in the same function
+  should not select that question. Include additive and destructive migrations, docs quoting the same
+  code and neutral renames. Evaluate all PRs including missed activations.

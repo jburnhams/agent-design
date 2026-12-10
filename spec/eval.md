@@ -198,6 +198,43 @@ a public subset carry their sample size and coverage alongside the metric.
 
 Run the version-evidence ablation separately from caller discovery. Feed both validators the same candidates, then measure the surviving findings and total tokens end to end. The paired fixtures, measures and decision rule are in [@HYP-REVIEW-VERSION-EVIDENCE].
 
+#### Tool and dynamic prompt experiments
+
+Start with the base-read pair and the content-selected prompt pair. The first
+tests whether missing evidence prevents a correct judgment. The second tests
+whether the reviewer asks the right question when it already has the evidence.
+Use the following records to reproduce each comparison.
+
+| Intervention | Hypothesis |
+|---|---|
+| Pinned base-file reads | [@HYP-REVIEW-BASE-READ] |
+| Symbol definitions and cross-file references | [@HYP-REVIEW-SYMBOL-REFERENCES] |
+| Isolated execution of an existing focused test | [@HYP-REVIEW-FOCUSED-TEST] |
+| Language and package-specific prompts, including mixed-language PRs | [@HYP-REVIEW-LANGUAGE-PROMPT] |
+| Prompt selection from the operation the diff changes | [@HYP-REVIEW-CONTENT-PROMPT] |
+| Second-look prompts based on the first pass's observed reads | [@HYP-REVIEW-COVERAGE-PROMPT] |
+
+Freeze PR heads, labels, routing rules, fragment text and judge before the
+holdout. Route each changed component separately. Select trusted, versioned
+fragments by ID, with PR text supplied as evidence. A PR can trigger several
+checks or none. Log triggers, selected IDs, omissions and tool use. Keep the
+generic correctness pass active in every prompt arm.
+
+Use paired runs on the same small model, with identical posting rules and
+token ceilings. Repeat each arm at least four times per head. Estimate
+uncertainty by resampling PRs with their paired repeats together. Report
+high-severity grounded F1 on the full corpus first, then precision, recall,
+clean-PR false comments, completion, p95 tokens, latency and cost. Break out
+eligible and missed-trigger PRs to explain the result. Select an arm for
+quality only if its paired F1 gain exceeds run variation; when quality is
+indistinguishable, prefer lower cost. Mark inconclusive comparisons as such.
+
+After individual comparisons, cross a promising content prompt with a
+promising tool in four arms: baseline, prompt only, tool only and both. For
+example, a contract-change question might find the right defect only when
+the finder can resolve references. Use a fresh held-out split for the
+combination chosen on development PRs.
+
 ### Suite 4 — Analysis quick path, `Expand` and `HandOff`
 
 *Added 2026-10-22.* Decides whether the cheap-start design in

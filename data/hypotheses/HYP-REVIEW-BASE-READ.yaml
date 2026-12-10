@@ -1,0 +1,19 @@
+id: HYP-REVIEW-BASE-READ
+kind: hypothesis
+owner: jburnhams
+status: untested
+statement: Reading a numbered slice at the pinned base improves discrimination between introduced and
+  pre-existing defects.
+comparison: Current head reads and diff versus the same reviewer with one additional base-file read
+  tool.
+measures:
+- High-severity grounded F1, precision and recall on final reviews across the held-out corpus
+- False attribution to the PR and missed regressions with evidence outside the hunk
+- Completion, tokens and cost per attempted PR under the Suite 3 paired protocol
+evidence:
+- ref: SRC-REVENGINE-READ-TOOLS
+  relation: motivates
+  scope: Read API precedent at the scored revision.
+validation: Pair introduced and pre-existing cases with similar head code, including a rename and a
+  deletion. Record which verdicts changed after a successful base read. Keep caller lookup and version
+  instructions identical.
