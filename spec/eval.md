@@ -207,6 +207,7 @@ Use the following records to reproduce each comparison.
 
 | Intervention | Hypothesis |
 |---|---|
+| OhMyBug-inspired ranking of unchanged caller files by distinctive identifier matches | [@HYP-REVIEW-RARE-NAME-CONTEXT] |
 | Pinned base-file reads | [@HYP-REVIEW-BASE-READ] |
 | Symbol definitions and cross-file references | [@HYP-REVIEW-SYMBOL-REFERENCES] |
 | Isolated execution of an existing focused test | [@HYP-REVIEW-FOCUSED-TEST] |
