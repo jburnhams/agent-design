@@ -15,5 +15,5 @@ evidence:
   scope: 43 pull requests, one run each, one reviewer model; scope and turn wording changed together
 - ref: EVAL-REVIEWBENCH-READ-LESS
   relation: supports
-  scope: efficiency only (turns and cost) at equal recall, 57 PRs
+  scope: efficiency (turns, cost, request size) at equal recall on 57 PRs; precision 1.9 points lower on the baseline prompt
 validation: 'Repeat each arm at least four times; change scope and turn wording separately; add a posting-quality check (how many minor comments reviewers would keep), because the benchmark rewards low-severity findings.'

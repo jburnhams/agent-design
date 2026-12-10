@@ -1,7 +1,7 @@
 kind: eval
 id: EVAL-REVIEWBENCH-READ-LESS
-title: A reading paragraph and two lookup tools cut a review's turns, cost and request size at equal recall; four other efficiency ideas did not
-headline: 'On 57 PRs in six languages the change took turns from 14.8 to 12.8 and cost per review down 16 % with recall unchanged (41.6 % both); a 150-line read window, outline-first reads, delta reads and a running findings list did not help.'
+title: A reading paragraph and two lookup tools cut a review's turns, cost and request size at about equal recall; other efficiency ideas did not
+headline: 'On 57 PRs in six languages the change took turns from 15.0 to 12.8 and cost per review from $0.0279 to $0.0231 (-17 %) with recall unchanged (41.6 % both) and precision 1.9 points lower; a 150-line read window, outline-first reads, delta reads and a running findings list did not help.'
 status: executed
 maturity: exploratory
 run_date: '2026-12-10'
@@ -22,7 +22,7 @@ arms:
 - read_less_definition_outline_grep_context
 - window_150_lenient_tools
 - wider_scope_performance_accessibility_api
-intervention: 'read_less adds Definition and Outline tools, grep context lines and a prompt paragraph saying results are re-sent every turn so read what is needed; window_150 also shortens the default ReadFile window from 400 to 150 lines.'
+intervention: 'reviewer_prompt_v3 is the baseline. wider_scope_performance_accessibility_api adds performance, accessibility and API-consistency findings to the prompt. read_less adds Definition and Outline tools, grep context lines and a prompt paragraph saying results are re-sent every turn so read what is needed; window_150 also shortens the default ReadFile window from 400 to 150 lines.'
 results:
 - metric: turns_per_review
   unit: turns
@@ -32,14 +32,21 @@ results:
     read_less_definition_outline_grep_context: 12.8
     window_150_lenient_tools: 13.5
     wider_scope_performance_accessibility_api: 13.7
-  derived: paired over the PRs both arms finished; read_less minus baseline -2.0 turns, paired t -2.8
+  derived: means over all PRs each arm finished (57, 55, 56, 56). Paired over the 55 PRs both baseline and read_less finished: 14.8 to 12.8, -2.0 turns, paired t -2.8
 - metric: cost_per_review
   unit: USD at list price
   direction: lower
   values:
     reviewer_prompt_v3: 0.0279
     read_less_definition_outline_grep_context: 0.0231
-  derived: -16 % (calculated), paired t -3.4
+  derived: -17 % on the table means (calculated); paired over the 55 shared PRs $0.0277 to $0.0232, -16 %, paired t -3.4
+- metric: input_tokens_per_request
+  unit: tokens (mean over PRs of prompt tokens per turn)
+  direction: lower
+  values:
+    reviewer_prompt_v3: 38200
+    read_less_definition_outline_grep_context: 34100
+  derived: paired over the 55 shared PRs, -11 % (calculated), paired t -3.6
 - metric: recall
   unit: share of known issues
   direction: higher
@@ -54,10 +61,11 @@ results:
   values:
     reviewer_prompt_v3: 0.919
     read_less_definition_outline_grep_context: 0.900
-failures: 'None of the other arms improved on the baseline. On the screens: outline-first reads scored 0.299 and delta reads 0.297 against 0.333, a running findings list 0.340 with 20 turns, a wider diff context 0.316. The 150-line window scored +12 % on the dev set and lost on the test set (-3 %) and on a fresh set (-7 %).'
+failures: 'None of the other arms improved on the baseline. On the screens: outline-first reads scored 0.299 and delta reads 0.297 against 0.333, a running findings list 0.340 (no gain beyond the noise) at 20 turns, a wider diff context 0.316. The 150-line window scored +12 % on the dev set and lost on the test set (-3 %) and on a fresh set (-7 %).'
 limitations:
 - One run per PR; 8 to 10 PRs per language, so a language difference below about 5 points is not detectable.
 - The models call the new tools rarely (about one Outline and under one Definition call a run), so the paragraph is probably most of the effect; tools and paragraph were not separated.
-- Measured on the v3 prompt; on the current main prompt (v3 plus a later change that lowers recall by 6.2 points, paired t -2.4) the same change scored 0.481 against 0.449 (recall +2.4, not significant). Numbers in docs/review-prompt-changes.md of the same repository.
+- Measured on the v3 prompt; on the current main prompt (v3 plus a later change that lowers recall by 6.2 points, paired t -2.4) the same change scored 0.481 against 0.449 (recall 36.5 % to 39.6 %: +3.1 points aggregate, +2.4 paired, not significant); that later line also saved 3.4 turns and 17 % of the cost against v3. Numbers in docs/review-prompt-changes.md of the same repository.
+- Precision fell from 91.9 % to 90.0 % on the baseline prompt (not tested for significance); on the current main prompt the change raised it from 90.8 % to 94.0 %.
 - Same-family reviewer and judge.
 reproducibility: Scripts, per-run tables and the sample-size analysis are in the owner's private results repository; progress.md copies the numbers.
