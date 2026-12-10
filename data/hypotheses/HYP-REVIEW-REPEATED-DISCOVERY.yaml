@@ -1,0 +1,20 @@
+id: HYP-REVIEW-REPEATED-DISCOVERY
+kind: hypothesis
+owner: jburnhams
+status: untested
+statement: Independent passes on the same change discover complementary high-severity defects that survive
+  validation.
+comparison: Compare one finder with four independent copies using identical prompts, model, tools and
+  per-copy allowance. Pool, deduplicate and validate all distinct candidates with the same policy and
+  sufficient capacity in each arm.
+measures:
+- Full-corpus high-severity grounded F1, precision and recall
+- Distinct true defects found only by later copies and lost between discovery and posting
+- Completion, tokens, wall time and cost per attempted PR
+evidence:
+- ref: SRC-REVENGINE-SWARM
+  relation: motivates
+  scope: Later public prototype supports independent copies. The four-copy arm is a Forge experiment.
+validation: Freeze the first copy as the paired baseline. Include clean PRs and cross-file regressions.
+  After measuring the four-copy arm, replay nested subsets to estimate the marginal yield of copies two
+  through four. Confirm the chosen reduction end to end on fresh heads.

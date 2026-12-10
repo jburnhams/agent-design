@@ -190,8 +190,8 @@ Record tool calls and candidate-to-posted outcomes to tell a useful read from
 an unused grant. This is an evaluation arm, with the scored RevEngine read API
 as precedent ([tool definitions](https://github.com/laude-institute/rev-engine/blob/b7d795c0eab5de6d6f4c3064bee5a23c1ac1c5e5/src/tools.ts#L41-L63)).
 
-Compare at the same small-model budget first. A separately declared higher
-budget may win on a repeatable F1 gain. Report the frontier of quality against
+Use equal budgets when isolating retrieval or prompt selection. For the quality-first
+experiments below, allocate the additional calls from the outset. Report the frontier of quality against
 tokens per attempted PR, including cache, retries and validation. Prefer the
 lower-cost arm when scores fall within paired run variation. Local runs on
 a public subset carry their sample size and coverage alongside the metric.
@@ -222,7 +222,7 @@ checks or none. Log triggers, selected IDs, omissions and tool use. Keep the
 generic correctness pass active in every prompt arm.
 
 Use paired runs on the same small model, with identical posting rules and
-token ceilings. Repeat each arm at least four times per head. Estimate
+token ceilings for equal-budget comparisons. Repeat each arm at least four times per head. Estimate
 uncertainty by resampling PRs with their paired repeats together. Report
 high-severity grounded F1 on the full corpus first, then precision, recall,
 clean-PR false comments, completion, p95 tokens, latency and cost. Break out
@@ -235,6 +235,23 @@ promising tool in four arms: baseline, prompt only, tool only and both. For
 example, a contract-change question might find the right defect only when
 the finder can resolve references. Use a fresh held-out split for the
 combination chosen on development PRs.
+
+#### Quality-first experiments
+
+Run [@HYP-REVIEW-REPEATED-DISCOVERY] and [@HYP-REVIEW-APPEAL] even when
+the small model needs several times the baseline tokens. Test each independently.
+Then compare their combination against both individual arms on held-out heads.
+Size and record each arm's allowance before running, including capacity to
+validate the larger candidate pool. Include incomplete reviews in coverage.
+Higher spend is intentional here. It answers how much quality the whole
+configuration buys; it cannot establish that the architecture alone caused a gain.
+
+Choose the reference configuration by repeatable full-corpus high-severity
+grounded F1. Publish precision, recall, clean-PR false positives, latency and
+cost alongside it. Once that reference exists, remove copies, restrict appeals
+or route them by PR content, one change at a time. Before the efficiency trials,
+fix the maximum acceptable F1 loss. Require the paired uncertainty interval
+for a cheaper configuration to stay inside that loss margin on fresh PRs.
 
 ### Suite 4 — Analysis quick path, `Expand` and `HandOff`
 

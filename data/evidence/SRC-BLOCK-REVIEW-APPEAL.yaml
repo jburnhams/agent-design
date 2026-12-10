@@ -1,0 +1,14 @@
+id: SRC-BLOCK-REVIEW-APPEAL
+kind: source
+title: Block review recovery judge
+type: implementation
+origin:
+  repository: block/review
+  revision: 0c13293f6f2dff3ee859bca29dd9b815da4314bf
+  path: review/review.go
+  locator: Run, recovery pass over coordinator drops
+uri: https://github.com/block/review/blob/0c13293f6f2dff3ee859bca29dd9b815da4314bf/review/review.go
+access: public
+review_status: read
+synthesis: false
+note: Public project mechanism. Its individual contribution to leaderboard F1 is unknown.

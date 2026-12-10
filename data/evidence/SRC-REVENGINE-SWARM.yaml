@@ -1,0 +1,14 @@
+id: SRC-REVENGINE-SWARM
+kind: source
+title: RevEngine experimental review swarm
+type: implementation-documentation
+origin:
+  repository: laude-institute/rev-engine
+  revision: 028dbfa442ae58b55d9299c8030c7dab30428b2e
+  path: experiments/prototypes/swarm/README.md
+  locator: Task splitting, independent copies and verification votes
+uri: https://github.com/laude-institute/rev-engine/blob/028dbfa442ae58b55d9299c8030c7dab30428b2e/experiments/prototypes/swarm/README.md
+access: public
+review_status: read
+synthesis: false
+note: Public project mechanism. Its individual contribution to leaderboard F1 is unknown.
