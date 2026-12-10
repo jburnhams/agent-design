@@ -1,0 +1,20 @@
+id: HYP-REVIEW-VERSION-EVIDENCE
+kind: hypothesis
+owner: jburnhams
+statement: A conditional version check reduces false compatibility findings while preserving recall within the current small-model review budget.
+status: untested
+comparison: Same candidate, checkout, validator model and budget, with and without the version-evidence instruction.
+measures:
+- Correct verdict on supported, incompatible and unknown runtime cases
+- High-severity recall and precision on whole reviews
+- Total input and output tokens including validation, and p95 tokens per attempted PR
+evidence:
+- ref: SRC-REVENGINE-VERIFIER
+  relation: motivates
+  scope: The public scored verifier checks version assumptions. Its contribution to the score was not isolated.
+validation: >-
+  Pair identical code using tomllib with package support floors of Python 3.10 and 3.11.
+  Include a guarded backport, a monorepo with conflicting root and package declarations and an
+  unknown deployment version. Freeze expected verdicts before running and repeat each arm
+  on the same small model. Hold the caller-check instruction fixed in both arms. Retain if false
+  compatibility findings fall beyond run variation without a recall loss or higher p95 review tokens.

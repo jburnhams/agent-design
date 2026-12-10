@@ -181,6 +181,8 @@ the blog post states no license for the dataset or code (check before
 storing anything from it); and the PR-size mix is deliberately weighted
 away from tiny changes.
 
+Run the version-evidence ablation separately from caller discovery. Feed both validators the same candidates, then measure the surviving findings and total tokens end to end. The paired fixtures, measures and decision rule are in [@HYP-REVIEW-VERSION-EVIDENCE].
+
 ### Suite 4 — Analysis quick path, `Expand` and `HandOff`
 
 *Added 2026-10-22.* Decides whether the cheap-start design in

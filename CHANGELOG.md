@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-10 (Review validation)
+
+Check runtime-dependent findings against the component’s supported versions [@SRC-REVENGINE-VERIFIER].
+
 ## 2026-12-09 (Approve gates implemented)
 
 **Record that strata-agent builds the approve_action gate** (branch `claude/project-thread-pg4c8c`; strata-agent PR 69)
