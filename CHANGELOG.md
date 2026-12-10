@@ -2,11 +2,7 @@
 
 ## 2026-12-10 (Review tooling and dynamic prompts)
 
-Suite 3 adds nine untested hypotheses covering evidence tools and prompt selection. The paired protocol compares full-corpus high-severity grounded F1 and measures tool–prompt interactions separately. Two quality-first arms spend additional calls on independent discovery and on recovering mistakenly rejected findings. The caller-context arm isolates the weighting and cutoff found in OhMyBug’s later public plugin [@SRC-OHMYBUG-CALLER-SELECTION].
-
-## 2026-12-10 (Review quality and tool evaluation)
-
-Suite 3 compares final reviews on high-severity grounded F1 and adds a paired base-file-read experiment. It reports review cost alongside quality.
+Suite 3 adds nine untested hypotheses covering evidence tools (including base-file reads) and prompt selection. The paired protocol compares full-corpus high-severity grounded F1, reports cost per review, and measures tool–prompt interactions separately. Two quality-first arms spend additional calls on independent discovery and on recovering mistakenly rejected findings. The caller-context arm isolates the weighting and cutoff found in OhMyBug’s later public plugin [@SRC-OHMYBUG-CALLER-SELECTION].
 
 ## 2026-12-10 (Review validation)
 

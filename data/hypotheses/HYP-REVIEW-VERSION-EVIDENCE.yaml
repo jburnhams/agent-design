@@ -9,6 +9,7 @@ measures:
 - Correct verdict on supported, incompatible and unknown runtime cases
 - High-severity recall and precision on whole reviews
 - Total input and output tokens including validation, and p95 tokens per attempted PR
+- Incomplete reviews as a share of attempted PRs, and cost per attempted PR
 evidence:
 - ref: SRC-REVENGINE-VERIFIER
   relation: motivates
@@ -16,6 +17,7 @@ evidence:
 validation: >-
   Pair identical code using tomllib with package support floors of Python 3.10 and 3.11.
   Include a guarded backport, a monorepo with conflicting root and package declarations and an
-  unknown deployment version. Freeze expected verdicts before running and repeat each arm
-  on the same small model. Hold the caller-check instruction fixed in both arms. Judge whole-review quality by high-severity grounded F1 with precision, recall and incompletion reported.
+  unknown deployment version. Freeze expected verdicts before running and follow the Suite 3 paired protocol. Run each arm
+  at least four times per head on the same small model and estimate uncertainty by resampling PRs
+  with their paired repeats together. Hold the caller-check instruction fixed in both arms. Judge whole-review quality by high-severity grounded F1 with precision, recall and incompletion reported.
   Compare p95 tokens and cost at the declared budget. Prefer fewer tokens when quality is indistinguishable.

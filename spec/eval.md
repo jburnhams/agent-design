@@ -85,11 +85,10 @@ which is the specific thing no public benchmark provides.
 
 ### Suite 3 — Review mode
 
-Planted defects with known locations and severities, plus deliberately
-clean diffs. Measures precision as much as recall: for a bot that posts
-without a human in the loop, a false positive costs more than a miss, so
-the headline metric is findings-on-clean-diffs (should be zero) alongside
-detection rate.
+The headline for leaderboard comparisons is high-severity grounded F1 on the
+final findings Forge would post. Report grounded precision and recall alongside it.
+On the internal set, report detection of planted defects and findings on deliberately
+clean diffs. The target for the latter is zero.
 
 **Added 2026-10-17 — attention calibration** (`risk.md` §8). Two further
 sets: a *known-clean* set scored for over-tiering as well as for spurious
@@ -115,14 +114,14 @@ review only. Three uses:
 
 1. **Run it, don't cite it.** Forge's review pipeline is run on the
    public set (the runner takes a container image and a model key) and
-   the result goes in the ship/no-ship log beside Suite 3. **High-severity grounded F1** is the headline for comparison with the
-   default leaderboard, with grounded precision and recall beside it
-   ([ReviewBench](https://review-bench.ai/leaderboard.md)). Report augmented
-   precision separately for the product posting decision. Score both twice, on `confirmed` findings alone and on
-   `confirmed` plus `plausible`: since the validator became three-state
-   and `plausible` is posted only on `high`-tier reviews (`review.md`
-   §5), the gap between the two runs is the recall that rule buys and the
-   precision it costs, measured on PRs nobody here labelled.
+   the result goes in the ship/no-ship log beside Suite 3. For the headline,
+   score the delivered findings under the configured posting policy: confirmed
+   findings on every tier plus plausible findings on high-tier reviews (§5 of
+   `review.md`). Report high-severity grounded F1, grounded precision and
+   grounded recall using the [default leaderboard filter](https://review-bench.ai/leaderboard.md).
+   Report augmented precision separately. As a diagnostic, rescore the same
+   reviews with only the confirmed findings retained. The difference in
+   precision and recall measures the effect of posting plausible findings.
 2. **Copy its gold-set recipe for the internal set.** Suite 3's planted
    defects measure detection; a set built ReviewBench's way from this
    organisation's own merged PRs measures what real reviewers flagged.
