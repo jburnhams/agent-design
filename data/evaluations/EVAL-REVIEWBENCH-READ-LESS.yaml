@@ -32,21 +32,21 @@ results:
     read_less_definition_outline_grep_context: 12.8
     window_150_lenient_tools: 13.5
     wider_scope_performance_accessibility_api: 13.7
-  derived: means over all PRs each arm finished (57, 55, 56, 56). Paired over the 55 PRs both baseline and read_less finished: 14.8 to 12.8, -2.0 turns, paired t -2.8
+  derived: 'means over all PRs each arm finished (57, 55, 56, 56). Paired over the 55 PRs both baseline and read_less finished: 14.8 to 12.8, -2.0 turns, paired t -2.8'
 - metric: cost_per_review
   unit: USD at list price
   direction: lower
   values:
     reviewer_prompt_v3: 0.0279
     read_less_definition_outline_grep_context: 0.0231
-  derived: -17 % on the table means (calculated); paired over the 55 shared PRs $0.0277 to $0.0232, -16 %, paired t -3.4
+  derived: '-17 % on the table means (calculated); paired over the 55 shared PRs $0.0277 to $0.0232, -16 %, paired t -3.4'
 - metric: input_tokens_per_request
   unit: tokens (mean over PRs of prompt tokens per turn)
   direction: lower
   values:
     reviewer_prompt_v3: 38200
     read_less_definition_outline_grep_context: 34100
-  derived: paired over the 55 shared PRs, -11 % (calculated), paired t -3.6
+  derived: 'paired over the 55 shared PRs, -11 % (calculated), paired t -3.6'
 - metric: recall
   unit: share of known issues
   direction: higher
