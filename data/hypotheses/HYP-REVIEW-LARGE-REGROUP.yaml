@@ -1,0 +1,18 @@
+id: HYP-REVIEW-LARGE-REGROUP
+kind: hypothesis
+owner: jburnhams
+status: untested
+statement: Merging evidence by failure mechanism preserves more distinct valid findings at a fixed
+  posting cap.
+comparison: Replay identical candidates through chunk-order capping, proximity merging and cross-path
+  contract matching.
+measures:
+- High-severity grounded F1 on posted findings across all attempted PRs
+- True findings lost at each reduction and distinct failures incorrectly merged
+- Tokens, elapsed time and cost per attempted PR
+evidence:
+- ref: SRC-REVENGINE-SWARM
+  relation: motivates
+  scope: Source mechanism motivates the treatment. Its benefit requires a controlled comparison.
+validation: Use Suite 3 massive pull requests, including paired repeats, frozen boundary labels, clean
+  controls and held-out real PRs. Report partial and skipped PRs.

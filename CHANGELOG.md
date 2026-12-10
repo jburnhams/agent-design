@@ -1,8 +1,12 @@
 # Changelog
 
+## 2026-12-10 (Large pull request evaluation)
+
+Suite 3 adds comparisons for admission, partitioning, subagent roles, cross-group reconciliation and incomplete reviews. The [experiment design](spec/eval.md#massive-pull-requests) keeps skipped PRs in the score.
+
 ## 2026-12-10 (Review tooling and dynamic prompts)
 
-Suite 3 adds nine untested hypotheses covering evidence tools (including base-file reads) and prompt selection. The paired protocol compares full-corpus high-severity grounded F1, reports cost per review, and measures tool–prompt interactions separately. Two quality-first arms spend additional calls on independent discovery and on recovering mistakenly rejected findings. The caller-context arm isolates the weighting and cutoff found in OhMyBug’s later public plugin [@SRC-OHMYBUG-CALLER-SELECTION].
+Suite 3 adds nine untested hypotheses covering evidence tools (including base-file reads) and prompt selection. The paired protocol compares full-corpus high-severity grounded F1, reports cost per attempted PR, and measures tool–prompt interactions separately. Two quality-first arms spend additional calls on independent discovery and on recovering mistakenly rejected findings. The caller-context arm isolates the weighting and cutoff found in OhMyBug’s later public plugin [@SRC-OHMYBUG-CALLER-SELECTION].
 
 ## 2026-12-10 (Review validation)
 

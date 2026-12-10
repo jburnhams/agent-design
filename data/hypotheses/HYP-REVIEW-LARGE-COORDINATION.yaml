@@ -1,0 +1,16 @@
+id: HYP-REVIEW-LARGE-COORDINATION
+kind: hypothesis
+owner: jburnhams
+status: untested
+statement: A whole-PR contract pass recovers breaks that generalists miss in isolated partitions.
+comparison: Generalists alone versus an added contract pass versus a full local and global role grid.
+measures:
+- High-severity grounded F1 on posted findings across all attempted PRs
+- Unique validated findings from global passes and compatible controls flagged
+- Tokens, elapsed time and cost per attempted PR
+evidence:
+- ref: SRC-REVENGINE-SWARM
+  relation: motivates
+  scope: Source mechanism motivates the treatment. Its benefit requires a controlled comparison.
+validation: Use Suite 3 massive pull requests, including paired repeats, frozen boundary labels, clean
+  controls and held-out real PRs. Report partial and skipped PRs.
