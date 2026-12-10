@@ -6,11 +6,11 @@
 
 Asked by Jonathan: pick up the other gate slices and implement the design as fully as it can be. Built: channels, principal sets, approval bound to the bytes of staged files, approvals from a pipeline stage, and the one gate resource. Not built: spinoff approvals (no template continuations in strata-agent).
 
-- `data/implementation/FEAT-GATES.yaml`: the note says what is built and what is open; code entries pinned at `31b9170`; the gaps named on 2026-12-09 are closed.
-- `contracts/schemas/gate.schema.json`: `ReplyRequest.bound_digest`, required for an approval sent by the UI. `spec/formats.md` §5a rule 3 says why.
+- `data/implementation/FEAT-GATES.yaml`: the note says what is built and what is open; code entries pinned at `7cd4d64`; the gaps named on 2026-12-09 are closed.
+- `contracts/schemas/gate.schema.json`: `ReplyRequest.bound_digest`, required from the UI on every kind. `spec/formats.md` §5a rule 3 says why.
 - `spec/keel/decisions.md` §14a: a row for the build's decisions, with the alternatives rejected and what would reverse the digest rule.
-- `design.yaml`: the strata-agent pin moves to `31b9170`.
-- Open question for Jonathan: should the design require `bound_digest` on a UI reply to an approval (as built), or find another way to bind a click to what it showed?
+- `design.yaml`: the strata-agent pin moves to `7cd4d64`.
+- Open question for Jonathan: should the design require `bound_digest` on every UI reply (as built), or find another way to bind a click to what it showed?
 
 ## 2026-12-10 (Large pull request evaluation)
 

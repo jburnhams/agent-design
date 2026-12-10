@@ -905,7 +905,7 @@ Crush's answers-bound-to-the-asker fixes, compared in
    Grant/Deny can actually resolve it".
 
    In the UI there is no comment to bind to, so the reply names the gate and,
-   for an `approve` or an edge approval, the digest it approves
+   the digest of the gate it answers
    (`ReplyRequest.bound_digest`). If the gate was re-asked over changed
    inputs since the person looked, the digest no longer matches and the
    reply is refused. A bare click on a gate that has changed approves
