@@ -152,6 +152,8 @@ when each was decided.
 
 | Changed-contract review (2026-12-09) | Give the existing bugs and single-stage finders a conditional caller check (§4 of [review.md](../review.md)). Supersedes leaving caller lookup entirely to finder discretion. | Always adding caller snippets to every brief or dispatching a reviewer for every chunk and task. | RevEngine bounds caller context in code [@SRC-REVENGINE-CONTEXT]. OhMyBug and Intent describe checking consumers in the [research comparison](https://github.com/jburnhams/prompts/blob/main/code-review-approaches.md#reviewbench-comparison). Conditional lookup fits existing read tools and budgets. Reject unconditional fan-out without a measured recall gain at equal tokens. The paired test in [@HYP-REVIEW-CALLERS] can reverse this choice. |
 
+| Runtime-dependent review claims (2026-12-10) | Use the existing validator to check the component's supported versions when a candidate's consequence depends on them. Supersedes leaving version evidence implicit in the general reachability question. | A static multi-language checklist in every review, or a specialist selected solely by file extension. | The scored RevEngine verifier names the precise external assumption and local evidence [@SRC-REVENGINE-VERIFIER]. The [prompt comparison](https://github.com/jburnhams/prompts/blob/main/code-review-approaches.md#which-instructions-actually-change-with-the-pr) found conditional routing and language-aware text but no isolated quality gain from mandatory language specialists. Reconsider if paired clean and incompatible cases show missed bugs at equal total tokens. |
+
 ---
 
 ## 15. Open

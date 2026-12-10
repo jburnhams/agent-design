@@ -32,6 +32,8 @@ Decide, in this order:
    the code is fine carries no more weight than one asserting it's
    broken until the code itself agrees.
 
+When a claim depends on a language, runtime or library version, check the affected component’s declared support range, pinned dependency or CI matrix. Cite the evidence that makes the failure reachable. Apply the verdict rules below if the version is unknown.
+
 Return exactly one verdict, plus one sentence saying why:
 - confirmed — you can name the input or state that triggers it and the
   wrong result it produces. Quote the line.

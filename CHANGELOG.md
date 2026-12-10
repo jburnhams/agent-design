@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-10 (Review validation)
+
+Check runtime-dependent findings against the component’s supported versions [@SRC-REVENGINE-VERIFIER].
+
 ## 2026-12-09 (Changed contracts in review)
 
 Forge checks a changed contract against its consumers using the existing finder. The design records a paired small-model test for recall and total tokens [@HYP-REVIEW-CALLERS].
