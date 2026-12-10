@@ -85,11 +85,10 @@ which is the specific thing no public benchmark provides.
 
 ### Suite 3 — Review mode
 
-Planted defects with known locations and severities, plus deliberately
-clean diffs. Measures precision as much as recall: for a bot that posts
-without a human in the loop, a false positive costs more than a miss, so
-the headline metric is findings-on-clean-diffs (should be zero) alongside
-detection rate.
+The headline for leaderboard comparisons is high-severity grounded F1 on the
+final findings Forge would post. Report grounded precision and recall alongside it.
+On the internal set, report detection of planted defects and findings on deliberately
+clean diffs. The target for the latter is zero.
 
 **Added 2026-10-17 — attention calibration** (`risk.md` §8). Two further
 sets: a *known-clean* set scored for over-tiering as well as for spurious
@@ -115,16 +114,14 @@ review only. Three uses:
 
 1. **Run it, don't cite it.** Forge's review pipeline is run on the
    public set (the runner takes a container image and a model key) and
-   the result goes in the ship/no-ship log beside Suite 3. **Grounded
-   recall** is the headline, as ReviewBench uses it, because its
-   denominator does not move with the agent's output. **Augmented
-   precision** is a diagnostic, and it is the number that matters most
-   here, since a hands-off reviewer pays more for a false positive than
-   for a miss. Score both twice, on `confirmed` findings alone and on
-   `confirmed` plus `plausible`: since the validator became three-state
-   and `plausible` is posted only on `high`-tier reviews (`review.md`
-   §5), the gap between the two runs is the recall that rule buys and the
-   precision it costs, measured on PRs nobody here labelled.
+   the result goes in the ship/no-ship log beside Suite 3. For the headline,
+   score the delivered findings under the configured posting policy: confirmed
+   findings on every tier plus plausible findings on high-tier reviews (§5 of
+   `review.md`). Report high-severity grounded F1, grounded precision and
+   grounded recall using the [default leaderboard filter](https://review-bench.ai/leaderboard.md).
+   Report augmented precision separately. As a diagnostic, rescore the same
+   reviews with only the confirmed findings retained. The difference in
+   precision and recall measures the effect of posting plausible findings.
 2. **Copy its gold-set recipe for the internal set.** Suite 3's planted
    defects measure detection; a set built ReviewBench's way from this
    organisation's own merged PRs measures what real reviewers flagged.
@@ -180,6 +177,98 @@ true positives, which says nothing about agreement on false positives;
 the blog post states no license for the dataset or code (check before
 storing anything from it); and the PR-size mix is deliberately weighted
 away from tiny changes.
+
+For the tool comparison, freeze the reviewer, prompts, corpus, judge and posting
+rules. In the first pair, enable a numbered base-revision file read in one arm
+only. Use the pinned PR base and identical head evidence in both arms. Include
+introduced and pre-existing behavior with decisive lines outside the hunk,
+deleted files and unchanged controls. Keep golden labels, discussion after the
+review and later fixes out of model inputs. Stratify by PR type and report the
+full-set high-severity grounded F1, precision, recall and number completed.
+Record tool calls and candidate-to-posted outcomes to tell a useful read from
+an unused grant. This is an evaluation arm, with the scored RevEngine read API
+as precedent ([tool definitions](https://github.com/laude-institute/rev-engine/blob/b7d795c0eab5de6d6f4c3064bee5a23c1ac1c5e5/src/tools.ts#L41-L63)).
+
+Use equal budgets when isolating retrieval or prompt selection. For the quality-first
+experiments below, allocate the additional calls from the outset. Report the frontier of quality against
+tokens per attempted PR, including cache, retries and validation. Prefer the
+lower-cost arm when scores fall within paired run variation. Local runs on
+a public subset carry their sample size and coverage alongside the metric.
+
+Run the version-evidence ablation separately from caller discovery. Feed both validators the same candidates, then measure the surviving findings and total tokens end to end. The paired fixtures, measures and decision rule are in [@HYP-REVIEW-VERSION-EVIDENCE].
+
+#### Tool and dynamic prompt experiments
+
+Start with the base-read pair and the content-selected prompt pair. The first
+tests whether missing evidence prevents a correct judgment. The second tests
+whether the reviewer asks the right question when it already has the evidence.
+Use the following records to reproduce each comparison.
+
+| Intervention | Hypothesis |
+|---|---|
+| OhMyBug-inspired ranking of unchanged caller files by distinctive identifier matches | [@HYP-REVIEW-RARE-NAME-CONTEXT] |
+| Pinned base-file reads | [@HYP-REVIEW-BASE-READ] |
+| Symbol definitions and cross-file references | [@HYP-REVIEW-SYMBOL-REFERENCES] |
+| Isolated execution of an existing focused test | [@HYP-REVIEW-FOCUSED-TEST] |
+| Language and package-specific prompts, including mixed-language PRs | [@HYP-REVIEW-LANGUAGE-PROMPT] |
+| Prompt selection from the operation the diff changes | [@HYP-REVIEW-CONTENT-PROMPT] |
+| Second-look prompts based on the first pass's observed reads | [@HYP-REVIEW-COVERAGE-PROMPT] |
+
+Freeze PR heads, labels, routing rules, fragment text and judge before the
+holdout. Route each changed component separately. Select trusted, versioned
+fragments by ID, with PR text supplied as evidence. A PR can trigger several
+checks or none. Log triggers, selected IDs, omissions and tool use. Keep the
+generic correctness pass active in every prompt arm.
+
+Use paired runs on the same small model, with identical posting rules and
+token ceilings for equal-budget comparisons. Repeat each arm at least four times per head. Estimate
+uncertainty by resampling PRs with their paired repeats together. Report
+high-severity grounded F1 on the full corpus first, then precision, recall,
+clean-PR false comments, completion, p95 tokens, latency and cost. Break out
+eligible and missed-trigger PRs to explain the result. Select an arm for
+quality only if its paired F1 gain exceeds run variation; when quality is
+indistinguishable, prefer lower cost. Mark inconclusive comparisons as such.
+
+After individual comparisons, cross a promising content prompt with a
+promising tool in four arms: baseline, prompt only, tool only and both. For
+example, a contract-change question might find the right defect only when
+the finder can resolve references. Use a fresh held-out split for the
+combination chosen on development PRs.
+
+#### Quality-first experiments
+
+Run [@HYP-REVIEW-REPEATED-DISCOVERY] and [@HYP-REVIEW-APPEAL] even when
+the small model needs several times the baseline tokens. Test each independently.
+Then compare their combination against both individual arms on held-out heads.
+Size and record each arm's allowance before running, including capacity to
+validate the larger candidate pool. Include incomplete reviews in coverage.
+Higher spend is intentional here. It answers how much quality the whole
+configuration buys; it cannot establish that the architecture alone caused a gain.
+
+Choose the reference configuration by repeatable full-corpus high-severity
+grounded F1. Publish precision, recall, clean-PR false positives, latency and
+cost alongside it. Once that reference exists, remove copies, restrict appeals
+or route them by PR content, one change at a time. Before the efficiency trials,
+fix the maximum acceptable F1 loss. Require the paired uncertainty interval
+for a cheaper configuration to stay inside that loss margin on fresh PRs.
+
+#### Massive pull requests
+
+The current reviewer skips a selected base-to-head diff above 1,500 added plus deleted lines **or** 40 files. Diff fitting has a separate 150,000-character ceiling [@SRC-REVIEW-SIZE-GATE]. Six of 25 PRs in the recorded rolling-cache run were skipped for size [@EVAL-REVIEWBENCH-ROLLING-CACHE]. Recovering those attempts is an opportunity. The record does not measure how many additional valid findings any replacement would post.
+
+Test [@HYP-REVIEW-LARGE-ADMISSION], [@HYP-REVIEW-LARGE-PARTITION], [@HYP-REVIEW-LARGE-COORDINATION] and [@HYP-REVIEW-LARGE-REGROUP] on the same pinned heads with the same small model, tools and posting policy. First allow the generous discovery and verification arms to finish. Then repeat the strongest arms under matched total tokens and deadlines. Treat all numeric settings below as experimental levels.
+
+| Question | Comparisons and controls | Failure the comparison can expose |
+|---|---|---|
+| When should the reviewer split? | Retain the live skip gate as a baseline. Compare one reviewer paging a complete manifest in patch order, the same reviewer taking contract-changing and high-fan-in files first, and a token-budget splitter. Try 25%, 50% and 75% of the model context per worker for the rendered initial input, recording remaining capacity for tool results and output. Count continuation pages for a single oversized hunk. | Fixed line counts conflate one minified line, a huge deletion and many small edits. Under a deadline, input order can decide which defects are reachable. [@SRC-REVENGINE-READ-TOOLS] |
+| Which edits should a worker see together? | Compare contiguous hunk packing, directory grouping inspired by OhMyBug, and groups joined by symbol references, schemas, migrations or paired tests. Freeze worker count, total available context and prompt. Give each changed span one primary assignment. Mark overlap separately and page oversized groups. Account for every path including deletions, renames, binaries and generated files with a disposition. | Measure whether bringing producer and consumer together helps enough to offset larger groups and missing edges in dynamic languages. [@SRC-REVENGINE-CONTEXT] |
+| What should subagents do? | With the winning partition fixed, compare a sequential paged reader, one generalist per group, the same generalists plus one global contract pass, and four local roles per group plus five whole-PR passes. Include whole-diff lenses as a comparator where input fits or can be paged. Give the global pass changed contracts, unresolved references, worker coverage and read access to base/head. Route a schema or API delta to old and new consumers, a migration to rollout order, and a pure move to reference continuity. Compare these instructions with a generic global prompt on identical input. | Test cross-group recall, redundant discoveries and false alarms on compatible changes. At ten groups the full grid spends 45 discovery calls before verification. [@SRC-REVENGINE-SWARM] |
+| What survives regrouping? | Save every candidate before any cap. Replay the same pool through chunk-order concatenation with a cap, same-file proximity merging with votes, and merging by the broken contract, triggering input and failure effect across paths. Keep source locations and provenance. Verify against base/head and reserve capacity to investigate unresolved cross-group pairs. Apply the same final posting cap. | Track duplicate posts, distinct defects incorrectly merged, cross-file duplicates and true findings lost separately at verification, ranking and posting. Include nearby independent bugs and one bug reported at several locations. [@SRC-REVENGINE-SWARM] |
+| Where do operational limits hurt? | Replay the same partition at concurrency 1, 4 and 16, then vary a three-call budget, ten groups and full coverage as separate treatments. Inject one slow worker, a transient failure, and a new head between attempts. Resume completed work only if inputs, relevant dependency context, prompt, model and tools still match. Mark unfinished scope in the result. | Distinguish latency from total work, measure the last worker's tail, count duplicate calls and detect stale findings. Completion means the assigned work and reconciliation finished. |
+
+**Corpus and scoring.** Freeze a held-out set of real large PRs and clean controls. Report results separately on the benchmark corpus and the additional large-PR set. Keep the original six skips within the benchmark denominator. Stratify by changed tokens, files, languages and cross-directory dependencies. Add diagnostic fixtures at 1,499/1,500/1,501 changed lines and 39/40/41 files while holding the other dimension below its limit. Include one enormous hunk, thousands of tiny files, generated churn with one handwritten consumer, a deletion with an unchanged caller, and a migration spanning languages. Pair each seeded break with a compatible control. Reverse or permute diff order on fixtures to detect order-sensitive omission. Use reference defects with independently checked evidence paths to label local versus cross-group cases before scoring.
+
+Use the Suite 3 paired-repeat protocol (at least four runs per head and arm, resampling PRs with their repeats). Rank by full-corpus high-severity grounded F1 on posted findings. A skipped PR contributes zero predictions and every missed reference finding. Report precision and recall, cross-boundary recall using the same fixed boundary labels for every arm, clean-PR false positives, complete/partial/skipped counts and changed spans read versus merely assigned. Also report true findings at discovery, after reconciliation and after capping, plus tokens, calls, elapsed p50/p95 and cost per attempted PR. Select configurations on a development split, freeze them, and evaluate once on held-out heads. Report uncertainty for the paired difference against the paged reader before choosing a production limit.
 
 ### Suite 4 — Analysis quick path, `Expand` and `HandOff`
 

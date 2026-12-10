@@ -1,0 +1,15 @@
+id: SRC-DEEPSEEK-REVIEW-TASK
+kind: source
+title: DeepSeek Harness Reviewer task prompt
+type: source-text
+origin:
+  repository: fangkangmi/deepseek-reviewer
+  revision: 8b6a945e7f21c7c08ca0239b1c273bcf975337a8
+  path: review-prompt.txt
+  locator: Instructions to inspect triggering conditions and prefer a small reproduction or precise
+    execution trace
+uri: https://github.com/fangkangmi/deepseek-reviewer/blob/8b6a945e7f21c7c08ca0239b1c273bcf975337a8/review-prompt.txt
+access: public
+review_status: read
+synthesis: false
+note: Documents a reviewer instruction. No per-tool outcome is reported.

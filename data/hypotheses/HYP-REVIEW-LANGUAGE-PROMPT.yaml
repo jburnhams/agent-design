@@ -1,0 +1,21 @@
+id: HYP-REVIEW-LANGUAGE-PROMPT
+kind: hypothesis
+owner: jburnhams
+status: untested
+statement: Review prompts selected per changed package, language and declared runtime improve high-severity
+  F1 on polyglot PRs.
+comparison: Use the same finder and tools with a generic prompt, all language fragments, or only fragments
+  selected for changed components. Include a length-matched generic control for the routed arm.
+measures:
+- High-severity grounded F1, precision and recall on final reviews across the held-out corpus
+- Per-language recall, false compatibility findings and changes outside the dominant language
+- Completion, tokens and cost per attempted PR under the Suite 3 paired protocol
+evidence:
+- ref: SRC-REVIEW-LANGUAGE-FRAGMENT
+  relation: motivates
+  scope: The captured prompt gives language-specific checks. Conditional selection is the hypothesis.
+validation: Freeze the fragment catalog before holdout. For a changed Python async function select cancellation
+  and cleanup checks. For a TypeScript optional numeric field select absent-versus-zero checks. When
+  present, include the package runtime floor as evidence in every arm. Test single-language and mixed
+  PRs, edited examples, generated files and ambiguous extensions. Unrecognized languages keep the generic
+  review.

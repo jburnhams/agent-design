@@ -1,0 +1,16 @@
+id: HYP-REVIEW-LARGE-PARTITION
+kind: hypothesis
+owner: jburnhams
+status: untested
+statement: Grouping related changes improves cross-boundary recall at fixed worker count.
+comparison: Contiguous hunks versus directories versus linked producers and consumers.
+measures:
+- High-severity grounded F1 on posted findings across all attempted PRs
+- Recall on predefined boundary cases and incomplete groups
+- Tokens, elapsed time and cost per attempted PR
+evidence:
+- ref: SRC-REVENGINE-CONTEXT
+  relation: motivates
+  scope: Source mechanism motivates the treatment. Its benefit requires a controlled comparison.
+validation: Use Suite 3 massive pull requests, including paired repeats, frozen boundary labels, clean
+  controls and held-out real PRs. Report partial and skipped PRs.

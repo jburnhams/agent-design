@@ -1,0 +1,14 @@
+id: SRC-OHMYBUG-CALLER-SELECTION
+kind: source
+title: OhMyBug plugin partial-snapshot caller selection
+type: implementation
+origin:
+  repository: OhMyX-AI/ohmybug-plugin
+  revision: df05d7b76d2c319589f0c24e80e71336e04f50db
+  path: plugins/bughunter/hooks/omb_paths.py
+  locator: Candidate file selection, name frequency cutoff and reciprocal-frequency ranking
+uri: https://github.com/OhMyX-AI/ohmybug-plugin/blob/df05d7b76d2c319589f0c24e80e71336e04f50db/plugins/bughunter/hooks/omb_paths.py#L143-L209
+access: public
+review_status: read
+synthesis: false
+note: Public client plugin published after the ranked October submission. The hosted finder's retrieval algorithm is unknown.

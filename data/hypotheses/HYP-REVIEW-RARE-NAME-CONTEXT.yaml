@@ -1,0 +1,24 @@
+id: HYP-REVIEW-RARE-NAME-CONTEXT
+kind: hypothesis
+owner: jburnhams
+status: untested
+statement: Prioritizing unchanged files that mention distinctive names from a diff improves detection of high-severity cross-file regressions.
+comparison: >-
+  Keep changed files, manifests, review prompt, tools and context allowance identical. In the control,
+  order candidate files by count of matched names. In the treatment, ignore names found in more than
+  eight candidate files and weight each remaining match by the reciprocal of its file count.
+  Use the same candidates before filtering, line windows, stable tie-break and context cap.
+measures:
+- High-severity grounded F1, precision and recall on the full held-out corpus
+- Decisive caller present in initial context, and validated cross-file defects
+- Completion, input and output tokens per attempted PR, latency and cost
+evidence:
+- ref: SRC-OHMYBUG-CALLER-SELECTION
+  relation: motivates
+  scope: The public client implements this ranking. Its leaderboard contribution was not measured.
+validation: >-
+  Follow Suite 3's paired protocol. Include distinctive exported names, ubiquitous interfaces,
+  renamed methods, dynamically registered handlers and clean polyglot PRs. Include eight- and
+  nine-file matches to expose cutoff losses. Report misses even when the relevant caller never
+  entered context. Compare the weighted ranking without the cutoff as a third arm to separate
+  the cutoff effect from weighting. Hold later on-demand reads available in every arm.

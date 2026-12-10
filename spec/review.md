@@ -622,6 +622,15 @@ existing token ceiling. The published swarm implementation supplies the caller
 lookup precedent [@SRC-REVENGINE-CONTEXT]. Its benefit in Forge remains
 untested [@HYP-REVIEW-CALLERS].
 
+**Version-dependent findings.** The validator uses the affected component's
+runtime or library support declaration to check compatibility claims. A real
+failure mechanism with an unknown deployment version can be plausible under
+§5. A language stereotype with no established failure mechanism fails validation.
+Use existing scoped instructions and read tools. A filename suffix alone adds
+no language checklist or extra reviewer. RevEngine's scored verifier checks
+the stated external behavior against versions, types or tests in the checkout
+[@SRC-REVENGINE-VERIFIER].
+
 ### 4a. Provenance: what a finding may claim about history
 
 The reviewer core already excludes "pre-existing issues the diff didn't

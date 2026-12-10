@@ -1,0 +1,20 @@
+id: HYP-REVIEW-APPEAL
+kind: hypothesis
+owner: jburnhams
+status: untested
+statement: Independently challenging every rejected candidate can restore enough true defects to improve
+  final high-severity grounded F1.
+comparison: Fork the same discovery and validation results. One arm delivers kept findings. In the other,
+  a fresh small-model reviewer examines the dropped candidates, rejection reasons, kept list and checkout.
+  Permit restoration only with code evidence, then apply the same dedup and posting rules.
+measures:
+- Full-corpus high-severity grounded F1, precision and recall
+- Restored true and false findings, repeated comments and incorrect first-pass rejection reasons
+- Completion, tokens, wall time and cost per attempted PR
+evidence:
+- ref: SRC-BLOCK-REVIEW-APPEAL
+  relation: motivates
+  scope: Block runs a recovery judge on dropped candidates and merges restored findings.
+validation: Count PRs with zero drops in both arms. Include mistaken rejections, valid guard-based rejections
+  and duplicate candidates. After a quality win, compare full appeal against appealing only rejection
+  classes selected on development PRs.

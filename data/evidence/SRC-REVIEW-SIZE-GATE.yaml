@@ -1,0 +1,13 @@
+id: SRC-REVIEW-SIZE-GATE
+kind: source
+title: Reviewer admission and diff fitting
+type: implementation
+origin:
+  repository: jburnhams/strata-agent
+  revision: 82babb7fa5e1dc0a4084340e38d0e99bca6b7160
+  path: src/strataagent/review/pipeline.py
+  locator: size_reason and diff.fit
+access: private
+review_status: read
+synthesis: false
+note: Implementation at the inspected revision. These constants have no measured optimum.
