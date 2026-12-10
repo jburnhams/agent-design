@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-10 (ReviewBench round 4)
+
+**Record what the 57-PR ReviewBench rounds showed about reading** (branch `claude/reviewbench-round4`)
+- `data/evaluations/EVAL-REVIEWBENCH-READ-LESS.yaml` (**new**), `content/findings/F-REVIEW-READ-LESS.md` (**new**): a reading paragraph with a definition tool, an outline tool and grep context cut turns 15.0 to 12.8 and cost 16 % at equal recall on 57 PRs in six languages; outline-first reads, delta reads, a 150-line window, a running findings list and a wider diff context did not help. Cites strata-agent `e0d0865` (PR 70).
+- `data/hypotheses/HYP-REVIEW-SINGLE-STAGE.yaml`: links the new eval. Also recorded in the eval: the later prompt line on main lowers recall by 6.2 points (paired t -2.4) while saving 3.4 turns.
+
 ## 2026-12-09 (Approve gates implemented)
 
 **Record that strata-agent builds the approve_action gate** (branch `claude/project-thread-pg4c8c`; strata-agent PR 69)

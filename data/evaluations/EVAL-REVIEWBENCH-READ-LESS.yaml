@@ -1,0 +1,63 @@
+kind: eval
+id: EVAL-REVIEWBENCH-READ-LESS
+title: A reading paragraph and two lookup tools cut a review's turns, cost and request size at equal recall; four other efficiency ideas did not
+headline: 'On 57 PRs in six languages the change took turns from 14.8 to 12.8 and cost per review down 16 % with recall unchanged (41.6 % both); a 150-line read window, outline-first reads, delta reads and a running findings list did not help.'
+status: executed
+maturity: exploratory
+run_date: '2026-12-10'
+hypothesis: HYP-REVIEW-SINGLE-STAGE
+source: SRC-STRATA-AGENT-PROGRESS
+origin:
+  repository: jburnhams/strata-agent
+  revision: e0d08656d504a6de9f718243a1093544e986d19b
+  path: docs/progress.md
+  locator: '2026-12-09: Which tool and context changes help the review agent (ReviewBench)'
+workload:
+  dataset: 57 ReviewBench PRs, TypeScript 10, Python 10, Go 10, C# 10, JavaScript 9, Rust 8, none in the test corpus or its repositories; one run per PR per arm, the same PRs in every arm
+  n: 57
+  split: none (iterated earlier on separate dev sets; screened on 3 PRs x 4 runs)
+model: muse-ember-1.1-api (reviewer and judge)
+arms:
+- reviewer_prompt_v3
+- read_less_definition_outline_grep_context
+- window_150_lenient_tools
+- wider_scope_performance_accessibility_api
+intervention: 'read_less adds Definition and Outline tools, grep context lines and a prompt paragraph saying results are re-sent every turn so read what is needed; window_150 also shortens the default ReadFile window from 400 to 150 lines.'
+results:
+- metric: turns_per_review
+  unit: turns
+  direction: lower
+  values:
+    reviewer_prompt_v3: 15.0
+    read_less_definition_outline_grep_context: 12.8
+    window_150_lenient_tools: 13.5
+    wider_scope_performance_accessibility_api: 13.7
+  derived: paired over the PRs both arms finished; read_less minus baseline -2.0 turns, paired t -2.8
+- metric: cost_per_review
+  unit: USD at list price
+  direction: lower
+  values:
+    reviewer_prompt_v3: 0.0279
+    read_less_definition_outline_grep_context: 0.0231
+  derived: -16 % (calculated), paired t -3.4
+- metric: recall
+  unit: share of known issues
+  direction: higher
+  values:
+    reviewer_prompt_v3: 0.416
+    read_less_definition_outline_grep_context: 0.416
+    window_150_lenient_tools: 0.409
+    wider_scope_performance_accessibility_api: 0.410
+- metric: precision
+  unit: share of findings
+  direction: higher
+  values:
+    reviewer_prompt_v3: 0.919
+    read_less_definition_outline_grep_context: 0.900
+failures: 'None of the other arms improved on the baseline. On the screens: outline-first reads scored 0.299 and delta reads 0.297 against 0.333, a running findings list 0.340 with 20 turns, a wider diff context 0.316. The 150-line window scored +12 % on the dev set and lost on the test set (-3 %) and on a fresh set (-7 %).'
+limitations:
+- One run per PR; 8 to 10 PRs per language, so a language difference below about 5 points is not detectable.
+- The models call the new tools rarely (about one Outline and under one Definition call a run), so the paragraph is probably most of the effect; tools and paragraph were not separated.
+- Measured on the v3 prompt; on the current main prompt (v3 plus a later change that lowers recall by 6.2 points, paired t -2.4) the same change scored 0.481 against 0.449 (recall +2.4, not significant). Numbers in docs/review-prompt-changes.md of the same repository.
+- Same-family reviewer and judge.
+reproducibility: Scripts, per-run tables and the sample-size analysis are in the owner's private results repository; progress.md copies the numbers.
