@@ -904,6 +904,13 @@ Crush's answers-bound-to-the-asker fixes, compared in
    recorded and resumes nothing, as Crush reports a request only "while
    Grant/Deny can actually resolve it".
 
+   In the UI there is no comment to bind to, so the reply names the gate and,
+   the digest of the gate it answers
+   (`ReplyRequest.bound_digest`). If the gate was re-asked over changed
+   inputs since the person looked, the digest no longer matches and the
+   reply is refused. A bare click on a gate that has changed approves
+   something the person never saw.
+
 4. **The gated plan approval is bound to the plan text.** §6's gated
    pattern is not an `AskUser` call: the plan is posted by plan mode's
    workflow, and an approving reply dispatches `implement`. It gets the

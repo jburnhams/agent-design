@@ -265,6 +265,10 @@
         "option_id": {
           "type": "string"
         },
+        "bound_digest": {
+          "$ref": "common.schema.json#/$defs/Digest",
+          "description": "The digest of the gate as the caller saw it. Required from the UI for every kind: the gate may have been re-asked over a changed question or changed inputs since, and a bare reply would answer, or approve, what the person never saw (outputs.md §7d binds a clarify reply to its question the same way). A channel adapter binds by the comment the reply answers (channel_message_ref) and omits it."
+        },
         "channel_message_ref": {
           "type": "string"
         }
