@@ -115,12 +115,10 @@ review only. Three uses:
 
 1. **Run it, don't cite it.** Forge's review pipeline is run on the
    public set (the runner takes a container image and a model key) and
-   the result goes in the ship/no-ship log beside Suite 3. **Grounded
-   recall** is the headline, as ReviewBench uses it, because its
-   denominator does not move with the agent's output. **Augmented
-   precision** is a diagnostic, and it is the number that matters most
-   here, since a hands-off reviewer pays more for a false positive than
-   for a miss. Score both twice, on `confirmed` findings alone and on
+   the result goes in the ship/no-ship log beside Suite 3. **High-severity grounded F1** is the headline for comparison with the
+   default leaderboard, with grounded precision and recall beside it
+   ([ReviewBench](https://review-bench.ai/leaderboard.md)). Report augmented
+   precision separately for the product posting decision. Score both twice, on `confirmed` findings alone and on
    `confirmed` plus `plausible`: since the validator became three-state
    and `plausible` is posted only on `high`-tier reviews (`review.md`
    §5), the gap between the two runs is the recall that rule buys and the
@@ -180,6 +178,23 @@ true positives, which says nothing about agreement on false positives;
 the blog post states no license for the dataset or code (check before
 storing anything from it); and the PR-size mix is deliberately weighted
 away from tiny changes.
+
+For the tool comparison, freeze the reviewer, prompts, corpus, judge and posting
+rules. In the first pair, enable a numbered base-revision file read in one arm
+only. Use the pinned PR base and identical head evidence in both arms. Include
+introduced and pre-existing behavior with decisive lines outside the hunk,
+deleted files and unchanged controls. Keep golden labels, discussion after the
+review and later fixes out of model inputs. Stratify by PR type and report the
+full-set high-severity grounded F1, precision, recall and number completed.
+Record tool calls and candidate-to-posted outcomes to tell a useful read from
+an unused grant. This is an evaluation arm, with the scored RevEngine read API
+as precedent ([tool definitions](https://github.com/laude-institute/rev-engine/blob/b7d795c0eab5de6d6f4c3064bee5a23c1ac1c5e5/src/tools.ts#L41-L63)).
+
+Compare at the same small-model budget first. A separately declared higher
+budget may win on a repeatable F1 gain. Report the frontier of quality against
+tokens per attempted PR, including cache, retries and validation. Prefer the
+lower-cost arm when scores fall within paired run variation. Local runs on
+a public subset carry their sample size and coverage alongside the metric.
 
 Run the version-evidence ablation separately from caller discovery. Feed both validators the same candidates, then measure the surviving findings and total tokens end to end. The paired fixtures, measures and decision rule are in [@HYP-REVIEW-VERSION-EVIDENCE].
 

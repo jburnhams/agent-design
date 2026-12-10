@@ -154,6 +154,8 @@ when each was decided.
 
 | Runtime-dependent review claims (2026-12-10) | Use the existing validator to check the component's supported versions when a candidate's consequence depends on them. Supersedes leaving version evidence implicit in the general reachability question. | A static multi-language checklist in every review, or a specialist selected solely by file extension. | The scored RevEngine verifier names the precise external assumption and local evidence [@SRC-REVENGINE-VERIFIER]. The [prompt comparison](https://github.com/jburnhams/prompts/blob/main/code-review-approaches.md#which-instructions-actually-change-with-the-pr) found conditional routing and language-aware text but no isolated quality gain from mandatory language specialists. Reconsider if paired clean and incompatible cases show missed bugs at equal total tokens. |
 
+| ReviewBench quality objective (2026-12-10) | Compare final reviews by high-severity grounded F1. Test base-file access independently on the existing small model. | Ranking on recall alone or vetoing a quality gain solely because p95 tokens rose. | Supersedes the headline metric in Suite 3 and the flat-token acceptance condition in the two review hypotheses. The [default leaderboard](https://review-bench.ai/leaderboard.md) specifies F1. The [tool comparison](https://github.com/jburnhams/prompts/blob/main/code-review-approaches.md#which-tools-change-with-the-review) distinguishes actual tool grants from PR-dependent use. Token cost remains a budget and a tie-breaker. |
+
 ---
 
 ## 15. Open

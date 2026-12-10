@@ -5,6 +5,7 @@ statement: Conditional caller checks increase high-severity recall at the same r
 status: untested
 comparison: Single-stage small model with the current finder versus the same finder with only the changed-contract instruction added.
 measures:
+- High-severity grounded F1 on final output
 - High-severity grounded recall and precision
 - Median and p95 total input plus output tokens per attempted PR, including retries and validation
 - Cache-read tokens within input, and cost per attempted PR
@@ -20,5 +21,5 @@ validation: >-
   Freeze held-out heads including changed-contract regressions, guarded callers and clean changes.
   Use identical model, judge, budget, tools, cache policy and posting rules. Pair at least four
   runs per arm per head. Count incomplete runs in coverage and token totals. Report paired
-  uncertainty by PR. Retain the instruction if recall improves beyond run variation without
-  lowering precision or raising p95 tokens or incompletion. Otherwise revert it.
+  uncertainty by PR. Judge whole-review quality by high-severity grounded F1 with precision, recall and incompletion reported.
+  Compare p95 tokens and cost at the declared budget. Prefer fewer tokens when quality is indistinguishable.

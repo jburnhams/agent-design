@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-10 (Review quality and tool evaluation)
+
+Suite 3 compares final reviews on high-severity grounded F1 and adds a paired base-file-read experiment. It reports review cost alongside quality.
+
 ## 2026-12-10 (Review validation)
 
 Check runtime-dependent findings against the component’s supported versions [@SRC-REVENGINE-VERIFIER].

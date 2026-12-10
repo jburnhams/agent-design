@@ -5,6 +5,7 @@ statement: A conditional version check reduces false compatibility findings whil
 status: untested
 comparison: Same candidate, checkout, validator model and budget, with and without the version-evidence instruction.
 measures:
+- High-severity grounded F1 on final output
 - Correct verdict on supported, incompatible and unknown runtime cases
 - High-severity recall and precision on whole reviews
 - Total input and output tokens including validation, and p95 tokens per attempted PR
@@ -16,5 +17,5 @@ validation: >-
   Pair identical code using tomllib with package support floors of Python 3.10 and 3.11.
   Include a guarded backport, a monorepo with conflicting root and package declarations and an
   unknown deployment version. Freeze expected verdicts before running and repeat each arm
-  on the same small model. Hold the caller-check instruction fixed in both arms. Retain if false
-  compatibility findings fall beyond run variation without a recall loss or higher p95 review tokens.
+  on the same small model. Hold the caller-check instruction fixed in both arms. Judge whole-review quality by high-severity grounded F1 with precision, recall and incompletion reported.
+  Compare p95 tokens and cost at the declared budget. Prefer fewer tokens when quality is indistinguishable.
