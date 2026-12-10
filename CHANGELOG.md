@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-10
+
+**Gate text catches up with the build (`claude/project-thread-pg4c8c`, follow-up to #37)**: the automated review of #37 found two stale passages that merged unchanged.
+
+- `spec/keel/outputs.md` §7d: replaced "first gate slice is clarify only ... wait for later slices" with what is built and what is not (`spinoff_approval`, more channel types).
+- `spec/formats.md` §5: the staged-bytes rule now says strata-agent hashes only `artifact://<sha256>` paths; other builds bind every staged path.
+
 ## 2026-12-10 (Gates built)
 
 **Record the gate work built in strata-agent and the digest a UI approval sends** (branch `claude/project-thread-pg4c8c`; strata-agent PRs 66, 69, 71, 72, 77, 79, 80)
