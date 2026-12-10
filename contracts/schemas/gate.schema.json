@@ -265,6 +265,10 @@
         "option_id": {
           "type": "string"
         },
+        "bound_digest": {
+          "$ref": "common.schema.json#/$defs/Digest",
+          "description": "The digest of the gate as the caller saw it. Required when the gate is an approve_action or edge_approval and the caller is the UI: the gate may have been re-asked over changed inputs since, and a bare yes would approve what the person never saw. A channel adapter binds by the comment the reply answers (channel_message_ref) and omits it. Optional for clarify; the reply then answers the question as it stands."
+        },
         "channel_message_ref": {
           "type": "string"
         }

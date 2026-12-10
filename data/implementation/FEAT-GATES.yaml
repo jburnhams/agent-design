@@ -5,28 +5,50 @@ design_status: accepted
 implementation: prototype
 evidence_level: untested
 decisions: []
-last_verified: '2026-12-09'
-verified_by: vectorisation gate checked 2026-12-05 by reading pinned code at e057f6f and exercising the review in SQLite, Postgres and the gallery tests; clarify and approve_action gates checked 2026-12-09 by reading pinned code (clarify.py, engine.py, builtins.py) and ran its unit, HTTP and web tests, which CI runs on Linux, macOS and Windows, and on Postgres
+last_verified: '2026-12-10'
+verified_by: vectorisation gate checked 2026-12-05 by reading pinned code and exercising the review in SQLite, Postgres and the gallery tests; the clarify, approve_action, channel, principal-set, input-binding, pipeline-stage and one-resource work checked 2026-12-10 by reading code at the pinned revision and running its unit, HTTP and web tests, which CI runs on Linux, macOS and Windows, and on Postgres
 note: >-
-  Vectorisation supports a single-owner edge approval bound to the candidate SVG digest.
-  It parks the pipeline, expires after seven days, and commits the reply with the pipeline transition.
-  Clarify gates, first slice (strata-agent PR 66): AskUser parks the run as waiting_human with no model call,
-  one open gate per run (a partial unique index), the reply is bound to the question digest, expiry after seven
-  days blocks the run, and a run screen shows the question. The reply routes are GET /api/runs/{id}/questions and
-  POST /api/questions/{id}/replies, not the design's /v1/gates/{id}/replies, because that id space is taken by the
-  vectorisation gate. Approve-action gates (strata-agent PR 69): AskUser kind approve names one action, the options are fixed to Approve and
-  Decline, and the digest covers the action. A yes with no note ends the asking run and starts a child run that gets the
-  original task and the action, not the transcript; a decline, a note or a conditional yes resumes the asking run.
-  Gaps against formats.md section 5: the bytes of staged files are not hashed (the approval does not lapse when one
-  changes), a pipeline stage cannot ask for approval (refused), and there is no principal check on the reply.
-  Edge approvals from other templates, spinoff approvals, principal sets, and channel adapters remain open; spinoffs
-  need template continuations, which strata-agent does not have.
+  Built in strata-agent (PRs 66, 69, 71, 72, 77, 79, 80). One resource, `gate_api.py`: GET /api/gates (state,
+  answerable_by=me, limit, cursor), GET /api/gates/{id}, POST /api/gates/{id}/replies and POST /api/gates/{id}:cancel
+  answer for both stored kinds, with ids gate_c... (clarify and approve_action) and gate_e... (the vectorisation edge
+  approval). The kinds keep their tables. Clarify: AskUser parks the run as waiting_human with no model call, one open gate
+  per run, a reply bound to the question digest, expiry after seven days blocks the run. Approve_action: fixed Approve and
+  Decline options, the digest covers the action and the bytes of its staged files, a bare yes ends the asking run and starts
+  a child run that gets the task and the action, not the transcript; anything else resumes the asking run; a yes over
+  changed files is refused (approval_inputs_changed) and asked again. A pipeline stage may ask: the child run takes the
+  stage's place as its attempt. Principal sets (principal, requested_by, trigger_owner, pr_author, issue_reporter,
+  issue_assignee, named, team) are resolved when a reply arrives. Channels: a run's question is also posted on a GitHub pull
+  request or issue conversation and the worker reads replies after it; a principal's reply answers, another person's is
+  kept and handed over beside it, a bot's is ignored, a reply to a closed gate is recorded and resumes nothing, and the
+  outcome is posted back. Adaptations: a run keeps content-addressed artifacts, not a workspace, so only staged paths
+  written artifact://<sha256> are hashed (others have no bytes to hash and are not refused); the app has one
+  authenticated person, so answerable_by=me is every open gate that has not expired and the author of a UI reply is that
+  person; the UI reply to an approval must also send bound_digest (decision row 2026-12-10). Open: spinoff_approval (needs
+  template continuations, which strata-agent does not have), edge approvals from other templates, a second channel type,
+  channel adapters that answer with their own credential, a per-gate lock for two workers delivering at once, and replies
+  beyond the 1000-comment ceiling of the GitHub client.
 code:
 - repository: jburnhams/strata-agent
-  revision: e057f6f37742a4da76a8d6d04bc7b0ddaaf20a55
-  path: src/strataagent/gates.py
-  url: https://github.com/jburnhams/strata-agent/blob/e057f6f37742a4da76a8d6d04bc7b0ddaaf20a55/src/strataagent/gates.py
+  revision: 31b9170b8d15590d3d92ea336233b4006105be0d
+  path: src/strataagent/gate_api.py
+  url: https://github.com/jburnhams/strata-agent/blob/31b9170b8d15590d3d92ea336233b4006105be0d/src/strataagent/gate_api.py
 - repository: jburnhams/strata-agent
-  revision: 2e64e277d38a57aa77a04b61edaea16370a8d8b9
+  revision: 31b9170b8d15590d3d92ea336233b4006105be0d
   path: src/strataagent/clarify.py
-  url: https://github.com/jburnhams/strata-agent/blob/2e64e277d38a57aa77a04b61edaea16370a8d8b9/src/strataagent/clarify.py
+  url: https://github.com/jburnhams/strata-agent/blob/31b9170b8d15590d3d92ea336233b4006105be0d/src/strataagent/clarify.py
+- repository: jburnhams/strata-agent
+  revision: 31b9170b8d15590d3d92ea336233b4006105be0d
+  path: src/strataagent/channels.py
+  url: https://github.com/jburnhams/strata-agent/blob/31b9170b8d15590d3d92ea336233b4006105be0d/src/strataagent/channels.py
+- repository: jburnhams/strata-agent
+  revision: 31b9170b8d15590d3d92ea336233b4006105be0d
+  path: src/strataagent/principals.py
+  url: https://github.com/jburnhams/strata-agent/blob/31b9170b8d15590d3d92ea336233b4006105be0d/src/strataagent/principals.py
+- repository: jburnhams/strata-agent
+  revision: 31b9170b8d15590d3d92ea336233b4006105be0d
+  path: src/strataagent/gates.py
+  url: https://github.com/jburnhams/strata-agent/blob/31b9170b8d15590d3d92ea336233b4006105be0d/src/strataagent/gates.py
+- repository: jburnhams/strata-agent
+  revision: 31b9170b8d15590d3d92ea336233b4006105be0d
+  path: src/strataagent/pipelines.py
+  url: https://github.com/jburnhams/strata-agent/blob/31b9170b8d15590d3d92ea336233b4006105be0d/src/strataagent/pipelines.py

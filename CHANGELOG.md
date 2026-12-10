@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026-12-10 (Gates built)
+
+**Record the gate work built in strata-agent and the digest a UI approval sends** (branch `claude/project-thread-pg4c8c`; strata-agent PRs 66, 69, 71, 72, 77, 79, 80)
+
+Asked by Jonathan: pick up the other gate slices and implement the design as fully as it can be. Built: channels, principal sets, approval bound to the bytes of staged files, approvals from a pipeline stage, and the one gate resource. Not built: spinoff approvals (no template continuations in strata-agent).
+
+- `data/implementation/FEAT-GATES.yaml`: the note says what is built and what is open; code entries pinned at `31b9170`; the gaps named on 2026-12-09 are closed.
+- `contracts/schemas/gate.schema.json`: `ReplyRequest.bound_digest`, required for an approval sent by the UI. `spec/formats.md` §5a rule 3 says why.
+- `spec/keel/decisions.md` §14a: a row for the build's decisions, with the alternatives rejected and what would reverse the digest rule.
+- `design.yaml`: the strata-agent pin moves to `31b9170`.
+- Open question for Jonathan: should the design require `bound_digest` on a UI reply to an approval (as built), or find another way to bind a click to what it showed?
+
 ## 2026-12-10 (Large pull request evaluation)
 
 Suite 3 adds comparisons for admission, partitioning, subagent roles, cross-group reconciliation and incomplete reviews. The [experiment design](spec/eval.md#massive-pull-requests) keeps skipped PRs in the score.
