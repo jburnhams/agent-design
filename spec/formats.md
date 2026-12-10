@@ -787,7 +787,10 @@ answer changes what Forge does next and the run needs its context back.
   the target. The execute run re-hashes before its first step. Any
   difference ends that run before it acts, with refusal
   `approval_inputs_changed`, and the question is posted again with the
-  new content; the old yes approves nothing. This is the plan-hash rule
+  new content; the old yes approves nothing. *(Scoped 2026-12-10: strata-agent
+  hashes only staged paths written `artifact://<sha256>`, since other paths
+  have no stored bytes to hash; see the gates decision row in
+  `spec/keel/decisions.md` §14a. Other builds bind every staged path.)* This is the plan-hash rule
   (§5a rule 4) applied to `approve`, and the same seam as Codex's
   content-hash approval (#54619): an approval that does not bind to
   what the action will read can be emptied afterwards. The auto-mode
