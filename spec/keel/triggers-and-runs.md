@@ -165,7 +165,7 @@ queued → provisioning → running ⇄ waiting_human
   the same run (`running`) with the answer as a message. If the gate
   expires after 7 days under `defaults.policy`, the run is blocked.
 - **`finalizing`** is between the model's terminal call and the end:
-  report validation, completion checks (the first-`done` checklist sends
+  report validation, completion gates (the first-`done` checklist sends
   the run back to `running`), integrity cross-checks, sinks and
   continuations.
 - **`suspended`** holds a later-slice gate where the run itself has

@@ -6,14 +6,22 @@ implementation: prototype
 evidence_level: untested
 decisions:
 - DEC-KEEL-GITHUB-REVIEW
-last_verified: '2026-12-06'
-verified_by: read the code at the pinned revision; its unit and integration tests pass in CI on that revision
+last_verified: '2026-12-11'
+verified_by: read dispatcher.py, profiles.py and the strata-agent changelog at ed9eafc (CI not re-checked)
 note: One trigger provider exists, GitHub pull requests, as a polling dispatcher keyed on (repo, number, head_sha)
   that skips drafts, bots and forks and supersedes a run when the head moves (review/dispatcher.py). Webhooks,
   other providers and general event rules were not found. No evaluation of review quality yet beyond the first
   back-test in docs/review.md (20 pull requests, exploratory).
+  Built since 2026-12-06 (strata-agent PRs 43 to 84, read at ed9eafc) the poll covers all the owner's repositories from a
+  start time and skips dependency-only and documentation-only pull requests; a draft is recorded as skipped and reviewed when
+  marked ready, and every pull request the poller sees but does not review gets a comment saying why; an @mention triggers an
+  on-demand review or read-only question; a follow-up review scopes to the interdiff and reconciles earlier threads; a status
+  comment, an eyes reaction and a check run on the Checks tab show progress and outcome; a post that GitHub answers with a 500
+  or rate limit is asked again. Review profiles are normal (one pass, 15 comments) and extended (two pooled passes, no comment
+  limit), the latter used only by the benchmark. Pull requests over a size limit are skipped in production; the partitioned
+  review of large pull requests exists only in the benchmark path.
 code:
 - repository: jburnhams/strata-agent
-  revision: 6decf146221733f3539ca22def85344ba689f525
+  revision: ed9eafc94570f4b1568dbe84a34d0a3a858006ad
   path: src/strataagent/review/dispatcher.py
-  url: https://github.com/jburnhams/strata-agent/blob/6decf146221733f3539ca22def85344ba689f525/src/strataagent/review/dispatcher.py
+  url: https://github.com/jburnhams/strata-agent/blob/ed9eafc94570f4b1568dbe84a34d0a3a858006ad/src/strataagent/review/dispatcher.py

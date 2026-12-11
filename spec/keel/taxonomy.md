@@ -250,7 +250,7 @@ Visibility never grants.
 which no grant can remove: sanitiser, git-write blocklist,
 read-before-edit, secret scan, egress allow list and so on.
 *Where:* `tools.checks`.
-*Not:* a **completion check** (§5).
+*Not:* a **completion gate** (§5).
 
 ---
 
@@ -313,7 +313,7 @@ on its entry in the run's configuration: `call` (during the run),
 uses: `RequestHelp` is only an ending.
 
 **Ending tool.** The run-ending tool the harness generates for a tool
-marked `use: finish`. The completion checks run first, then the tool. If
+marked `use: finish`. The completion gates run first, then the tool. If
 the tool fails, the error goes back to the model and the run continues.
 Its arguments are the tool's own, plus `summary` and optionally
 `report`, which are reserved.
@@ -336,13 +336,15 @@ template's report schema.
 **Summary.** The short human-readable part of an ending. Sinks render
 it. The model never posts it itself.
 
-**Completion check.** A deterministic test between the ending call and
+**Completion gate.** A deterministic test between the ending call and
 the run actually ending: the first-`done` checklist,
 `require_tool_called`, `report_crosscheck`, `provenance_closure`.
 *Where:* `completion.checks`.
 *Not:* a **gate** (§6), a **harness check** (§3).
-*Older word:* "completion gate" (`../tools.md`, and the first draft of
-Keel).
+*Older word:* "completion check", used here from 2026-10-23 to 2026-12-11
+and retired: the `agents` glossary in `jburnhams/taxonomies` approved
+"completion gate" and governs prose (§11). The schema field stays
+`completion.checks`.
 
 **Budget.** A limit on turns, context, wall time, tokens by tier, cost
 or sub-agents. Turns and context end in the **final-turn steer**.
@@ -423,7 +425,7 @@ one pipeline run.
 - a `continuation_approval` on an edge.
 
 One resource, one reply path.
-*Not:* a **completion check**.
+*Not:* a **completion gate**.
 
 **Principal set.** Who may answer a gate, resolved when the reply
 arrives.
@@ -598,7 +600,7 @@ never sees it.
 | **harness action** | made Keel know about pull requests | an MCP tool, on a **workspace-bound** server where it needs the checkout; Keel **built-ins** for Keel's own concepts |
 | **landing** | a stage reached by a handoff | **stage** |
 | **harness trigger** | collided with **trigger** | **monitor** |
-| **completion gate** | collided with **gate** | **completion check** |
+| **completion check** (2026-10-23 to 2026-12-11) | the `agents` glossary approved **completion gate**; the first rename fought the glossary | **completion gate** |
 | **owner** (of a ledger task) | collided with the owner of a template or trigger | **concurrency key** |
 | **ledger**, **task** (ledger sense) | the pipeline run became the durable record; a second store with its own state machine had to agree with it | **pipeline run**, **stage record** |
 | **handoff** (ledger state) | collided with the `HandOff` tool | **settling** |
@@ -617,5 +619,5 @@ each with its reason:
 | Word | Meanings | Decision |
 |---|---|---|
 | **source** | a trigger source, an input source, a tool source | leave it: each is always qualified by what it is the source of, and none is a concept on its own |
-| **check** | a harness check (every call) and a completion check (on ending) | leave it, but always qualify. They are both deterministic tests, which is the point of the shared word |
+| **check** | a harness check (every call) and a completion gate (on ending) | leave it, but always qualify. They are both deterministic tests, which is the point of the shared word |
 | **plan** | a stage, a template, a report, a carried input, `plan_hash` | leave it. They are all the same artefact at different points: the plan a plan run produced |

@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-11 (Catch-up with strata-agent's review work)
+
+**Record the review features strata-agent built since 2026-12-06, and settle "completion gate"** (branch `claude/catch-up-strata-agent-review`)
+
+Asked by Jonathan: look at what changed in agent-design and prompts and compare with strata-agent; yes to the record catch-up first, then large-pull-request review with no findings cap; settle the name by the taxonomy process.
+
+- `data/implementation/FEAT-TRIGGERS.yaml`: note and code pin move to `ed9eafc` for the dispatcher (all-repository poll, drafts reviewed when ready, skip comments, mentions, follow-ups, status comment and Checks-tab run, retry on 500). `design.yaml` pin not moved: the other records were not re-read.
+- `spec/keel/decisions.md` §14a: rows for the vocabulary reversal and for the built review profiles.
+- Vocabulary: prose in `spec/`, `data/` and `content/` says "completion gate" again, as the `agents` glossary approved. `taxonomy.md` §5 and §11 record the reversal; `completion.checks` and the `HYP-COMPLETION-CHECKS` id are unchanged. The stored example prompt under `contracts/` keeps its wording.
+
 ## 2026-12-11
 
 **Record template continuations and spin-offs, built in strata-agent** (branch `claude/project-thread-pg4c8c`; strata-agent PR 82)

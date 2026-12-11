@@ -6,7 +6,7 @@ date: '2026-11-11'
 decided_by: owner
 owner: jburnhams
 chosen: A plan's `acceptance_criteria` is fixed at plan time; the implement report accounts for each;
-  the completion check fails unless there is one `met` entry per plan criterion with text unchanged.
+  the completion gate fails unless there is one `met` entry per plan criterion with text unchanged.
 rejected:
 - option: A stop-time grader model
 - option: A count check only
