@@ -495,12 +495,9 @@ that identity is the point.)
    [`context-files.md`](./context-files.md) §§3-5 }}
 </conventions-{{nonce}}>
 
-<review_guide rev="{{base_sha}}" generation="{{generation_key}}" nonce="{{nonce}}">
-{{ §4c experiment only: complete selected entries with stable IDs and source
-   anchors, within the arm's rendered-token budget including wrapper overhead.
-   The harness renders this untrusted data block for each matching finder,
-   transcludes it verbatim and omits the block if no complete entry fits. }}
-</review_guide-{{nonce}}>
+{{ §4c experiment only: transclude the matching worker's complete
+   <review_guide> envelope block from formats.md §1b verbatim,
+   including both nonce-bearing tags. Omit when absent. }}
 
 <format_notes>
 {{ present iff active for a transcluded block — §3b }}
@@ -567,7 +564,7 @@ transcludes:
   harness-*assembled* but repository-*authored*, and on a review run the
   repository in question may be the PR under review
   ([`context-files.md`](./context-files.md) §5). It is now nonce-bearing
-  and transcluded whole, on the same terms as `<existing_comments>`.
+  and transcluded whole, on the same terms as `<existing_comments>`. In the guide experiment the envelope builder similarly emits a complete worker-scoped `<review_guide>` block before brief assembly. Only its designated finder receives it.
 
 Four rules with teeth:
 

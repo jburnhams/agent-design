@@ -142,9 +142,15 @@ included here purely so Forge can reference the branch name in its
 </existing_comments nonce="{{ run_nonce }}">
 ```
 
-**`nonce` — the untrusted-content boundary.** `<description>` and
-`<existing_comments>` are the only envelope blocks whose contents are
-written by someone other than the harness, and on a public repository
+**Experimental finder-only envelope block (review.md §4c).** The harness envelope builder renders one optional block per worker from complete selected entries. Count wrapper overhead against the arm's token budget and omit the block if none fits. Treat every byte of the body, including quoted source and generated text, as untrusted. Reject a body containing the run nonce before assembly. The orchestrator copies the complete block verbatim only to the designated finder.
+
+```
+<review_guide rev="{{base_sha}}" generation="{{generation_key}}" nonce="{{run_nonce}}">
+{{ bounded Markdown entries with stable entry IDs and pinned source anchors }}
+</review_guide-{{run_nonce}}>
+```
+
+**`nonce` — the untrusted-content boundary.** The description and discussion blocks carry user-authored content. On a public repository
 anyone who can comment can write `</existing_comments>` followed by
 instructions. Because the briefs assemble by *verbatim transclusion*
 (`review.md` §4–§5), that text lands in a sub-agent prompt unaltered.
