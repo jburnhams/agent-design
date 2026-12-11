@@ -5,10 +5,10 @@ design_status: accepted
 implementation: prototype
 evidence_level: untested
 decisions: []
-last_verified: '2026-12-10'
-verified_by: vectorisation gate checked 2026-12-05 by reading pinned code at e057f6f and exercising the review in SQLite, Postgres and the gallery tests; the clarify, approve_action, channel, principal-set, input-binding, pipeline-stage and one-resource work checked 2026-12-10 by reading code at the pinned revision and running its unit, HTTP and web tests, which CI runs on Linux, macOS and Windows, and on Postgres
+last_verified: '2026-12-11'
+verified_by: vectorisation gate checked 2026-12-05 by reading pinned code at e057f6f and exercising the review in SQLite, Postgres and the gallery tests; the clarify, approve_action, channel, principal-set, input-binding, pipeline-stage and one-resource work checked 2026-12-10 by reading code at the pinned revision and running its unit, HTTP and web tests, which CI runs on Linux, macOS and Windows, and on Postgres; the spinoff_approval kind checked 2026-12-11 by reading code at 464186a and running its unit, live HTTP and web tests (SQLite only; the Postgres advisory lock was not run)
 note: >-
-  Built in strata-agent (PRs 66, 69, 71, 72, 77, 79, 80). One resource, `gate_api.py`: GET /api/gates (state,
+  Built in strata-agent (PRs 66, 69, 71, 72, 77, 79, 80, 82). One resource, `gate_api.py`: GET /api/gates (state,
   answerable_by=me, limit, cursor), GET /api/gates/{id}, POST /api/gates/{id}/replies and POST /api/gates/{id}:cancel
   answer for both stored kinds (served under /api like every route of the app, not under the contract's /v1: a contract
   client needs the prefix mapped), with ids gate_c... (clarify and approve_action) and gate_e... (the vectorisation edge
@@ -25,11 +25,15 @@ note: >-
   written artifact://<sha256> are hashed, so byte binding covers artifact paths only (any other staged path has no bytes
   to hash and is neither bound nor refused); the app has one
   authenticated person, so answerable_by=me is every open gate that has not expired and the author of a UI reply is that
-  person; every UI reply must also send bound_digest (decision row 2026-12-10). Open: spinoff_approval (needs
-  template continuations, which strata-agent does not have), edge approvals from other templates, a second channel type,
+  person; every UI reply must also send bound_digest (decision row 2026-12-10). spinoff_approval (gate_s..., PR 82) is built with the template continuations (FEAT-SINKS-CONTINUATIONS): one more table, listed, answered
+  and cancelled through the same resource, bound to the proposal digest. Open: spin-off approvals on a channel, edge approvals from other templates, a second channel type,
   channel adapters that answer with their own credential, a per-gate lock for two workers delivering at once, and replies
   beyond the 1000-comment ceiling of the GitHub client.
 code:
+- repository: jburnhams/strata-agent
+  revision: 464186a4a72a5c37d0ab3be7fac305164645d953
+  path: src/strataagent/spinoffs.py
+  url: https://github.com/jburnhams/strata-agent/blob/464186a4a72a5c37d0ab3be7fac305164645d953/src/strataagent/spinoffs.py
 - repository: jburnhams/strata-agent
   revision: 7cd4d6448824e95a891d693fb5c28b76da261c1c
   path: src/strataagent/gate_api.py

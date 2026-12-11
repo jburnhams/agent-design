@@ -14,8 +14,8 @@ note: >-
   The generic runner supports linear chains of deterministic and agent stages. Python agent stages
   can opt into automatic retries with a total attempt cap. A classified interruption follows its
   inherited MCP handle before the model runs, and repeated interruptions at the same call block.
-  Template defaults, budget multipliers, API controls, general edge gates, settle waits, and spinoffs
-  remain open. Vectorisation has a dedicated approval edge.
+  Template defaults, budget multipliers, API controls, general edge gates and settle waits
+  remain open; spinoffs are built (FEAT-SINKS-CONTINUATIONS). Vectorisation has a dedicated approval edge.
 code:
 - repository: jburnhams/strata-agent
   revision: e057f6f37742a4da76a8d6d04bc7b0ddaaf20a55
