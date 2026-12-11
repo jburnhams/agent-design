@@ -6,7 +6,7 @@ date: '2026-10-23'
 decided_by: owner
 owner: jburnhams
 chosen: '`completion.finishers` lists tools or harness actions as endings (`complete: false` drops the
-  generic `Complete`). The harness generates a separate tool per finisher and runs the completion checks
+  generic `Complete`). The harness generates a separate tool per finisher and runs the completion gates
   before the action; a failed action returns to the model.'
 rejected:
 - option: A `terminal` flag on the tool

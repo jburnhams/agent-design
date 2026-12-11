@@ -1,7 +1,7 @@
 kind: hypothesis
 owner: jburnhams
 id: HYP-COMPLETION-CHECKS
-statement: Deterministic completion checks reduce invalid "done" outcomes more than they add retries or
+statement: Deterministic completion gates reduce invalid "done" outcomes more than they add retries or
   false rejections.
 status: untested
 comparison: with vs without checks; otherwise identical
