@@ -1198,10 +1198,16 @@
                   "items": {
                     "$ref": "common.schema.json#/$defs/PrincipalSetRule"
                   },
-                  "minItems": 1
+                  "minItems": 1,
+                  "description": "Who may answer. Default: the run's own `answerable_by`."
                 },
                 "channel": {
-                  "$ref": "common.schema.json#/$defs/ChannelRef"
+                  "allOf": [
+                    {
+                      "$ref": "common.schema.json#/$defs/ChannelRef"
+                    }
+                  ],
+                  "description": "Where the approval is also posted. Omit it for an approval answered in the UI alone (the run page and `POST /v1/gates/{id}/replies`)."
                 },
                 "bind": {
                   "type": "string",
@@ -1220,9 +1226,7 @@
                 }
               },
               "required": [
-                "kind",
-                "principal_set",
-                "channel"
+                "kind"
               ],
               "additionalProperties": false
             }
