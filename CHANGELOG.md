@@ -13,7 +13,7 @@ Asked by Jonathan: build template continuations so spin-off approvals can follow
 - `design.yaml`: the strata-agent pin moves to `464186a`.
 ## 2026-12-11 (Choosing a review configuration)
 
-Suite 3 compares fixed, rules-based, regression and XGBoost selection across held-out repositories. It also tests precomputed repository review guides against raw instructions and a deterministic evidence index.
+Suite 3 specifies a comparison of fixed, rules-based, regression and XGBoost selection across held-out repositories. It also specifies how to evaluate precomputed repository review guides against raw instructions and a deterministic evidence index.
 
 ## 2026-12-10
 
