@@ -1,0 +1,14 @@
+id: SRC-BLOCK-SCOPED-CHECKS
+kind: source
+title: Block coordinator repository guidance
+type: source-text
+origin:
+  repository: block/review
+  revision: 0c13293f6f2dff3ee859bca29dd9b815da4314bf
+  path: review/prompts/coordinator.md.tmpl
+  locator: Root and nested guidance and untrusted change data
+uri: https://github.com/block/review/blob/0c13293f6f2dff3ee859bca29dd9b815da4314bf/review/prompts/coordinator.md.tmpl
+access: public
+review_status: read
+synthesis: false
+note: Evidence for instruction handling. The benefit of an automatically generated guide is unmeasured.

@@ -791,6 +791,17 @@ severity of its own rule's findings when they show no security problem
 or failure; that exception is **not** adopted, because Forge has no
 include mechanism and the evidence is one product's prompt.
 
+### 4c. Precomputing a repository review guide
+
+Suite 3 tests a Markdown guide built once from a pinned base tree and selected by changed paths and symbols on each PR [@HYP-REVIEW-REPO-GUIDE]. A guide is a derived review input. Keep it in a revision-keyed artifact cache so that generation does not edit the reviewed repository. Maintainer-authored root and scoped rules keep the authority in §4b.
+
+1. Enumerate tracked manifests, package boundaries, applicable instruction files, public entry points, migrations, tests and CI definitions at the base. Build a deterministic path/symbol-to-evidence index first. Optionally extract recurring invariants from earlier accepted fixes whose evidence predates the base. A clean checkout with no history or instructions can still yield the index.
+2. Generate concise Markdown entries containing **scope, triggering change, question, primary evidence at the pinned revision, and a counterexample or condition that would clear the concern**. Separate facts quoted from maintainers from inferred checks. Drop unsupported assertions. For example, a persistence-format change can select a question about reading old data, citing the reader and a compatibility fixture. A generic instruction such as “review carefully” adds no entry.
+3. Key entries by repository, source blobs, extraction version and any generator model/prompt. Record dependencies, including directory listings and graph edges used for selection. A new test path, changed rule, deleted fixture or moved symbol can invalidate a previously unchanged entry. Regenerate affected scopes or rebuild when dependency coverage is unknown. A failed or stale build falls back to the existing review.
+4. Inject a bounded set of relevant entries, with source paths and revision, only into the matching workers. Application code and tests decide whether a question exposes a real defect. An inferred entry cannot raise severity, alter tool permissions, suppress a finding or create a policy-only violation. Review a PR's edits to instruction files as changed content. Produce no new guide from the PR head for judging that same PR.
+
+Source precedents include RevEngine's bounded base-revision rule loading and Block's scoped coordinator checks [@SRC-REVENGINE-BASE-RULES] [@SRC-BLOCK-SCOPED-CHECKS]. Generating Markdown and routing by its applicability are experiments. The protocol and quality gate are in [Suite 3](eval.md#learning-which-review-configuration-to-use).
+
 ## 5. The validator brief — exact payload
 
 One `Task(subagent_type: "validator")` call per surviving candidate
