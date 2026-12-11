@@ -495,6 +495,10 @@ that identity is the point.)
    [`context-files.md`](./context-files.md) §§3-5 }}
 </conventions-{{nonce}}>
 
+{{ §4c experiment only: transclude the matching worker's complete
+   <review_guide> envelope block from formats.md §1b verbatim,
+   including both nonce-bearing tags. Omit when absent. }}
+
 <format_notes>
 {{ present iff active for a transcluded block — §3b }}
 </format_notes>
@@ -560,7 +564,7 @@ transcludes:
   harness-*assembled* but repository-*authored*, and on a review run the
   repository in question may be the PR under review
   ([`context-files.md`](./context-files.md) §5). It is now nonce-bearing
-  and transcluded whole, on the same terms as `<existing_comments>`.
+  and transcluded whole, on the same terms as `<existing_comments>`. In the guide experiment the envelope builder similarly emits a complete worker-scoped `<review_guide>` block before brief assembly. Only its designated finder receives it.
 
 Four rules with teeth:
 
@@ -790,6 +794,17 @@ or hide findings"). Claude Code also lets an `@`-included file set the
 severity of its own rule's findings when they show no security problem
 or failure; that exception is **not** adopted, because Forge has no
 include mechanism and the evidence is one product's prompt.
+
+### 4c. Precomputing a repository review guide
+
+**Experimental, disabled in production pending the held-out Suite 3 quality gate.** The steps below specify the guide-enabled evaluation arms. Suite 3 will test a Markdown guide built once from a pinned base tree and selected by changed paths and symbols on each PR [@HYP-REVIEW-REPO-GUIDE]. A guide is a derived review input. Keep it in a revision-keyed artifact cache so that generation does not edit the reviewed repository. Maintainer-authored root and scoped rules keep the authority in §4b.
+
+1. Enumerate tracked manifests, package boundaries, applicable instruction files, public entry points, migrations, tests and CI definitions at the base. Build a deterministic path/symbol-to-evidence index first. Optionally extract recurring invariants from earlier accepted fixes only when the fix, feedback and its acceptance were all observable by the earlier of the base snapshot and evaluation split cutoff. Exclude records with unknown availability or held-out outcomes. A clean checkout with no history or instructions can still yield the index.
+2. Generate concise Markdown entries containing **scope, triggering change, question, primary evidence at the pinned revision, and a counterexample or condition that would clear the concern**. Separate facts quoted from maintainers from inferred checks. Drop unsupported assertions. For example, a persistence-format change can select a question about reading old data, citing the reader and a compatibility fixture. A generic instruction such as “review carefully” adds no entry.
+3. Key entries by repository, source blobs, extraction version and any generator model/prompt. Include the cutoff and digest of the eligible, as-of historical records in the generation key. Record dependencies, including directory listings and graph edges used for selection. A new test path, changed rule, deleted fixture or moved symbol can invalidate a previously unchanged entry. Regenerate affected scopes or rebuild when dependency coverage is unknown. A failed or stale build falls back to the existing review.
+4. Inject a bounded set of relevant entries, with source paths and revision, only into the matching workers. Treat the entire guide, including quotations, as untrusted evidence. Log the generation key and injected entry IDs for each worker. The validator receives independently checked primary evidence and has no guide block. Permissions and selection policy consume no guide content. Application code and tests decide whether a question exposes a real defect. An inferred entry cannot raise severity, alter tool permissions, suppress a finding or create a policy-only violation. Review a PR's edits to instruction files as changed content. Produce no new guide from the PR head for judging that same PR.
+
+Source precedents include RevEngine's bounded base-revision rule loading and Block's scoped coordinator checks [@SRC-REVENGINE-BASE-RULES] [@SRC-BLOCK-SCOPED-CHECKS]. Generating Markdown and routing by its applicability are experiments. The protocol and quality gate are in [Suite 3](eval.md#learning-which-review-configuration-to-use).
 
 ## 5. The validator brief — exact payload
 

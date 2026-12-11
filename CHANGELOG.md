@@ -11,6 +11,10 @@ Asked by Jonathan: build template continuations so spin-off approvals can follow
 - `spec/keel/outputs.md` §7d: says spin-off approvals are built; channel posting and more channel types are not.
 - `data/implementation/FEAT-SINKS-CONTINUATIONS.yaml`: `not-started` becomes `prototype`, with the two modules; `FEAT-GATES.yaml` and `FEAT-PIPELINES.yaml` notes updated.
 - `design.yaml`: the strata-agent pin moves to `464186a`.
+## 2026-12-11 (Choosing a review configuration)
+
+Suite 3 specifies a comparison of fixed, rules-based, regression and XGBoost selection across held-out repositories. It also specifies how to evaluate precomputed repository review guides against raw instructions and a deterministic evidence index.
+
 ## 2026-12-10
 
 **Gate text catches up with the build (`claude/project-thread-pg4c8c`, follow-up to #37)**: the automated review of #37 found two stale passages that merged unchanged.

@@ -1,0 +1,17 @@
+id: HYP-REVIEW-CONFIG-SELECTION
+kind: hypothesis
+owner: jburnhams
+status: untested
+statement: Pre-review features predict which feasible configuration improves aggregate high-severity
+  grounded F1 over the strongest fixed small-model configuration.
+comparison: Paired fixed policy, rules router, regularized interaction regression and shallow XGBoost.
+measures:
+- Full-corpus posted high-severity grounded F1
+- Unseen-repository and forward-time quality differences
+- Cost and tokens per attempted PR including preprocessing
+evidence:
+- ref: SRC-KLAUSSY-REVIEW-ROUTING
+  relation: motivates
+  scope: Existing conditional guidance motivates a controlled evaluation.
+validation: Use the Suite 3 configuration-selection protocol. Freeze heads, models, inputs and policies
+  before held-out evaluation. Keep related PRs and repeats together.

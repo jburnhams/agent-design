@@ -1,0 +1,14 @@
+id: SRC-REVENGINE-BASE-RULES
+kind: source
+title: RevEngine project rule loader
+type: source-text
+origin:
+  repository: laude-institute/rev-engine
+  revision: b7d795c0eab5de6d6f4c3064bee5a23c1ac1c5e5
+  path: src/review.ts
+  locator: RULE_FILES and loadRules
+uri: https://github.com/laude-institute/rev-engine/blob/b7d795c0eab5de6d6f4c3064bee5a23c1ac1c5e5/src/review.ts
+access: public
+review_status: read
+synthesis: false
+note: Evidence for instruction handling. The benefit of an automatically generated guide is unmeasured.

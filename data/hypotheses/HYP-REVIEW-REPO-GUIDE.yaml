@@ -1,0 +1,21 @@
+id: HYP-REVIEW-REPO-GUIDE
+kind: hypothesis
+owner: jburnhams
+status: untested
+statement: A scoped review guide derived from pinned base evidence improves detection of repository-specific
+  failures without losing general defect recall.
+comparison: Human rules alone, raw excerpts, deterministic index, generated guide and historically
+  augmented guide.
+measures:
+- Full-corpus posted high-severity grounded F1
+- Citation validity, stale-rule false positives and recall outside the guide
+- Cost and tokens per attempted PR including preprocessing
+evidence:
+- ref: SRC-BLOCK-SCOPED-CHECKS
+  relation: motivates
+  scope: Existing conditional guidance motivates a controlled evaluation.
+- ref: SRC-REVENGINE-BASE-RULES
+  relation: motivates
+  scope: Pinned base loading supplies the fixed-path comparison for the guide.
+validation: Use the Suite 3 configuration-selection protocol. Freeze heads, models, inputs and policies
+  before held-out evaluation. Keep related PRs and repeats together.
