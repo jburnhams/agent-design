@@ -6,7 +6,7 @@ implementation: prototype
 evidence_level: untested
 decisions: []
 last_verified: '2026-12-11'
-verified_by: vectorisation gate checked 2026-12-05 by reading pinned code at e057f6f and exercising the review in SQLite, Postgres and the gallery tests; the clarify, approve_action, channel, principal-set, input-binding, pipeline-stage and one-resource work checked 2026-12-10 by reading code at the pinned revision and running its unit, HTTP and web tests, which CI runs on Linux, macOS and Windows, and on Postgres
+verified_by: vectorisation gate checked 2026-12-05 by reading pinned code at e057f6f and exercising the review in SQLite, Postgres and the gallery tests; the clarify, approve_action, channel, principal-set, input-binding, pipeline-stage and one-resource work checked 2026-12-10 by reading code at the pinned revision and running its unit, HTTP and web tests, which CI runs on Linux, macOS and Windows, and on Postgres; the spinoff_approval kind checked 2026-12-11 by reading code at 464186a and running its unit, live HTTP and web tests (SQLite only; the Postgres advisory lock was not run)
 note: >-
   Built in strata-agent (PRs 66, 69, 71, 72, 77, 79, 80, 82). One resource, `gate_api.py`: GET /api/gates (state,
   answerable_by=me, limit, cursor), GET /api/gates/{id}, POST /api/gates/{id}/replies and POST /api/gates/{id}:cancel

@@ -158,7 +158,9 @@ reply is bound to `bound_digest` (refusing an answer to a changed
 question) and resumes the run with the answer as a message. A gate
 expires after 7 days under `defaults.policy` and then blocks the run.
 Template continuations are built too (`FEAT-SINKS-CONTINUATIONS`): a run's
-`Complete(spun_off=[...])` proposals become child pipeline runs, and an
+`Complete(spun_off=[...])` proposals become child pipeline runs (one a rule
+of the template stops, such as a cap or the depth limit, is recorded as
+declined with its reason), and an
 `approval` continuation opens a `spinoff_approval` gate (`gate_s...`) bound to
 the proposal's digest, which the run page answers. What differs from the
 contract is in the decision row of 2026-12-11. Spin-off approvals on a
