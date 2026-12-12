@@ -1,7 +1,7 @@
 id: HYP-REVIEW-LARGE-COORDINATION
 kind: hypothesis
 owner: jburnhams
-status: untested
+status: exploratory-evidence
 statement: A whole-PR contract pass recovers breaks that generalists miss in isolated partitions.
 comparison: Generalists alone versus an added contract pass versus a full local and global role grid.
 measures:
@@ -12,5 +12,8 @@ evidence:
 - ref: SRC-REVENGINE-SWARM
   relation: motivates
   scope: Source mechanism motivates the treatment. Its benefit requires a controlled comparison.
+- ref: EVAL-REVIEWBENCH-LARGE-PR
+  relation: constrains
+  scope: '55 PRs; an added whole-PR contract reviewer +2.1 points (t 0.9) at 43 % more cost, a generic one +3.0 (t 1.4), a role grid +1.6 at 3.4 times the cost'
 validation: Use Suite 3 massive pull requests, including paired repeats, frozen boundary labels, clean
   controls and held-out real PRs. Report partial and skipped PRs.

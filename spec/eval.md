@@ -256,6 +256,8 @@ for a cheaper configuration to stay inside that loss margin on fresh PRs.
 
 The current reviewer skips a selected base-to-head diff above 1,500 added plus deleted lines **or** 40 files. Diff fitting has a separate 150,000-character ceiling [@SRC-REVIEW-SIZE-GATE]. Six of 25 PRs in the recorded rolling-cache run were skipped for size [@EVAL-REVIEWBENCH-ROLLING-CACHE]. Recovering those attempts is an opportunity. The record does not measure how many additional valid findings any replacement would post.
 
+Results so far (2026-12-12, one run per arm, 55 PRs over the gate): paging beat the skip gate, a contiguous split with no comment limit beat paging by 16.3 recall points, and directory or linked grouping, extra whole-PR roles and a role grid did not beat contiguous; boundary labels, paired repeats, clean controls and the operational-limit row are not yet run [@EVAL-REVIEWBENCH-LARGE-PR].
+
 Test [@HYP-REVIEW-LARGE-ADMISSION], [@HYP-REVIEW-LARGE-PARTITION], [@HYP-REVIEW-LARGE-COORDINATION] and [@HYP-REVIEW-LARGE-REGROUP] on the same pinned heads with the same small model, tools and posting policy. First allow the generous discovery and verification arms to finish. Then repeat the strongest arms under matched total tokens and deadlines. Treat all numeric settings below as experimental levels.
 
 | Question | Comparisons and controls | Failure the comparison can expose |

@@ -1,0 +1,80 @@
+kind: eval
+id: EVAL-REVIEWBENCH-SMALL-OPTIONS
+title: Reference lookup, base-file reads, rare-name seeding, appeal of dropped findings and version evidence each stayed within noise of the baseline on 57 PRs
+headline: 'On 57 PRs in six languages none of five review changes moved recall by more than 3.6 points either way (all paired t under 1.7); an appeal pass and a version check raised precision 2.5 points (t 1.2, 1.4); only a name-count seeding control lost (-2.5 points).'
+status: executed
+maturity: exploratory
+run_date: '2026-12-11'
+hypothesis: HYP-REVIEW-SYMBOL-REFERENCES
+also_tests:
+- HYP-REVIEW-BASE-READ
+- HYP-REVIEW-RARE-NAME-CONTEXT
+- HYP-REVIEW-APPEAL
+- HYP-REVIEW-VERSION-EVIDENCE
+source: SRC-STRATA-AGENT-PROGRESS
+origin:
+  repository: jburnhams/strata-agent
+  revision: 9d4ae53fee0fd90aaa917e02f37ac95f7fb94323
+  path: src/strataagent/review/arms.py
+  locator: 'research branch research/review-hypothesis-arms: arms references, base_read, seed_idf8, seed_idf, seed_count, appeal, version'
+workload:
+  dataset: 57 ReviewBench PRs, TypeScript 10, Python 10, Go 10, C# 10, JavaScript 9, Rust 8, none in the test corpus; one run per PR per arm, the same PRs in every arm; paired by PR
+  n: 57
+  split: none
+model: muse-ember-1.1-api (reviewer and judge)
+arms:
+- baseline_prompt_v6
+- references_tool
+- base_file_read_tool
+- seed_rare_names_idf8
+- seed_rare_names_idf
+- seed_name_count_control
+- appeal_of_dropped_findings
+- version_evidence_instruction
+intervention: 'Each arm adds one thing to the baseline review. references: a revision-pinned references query beside Definition. base_read: a numbered read of a file at the PR base. seed: unchanged files mentioning distinctive diff names put in the first message (idf8 ignores a name found in more than eight files and weights the rest by 1 over the file count; idf weights without the cutoff; count orders by how many names match, the control). appeal: a fresh reviewer examines each dropped candidate with its rejection reason. version: a conditional check of version evidence before a compatibility finding.'
+results:
+- metric: recall
+  unit: share of known issues
+  direction: higher
+  values:
+    baseline_prompt_v6: 0.416
+    references_tool: 0.419
+    base_file_read_tool: 0.412
+    seed_rare_names_idf8: 0.419
+    seed_rare_names_idf: 0.409
+    seed_name_count_control: 0.376
+    appeal_of_dropped_findings: 0.411
+    version_evidence_instruction: 0.408
+  derived: 'paired against the baseline (points, t): references +1.7 (0.55), base read -0.1 (-0.04), seed idf8 +3.6 (1.69; a repeat run +1.6, 0.59), seed idf +1.6 (0.50), seed count -2.5 (-0.94), appeal -0.8 (-0.35), version -0.2 (-0.07).'
+- metric: precision
+  unit: share of findings
+  direction: higher
+  values:
+    baseline_prompt_v6: 0.927
+    references_tool: 0.944
+    base_file_read_tool: 0.924
+    seed_rare_names_idf8: 0.940
+    seed_rare_names_idf: 0.935
+    seed_name_count_control: 0.937
+    appeal_of_dropped_findings: 0.945
+    version_evidence_instruction: 0.950
+  derived: 'paired: references +1.8 (t 0.9), appeal +2.5 (1.2), version +2.5 (1.4), seed idf8 +1.7 (1.1); none significant.'
+- metric: cost_per_review
+  unit: USD at list price
+  direction: lower
+  values:
+    baseline_prompt_v6: 0.0263
+    references_tool: 0.0247
+    base_file_read_tool: 0.0275
+    seed_rare_names_idf8: 0.0261
+    seed_rare_names_idf: 0.0279
+    seed_name_count_control: 0.0247
+    appeal_of_dropped_findings: 0.0258
+    version_evidence_instruction: 0.0251
+failures: 'No arm raised recall beyond the noise. Reading files at the base added 1.4 turns and 85 000 input tokens a review for no recall. Seeding by name count, the control for the idf weighting, lost 2.5 points; the idf8 seeding gained 3.6 on the first run and 1.6 on a repeat, so its effect is between zero and a few points.'
+limitations:
+- 'One run per PR per arm (seed idf8 twice); the noise floor of a single run is about 1.3 points, so a gain under about 3 points is not detectable, and the paired t of the largest gain (seed idf8, 1.69) is below the 2 needed.'
+- 'The 57 PRs are mostly modest diffs; a reference lookup or base read could matter more on cross-file contract breaks that the benchmark holds few of.'
+- 'The caller-check and focused-test hypotheses were not run; run-test was left out because CI already runs the tests and sandboxed execution has no leaderboard evidence behind it.'
+- 'Same-family reviewer and judge (Muse Ember 1.1).'
+reproducibility: 'Scripts and per-run tables are in the owner''s private results repository; the arm code is the pinned research branch.'

@@ -1,7 +1,7 @@
 id: HYP-REVIEW-APPEAL
 kind: hypothesis
 owner: jburnhams
-status: untested
+status: exploratory-evidence
 statement: Independently challenging every rejected candidate can restore enough true defects to improve
   final high-severity grounded F1.
 comparison: Fork the same discovery and validation results. One arm delivers kept findings. In the other,
@@ -15,6 +15,9 @@ evidence:
 - ref: SRC-BLOCK-REVIEW-APPEAL
   relation: motivates
   scope: Block runs a recovery judge on dropped candidates and merges restored findings.
+- ref: EVAL-REVIEWBENCH-SMALL-OPTIONS
+  relation: constrains
+  scope: '57 PRs, one run; appeal of dropped findings -0.8 recall points, precision +2.5 (t 1.2)'
 validation: Count PRs with zero drops in both arms. Include mistaken rejections, valid guard-based rejections
   and duplicate candidates. After a quality win, compare full appeal against appealing only rejection
   classes selected on development PRs.

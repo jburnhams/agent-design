@@ -245,6 +245,18 @@ Worked example: `examples/review-envelope-initial.md`.
 
 ---
 
+### 2a. Very large pull requests *(adopted 2026-12-12)*
+
+A diff over 1,500 added plus deleted lines or 40 files is reviewed, not skipped. The harness cuts the changed files, in patch order, into at most
+8 contiguous groups of about 60,000 diff characters each (a file is never split across groups, and one over-long line is cut with a marker). One
+reviewer per group reads its group's diff in pages (the first page in its opening message, a `DiffPage` tool for the rest), may read any file, and
+may report only on its own files (the completion check refuses a finding outside them). The harness pools the groups' findings by the same
+proximity rule as extra passes (findings within 3 lines merged) and posts them with **no comment limit by default**; a setting limits it. A diff
+over 8 groups' worth (about 3.8 million characters) is skipped for size; a run in which no group finishes fails and is retried. A follow-up push over the limits is
+reviewed whole, not by group. Grouping by directory, grouping by producers and consumers, and extra whole-PR reviewers did not beat contiguous
+groups on recall, and a limit of 10 comments erased the gain of splitting
+[@EVAL-REVIEWBENCH-LARGE-PR] [@F-REVIEW-LARGE-SPLIT].
+
 ## 3. The comment-thread model
 
 The interior of `<existing_comments>` (the tag name and envelope
@@ -1057,6 +1069,14 @@ build and tests on every file: it is cheaper than a build and catches
 changes that work but should not be there.
 
 ---
+
+### 6b. Review profiles *(adopted 2026-12-12)*
+
+A profile sets how much a review may spend. `normal`: one pass, at most 15 comments, a large pull request reviewed by group (§2a). `extended`:
+two independent passes of the same reviewer, pooled, no comment limit; for the benchmark and for a tier allowed to cost twice as much. The second
+pass is independent (it is not told what the first found): a second look told what was found or what was unread stayed within noise, and a
+third pass added under one point [@EVAL-REVIEWBENCH-PASSES] [@F-REVIEW-REPEATED-PASSES]. Splitting a mid-size diff into groups instead of a
+second pass matched two passes on recall at a quarter more cost and better precision; the size at which to switch is not settled.
 
 ## 7. Re-review sessions: state, the interdiff, and thread reconciliation *(phase 2 — `medium.md` §3f)*
 
