@@ -1,7 +1,7 @@
 kind: eval
 id: EVAL-REVIEWBENCH-LARGE-PR
 title: Splitting a very large PR into contiguous groups, one reviewer each, with no comment limit raised recall from 27 % to 47 % over a paged single reviewer
-headline: 'On 55 PRs over the size gate (1 500 changed lines or 40 files) a contiguous split with no comment limit scored recall 46.7 % and precision 96.0 % against 27.3 % and 90.9 % for one paged reviewer (paired +16.3, t 6.55) at /usr/bin/bash.14 against /usr/bin/bash.055; a limit of 10 comments erased the gain.'
+headline: 'On 55 PRs over the size gate (1 500 changed lines or 40 files) a contiguous split with no comment limit scored recall 46.7 % and precision 96.0 % against 27.3 % and 90.9 % for one paged reviewer (paired +16.3, t 6.55) at $0.14 against $0.055; a limit of 10 comments erased the gain.'
 status: executed
 maturity: exploratory
 run_date: '2026-12-12'
@@ -52,7 +52,7 @@ results:
     contiguous_split_limit_10: 0.224
     contiguous_split_role_grid_limit_10: 0.229
     contiguous_split_proximity_merge_limit_20: 0.339
-  derived: 'paired against the paged single reviewer with no limit (points, t): contiguous +16.3 (6.55), directory +10.8 (3.64), linked +14.6 (3.43), plus contract reviewer +18.3 (6.08), plus generic reviewer +19.2 (6.76). Against the contiguous split: contract reviewer +2.1 (0.86), generic reviewer +3.0 (1.41), directory -5.5 (-2.22), linked -1.6 (-0.43). At limit 10 against the paged single reviewer: whole-PR single -1.3 (-0.58), risk-ordered +2.6 (0.93), directory -2.0 (-0.75), linked +0.1, contiguous -1.9 (-0.75). Proximity merge at limit 20 against the contiguous split at 10: +11.4 (7.28); against no limit: -9.6 (-6.10).'
+  derived: 'paired against the paged single reviewer with no limit (points, t): contiguous +16.3 (6.55), directory +10.8 (3.64), linked +14.6 (3.43), plus contract reviewer +18.3 (6.08), plus generic reviewer +19.2 (6.76). Against the contiguous split: contract reviewer +2.1 (0.86), generic reviewer +3.0 (1.41), directory -5.5 (-2.22), linked -1.6 (-0.43). At limit 10 against the paged single reviewer: whole-PR single -1.3 (-0.58), risk-ordered +2.6 (0.93), contiguous -1.9 (-0.75); the directory and linked splits at limit 10 (22.6 % both) are in the results repository, not declared as arms here. Proximity merge at limit 20 against the contiguous split at 10: +11.4 (7.28); against no limit: -9.6 (-6.10).'
 - metric: precision
   unit: share of findings
   direction: higher
@@ -85,7 +85,7 @@ results:
     - ['third', 20.5]
     - ['largest quarter', 25.5]
   derived: 'quartiles of the 55 PRs by diff size; about 14 PRs each. Findings per PR with no limit: median 22, p75 36, p90 61, maximum 114.'
-failures: 'A limit of 10 comments made every arm look alike (22 to 26 %): the benchmark holds many more than 10 real issues on a very large PR, so the cap, not the reviewer, set the score. The role grid cost /usr/bin/bash.47 a PR for no gain. A whole-PR reviewer for contracts added 2.1 points (t 0.9) at 43 % more cost; the generic extra reviewer 3.0 (t 1.4) at 32 % more, so the extra role gain is not separable from a second look. Directory grouping lost 5.5 points to contiguous (t -2.2). Proximity merging at a limit of 20 kept 34 % of known issues where no limit kept 47 %.'
+failures: 'A limit of 10 comments made every arm look alike (22 to 26 %): the benchmark holds many more than 10 real issues on a very large PR, so the cap, not the reviewer, set the score. The role grid cost $0.47 a PR for no gain. A whole-PR reviewer for contracts added 2.1 points (t 0.9) at 43 % more cost; the generic extra reviewer 3.0 (t 1.4) at 32 % more, so the extra role gain is not separable from a second look. Directory grouping lost 5.5 points to contiguous (t -2.2). Proximity merging at a limit of 20 kept 34 % of known issues where no limit kept 47 %.'
 limitations:
 - 'One run per PR per arm; the largest arms differ by 2 to 3 points, below the noise at n 55.'
 - 'The benchmark scores every real finding, so recall with no limit rewards posting 28 comments a PR; whether a maintainer wants that many is not measured (the live default is no limit, a setting limits it).'

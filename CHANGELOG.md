@@ -6,7 +6,7 @@
 
 Asked by Jonathan: test the new hypotheses on ReviewBench with the review agent, start with large PRs, adopt what helps, recall before cost.
 
-- `data/evaluations/EVAL-REVIEWBENCH-PASSES`, `-SMALL-OPTIONS`, `-LARGE-PR`, `-FREE-GROUP`: 57 PRs in six languages and 55 PRs over the size gate, one run per arm, paired by PR, Muse Ember 1.1 as reviewer and judge, the judge code unmodified.
+- `data/evaluations/EVAL-REVIEWBENCH-PASSES`, `-SMALL-OPTIONS`, `-LARGE-PR`, `-FREE-GROUP`: 57 PRs in six languages and 55 PRs over the size gate, one run per arm, paired by PR, the judge code unmodified. Muse Ember 1.1 was reviewer and judge for the first three; `-FREE-GROUP` used the free model group (a mix of models) as reviewer.
 - Eleven `HYP-REVIEW-*` records move from `untested` to `exploratory-evidence` with their evidence; `HYP-REVIEW-CALLERS`, `-CONTENT-PROMPT`, `-LANGUAGE-PROMPT`, `-REPO-GUIDE`, `-CONFIG-SELECTION` and `-FOCUSED-TEST` stay untested.
 - `content/findings/F-REVIEW-REPEATED-PASSES`, `F-REVIEW-LARGE-SPLIT`.
 - `spec/keel/decisions.md` §14a: a row for the review profiles and the large-PR split, built in strata-agent (#85, main).

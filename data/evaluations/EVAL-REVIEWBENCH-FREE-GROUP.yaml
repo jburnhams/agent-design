@@ -1,7 +1,7 @@
 kind: eval
 id: EVAL-REVIEWBENCH-FREE-GROUP
-title: A single review pass on the free model group scored within noise of the Ember baseline at a ninth of the cost
-headline: 'On 39 PRs (of 57; 18 failed on a data-policy refusal from two models since removed) one pass on the free group scored recall 40.9 % and precision 91.2 % at about /usr/bin/bash.009 a review against the Ember baseline 41.6 % and 92.7 % at /usr/bin/bash.026 (paired recall -2.8, t -0.6).'
+title: A single review pass on the free model group scored within noise of the Ember baseline at about a third of the cost
+headline: 'On 39 PRs (of 57; 18 failed on a data-policy refusal from two models since removed) one pass on the free group scored recall 40.9 % and precision 91.2 % at about $0.009 a review against the Ember baseline 41.6 % and 92.7 % at $0.026 (paired recall -2.8, t -0.6).'
 status: executed
 maturity: exploratory
 run_date: '2026-12-12'
