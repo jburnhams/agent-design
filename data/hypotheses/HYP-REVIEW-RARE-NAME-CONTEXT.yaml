@@ -1,7 +1,7 @@
 id: HYP-REVIEW-RARE-NAME-CONTEXT
 kind: hypothesis
 owner: jburnhams
-status: untested
+status: exploratory-evidence
 statement: Prioritizing unchanged files that mention distinctive names from a diff improves detection of high-severity cross-file regressions.
 comparison: >-
   Keep changed files, manifests, review prompt, tools and context allowance identical. In the control,
@@ -16,6 +16,9 @@ evidence:
 - ref: SRC-OHMYBUG-CALLER-SELECTION
   relation: motivates
   scope: The public client implements this ranking. Its leaderboard contribution was not measured.
+- ref: EVAL-REVIEWBENCH-SMALL-OPTIONS
+  relation: constrains
+  scope: '57 PRs; idf8 seeding +3.6 points on one run (t 1.69) and +1.6 on a repeat; the name-count control -2.5'
 validation: >-
   Follow Suite 3's paired protocol. Include distinctive exported names, ubiquitous interfaces,
   renamed methods, dynamically registered handlers and clean polyglot PRs. Include eight- and

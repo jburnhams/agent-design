@@ -1,7 +1,7 @@
 id: HYP-REVIEW-LARGE-ADMISSION
 kind: hypothesis
 owner: jburnhams
-status: untested
+status: exploratory-evidence
 statement: A paged reader recovers high-severity findings on PRs excluded by a fixed size gate.
 comparison: Hard gate versus paged reading in patch order versus risk-ordered paging.
 measures:
@@ -12,5 +12,8 @@ evidence:
 - ref: SRC-REVIEW-SIZE-GATE
   relation: motivates
   scope: Source mechanism motivates the treatment. Its benefit requires a controlled comparison.
+- ref: EVAL-REVIEWBENCH-LARGE-PR
+  relation: supports
+  scope: '55 PRs over the size gate; paged reading 27.3 % recall where a whole-PR single read failed on 4 of 55 and scored 22.9 % at a limit of 10; risk-ordered paging +2.6 points (t 0.9)'
 validation: Use Suite 3 massive pull requests, including paired repeats, frozen boundary labels, clean
   controls and held-out real PRs. Report partial and skipped PRs.

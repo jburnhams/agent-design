@@ -1,7 +1,7 @@
 id: HYP-REVIEW-BASE-READ
 kind: hypothesis
 owner: jburnhams
-status: untested
+status: exploratory-evidence
 statement: Reading a numbered slice at the pinned base improves discrimination between introduced and
   pre-existing defects.
 comparison: Current head reads and diff versus the same reviewer with one additional base-file read
@@ -14,6 +14,9 @@ evidence:
 - ref: SRC-REVENGINE-READ-TOOLS
   relation: motivates
   scope: Read API precedent at the scored revision.
+- ref: EVAL-REVIEWBENCH-SMALL-OPTIONS
+  relation: constrains
+  scope: '57 PRs, one run; base-file read -0.1 recall points, +1.4 turns, +85k input tokens'
 validation: Pair introduced and pre-existing cases with similar head code, including a rename and a
   deletion. Record which verdicts changed after a successful base read. Keep caller lookup and version
   instructions identical.

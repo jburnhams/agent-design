@@ -1,7 +1,7 @@
 id: HYP-REVIEW-SYMBOL-REFERENCES
 kind: hypothesis
 owner: jburnhams
-status: untested
+status: exploratory-evidence
 statement: A revision-pinned definition and references query increases recall of broken cross-file contracts.
 comparison: Existing text search versus the same reviewer also able to request references by head file
   and symbol position. Return bounded path and line results.
@@ -13,6 +13,9 @@ evidence:
 - ref: SRC-REVENGINE-CONTEXT
   relation: motivates
   scope: Bounded lexical caller retrieval motivates testing a semantic alternative.
+- ref: EVAL-REVIEWBENCH-SMALL-OPTIONS
+  relation: constrains
+  scope: '57 PRs, one run; references tool +1.7 recall points (t 0.55), precision +1.8; few cross-file contract breaks in the set'
 validation: Use renamed exports, re-exports, same-name unrelated symbols and dynamically registered
   handlers. Run both arms on supported and unsupported languages with identical text-search fallback.
   Log missing index coverage separately from a real zero-reference result.

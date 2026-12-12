@@ -1,7 +1,7 @@
 id: HYP-REVIEW-COVERAGE-PROMPT
 kind: hypothesis
 owner: jburnhams
-status: untested
+status: exploratory-evidence
 statement: A second-look prompt naming unread changed files recovers more distinct high-severity defects
   than a generic second look.
 comparison: Both primary arms get the same second pass and remaining budget. Vary only whether its brief
@@ -14,6 +14,9 @@ evidence:
 - ref: SRC-REVENGINE-SECOND-LOOK
   relation: motivates
   scope: RevEngine computes that list from observed reads at the scored revision.
+- ref: EVAL-REVIEWBENCH-PASSES
+  relation: constrains
+  scope: '57 PRs, one run; a second look naming unread files +2.9 points (t 1.0) at 77 % more cost, below two plain passes'
 validation: Fork each pair from the same first-pass state and findings. Include mixed-language PRs with
   important small files, opened clean files, and cases with no unopened files. Keep inline diff coverage
   distinct from explicit file reads. When there are no eligible paths use the same generic second look
