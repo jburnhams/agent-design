@@ -1076,7 +1076,10 @@ A profile sets how much a review may spend. `normal`: one pass, at most 15 comme
 two independent passes of the same reviewer, pooled, no comment limit; for the benchmark and for a tier allowed to cost twice as much. The second
 pass is independent (it is not told what the first found): a second look told what was found or what was unread stayed within noise, and a
 third pass added under one point [@EVAL-REVIEWBENCH-PASSES] [@F-REVIEW-REPEATED-PASSES]. Splitting a mid-size diff into groups instead of a
-second pass matched two passes on recall at a quarter more cost and better precision; the size at which to switch is not settled.
+second pass matched two passes on recall at a quarter more cost and better precision. The rule "two passes up to 18,000 diff characters, a split above", built as
+`review_split_chars` and tested on 57 PRs and on 54 held-out PRs, scored the same recall as two passes (+0.9 and +0.7 points, not significant) at a
+quarter more turns, with more precision on the held-out set only [@EVAL-REVIEWBENCH-MID-SPLIT-RULE]; the `extended` profile uses it for diffs over
+18,000 characters, and whether it earns its cost is not settled.
 
 ## 7. Re-review sessions: state, the interdiff, and thread reconciliation *(phase 2 — `medium.md` §3f)*
 
