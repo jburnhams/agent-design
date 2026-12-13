@@ -6,7 +6,7 @@
 
 Asked by Jonathan: build "two passes up to about 18 000 characters, a split above".
 
-- `data/evaluations/EVAL-REVIEWBENCH-MID-SPLIT-RULE`: 57 PRs and 54 held-out PRs, recall +0.9 and +0.7 points over two passes (not significant), a quarter more turns, precision +4.1 on the held-out set only.
+- `data/evaluations/EVAL-REVIEWBENCH-MID-SPLIT-RULE`: 57 PRs and 54 held-out PRs, recall +0.9 and +0.7 points over two passes (not significant), a quarter to a third more turns, precision +4.1 on the held-out set only.
 - `HYP-REVIEW-REPEATED-DISCOVERY` evidence; `spec/review.md` §6b and the decision row in `spec/keel/decisions.md` §14a say the rule is built and not shown to help recall.
 
 ## 2026-12-13 (Repository review guides tried on ReviewBench)
