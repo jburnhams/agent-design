@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-13 (Coupling guide arm added)
+
+EVAL-REVIEWBENCH-REPO-GUIDE gains the coupling guide: recall -9.2 points against the control (t -2.2, 56 PRs), answered by a different model mix (Ember 49 % of turns against 92 %), so the loss cannot be attributed to the guide. The third control and the index rerun were still not run.
+
 ## 2026-12-13 (Repository review guides tried on ReviewBench)
 
 Added EVAL-REVIEWBENCH-REPO-GUIDE: guides written from the pinned base tree (the repository's own documents, or conventions and risk questions written by the free group) did not raise recall on 57 PRs. The two guide-less controls on the free group differed by 24 recall points (paired over the 53 PRs both reviewed), and their model mix also differed (Ember 92 % against 36 % of turns); the cause was not isolated. HYP-REVIEW-REPO-GUIDE moves to exploratory-evidence; the coupling arm, an index rerun and a third control were not run.
