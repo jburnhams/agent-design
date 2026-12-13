@@ -53,9 +53,9 @@ results:
     conventions_guide: 0.0103
     risks_guide: 0.0098
     coupling_guide: 0.0215
-failures: 'The first control (53 PRs) was answered by Ember 36 %, beam-contributor 30 % and Gemini Flash 30 % and scored recall 19.2 %; the deterministic index arm was answered 99 % by beam-contributor and posted 0.25 findings a PR. Neither is comparable and neither is a guide result. The third control and an index rerun were queued behind the coupling arm and not run. Risks and coupling completed 56 of 57 PRs each.'
+failures: 'The first control (53 PRs) was answered by Ember 36 %, beam-contributor 30 % and Gemini Flash 30 % and scored recall 19.2 %; the deterministic index arm was answered 99 % by beam-contributor and posted 0.25 findings a PR. Neither is comparable and neither is a guide result. A third control and an index rerun were not run at the time of recording. Risks and coupling completed 56 of 57 PRs each.'
 limitations:
-- 'One run per PR; the paired recall difference has a standard error of about 3 points, so a difference under about 7 points is not detectable.'
+- 'One run per PR; the paired recall difference has a standard error of about 3 points, so a difference under about 7 points is not detectable; the coupling comparison (56 PRs) has a larger one, about 4.1 points (-9.2 at t -2.24), so that threshold does not apply to it.'
 - 'The model mix differs between arms (Ember 49 to 96 % of turns) and between time windows, and the control ran earlier than the guide arms; per-model recall was not computed. The cost difference may reflect the mix; the record does not separate the mix from the guide''s effect on cost.'
 - 'Only small PRs, only one guide size (6,000 characters), no augmentation with accepted feedback, no PRs chosen for repository-specific defects, and no stale or contradictory guide arm as the hypothesis specifies.'
 - 'The guides of our own repositories were generated but not evaluated: there is no gold set for them.'
