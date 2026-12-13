@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-13 (Coupling guide arm added)
+
+EVAL-REVIEWBENCH-REPO-GUIDE gains the coupling guide: recall -9.2 points against the control (t -2.2, 56 PRs), answered by a different model mix (Ember 49 % of turns against 92 %), so the loss cannot be attributed to the guide. The third control and the index rerun were still not run.
+
 ## 2026-12-13 (Two passes or a split on mid-size PRs)
 
 **Record the 18 000-character rule: built and measured, same recall as two passes** (branch `claude/mid-split-rule`)
