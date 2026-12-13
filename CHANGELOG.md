@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-13 (Free model group, all 57 PRs)
+
+**Complete the free-group evaluation**: the 18 PRs that failed on the data-policy refusal were re-run, so `EVAL-REVIEWBENCH-FREE-GROUP` now covers all 57 (recall 40.2 %, precision 91.1 %, about $0.012 a review against 41.6 %, 92.7 %, $0.026; paired recall -3.2, t -0.9). `HYP-REVIEW-SINGLE-STAGE` scope updated.
+
 ## 2026-12-12 (Review hypotheses run on ReviewBench)
 
 **Record the runs of the review hypotheses, and what was adopted** (branch `claude/reviewbench-hypotheses`)

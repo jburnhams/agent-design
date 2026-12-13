@@ -1,7 +1,7 @@
 kind: eval
 id: EVAL-REVIEWBENCH-FREE-GROUP
-title: A single review pass on the free model group scored within noise of the Ember baseline at about a third of the cost
-headline: 'On 39 PRs (of 57; 18 failed on a data-policy refusal from two models since removed) one pass on the free group scored recall 40.9 % and precision 91.2 % at about $0.009 a review against the Ember baseline 41.6 % and 92.7 % at $0.026 (paired recall -2.8, t -0.6).'
+title: A single review pass on the free model group scored within noise of the Ember baseline at under half the cost
+headline: 'On all 57 PRs one pass on the free group scored recall 40.2 % and precision 91.1 % at about $0.012 a review against the Ember baseline 41.6 % and 92.7 % at $0.026 (paired recall -3.2, t -0.9); a first run completed 39 PRs (40.9 %, -2.8) and the 18 that failed on a data-policy refusal completed on a re-run.'
 status: executed
 maturity: exploratory
 run_date: '2026-12-12'
@@ -13,8 +13,8 @@ origin:
   path: src/strataagent/review/profiles.py
   locator: 'main after #85: the normal profile (one pass, 15 comments), run through the model service group "free" instead of one named model'
 workload:
-  dataset: 57 ReviewBench PRs in six languages (TypeScript 10, Python 10, Go 10, C# 10, JavaScript 9, Rust 8); 39 completed; paired with the baseline over those 39
-  n: 39
+  dataset: 57 ReviewBench PRs in six languages (TypeScript 10, Python 10, Go 10, C# 10, JavaScript 9, Rust 8); all 57 completed after a re-run of the 18 that failed the first time; paired with the baseline over the 57
+  n: 57
   split: none
 model: the free model group of the model service (a mix of vendors; the service ledger records which model answered each call)
 arms:
@@ -27,25 +27,25 @@ results:
   direction: higher
   values:
     baseline_ember_single_pass: 0.416
-    free_group_single_pass: 0.409
-  derived: 'paired over the same 39 PRs: -2.8 points, t -0.6'
+    free_group_single_pass: 0.402
+  derived: 'paired over the 57 PRs: -3.2 points, t -0.87 (the first 39 PRs alone: -2.8, t -0.6)'
 - metric: precision
   unit: share of findings
   direction: higher
   values:
     baseline_ember_single_pass: 0.927
-    free_group_single_pass: 0.912
-  derived: 'paired over the same 39 PRs: -3.5 points, t -1.2'
+    free_group_single_pass: 0.911
+  derived: 'paired over the 57 PRs: -1.2 points, t -0.46 (the first 39 alone: -3.5, t -1.2)'
 - metric: cost_per_review
   unit: USD at list price
   direction: lower
   values:
     baseline_ember_single_pass: 0.0263
-    free_group_single_pass: 0.0092
-failures: 'Eighteen of 57 PRs did not complete: every one failed on an OpenRouter refusal (404 under the data policy) from two Nemotron entries that were removed from the group afterwards; none since. The group also answers with a mix of models, so a result cannot be credited to one of them without the per-call model, which the service ledger holds.'
+    free_group_single_pass: 0.0115
+failures: 'The first run completed 39 of 57 PRs: 18 failed on an OpenRouter refusal (404 under the data policy) from two Nemotron entries, removed from the group afterwards; the re-run completed them. In the re-run the group answered mostly through Savant and Ember (853 and about 530 calls in two hours), with two OpenRouter Gemma entries tried 41 times and rate-limited every time, so the number is the group as it stood, not a Gemma result.'
 limitations:
-- 'One run per PR; 39 PRs, so a difference under about 5 points is not detectable.'
+- 'One run per PR; 57 PRs; the paired recall difference has a standard error of about 3.7 points, so a difference under about 7 points is not detectable.'
 - 'A mix of models per call: the number is the group, not any one model. Per-model recall was not computed.'
-- 'The 18 PRs that failed are not a random sample (they were the ones the refused model was assigned), so the 39 may be easier or harder than the 57.'
+- 'The re-run used a different mix of models from the first run (the group changes with limits and removals), so the 18 re-run PRs and the first 39 were not served by the same models.'
 - 'Cost is at list price for the models that answered; the group is free to the owner.'
 reproducibility: 'Scripts and per-run tables are in the owner''s private results repository.'
