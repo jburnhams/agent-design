@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-13 (Repository review guides tried on ReviewBench)
+
+Added EVAL-REVIEWBENCH-REPO-GUIDE: guides written from the pinned base tree (the repository's own documents, or conventions and risk questions written by the free group) did not raise recall on 57 PRs. The two guide-less controls on the free group differed by 24 recall points (paired over the 53 PRs both reviewed), and their model mix also differed (Ember 92 % against 36 % of turns); the cause was not isolated. HYP-REVIEW-REPO-GUIDE moves to exploratory-evidence; the coupling arm, an index rerun and a third control were not run.
+
 ## 2026-12-13 (Free model group, all 57 PRs)
 
 **Complete the free-group evaluation**: the 18 PRs that failed on the data-policy refusal were re-run, so `EVAL-REVIEWBENCH-FREE-GROUP` now covers all 57 (recall 40.2 %, precision 91.1 %, about $0.012 a review against 41.6 %, 92.7 %, $0.026; paired recall -3.2, t -0.9). `HYP-REVIEW-SINGLE-STAGE` scope updated.
