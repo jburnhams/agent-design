@@ -1,0 +1,60 @@
+kind: eval
+id: EVAL-REVIEWBENCH-MID-SPLIT-RULE
+title: Two passes up to 18 000 diff characters and a split above scored the same recall as two passes everywhere, a quarter to a third more turns
+headline: 'On 57 small PRs the rule scored recall 55.7 % against 52.4 % for two passes (paired +0.9, t 0.26) and on 54 held-out PRs 48.3 % against 47.6 % (+0.7, t 0.17); precision was 4.1 points higher on the held-out set (t 2.4) and level on the 57; turns were 33 % higher on the 57 and 28 % higher on the held-out set.'
+status: executed
+maturity: exploratory
+run_date: '2026-12-13'
+hypothesis: HYP-REVIEW-REPEATED-DISCOVERY
+source: SRC-STRATA-AGENT-PROGRESS
+origin:
+  repository: jburnhams/strata-agent
+  revision: e102d7f2079c2e54990ccf8478682f7f64acab96
+  path: src/strataagent/review/large.py
+  locator: 'branch claude/review-split-midsize (strata-agent #107): review_split_chars, the extended profile at 18000, make_plan(group_chars, min_groups)'
+workload:
+  dataset: 57 ReviewBench PRs in six languages (TypeScript 10, Python 10, Go 10, C# 10, JavaScript 9, Rust 8) and 54 held-out PRs that are not among the 57 (TypeScript and Python mostly); one run per PR per arm, paired by PR
+  n: 111
+  split: 18 000 characters was chosen from the size breakdown of the 57 (EVAL-REVIEWBENCH-PASSES); the 54 are the held-out check
+model: muse-ember-1.1-api (reviewer and judge)
+arms:
+- two_independent_passes
+- two_passes_up_to_18k_split_above
+intervention: 'The extended profile: two independent passes pooled, no comment limit. The rule adds a split: a diff over 18 000 characters is cut into contiguous groups of about 15 000 characters (at least two), one reviewer per group, findings pooled, no extra passes; a one-file diff keeps the two passes.'
+results:
+- metric: recall
+  unit: share of known issues
+  direction: higher
+  values:
+    two_independent_passes: 0.524
+    two_passes_up_to_18k_split_above: 0.557
+  derived: 'the 57 PRs, all reviewed by both arms. Paired +0.9 points (t 0.26) over the 57; the split PRs alone +4.0 (30 PRs), the others -2.5 (27 PRs), neither significant. Table values are pooled shares (known issues covered over known issues); paired figures are means of per-PR differences, so the two need not agree in size.'
+- metric: recall_held_out
+  unit: share of known issues
+  direction: higher
+  values:
+    two_independent_passes: 0.476
+    two_passes_up_to_18k_split_above: 0.483
+  derived: '54 held-out PRs; 52 were reviewed by both arms after discarding incomplete reviews, and 50 of those have a known issue and enter the paired recall difference. Paired +0.7 points (t 0.17); of the 50, the split PRs alone -3.6 (23 PRs) and the others +4.4 (27 PRs), neither significant. Table values are pooled shares (known issues covered over known issues); paired figures are means of per-PR differences, so the two need not agree in size.'
+- metric: precision
+  unit: share of findings
+  direction: higher
+  values:
+    two_independent_passes: 0.904
+    two_passes_up_to_18k_split_above: 0.916
+  derived: '57 PRs: pooled 90.4 % to 91.6 %, paired -0.0 points over the 57 (the mean of per-PR differences; PRs with no findings in one arm count as no difference). Held-out set: pooled 89.1 % to 91.4 %, paired +4.1 points (t 2.4) over the 50 PRs with a precision in both arms; the pooled and paired figures differ because a PR with few findings weighs the same in a mean as one with many.'
+- metric: turns_per_review
+  unit: turns
+  direction: lower
+  values:
+    two_independent_passes: 26.8
+    two_passes_up_to_18k_split_above: 35.6
+  derived: '57 PRs: +33 % (paired +8.9 turns, t 3.4); held-out 24.2 to 30.9: +28 % (+6.8, t 3.2). Dollar costs are not comparable between the runs: the cache hit rate of the model service went from 63 % to 92 % between them.'
+failures: 'The rule is no gain on recall. The split beat two passes on the 57 only on the PRs it split (+4.0) and lost on the held-out set (-3.6), so the direction is not stable. The first round of the new runs lost a group reviewer or the second pass on about half the reviews during a model-service outage; those were discarded and re-run until whole. A split that landed on one group (a diff just over the threshold) gave one reviewer and no second pass; the final code always makes two groups.'
+limitations:
+- 'One run per PR per arm; the paired standard error of recall is about 3.5 points, so a difference under about 7 points is not detectable.'
+- 'The two-pass arm for the 57 is the earlier run (2026-12-11) under a healthier model service and a lower cache hit rate; the held-out two-pass arm ran with the rule.'
+- 'The held-out PRs were chosen as those of the earlier development sets not among the 57, so they are not a random sample of the benchmark.'
+- 'A failed group reviewer or second pass is tolerated by the pipeline; the runs here are whole after discarding the incomplete ones, but the earlier large-PR and split runs on the experimental branch kept no per-stage record to check.'
+- 'Same-family reviewer and judge (Muse Ember 1.1).'
+reproducibility: 'Scripts and per-run tables are in the owner''s private results repository (round 9); the code is strata-agent #107.'
