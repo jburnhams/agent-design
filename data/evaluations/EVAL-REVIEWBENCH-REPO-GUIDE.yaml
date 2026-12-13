@@ -1,6 +1,6 @@
 kind: eval
 id: EVAL-REVIEWBENCH-REPO-GUIDE
-title: Repository review guides of 6,000 characters did not raise recall on 57 ReviewBench PRs; the model mix of the free group moved it far more
+title: Repository review guides of 6,000 characters did not raise recall on 57 ReviewBench PRs; two guide-less controls on the free group differed more than any guide arm did
 headline: 'Paired with the control run in the same period (Ember 92 % of turns), the excerpts, conventions and risks guides scored recall -3.7, -3.2 and -2.2 points (t -1.2, -1.2, -0.8) with precision within 2.3 points; two guide-less controls on the free group differed by 24.0 recall points (paired over the 53 PRs both reviewed; 40.7 % over 57 against 19.2 % over 53), and the models that answered differed too (Ember 92 % against 36 % of turns).'
 status: executed
 maturity: exploratory
@@ -52,7 +52,7 @@ results:
 failures: 'The first control (53 PRs) was answered by Ember 36 %, beam-contributor 30 % and Gemini Flash 30 % and scored recall 19.2 %; the deterministic index arm was answered 99 % by beam-contributor and posted 0.25 findings a PR. Neither is comparable and neither is a guide result. The coupling guide arm was started and not finished; the third control and an index rerun were queued behind it and not run. Risks completed 56 of 57 PRs.'
 limitations:
 - 'One run per PR; the paired recall difference has a standard error of about 3 points, so a difference under about 7 points is not detectable.'
-- 'The model mix differs between arms (Ember 75 to 96 % of turns) and between time windows, and the control ran earlier than the guide arms; per-model recall was not computed. The cost difference may reflect the mix; the record does not separate the mix from the guide's effect on cost.'
+- 'The model mix differs between arms (Ember 75 to 96 % of turns) and between time windows, and the control ran earlier than the guide arms; per-model recall was not computed. The cost difference may reflect the mix; the record does not separate the mix from the guide''s effect on cost.'
 - 'Only small PRs, only one guide size (6,000 characters), no augmentation with accepted feedback, no PRs chosen for repository-specific defects, and no stale or contradictory guide arm as the hypothesis specifies.'
 - 'The guides of our own repositories were generated but not evaluated: there is no gold set for them.'
 reproducibility: 'Scripts (guide builder, arm runner) and the paired tables are in the owner''s private results repository, agent-eval/round9-guides.'
