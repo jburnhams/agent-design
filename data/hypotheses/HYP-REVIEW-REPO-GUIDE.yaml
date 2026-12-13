@@ -1,7 +1,7 @@
 id: HYP-REVIEW-REPO-GUIDE
 kind: hypothesis
 owner: jburnhams
-status: untested
+status: exploratory-evidence
 statement: A scoped review guide derived from pinned base evidence improves detection of repository-specific
   failures without losing general defect recall.
 comparison: Human rules alone, raw excerpts, deterministic index, generated guide and historically
@@ -17,5 +17,8 @@ evidence:
 - ref: SRC-REVENGINE-BASE-RULES
   relation: motivates
   scope: Pinned base loading supplies the fixed-path comparison for the guide.
+- ref: EVAL-REVIEWBENCH-REPO-GUIDE
+  relation: constrains
+  scope: '57 PRs, one run, free group: 6,000-character excerpt, convention and risk guides -3.7, -3.2 and -2.2 recall points against a control from the same period (not significant); coupling and the deterministic index were not run to a usable result'
 validation: Use the Suite 3 configuration-selection protocol. Freeze heads, models, inputs and policies
   before held-out evaluation. Keep related PRs and repeats together.
