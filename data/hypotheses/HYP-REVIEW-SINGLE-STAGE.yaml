@@ -18,5 +18,5 @@ evidence:
   scope: efficiency (turns, cost, request size) at equal recall on 57 PRs; precision 1.9 points lower on the baseline prompt
 - ref: EVAL-REVIEWBENCH-FREE-GROUP
   relation: constrains
-  scope: '39 PRs, one run; one pass on the free model group -2.8 recall points (t -0.6) at a third of the cost; a mix of models'
+  scope: '57 PRs, one run; one pass on the free model group -3.2 recall points (t -0.9) at under half the cost; a mix of models'
 validation: 'Repeat each arm at least four times; change scope and turn wording separately; add a posting-quality check (how many minor comments reviewers would keep), because the benchmark rewards low-severity findings.'
