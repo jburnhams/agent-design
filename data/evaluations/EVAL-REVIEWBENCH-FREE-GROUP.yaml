@@ -44,7 +44,7 @@ results:
     free_group_single_pass: 0.0115
 failures: 'The first run completed 39 of 57 PRs: 18 failed on an OpenRouter refusal (404 under the data policy) from two Nemotron entries, removed from the group afterwards; the re-run completed them. In the re-run the group answered mostly through Savant and Ember (853 and about 530 calls in two hours), with two OpenRouter Gemma entries tried 41 times and rate-limited every time, so the number is the group as it stood, not a Gemma result.'
 limitations:
-- 'One run per PR; 57 PRs, so a difference under about 3 points is not detectable.'
+- 'One run per PR; 57 PRs; the paired recall difference has a standard error of about 3.7 points, so a difference under about 7 points is not detectable.'
 - 'A mix of models per call: the number is the group, not any one model. Per-model recall was not computed.'
 - 'The re-run used a different mix of models from the first run (the group changes with limits and removals), so the 18 re-run PRs and the first 39 were not served by the same models.'
 - 'Cost is at list price for the models that answered; the group is free to the owner.'
