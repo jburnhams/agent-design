@@ -37,7 +37,62 @@ How the intersection is enforced depends on the server's auth mode:
   tool on a service-credentialed server, unless the server declares
   `entitlement_check: harness_policy`. With that set, the harness checks
   the principal against the resource before each write call.
+- **`workload`** *(adopted 2026-12-14, weekly pass)*: calls run as the
+  actor, as with `service`, but with no stored secret. Keel's credential
+  broker is a **Workload Identity Provider** in the sense of the
+  Workload Authorization Grant (WAG, IETF individual draft
+  `draft-carleton-workload-authz-grant`, and MCP's
+  workload-identity-federation extension). Per call it signs a
+  short-lived grant (`typ: oauth-wag+jwt`, five minutes at most) whose
+  `sub` is the template's agent identifier (`keel/<deployment>/<template
+  id>`, never reused for another template), with `jti` unique per grant
+  and the run id in a `keel_run` claim, presents it at the server's
+  authorization server as an RFC 7523 `jwt-bearer` grant with `resource`
+  set to the server's URI, and uses the audience-restricted token it
+  gets back. The grant and the token never enter context or the sandbox.
+  An administrator of the authorization server registers Keel's issuer
+  once; no template, run or agent is registered there. Everything said
+  of `service` applies (R12 treats both alike: the authority is the
+  actor's, not the user's), and downstream audit logs now name which
+  template acted and in which run, where a shared secret named only
+  `forge-bot`.
 - **`none`**: public or local tools.
+
+**Which service credential.** `:discover` reads the authorization
+server's metadata (RFC 8414). If it lists
+`urn:ietf:params:oauth:grant-profile:wag` in
+`authorization_grant_profiles_supported`, the server is registered with
+`workload` by default; `:discover` records the advertised profiles in
+the snapshot's `auth_profiles`. Registering such a server with a stored
+`service` secret needs `auth.workload_declined_reason`, and registration
+is refused with `spec_invalid` without it, so a silent fallback to a
+shared secret cannot happen; the converse holds too, and `workload` on a
+server that does not advertise the profile is refused (publish rule R21
+in `rules.md`, checked by `check.py`). Servers that do not advertise the profile
+keep `service` with a secret from the secret store, as before.
+
+Why: a stored secret shared by every run of every template is the
+credential the WAG draft describes as losing "any attribution of an
+individual agent's actions", it outlives every run, and rotating it is a
+deployment change. WAG gives each template its own identity downstream
+and a credential that expires within minutes, with no per-agent
+registration, which is what a platform that publishes templates needs.
+Weighed: per-template OAuth client registration (dynamic client
+registration; a client and a secret per template at every server, the
+burden the draft was written to remove); SPIFFE JWT-SVIDs presented
+directly (no OAuth token endpoint, so the server must trust Keel's keys
+itself and gets no scoped, audience-bound token); RFC 8693 token
+exchange of a broker token (what `obo` does for a user, but with no
+standard profile for "this agent" the server can recognise). WAG wins
+because MCP adopted it as its workload profile and the authorization
+server keeps its own policy. **Not adopted**: an agent identifier per
+run (each new identifier creates state at the authorization server,
+which the draft names as a risk; the run is in `keel_run` instead), and
+requiring proof of possession, which the draft leaves open. Thin
+evidence: a draft with two named vendor servers and a beta. Reverse
+toward `service` secrets if the draft is abandoned; add sender
+constraint (DPoP) when the draft settles it. Supersedes "service means a
+stored secret" for servers that advertise the profile.
 
 **Delegation is how a user acts while absent.** A schedule at 07:47 on a
 Monday, a Jira event, or a continuation that starts after the user has

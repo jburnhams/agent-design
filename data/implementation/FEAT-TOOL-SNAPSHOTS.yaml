@@ -6,6 +6,7 @@ implementation: prototype
 evidence_level: untested
 decisions:
 - DEC-KEEL-TOOL-SNAPSHOTS
+- DEC-KEEL-HIDDEN-TEXT
 last_verified: '2026-12-05'
 verified_by: read the implementation at the pinned revision
 note: >-

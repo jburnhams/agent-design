@@ -222,6 +222,11 @@
         "vision": {
           "type": "boolean"
         },
+        "supports_async_results": {
+          "type": "boolean",
+          "default": false,
+          "description": "Whether this tier's model takes a running tool result and a later final result for the same call (Anthropic async tools, Opus 4.8 and later). False: long calls block and are polled (../keel/tools-and-agents.md §4e)."
+        },
         "supports_reveal": {
           "type": "boolean",
           "default": true,

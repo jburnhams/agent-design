@@ -9,6 +9,7 @@ decisions:
 - DEC-KEEL-RESPONDER-REISSUE
 - DEC-KEEL-TASK-HANDLES
 - DEC-KEEL-ELICITATION
+- DEC-KEEL-ASYNC-RESULTS
 last_verified: '2026-12-05'
 verified_by: read the pinned code and exercised restart recovery against a loopback MCP server
 note: >-

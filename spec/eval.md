@@ -83,6 +83,13 @@ Fixtures are invertible mutations planted in real repositories — the
 Stencil method — but in **the languages this deployment actually ships**,
 which is the specific thing no public benchmark provides.
 
+**First comparison queued** *(2026-12-14)*: `forge.implement@1` (a fixed
+six-step order) against `@2` (outcomes, order fixed only for
+reproduce-first and Complete-last), same model and tasks, pass rate and
+cost per task (`keel/decisions.md` §14a, "Forge workflow names
+outcomes"). `@1` stays registered until this has run; `@2` is what the
+template uses meanwhile.
+
 ### Suite 3 — Review mode
 
 The headline for leaderboard comparisons is high-severity grounded F1 on the

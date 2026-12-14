@@ -25,7 +25,7 @@ publish against the real snapshot.
 | R9 | a read-only or absent workspace grants no `Edit`/`Write` |
 | R10 | literal tiers are within `max_tier`; a clamped child above its parent is a warning |
 | R11 | tool names, after aliasing, are unique per agent, including generated ending tools |
-| R12 | no write tool (granted for any use, or called by a pipeline sink) on a service-credentialed server in anything users can run, unless the server has `entitlement_check: harness_policy` |
+| R12 | no write tool (granted for any use, or called by a pipeline sink) on a service-credentialed or `workload` server in anything users can run, unless the server has `entitlement_check: harness_policy` |
 | R13 | argument overrides only narrow: a hidden argument is fixed, an enum is a subset of the server's, a maximum only goes down; a fixed `$param` is a config param of the template; other overrides on a fixed argument are a warning |
 | R14 | tool uses: a built-in is used only as its catalogue allows; only the orchestrator is granted ending tools; each ending gives a declared status, and takes a report only if there is a report schema; no ending tool has an argument named `summary` or `report`; `complete: false` needs at least one ending tool |
 | R16 | every prompt and report-schema ref resolves to a file in a configuration's registry; every report schema is a valid JSON Schema whose relative refs resolve |
@@ -33,6 +33,7 @@ publish against the real snapshot.
 | R18 | *(adopted 2026-12-03, Rill proposal 8; not yet in `check.py`)* no prompt version contains `{{`, `{%` or `${` outside a fenced code block (`template_syntax_in_prompt`): Keel's prompts have no placeholders, and a prompt copied from a templated source carries dead branches |
 | R19 | *(adopted 2026-12-03, `tools-and-agents.md` §4g; not yet in `check.py`)* a sub-agent with write tools has `workspace: branch`, or `workspace: share`; two `share` writers that can be in flight at once are refused |
 | R20 | *(adopted 2026-12-03, `views.md` §18a; not yet in `check.py`)* no `ToolRef` names a tool recorded `app_only` |
+| R21 | *(adopted 2026-12-14, `authority.md` §8)* a server whose snapshot's `auth_profiles` lists the WAG profile is not registered with `service` auth unless `workload_declined_reason` has text; a server registered with `workload` auth has the WAG profile in `auth_profiles` (`spec_invalid`) |
 | P1 | a pipeline's entry and edges name real stages; every `pipeline.params.x` it reads is declared |
 | P2 | every exit an edge waits on (status, ending tool, HandOff reason) exists in that stage's template; every HandOff reason of every stage is wired |
 | P3 | each edge's carry is accepted by the next stage's template |

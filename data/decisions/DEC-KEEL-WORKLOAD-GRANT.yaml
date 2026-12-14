@@ -1,0 +1,26 @@
+id: DEC-KEEL-WORKLOAD-GRANT
+kind: decision
+title: Service calls use a per-call Workload Authorization Grant where the server supports it
+status: accepted
+date: '2026-12-14'
+decided_by: weekly-pass
+owner: jburnhams
+chosen: 'New auth mode `workload`: the credential broker acts as a Workload Identity Provider and signs a grant per call (sub is the template''s agent identifier, the run id in `keel_run`, at most five minutes), exchanged as an RFC 7523 jwt-bearer grant with `resource` for an audience-bound token that never enters context. It is the default for servers whose authorization server advertises the WAG grant profile; R12 treats it like `service`.'
+rejected:
+- option: A stored secret per server for every service call (the previous `service`)
+- option: Dynamic client registration per template
+- option: SPIFFE JWT-SVIDs presented directly to the server
+- option: Token exchange of a broker token with no standard profile
+- option: An agent identifier per run
+- option: Requiring proof of possession before the draft settles it
+rationale: A shared secret cannot say which template or run acted and outlives every run; the grant gives each template its own downstream identity with a credential that expires in minutes and needs no per-agent registration, and MCP adopted it as its workload profile.
+evidence:
+- ref: SRC-WAG-DRAFT
+  relation: motivates
+  scope: grant format, one-time issuer registration, audience-bound tokens, open issues
+origin:
+  ref: SRC-KEEL-DECISION-LOG
+  locator: §14a row "Workload credentials"
+features:
+- FEAT-DELEGATION-OBO
+supersedes_note: Amends DEC-KEEL-OBO; "service means a stored secret" holds only for servers that do not advertise the profile.
