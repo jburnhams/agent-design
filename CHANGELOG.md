@@ -16,6 +16,16 @@ Asked by Jonathan: check every eval run for the review agent, from the strata-ag
 - Follow-ups from the audit (2026-12-14): `EVAL-REVIEW-REPORT-COMPACTION.yaml` now has the per-arm table read from `rd_replays` (five arms, 12 PRs, 344 gold: recall 0.209 to 0.230, precision 0.131 to 0.200, turns 53.5 to 97.8, cost 1.0 to 2.5 times the plain review); `EVAL-REVIEWBENCH-PROMPT-CONTENT.yaml` reconciles the round 7 counts (59 / 57 / 59 / 58 reviewed in the log and `rd_runs`; `bench_runs` counts 60 / 58 / 60 / 59 because it includes the one PR skipped by the size rule; the rest failed or never started, listed); `SRC-REVIEWBENCH-RESULTS-LOG.yaml` records the full commit hash and that the six earliest runs (baseline-001, its two small-judge folders, review-muse-ember, judge-muse-ember, judge-muse-spark) have no traces in `rd_runs`, and where their reviews survive.
 - Still outside the database: the router outputs, embeddings and hint files; findings-only folders without traces (the no-cap, k1, k2 and prox runs); `h-part-15k-c10` (never judged); 82 replays unscored or failed. Still not recorded here: the hypotheses `HYP-REVIEW-FOCUSED-TEST` and `HYP-REVIEW-CONTENT-PROMPT` have no runs; the round 8 and 9 arms are in the existing records and PR 49.
 
+## 2026-12-13 (Reviews carry on the earlier review)
+
+**Record that a re-review resumes and carries the earlier review** (branch `resume-reviews`; strata-agent #105)
+
+Asked by Jonathan: a PR updated while a review ran should not throw the review away (strata-reels#112); resume it with the new changes, interrupt a review in flight, one solution for updated, retriggered, retried and reopened PRs.
+
+- `spec/review.md` §7d (new), §6b, §2a text; `spec/keel/decisions.md` §14a row; `data/decisions/DEC-KEEL-REVIEW-RESUME`, `data/hypotheses/HYP-REVIEW-RESUME`.
+- `data/evaluations/EVAL-REVIEWBENCH-RESUME`: 10 PRs with a real earlier push (a fifth of the turns at the same recall) and 23 PRs for the scope of new findings (no difference; `delta` stays the default). Exploratory.
+- The implementation pin in `design.yaml` is not moved here.
+
 ## 2026-12-13 (Coupling guide arm added)
 
 EVAL-REVIEWBENCH-REPO-GUIDE gains the coupling guide: recall -9.2 points against the control (t -2.2, 56 PRs), answered by a different model mix (Ember 49 % of turns against 92 %), so the loss cannot be attributed to the guide. The third control and the index rerun were still not run.

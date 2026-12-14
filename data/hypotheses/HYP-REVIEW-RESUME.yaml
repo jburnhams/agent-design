@@ -1,0 +1,14 @@
+id: HYP-REVIEW-RESUME
+kind: hypothesis
+owner: jburnhams
+status: exploratory-evidence
+statement: Continuing an earlier review of the same PR (its conversation resumed, its unposted findings checked against the new head) finds as much as reviewing the new head from nothing, in a fraction of the turns.
+comparison: Review an early push, then the final head four ways (fresh review; findings carried to a fresh agent; conversation resumed; resumed with new findings allowed anywhere in the diff); score all on the final head with the same judge.
+measures:
+- Grounded recall and precision on the final head
+- Turns and cost of the second review
+evidence:
+- ref: EVAL-REVIEWBENCH-RESUME
+  relation: supports
+  scope: '10 PRs with a real earlier push, one run per arm: a fifth of the turns at the same recall; scope of new findings, 23 PRs, no difference'
+validation: Rerun with 50 or more PRs that have a usable earlier push, and with the first review interrupted by the push rather than finished.
