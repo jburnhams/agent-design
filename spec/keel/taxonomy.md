@@ -1,7 +1,7 @@
 # Taxonomy
 
 **Status: adopted 2026-12-03** (proposed 2026-10-23). For prose, the
-`prompts` glossary in `jburnhams/taxonomies` now governs
+`agents` glossary in `jburnhams/taxonomies` now governs
 (`../../CLAUDE.md`, "Vocabulary"); this file stays authoritative for
 Keel's schema identifiers. One meaning per word, for
 [Keel](./README.md) and for the configurations built on it, Forge first.
@@ -619,5 +619,5 @@ each with its reason:
 | Word | Meanings | Decision |
 |---|---|---|
 | **source** | a trigger source, an input source, a tool source | leave it: each is always qualified by what it is the source of, and none is a concept on its own |
-| **check** | a harness check (every call) and a completion gate (on ending) | leave it, but always qualify. They are both deterministic tests, which is the point of the shared word |
+| **check** | a harness check (every call) and a completion gate (on ending) | leave it, but always qualify. "check" now appears only in "harness check"; the ending-time test is a completion gate (the identifier stays `checks`) |
 | **plan** | a stage, a template, a report, a carried input, `plan_hash` | leave it. They are all the same artefact at different points: the plan a plan run produced |

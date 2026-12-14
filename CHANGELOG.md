@@ -94,6 +94,7 @@ Asked by Jonathan: look at what changed in agent-design and prompts and compare 
 - `data/implementation/FEAT-TRIGGERS.yaml`: note and code pin move to `ed9eafc` for the dispatcher (all-repository poll, drafts reviewed when ready, skip comments, mentions, follow-ups, status comment and Checks-tab run, retry on 500). `design.yaml` pin not moved: the other records were not re-read.
 - `spec/keel/decisions.md` §14a: rows for the vocabulary reversal and for the built review profiles.
 - Vocabulary: prose in `spec/`, `data/` and `content/` says "completion gate" again, as the `agents` glossary approved. `taxonomy.md` §5 and §11 record the reversal; `completion.checks` and the `HYP-COMPLETION-CHECKS` id are unchanged. The stored example prompt under `contracts/` keeps its wording.
+- Review fixes 2026-12-14 (merge of main plus seven findings): the profiles row says partitioned review is benchmark-only and the v1 skip-only policy stands; the vocabulary pointer names its row; `endings.md`, `review.md` and the taxonomy's `check` row use "completion gate"; the taxonomy header names the `agents` glossary; `HYP-COMPLETION-CHECKS` compares "with vs without completion gates". The §14 summary line cubic flagged no longer exists in the text.
 
 ## 2026-12-11
 

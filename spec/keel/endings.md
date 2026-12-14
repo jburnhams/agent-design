@@ -12,7 +12,7 @@ tool as run-ending.
 
 | Contract in the spec | Generated tool | Ends the run? | What the harness does on the call |
 |---|---|---|---|
-| `completion` | `harness/Complete` (or `tool_name`), unless `complete: false` | yes: `complete` | validates `report` against `report_schema`, runs the completion `checks`, files spinoffs, evaluates sinks and continuations |
+| `completion` | `harness/Complete` (or `tool_name`), unless `complete: false` | yes: `complete` | validates `report` against `report_schema`, runs the completion gates (`checks`), files spinoffs, evaluates sinks and continuations |
 | a tool marked `use: finish` | one ending tool per such tool (§5a) | yes: `complete`, with `outcome.finished_with` set | completion gates, then the tool's call; on failure, back to the model |
 | `human.ask_user` | `harness/AskUser` | yes: `suspend` | opens a gate, posts to `channels`, records who may answer |
 | `hatches.handoff` | `harness/HandOff`, its `reason` enum = the declared reason ids | yes: `handoff` | starts the continuation wired to that reason |
@@ -42,7 +42,7 @@ Why not a `terminal: true` flag that authors could set on any tool:
 
 Authors do control everything that differs between agents: the tool
 name, the allowed `statuses`, the `report_schema`, the `summary` cap,
-which completion `checks` run, whether spinoffs are allowed, and which handoff
+which completion gates (`checks`) run, whether spinoffs are allowed, and which handoff
 reasons exist and what situation each describes. That is the whole of
 what Forge's three entrypoints vary.
 

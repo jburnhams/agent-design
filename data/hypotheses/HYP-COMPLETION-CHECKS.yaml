@@ -4,7 +4,7 @@ id: HYP-COMPLETION-CHECKS
 statement: Deterministic completion gates reduce invalid "done" outcomes more than they add retries or
   false rejections.
 status: untested
-comparison: with vs without checks; otherwise identical
+comparison: with vs without completion gates; otherwise identical
 measures:
 - false completion
 - false rejection
