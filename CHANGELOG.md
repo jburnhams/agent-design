@@ -1,5 +1,21 @@
 # Changelog
 
+## 2026-12-14 (Weekly research pass)
+
+**Seven design changes adopted and four items rejected from the week's research** (branch `claude/project-thread-ouldi4`; research in jburnhams/prompts on the same branch)
+
+Asked: the scheduled weekly pass (tracked sources, new projects and posts, adopt or reject each design change in the same pass). Most of the week's material was five Anthropic posts of 2026-12-08 and 09 and the Workload Authorization Grant draft; each change has a §14a row in `spec/keel/decisions.md`.
+
+- `spec/keel/tools-and-agents.md` §4e, `data/decisions/DEC-KEEL-ASYNC-RESULTS`, `data/evidence/SRC-ANTHROPIC-ASYNC-TOOLS`: a long call answers with a running result, its final result arrives later for the same call id, `harness/Wait` while a call runs; a late result is never an approval. Amends `DEC-KEEL-TASK-HANDLES`.
+- `spec/keel/authority.md` §8, `contracts/schemas/tools.schema.json` (`ServerAuth` mode `workload`), `spec/keel/rules.md` R12, `spec/keel/check.py`, `DEC-KEEL-WORKLOAD-GRANT`, `SRC-WAG-DRAFT`: service calls use a per-call Workload Authorization Grant where the authorization server advertises the profile. Amends `DEC-KEEL-OBO`.
+- `spec/keel/tools-and-agents.md` §4a, `contracts/schemas/common.schema.json` (`tool_hidden_text`), `DEC-KEEL-HIDDEN-TEXT`, `SRC-GOOSE-UNICODE-TAGS`: a tool snapshot with hidden characters is refused, not cleaned. Amends `DEC-KEEL-TOOL-SNAPSHOTS`.
+- `spec/keel/tools-and-agents.md` §4g: a sub-agent reading the board sees evidence and verified posts, not other sub-agents' conclusions.
+- `spec/system-prompts.md` §6: `<env>` states the run's turn budget, high-water mark, start time and deadline.
+- `spec/system-prompts.md` §1, `spec/forge-on-keel/prompts/forge.implement.v2.md`, `registry.json`, `forge.implement.template.json` v2, `spec/keel/README.md`, `spec/eval.md` Suite 2: the implement workflow names outcomes and fixes order only for reproduce-first and Complete-last; `@1` stays registered until Suite 2 compares them.
+- `spec/risk.md` §6, §11a: an approval carries to a new head with the same patch-ids, or after a `low`/`medium` follow-up inside the approved paths with no new floor driver and no blocking finding; `high` never carries.
+- Rejected (one row): quotas or prices on shared downstream limits, caps or sunsets on memory rules, a 400k working window for 1M-context models, subdirectory hints in tool results (already §9 of `spec/context-files.md`).
+- Checks: `npm run validate`, `npm test`, `npm run build` and `python3 -I spec/keel/check.py` pass.
+
 ## 2026-12-14 (Audit of the review evals against the records)
 
 **Record the review evals that had no record, and say where their raw data is** (branch `claude/project-thread-v1174w`)

@@ -109,6 +109,30 @@ tolerated. Without this, a published, reviewed template could quietly
 gain a tool, or keep a tool whose arguments changed meaning, the day a
 server redeploys.
 
+**A snapshot with hidden characters is refused, not cleaned**
+*(adopted 2026-12-14, weekly pass;
+[research](https://github.com/jburnhams/prompts/blob/main/agent-content-provenance.md#8-hidden-characters-in-tool-definitions-read-2026-12-14-weekly-pass))*.
+`:discover` fails with `tool_hidden_text`, naming the tool and the JSON
+path, if any string in a tool definition (name, title, description,
+annotations, and every key and value in the input and output schemas,
+nested schemas included) holds a Unicode format (`Cf`) or control
+(`Cc`, except tab, newline and carriage return) character, U+2028 or
+U+2029, or a Tag character (U+E0000–U+E007F). The same check runs on the
+live list at run start, so a server that adds one later is refused as
+drift. A deployment may allow a named character for a named server (an
+emoji joiner in a description, say); nothing else is configurable.
+
+Why: the snapshot is approved by a person reading it at publish, and
+hidden characters make the model read something the approver did not
+see. That is the argument behind refusing them in conventions files
+(`../README.md`, "Invisible characters in the conventions corpus"), and
+it applies here unchanged. Goose #14059 strips Tag characters from
+descriptive text and drops a tool that has them in its call contract;
+stripping suits a harness with no approval step, but it would make
+Keel's approved bytes differ from the server's, and Keel has a person
+who can fix the server. Supersedes nothing; `tools_drift` gains a
+sibling.
+
 ### 4b. Groups, grants and visibility
 
 A `ToolGroup` is a named set of `ToolRef`s (with `include` for
@@ -436,6 +460,59 @@ asking can happen twice (`../../agent-run-recovery.md` §6). So:
   checked at all, and the retry would have to guess whether a long
   external job already ran.
 
+**How a deferred result reaches the model: a running result, a late
+result and `harness/Wait`** *(adopted 2026-12-14, weekly pass;
+[research](https://github.com/jburnhams/prompts/blob/main/anthropic-posts-2026.md#9d-async-tools-12-09-and-the-documentation))*.
+"As an event if the model has moved on" left the shape open. It is now
+the model API's own async shape where the model supports it, and the
+blocking poll where it does not:
+
+- **When the harness follows a task handle**, and when a harness tool
+  runs past `async_after_s` (default 30 s; `core.shell` and test or build
+  tools, set per tool in the group, §4b), the call's first result is a
+  **running result**: on Anthropic models a `tool_result` with
+  `status: "running"`, saying the call is running, its task id and what
+  the model may do meanwhile. The run goes on; the model may call other
+  tools.
+- **The final result is a late `tool_result` for the same call id**,
+  added by the harness when the task ends, never a `user` message and
+  never text in another tool's result. A progress update is a further
+  running result, sent only when the server reports progress, at most
+  one a minute.
+- **`harness/Wait`** is declared whenever a call is running. The model
+  calls it when it has nothing else to do; the harness answers when the
+  next result arrives or after `wait_max_s` (default 300 s) with the
+  list of calls still running. A turn that ends with a call running does
+  not end the run: the harness waits for the result itself, then
+  continues. Only `Complete` and the final-turn steer end a run with a
+  call running, and then the call is `outcome: unknown` as above.
+- **Nothing a late result says is an approval or satisfies a gate.**
+  Gates, `AskUser` answers and pipeline approvals come from the event
+  record (`../formats.md` §5), as before. A write tool that needs an
+  earlier step's success checks that step's record in the harness, not
+  the model's reading of a result. A late result is wrapped like any
+  result (untrusted, origin stated).
+- **Models without the async shape** get the 2026-11-09 behaviour: the
+  call blocks, polled by the harness, and the result is the call's
+  result. Which shape a model gets is a fact of the model profile
+  (`../models.md`), not a template setting.
+
+Why: a hands-off run that blocks on a twenty-minute test suite spends
+the wall clock doing nothing, and with parallel calls the quick results
+wait for the slow one. Anthropic's async tools (Messages API, from Opus
+4.8) define exactly the three pieces this needed, and its safety page
+names the risk that matters for Keel: while a call runs, text in
+another tool's output "can look like that call's result", so approval
+must be enforced in code from records nothing in the conversation can
+write [docs]. Keel already enforces approvals that way; the new rule
+only extends it to late results. Weighed against MCP's own task polling
+(which says how the harness follows a task, not how the model is told)
+and Claude Code's background `Bash` notices (a system reminder, not tied
+to the call id, so a forged notice in a tool result reads the same).
+Thin evidence: no measurement of the time saved; reverse if runs with
+async results show more `unknown` outcomes or premature `Complete` calls
+than blocking runs.
+
 **Why.** Claude Code 2.1.319 cancels elicitation when no one will answer
 ("an MCP server's request for input is cancelled unless an Elicitation
 hook answers it") and treats a task it can no longer follow as an
@@ -596,6 +673,22 @@ worked had one writer and a check on every part.
   may read. There are no peer messages: the board is the only channel.
   ArcticSwarm's isolation-then-collaboration gate was worth 3.8 points
   alone. Off unless a template opts in.
+  **A later batch reads evidence, not conclusions** *(adopted
+  2026-12-14, weekly pass)*. With `read_post`, a sub-agent sees `evidence`
+  posts (each a quote or a tool result reference with its source) and
+  `verified` posts (written only by the orchestrator or a validator),
+  never another sub-agent's `claim` or `challenge`; those go to the
+  orchestrator alone. Anthropic's governance experiments found a shared
+  board made 30 agents herd on a wrong answer (above 75% wrong throughout,
+  against about 30% with no board), and quotes-only posting held off the
+  cascade only for the first ten readers
+  ([research](https://github.com/jburnhams/prompts/blob/main/agent-swarms.md#anthropics-governance-experiments-commons-rules-claims-cascades-added-2026-12-14)).
+  Keeping conclusions off the board is the part both results support;
+  the orchestrator, which reads everything, is the one place a
+  conclusion is weighed. Thin evidence (one simulation, Claude models
+  only); reverse if Suite 4 searches with a reading batch find less
+  with this filter than without. Supersedes "a later batch may read"
+  for `claim` and `challenge` posts.
 - **Routing is not steered by what a sub-agent says** [13]. Extends
   "reports are data" (§4c): a report has no free field to ask for more
   work, the orchestrator prompt says the next task goes by the task and

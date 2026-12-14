@@ -376,7 +376,7 @@ def r12(where, run_as, tool_addresses, servers):
         if server is None:
             continue
         auth = server["auth"]
-        if auth["mode"] == "service" and not annotations.get("read_only") and auth.get("entitlement_check") != "harness_policy":
+        if auth["mode"] in ("service", "workload") and not annotations.get("read_only") and auth.get("entitlement_check") != "harness_policy":
             err(where, f"R12 {address} writes with a service credential in something users can run, and {server['id']} has no harness_policy entitlement check")
 
 

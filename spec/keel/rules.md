@@ -25,7 +25,7 @@ publish against the real snapshot.
 | R9 | a read-only or absent workspace grants no `Edit`/`Write` |
 | R10 | literal tiers are within `max_tier`; a clamped child above its parent is a warning |
 | R11 | tool names, after aliasing, are unique per agent, including generated ending tools |
-| R12 | no write tool (granted for any use, or called by a pipeline sink) on a service-credentialed server in anything users can run, unless the server has `entitlement_check: harness_policy` |
+| R12 | no write tool (granted for any use, or called by a pipeline sink) on a service-credentialed or `workload` server in anything users can run, unless the server has `entitlement_check: harness_policy` |
 | R13 | argument overrides only narrow: a hidden argument is fixed, an enum is a subset of the server's, a maximum only goes down; a fixed `$param` is a config param of the template; other overrides on a fixed argument are a warning |
 | R14 | tool uses: a built-in is used only as its catalogue allows; only the orchestrator is granted ending tools; each ending gives a declared status, and takes a report only if there is a report schema; no ending tool has an argument named `summary` or `report`; `complete: false` needs at least one ending tool |
 | R16 | every prompt and report-schema ref resolves to a file in a configuration's registry; every report schema is a valid JSON Schema whose relative refs resolve |

@@ -6,6 +6,7 @@ implementation: not-started
 evidence_level: untested
 decisions:
 - DEC-KEEL-OBO
+- DEC-KEEL-WORKLOAD-GRANT
 last_verified: '2026-12-02'
 verified_by: searched the code at the pinned revision; not executed
 note: No principal, delegation or token-exchange code found. strata-agent is a local-first single-owner

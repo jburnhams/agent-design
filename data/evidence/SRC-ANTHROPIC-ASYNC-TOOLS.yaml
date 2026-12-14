@@ -1,0 +1,14 @@
+id: SRC-ANTHROPIC-ASYNC-TOOLS
+kind: source
+title: Anthropic async tools documentation (overview and "Handle async tool output safely")
+type: vendor-docs
+origin:
+  repository: platform.claude.com
+  path: docs/en/agents-and-tools/tool-use/async-tools
+  locator: Terms (running, late and final results; the wait tool); the safety page's "Enforce risky steps in your own code"
+  url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tools
+uri: https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tools
+access: public
+review_status: read
+synthesis: false
+note: Read 2026-12-14 through a fetch agent that returned the page text. Announced 2026-12-09 ("Keep agents working while they wait for tools"). No measurement of time saved is published.

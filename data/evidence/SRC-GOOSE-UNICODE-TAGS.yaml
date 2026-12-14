@@ -1,0 +1,14 @@
+id: SRC-GOOSE-UNICODE-TAGS
+kind: source
+title: Goose strips Unicode Tag characters from MCP tool definitions at discovery (#14059)
+type: implementation
+origin:
+  repository: block/goose
+  revision: 1695a38183a6aa521af29019f7c62aaed2161064
+  path: crates/oi-kit-agent/src/mcp/tool_unicode_tags.rs
+  locator: sanitize_tool_definitions, sanitize_schema_object
+uri: https://github.com/block/goose/blob/1695a38183a6aa521af29019f7c62aaed2161064/crates/oi-kit-agent/src/mcp/tool_unicode_tags.rs
+access: public
+review_status: read
+synthesis: false
+note: Strips Tag characters (U+E0000 to U+E007F) from descriptive text and drops a tool that has them in its name or argument contract. Keel refuses instead, because its snapshot is approved by a person.

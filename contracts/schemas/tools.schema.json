@@ -271,6 +271,51 @@
         },
         {
           "type": "object",
+          "description": "Calls run as the actor with a Workload Authorization Grant signed per call by Keel's credential broker (../authority.md §8); no stored secret. Same confused-deputy rule as service (R12).",
+          "properties": {
+            "mode": {
+              "const": "workload"
+            },
+            "principal": {
+              "$ref": "common.schema.json#/$defs/PrincipalRef",
+              "description": "The service identity calls appear as downstream; the grant's sub is the template's agent identifier under it."
+            },
+            "resource": {
+              "type": "string",
+              "format": "uri",
+              "description": "The RFC 8707 resource sent in the token request. Defaults to the server's canonical URI."
+            },
+            "scopes": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Scopes the grant asserts; the authorization server may grant a subset."
+            },
+            "grant_ttl_s": {
+              "type": "integer",
+              "minimum": 30,
+              "maximum": 300,
+              "default": 300
+            },
+            "entitlement_check": {
+              "type": "string",
+              "enum": [
+                "none",
+                "harness_policy"
+              ],
+              "default": "none",
+              "description": "As for service."
+            }
+          },
+          "required": [
+            "mode",
+            "principal"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
           "properties": {
             "mode": {
               "const": "obo"

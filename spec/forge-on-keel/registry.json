@@ -8,6 +8,10 @@
       "file": "prompts/forge.implement.v1.md",
       "derived_from": "../system-prompts.md §1 (Workflow and the implement-only sections, with the mode switch removed)"
     },
+    "forge.implement@2": {
+      "file": "prompts/forge.implement.v2.md",
+      "derived_from": "../system-prompts.md §1 as amended 2026-12-14 (the workflow names what a finished task has; order fixed only for reproduce-first and Complete-last)"
+    },
     "forge.general-purpose@1": {
       "file": "prompts/forge.general-purpose.v1.md",
       "derived_from": "../system-prompts.md §3"

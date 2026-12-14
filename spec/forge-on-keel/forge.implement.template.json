@@ -1,6 +1,6 @@
 {
   "name": "forge.implement",
-  "version": 1,
+  "version": 2,
   "title": "Forge: implement a ticket",
   "description": "The coding entrypoint that changes code (system-prompts.md §1, implement). Edits a harness-provisioned checkout and leaves it for the committer. A sibling of forge.plan; a pipeline links them.",
   "owner": {
@@ -38,7 +38,7 @@
       "base": {
         "ref": {
           "name": "forge.implement",
-          "version": 1
+          "version": 2
         }
       },
       "omit_sections": [

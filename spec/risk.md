@@ -344,9 +344,40 @@ it applies:
   | medium | 1 | 1 |
   | high | 2 | 2 |
 
-- **SHA-bound.** An approval counts only for the head it was given on. A
-  push re-evaluates, and approvals on the old head go stale, as with
-  `/approve <sha>` in `agent-approval-check`.
+- **SHA-bound, carried forward only when the shape is unchanged**
+  *(amended 2026-12-14, weekly pass)*. An approval is given on a head. A
+  push re-evaluates, and the approval carries to the new head only in
+  these cases, which the harness checks:
+  1. **Same patch.** The new head's change against its merge-base has
+     the same `git patch-id --stable` per file as the approved head's (a
+     rebase or a merge of the base that changes nothing in the PR's own
+     diff), and the review policy and conventions at the new base are
+     unchanged (§11a). Tier and approvals carry; the base-drift rule
+     below still applies.
+  2. **A follow-up inside the approval.** The tier was `low` or `medium`
+     and stays so, the push touches only paths the approved head already
+     changed, adds no floor driver (§3a, recomputed on the new head), and
+     the follow-up review of the push (`review.md` §7d, `delta` scope)
+     posts no blocking finding. Approvals carry; the status names the
+     carried approvals and the push they now cover.
+  Anything else makes approvals on the old head stale, as with `/approve
+  <sha>` in `agent-approval-check`. A `high` tier never carries: two
+  people approve the head that merges. Why: Anthropic's Approvals, in
+  production on the Claude Code and Claude apps repositories, re-requires
+  approval only "when the PR's intent or shape has changed enough", and
+  lets follow-ups within an approval's comments land if they "do not add
+  risk or scope"; over the same months reverts per 1,000 merged changes
+  fell from 4.9 to 1.6 while monthly merges grew from 13,362 to 100,788
+  ([research](https://github.com/jburnhams/prompts/blob/main/code-review-approaches.md#24-who-must-approve-decided-per-change-anthropics-approvals-read-2026-12-14)).
+  Stale-on-every-push makes people re-approve fixes to their own
+  comments, which is the rubber-stamping the post saw in "stamp
+  channels". Forge's version is narrower than Anthropic's, whose "enough"
+  is a model's judgement: here every condition is a deterministic check
+  or an existing review, and `high` is excluded. Thin evidence: a vendor
+  self-report with no breakdown of how many reverts followed a carried
+  approval. Reverse if, once §8a's outcome labels exist, follow-up fixes
+  or reverts land more often after carried approvals than after fresh
+  ones. Supersedes "approvals on the old head go stale" on every push.
 - **Agents never count.** Forge's identity, and any other configured agent
   identity, is excluded from the count.
 - **The prompter counts once.** For a Forge-authored PR, the person who
@@ -576,8 +607,13 @@ gate's *approvals* to a SHA but left the *tier* unbound. Now:
 - On a new push, the floor (§3a, deterministic and cheap) is recomputed
   at once. Until a review session completes against the new head, the
   status shows `max(new floor, previous tier)` and stays pending. A
-  rebase that changes nothing is still a new head; only a fresh session
-  can re-bind.
+  rebase that changes nothing in the PR's own diff (same patch-ids, §6)
+  re-binds to the new head and merge-base without a new session, as
+  long as the review-policy and conventions revisions in `bound_to` are
+  unchanged
+  *(amended 2026-12-14; previously "still a new head; only a fresh
+  session can re-bind")*; any other new head needs a session, which for a
+  follow-up push is the delta review of `review.md` §7d.
 - A policy or conventions change on the base invalidates every open PR's
   tier the same way. That is Guardian's "authorization changed" applied
   to the rules themselves.
