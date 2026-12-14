@@ -1,6 +1,6 @@
 kind: eval
 id: EVAL-REVIEWBENCH-REPO-GUIDE
-title: No repository review guide beat the spread between two identical guide-less runs on 57 ReviewBench PRs
+title: No repository review guide beat the spread between two guide-less runs on 57 ReviewBench PRs
 headline: 'Two guide-less control runs on the free group differed by 6.5 recall points on the same PRs (40.7 % and 37.0 %, t 1.9); the five guides of 6,000 characters scored between -9.2 and +5.1 points against one control or the other, all within or near that spread except the coupling guide against the first control (-9.2, t -2.2, a different model mix). The deterministic index guide, rerun on Ember (97 % of turns), scored 41.2 %.'
 status: executed
 maturity: exploratory
@@ -38,7 +38,7 @@ results:
     conventions_guide: 0.390
     risks_guide: 0.399
     coupling_guide: 0.357
-  derived: 'repeat control against the first: -6.5 (t -1.89, 56 PRs; the spread between two identical runs). Index guide, answered by Ember on 97 % of turns: 41.2 % against 40.7 % for the first control (aggregate), and +5.1 (t 1.39, 56 PRs) against the repeat. Paired against the first control over the same PRs: excerpts -3.7 (t -1.22), conventions -3.2 (t -1.23), risks -2.2 (t -0.76, 56 PRs), coupling -9.2 (t -2.24, 56 PRs; answered by Ember 49 %, Savant 32 %, Nemotron 19 % of turns, so the model mix is a confounder)'
+  derived: 'repeat control against the first: -6.5 (t -1.89, 56 PRs; the spread between two guide-less runs, with a different model mix: see limitations). Index guide, answered by Ember on 97 % of turns: 41.2 % against 40.7 % for the first control (aggregate), and +5.1 (t 1.39, 56 PRs) against the repeat. Paired against the first control over the same PRs: excerpts -3.7 (t -1.22), conventions -3.2 (t -1.23), risks -2.2 (t -0.76, 56 PRs), coupling -9.2 (t -2.24, 56 PRs; answered by Ember 49 %, Savant 32 %, Nemotron 19 % of turns, so the model mix is a confounder)'
 - metric: precision
   unit: share of findings
   direction: higher

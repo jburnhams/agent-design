@@ -2,7 +2,7 @@
 
 ## 2026-12-14 (Repository guide trial finished)
 
-EVAL-REVIEWBENCH-REPO-GUIDE gains a repeat guide-less control (37.0 % recall against 40.7 %, so the spread between identical runs is 6.5 points, t 1.9) and a rerun of the deterministic index guide on Ember (41.2 %). Every guide result sits within or near that spread; the hypothesis stays at exploratory-evidence with no effect found.
+EVAL-REVIEWBENCH-REPO-GUIDE gains a repeat guide-less control (37.0 % recall against 40.7 %, so the spread between two guide-less runs is 6.5 points, with a different model mix (Ember 92 % against 79 % of turns), t 1.9) and a rerun of the deterministic index guide on Ember (41.2 %). Every guide result sits within or near that spread; the hypothesis stays at exploratory-evidence with no effect found.
 
 ## 2026-12-13 (Coupling guide arm added)
 
