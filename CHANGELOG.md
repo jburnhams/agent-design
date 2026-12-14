@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-14 (Review router measured)
+
+**Record the router results: no feature set picks a significantly better review configuration than always using extended** (branch `claude/review-router-record`)
+
+Asked by Jonathan: record the router, embedding and hint results (the earlier ones were invalidated because the background jobs lacked the database setting). The router and embedding runs are redone with features and are recorded; the hint arms and a repeat study are still running and get their own record when they finish.
+
+- `data/evaluations/EVAL-REVIEW-ROUTER-REPLAYS.yaml`: **new**: 1,380 own PRs replayed once under normal and extended on the free group; rules, ridge and XGBoost on 246 features (234 of which vary) and on bge-m3 diff embeddings do not beat always using extended on unseen repositories (on the forward-in-time split the rules router is 0.0018 above, inside the noise; F1 0.0462 fixed against 0.0435 to 0.0450 learned; the oracle is 0.0702); no feature survives correction for the label "extended better" (246 features, 234 tested after 12 constant or empty ones were left out); 735 of 965 PRs with a high or medium gold finding found nothing under either arm.
+- `data/hypotheses/HYP-REVIEW-CONFIG-SELECTION.yaml`: status `exploratory-evidence`, the new evaluation as `constrains`, and the validation text says what is next (a repeat study on the 240 PRs where a normal or extended run matched a high or medium gold finding: 231 with both arms measured, 9 with one).
+- Review fixes (second pass): the recall denominators are labelled as different populations (1,231 and 1,220 PRs with gold of any severity per arm; 965 with high or medium gold and both arms); the embedding comparison entry is renamed `fixed_extended` and the embedding and replay arms are listed in `arms`; the 246 versus 234 features is explained (12 constant); the repeat-study population is 230 by the record's counts, with the 240-PR list marked as undefined; the 15k split row no longer cites MID-SPLIT-RULE.
+
 ## 2026-12-14 (Weekly research pass)
 
 **Seven design changes adopted and four items rejected from the week's research** (branch `claude/project-thread-ouldi4`; research in [jburnhams/prompts#65](https://github.com/jburnhams/prompts/pull/65))
