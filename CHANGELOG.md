@@ -2,7 +2,7 @@
 
 ## 2026-12-14 (Weekly research pass)
 
-**Seven design changes adopted and four items rejected from the week's research** (branch `claude/project-thread-ouldi4`; research in jburnhams/prompts on the same branch)
+**Seven design changes adopted and four items rejected from the week's research** (branch `claude/project-thread-ouldi4`; research in [jburnhams/prompts#65](https://github.com/jburnhams/prompts/pull/65))
 
 Asked: the scheduled weekly pass (tracked sources, new projects and posts, adopt or reject each design change in the same pass). Most of the week's material was five Anthropic posts of 2026-12-08 and 09 and the Workload Authorization Grant draft; each change has a §14a row in `spec/keel/decisions.md`.
 
