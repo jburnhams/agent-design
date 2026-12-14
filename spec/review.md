@@ -626,16 +626,20 @@ Four rules with teeth:
 
 Worked example: `examples/specialist-brief-bugs.md`.
 
-**Changed contracts.** The bugs finder (or the single-stage finder) checks whether
-a changed contract breaks an unchanged caller. For example, if a lookup can now
+**Changed contracts.** The multi-stage bugs finder checks whether
+a changed contract breaks an unchanged caller; the single-stage finder does not
+(see the measurement below). For example, if a lookup can now
 return an empty list, check whether a consumer still treats only null as missing.
 Use the ordinary head-checkout search and narrow reads when the diff lacks that
 evidence. Keep the changed line as the anchor. An inaccessible consumer or
-an ambiguous name supplies no evidence for a posted defect. The scope prompt
+an ambiguous name supplies no evidence for a posted defect. The `bugs` scope prompt
 in `system-prompts.md` §2 carries this check. It uses the current finder and its
 existing token ceiling. The published swarm implementation supplies the caller
-lookup precedent [@SRC-REVENGINE-CONTEXT]. Its benefit in Forge remains
-untested [@HYP-REVIEW-CALLERS].
+lookup precedent [@SRC-REVENGINE-CONTEXT]. **Measured 2026-12-10, and not
+kept in the single-stage prompt.** Added to the single-stage finder on
+ReviewBench it cost 6.2 points of recall (paired t -2.4; 57 PRs attempted, 56 paired; one run) for
+3.4 fewer turns, and strata-agent reverted it [@EVAL-REVIEWBENCH-CONTRACT-LINE]
+[@HYP-REVIEW-CALLERS]. The `bugs` specialist keeps its sentence, unmeasured.
 
 **Version-dependent findings.** The validator uses the affected component's
 runtime or library support declaration to check compatibility claims. A real
