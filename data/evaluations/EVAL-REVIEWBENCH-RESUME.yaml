@@ -13,7 +13,7 @@ origin:
   path: src/strataagent/review/followup.py
   locator: 'strata-agent #105: find_prior_session, carried findings (carried_updates), resume_start; NEW_FINDINGS_SCOPE "delta" | "anywhere"'
 workload:
-  dataset: 'ReviewBench PRs whose own history has an earlier commit M such that the later commits change 5 to 35 % of the lines (nearest 20 %): 19 test-set tasks run by all four arms, of which 10 had such a commit and were scored; 25 more from the dev indices for resume against resume plus anywhere, of which 13 qualified, giving 23 scored PRs in all after one the judge refused twice (HTTP 422) was dropped'
+  dataset: 'ReviewBench PRs whose own history has an earlier commit M such that the later commits change 5 to 35 % of the lines (nearest 20 %). Four arms ran the 24 test-set tasks that were not too large: 19 finished in all four, of which 10 had such a commit and were scored. For resume against resume plus anywhere, 25 PRs of the test set and the dev indices had such a commit in the resume arm and 25 in the other, 24 of them the same PRs in both; one of those the judge refused twice (HTTP 422) and was dropped from both arms, leaving 23 scored PRs'
   n: 23
   split: 'round 1 reviews the PR as it stood at M; round 2 is the update to the final head; both are scored on the final head with the unmodified ReviewBench judge'
 model: free model group (reviewer, resumed conversation kept on the model that answered first); muse-ember-1.1-api (judge)

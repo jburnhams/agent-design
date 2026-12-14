@@ -11,7 +11,7 @@ rejected:
 - option: A separate mechanism per trigger (update, retrigger, retry, reopen)
 - option: Wait for the review of the old head to finish before reviewing the new one
 - option: Allow new findings anywhere in the diff by default
-rationale: A review of a large PR took 30 minutes and was thrown away when the PR was pushed to. On 10 PRs resuming took a fifth of a fresh review's turns at the same recall [@EVAL-REVIEWBENCH-RESUME]. Allowing findings anywhere was not shown to help (23 PRs, +0.8 recall points, not significant) and is switched off by default; Anthropic's report that about 59 % of later-round findings were in code from the first pass is the reason it stays a setting.
+rationale: A review of a large PR took 30 minutes and was thrown away when the PR was pushed to. On 10 PRs resuming took 4.7 turns for the update against 21.2 for a fresh review, with recall 10.6 % against 9.5 % but precision 70.4 % against 81.3 % (an 11-point precision cost, accepted for the saving; the anywhere arm recovered some of it, 76.7 %) [@EVAL-REVIEWBENCH-RESUME]. Allowing new findings anywhere in the diff was not shown to help (23 PRs, +0.8 recall points, not significant, precision lower), so it is off by default; a first review does not find everything in the code it read, so it stays a setting until a larger run settles it. A same-head re-review resumes the earlier conversation too, which this evaluation does not measure and which the passes evaluation suggests may anchor the reviewer on its first answer [@EVAL-REVIEWBENCH-PASSES]; resuming is kept for its cost and a fresh review stays one flag away.
 evidence:
 - ref: EVAL-REVIEWBENCH-RESUME
   relation: supports
