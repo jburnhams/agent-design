@@ -1086,6 +1086,24 @@ past about 120,000 characters the groups grow beyond 15,000. It makes at least t
 reviewer that fails is tolerated as in §2a (the review posts with that part unread; only a review in which no group finishes fails); a failed second
 pass is tolerated the same way.
 
+**Every review arm measured, in one place** *(2026-12-14; recall of known findings, one run per PR per arm, the numbers are from the cited records)*
+
+| PRs | Arm | Recall | Cost per review | Verdict | Record |
+|---|---|---|---|---|---|
+| small (57) | one pass, 15-comment cap (`normal`) | 41.6 % | $0.026 | baseline, cheapest | [@EVAL-REVIEWBENCH-PASSES] |
+| small | two independent passes, no cap (`extended`) | 52.4 % | $0.051 | adopted | [@EVAL-REVIEWBENCH-PASSES] |
+| small | three passes | 52.8 % | $0.071 | within noise of two | [@EVAL-REVIEWBENCH-PASSES] |
+| small | two passes, split above 15k characters | 53.8 % | $0.064 | within noise of two, built, off | [@EVAL-REVIEWBENCH-PASSES] [@EVAL-REVIEWBENCH-MID-SPLIT-RULE] |
+| small | a second look told what the first found | 43.3 to 43.8 % | $0.047 to $0.056 | noise | [@EVAL-REVIEWBENCH-PASSES] |
+| large (55) | one paged reviewer | 27.3 % | $0.055 | superseded | [@EVAL-REVIEWBENCH-LARGE-PR] |
+| large | contiguous split, no cap | 46.7 % | $0.14 | adopted | [@EVAL-REVIEWBENCH-LARGE-PR] |
+| large | split plus a generic second reviewer | 50.7 % | $0.18 | +3.0, not significant | [@EVAL-REVIEWBENCH-LARGE-PR] |
+| large | directory split / linked split | 42.7 % / 43.4 % | | worse than contiguous | [@EVAL-REVIEWBENCH-LARGE-PR] |
+| both | prompt content, repo guide, read less, small options | | | no gain | [@EVAL-REVIEWBENCH-PROMPT-CONTENT] [@EVAL-REVIEWBENCH-REPO-GUIDE] [@EVAL-REVIEWBENCH-READ-LESS] [@EVAL-REVIEWBENCH-SMALL-OPTIONS] |
+| both | per-PR choice of arm by features or embeddings | no better than fixed `extended` | | not adopted | [@EVAL-REVIEW-ROUTER-REPLAYS] |
+
+On the owner's own 1,389 PRs on the free group `extended` found 0.118 of the high and medium gold findings and `normal` 0.097, at $0.035 and $0.025 a review [@EVAL-REVIEW-ROUTER-REPLAYS]. Still unmeasured: a second reviewer from a different model, findings of earlier pull requests shown to the reviewer (replays running), and running a focused test.
+
 ## 7. Re-review sessions: state, the interdiff, and thread reconciliation *(phase 2 — `medium.md` §3f)*
 
 *§7d extends this section: the prior session may be a review that never posted, whose findings are carried as `<unposted_findings>` answered in `carried_updates`, and the interdiff base and thread base are then different heads.*
