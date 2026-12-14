@@ -24,7 +24,7 @@ of how the run ended, it's a sink.** Forge already draws this line. Its
 and how it reaches a PR, a Jira comment … is the invoking harness's
 call" (`../tools.md`). That is a sink. Plan mode's step-5 posting *is* the
 model's choice of content, so it's an effect, and
-the completion check `require_tool_called` confirms it happened.
+the completion gate `require_tool_called` confirms it happened.
 
 ### 7a. Result
 
@@ -175,7 +175,7 @@ that opens one, usually from an MCP server bound to the workspace
 | Position | How it's written | Who decides when | Example |
 |---|---|---|---|
 | **during the run** | the tool granted with `use: ["call"]` | the model, mid-run | a template that opens a draft PR early so CI runs while it keeps working |
-| **as the ending** | the tool granted with `use: ["finish"]` | the model, by choosing that ending; the completion checks run first | `coding.java`'s `OpenPullRequest` |
+| **as the ending** | the tool granted with `use: ["finish"]` | the model, by choosing that ending; the completion gates run first | `coding.java`'s `OpenPullRequest` |
 | **after the run** | a pipeline sink `kind: tool` calling it, `at` a stage's `run_ended` | the pipeline author, fixed by the outcome | `jira.plan-implement` opens the PR from implement's retained checkout |
 
 A fourth arrangement needs no tool at all. An **external committer**

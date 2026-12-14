@@ -12,8 +12,8 @@ tool as run-ending.
 
 | Contract in the spec | Generated tool | Ends the run? | What the harness does on the call |
 |---|---|---|---|
-| `completion` | `harness/Complete` (or `tool_name`), unless `complete: false` | yes: `complete` | validates `report` against `report_schema`, runs the completion `checks`, files spinoffs, evaluates sinks and continuations |
-| a tool marked `use: finish` | one ending tool per such tool (§5a) | yes: `complete`, with `outcome.finished_with` set | completion checks, then the tool's call; on failure, back to the model |
+| `completion` | `harness/Complete` (or `tool_name`), unless `complete: false` | yes: `complete` | validates `report` against `report_schema`, runs the completion gates (`checks`), files spinoffs, evaluates sinks and continuations |
+| a tool marked `use: finish` | one ending tool per such tool (§5a) | yes: `complete`, with `outcome.finished_with` set | completion gates, then the tool's call; on failure, back to the model |
 | `human.ask_user` | `harness/AskUser` | yes: `suspend` | opens a gate, posts to `channels`, records who may answer |
 | `hatches.handoff` | `harness/HandOff`, its `reason` enum = the declared reason ids | yes: `handoff` | starts the continuation wired to that reason |
 | `hatches.expand` | `harness/Expand` | no | reveals granted groups and sources |
@@ -42,14 +42,14 @@ Why not a `terminal: true` flag that authors could set on any tool:
 
 Authors do control everything that differs between agents: the tool
 name, the allowed `statuses`, the `report_schema`, the `summary` cap,
-which completion `checks` run, whether spinoffs are allowed, and which handoff
+which completion gates (`checks`) run, whether spinoffs are allowed, and which handoff
 reasons exist and what situation each describes. That is the whole of
 what Forge's three entrypoints vary.
 
 **`form: "text"`** covers the quick analysis run (`../models.md` §3): the
 run ends on an assistant message with no tool calls, with status
 `done`, and that message becomes `outcome.summary`. R5 limits it to
-specs with no report schema, completion checks, spinoffs or ending tools, because
+specs with no report schema, completion gates, spinoffs or ending tools, because
 there's nothing to validate.
 
 ### 5a. Tools marked as endings
@@ -84,7 +84,7 @@ use it.
 - **Some built-ins allow only some uses.** Keel's built-in catalogue
   (`tools-and-agents.md` §4a) says which: `Read` can only be called,
   `RequestHelp` can only end a run. MCP tools allow both.
-- **Completion checks run before the call, not after.** The first-`done`
+- **Completion gates run before the call, not after.** The first-`done`
   checklist, `report_crosscheck` and the rest fire when the model calls
   the ending. A PR is opened, or Jira is moved, only after they pass. For
   an irreversible ending that order is the whole point.

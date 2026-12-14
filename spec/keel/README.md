@@ -119,7 +119,7 @@ sets `completion.complete: false` and grants three tools marked
   the team channel and ends the run with status `blocked`.
 
 The model sees each one as an ending tool. Calling it runs the
-completion checks first, then the tool. If the tool fails, the error
+completion gates first, then the tool. If the tool fails, the error
 comes back to the model and the run continues.
 
 **Ask-for-help is two things, and the spec keeps them apart.** *During*
