@@ -273,7 +273,8 @@
             "workload_declined_reason": {
               "type": "string",
               "minLength": 1,
-              "description": "Why a stored secret is used for a server whose authorization server advertises the WAG profile. Registration is refused (spec_invalid) without it when the snapshot's auth_profiles lists the profile (../keel/authority.md §8)."
+              "description": "Why a stored secret is used for a server whose authorization server advertises the WAG profile. Registration is refused (spec_invalid) without it when the snapshot's auth_profiles lists the profile (../keel/authority.md §8).",
+              "pattern": "\\S"
             }
           },
           "required": [
@@ -285,7 +286,7 @@
         },
         {
           "type": "object",
-          "description": "Calls run as the actor with a Workload Authorization Grant signed per call by Keel's credential broker (../authority.md §8); no stored secret. Same confused-deputy rule as service (R12).",
+          "description": "Calls run as the actor with a Workload Authorization Grant signed per call by Keel's credential broker (../authority.md §8); no stored secret. Same confused-deputy rule as service (R12). Needs the WAG profile in the snapshot's auth_profiles (R21); a server that does not advertise it uses service.",
           "properties": {
             "mode": {
               "const": "workload"

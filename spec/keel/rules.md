@@ -33,6 +33,7 @@ publish against the real snapshot.
 | R18 | *(adopted 2026-12-03, Rill proposal 8; not yet in `check.py`)* no prompt version contains `{{`, `{%` or `${` outside a fenced code block (`template_syntax_in_prompt`): Keel's prompts have no placeholders, and a prompt copied from a templated source carries dead branches |
 | R19 | *(adopted 2026-12-03, `tools-and-agents.md` §4g; not yet in `check.py`)* a sub-agent with write tools has `workspace: branch`, or `workspace: share`; two `share` writers that can be in flight at once are refused |
 | R20 | *(adopted 2026-12-03, `views.md` §18a; not yet in `check.py`)* no `ToolRef` names a tool recorded `app_only` |
+| R21 | *(adopted 2026-12-14, `authority.md` §8)* a server whose snapshot's `auth_profiles` lists the WAG profile is not registered with `service` auth unless `workload_declined_reason` has text; a server registered with `workload` auth has the WAG profile in `auth_profiles` (`spec_invalid`) |
 | P1 | a pipeline's entry and edges name real stages; every `pipeline.params.x` it reads is declared |
 | P2 | every exit an edge waits on (status, ending tool, HandOff reason) exists in that stage's template; every HandOff reason of every stage is wired |
 | P3 | each edge's carry is accepted by the next stage's template |

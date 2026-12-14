@@ -66,7 +66,9 @@ server's metadata (RFC 8414). If it lists
 the snapshot's `auth_profiles`. Registering such a server with a stored
 `service` secret needs `auth.workload_declined_reason`, and registration
 is refused with `spec_invalid` without it, so a silent fallback to a
-shared secret cannot happen. Servers that do not advertise the profile
+shared secret cannot happen; the converse holds too, and `workload` on a
+server that does not advertise the profile is refused (publish rule R21
+in `rules.md`, checked by `check.py`). Servers that do not advertise the profile
 keep `service` with a secret from the secret store, as before.
 
 Why: a stored secret shared by every run of every template is the

@@ -380,6 +380,19 @@ def r12(where, run_as, tool_addresses, servers):
             err(where, f"R12 {address} writes as the actor ({auth['mode']} auth) in something users can run, and {server['id']} has no harness_policy entitlement check")
 
 
+WAG_PROFILE = "urn:ietf:params:oauth:grant-profile:wag"
+
+
+def r21(where, server):
+    """An actor credential matches what the server's authorization server advertises (authority.md §8)."""
+    auth = server["auth"]
+    profiles = server.get("snapshot", {}).get("auth_profiles", [])
+    if auth["mode"] == "service" and WAG_PROFILE in profiles and not auth.get("workload_declined_reason", "").strip():
+        err(where, f"R21 spec_invalid: {server['id']} advertises the WAG profile but is registered with a stored service secret and no workload_declined_reason")
+    if auth["mode"] == "workload" and WAG_PROFILE not in profiles:
+        err(where, f"R21 spec_invalid: {server['id']} is registered with workload auth but its snapshot's auth_profiles does not list the WAG profile; use service")
+
+
 def check_server_auth(where, spec, servers):
     _, tools_by_group = group_tools(spec)
     by_address = {t["tool"]: t.get("annotations", {}) for tools in tools_by_group.values() for t in tools}
@@ -643,6 +656,7 @@ def main():
             saved[(doc["name"], doc["version"])] = doc
         elif fname.endswith(".mcp-server.json"):
             servers[doc["id"]] = doc
+            r21(fname, doc)
 
     flat_specs, params_by_template = {}, {}
     base_templates = {name for (name, _), t in templates.items() if t.get("runnable") is False}
