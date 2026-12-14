@@ -1,0 +1,13 @@
+id: SRC-DOCS-REVIEW-ONESHOT
+kind: source
+title: One-shot code review with cheap, free and local reviewers (2026-12-08), owner's knowledge base
+type: project-log
+origin:
+  repository: jburnhams/docs
+  revision: f0c32e290cf87fd24a733ce2d566eb2b5b9114ee
+  path: tech/code/strata-models/evals/2026-12-08-review-oneshot.md
+  locator: whole note
+access: private
+review_status: read
+synthesis: false
+note: Private repository; no URI. Author-written eval note with the hand-checked table. The run folders and the dataset driver are on the owner's machine (strata-models PR 274), not in a repository.

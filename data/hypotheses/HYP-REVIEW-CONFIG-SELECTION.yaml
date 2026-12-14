@@ -13,5 +13,7 @@ evidence:
 - ref: SRC-KLAUSSY-REVIEW-ROUTING
   relation: motivates
   scope: Existing conditional guidance motivates a controlled evaluation.
-validation: Use the Suite 3 configuration-selection protocol. Freeze heads, models, inputs and policies
-  before held-out evaluation. Keep related PRs and repeats together.
+validation: |-
+  Use the Suite 3 configuration-selection protocol. Freeze heads, models, inputs and policies before held-out evaluation. Keep related PRs and repeats together.
+
+  Status 2026-12-14, in progress, no conclusion recorded: stored pull requests were replayed under the normal and extended profiles on the free group (1,389 PRs; rows in the strata-agent database, `rd_replays`, 82 not yet scored or failed) and a router comparison (fixed arm, rules, regression, shallow XGBoost) was run on them. A later rerun of the router on 1,251 PRs, the embedding-feature variants and the hint arms were invalidated because the background jobs did not receive the database setting and saw no PR features; they are being rerun. An earlier run on 458 of the owner's own PRs was not affected, but its numbers are not recorded here until the rerun lands. The router outputs, embeddings and hint files are not yet stored in the database.

@@ -1,0 +1,13 @@
+id: SRC-REVIEWBENCH-RESULTS-LOG
+kind: source
+title: The owner's ReviewBench rounds log (agent-eval/README.md in the private results repository)
+type: project-log
+origin:
+  repository: jburnhams/reviewbench-results
+  revision: null
+  path: agent-eval/README.md
+  locator: 'Rounds 1 to 9, as read 2026-12-14 at checkout HEAD 568ebfc ("Round 9: repeat control and index rerun")'
+access: private
+review_status: read
+synthesis: false
+note: Private repository; no URI. Author-written log of the review-agent runs with tables and the scripts that produced them; it holds scripts, index lists and tables only, not the raw findings or traces, which are in the strata-agent database (bench_runs, bench_prs, rd_runs). The full commit hash was not read.

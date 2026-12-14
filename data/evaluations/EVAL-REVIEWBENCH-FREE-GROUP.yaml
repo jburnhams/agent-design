@@ -48,4 +48,4 @@ limitations:
 - 'A mix of models per call: the number is the group, not any one model. Per-model recall was not computed.'
 - 'The re-run used a different mix of models from the first run (the group changes with limits and removals), so the 18 re-run PRs and the first 39 were not served by the same models.'
 - 'Cost is at list price for the models that answered; the group is free to the owner.'
-reproducibility: 'Scripts and per-run tables are in the owner''s private results repository.'
+reproducibility: 'Scripts and per-run tables are in the owner''s private results repository. Judged run folders were imported into the strata-agent database on 2026-12-14 (`bench_runs`, `bench_prs`; reviewer traces in `rd_runs` by run name) so they can be analysed further.'

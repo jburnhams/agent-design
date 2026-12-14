@@ -1,0 +1,73 @@
+kind: eval
+id: EVAL-REVIEWBENCH-CONTRACT-LINE
+title: Adding the conditional changed-contract check to the single-stage review prompt cost 6.2 points of recall on 57 PRs, for 3.4 fewer turns; it was reverted
+headline: 'Against the v3 prompt on 57 PRs in six languages, v3 plus the changed-contract line scored recall 36.5 % against 41.6 % (paired -6.2 points, t -2.4) with precision 90.8 % against 91.9 %, 11.6 turns against 15.0 and $0.0230 against $0.0279; v3 plus only the reading change scored 40.4 % (-1.3, t -0.5), so the line, not the reading change, carried the loss.'
+status: executed
+maturity: exploratory
+run_date: '2026-12-10'
+hypothesis: HYP-REVIEW-CALLERS
+source: SRC-STRATA-AGENT-PROGRESS
+origin:
+  repository: jburnhams/strata-agent
+  revision: 1ad58a9dadbf759f43c5770ff8911aece072b230
+  path: docs/review-prompt-changes.md
+  locator: 'versions v4 (strata-agent #67, added the line), v5 (reading change) and v6 (strata-agent #73, reverted the line, kept the reading change)'
+workload:
+  dataset: 57 ReviewBench PRs in six languages (TypeScript 10, Python 10, Go 10, C# 10, JavaScript 9, Rust 8), none in the test corpus or its repositories; one run per PR per arm, the same PRs in every arm; paired by PR
+  n: 57
+  split: none
+model: muse-ember-1.1-api (reviewer and judge)
+arms:
+- v3_prompt
+- v3_plus_changed_contract_line
+- v3_plus_line_plus_reading_change
+- v3_plus_reading_change
+intervention: 'The v4 line is the conditional check in the Method paragraph: when a changed return value, accepted input or error can break an unchanged consumer, use the diff first, then search for uses and batch narrow reads of relevant callers (spec/review.md §4 Changed contracts). The reading change adds a Reading paragraph, the Definition and Outline tools and grep context (EVAL-REVIEWBENCH-READ-LESS). The decision rule after the first table was recall first (owner, 2026-12-10).'
+results:
+- metric: recall
+  unit: share of known issues
+  direction: higher
+  values:
+    v3_prompt: 0.416
+    v3_plus_changed_contract_line: 0.365
+    v3_plus_line_plus_reading_change: 0.396
+    v3_plus_reading_change: 0.404
+  derived: 'paired against v3: the line -6.2 points (t -2.4, 56 PRs), the line plus reading change -3.3 (t -1.4), reading change alone -1.3 (t -0.5); line plus reading change against the line alone +2.4 (t 1.0)'
+- metric: precision
+  unit: share of findings
+  direction: higher
+  values:
+    v3_prompt: 0.919
+    v3_plus_changed_contract_line: 0.908
+    v3_plus_line_plus_reading_change: 0.940
+    v3_plus_reading_change: 0.887
+- metric: turns_per_review
+  unit: turns
+  direction: lower
+  values:
+    v3_prompt: 15.0
+    v3_plus_changed_contract_line: 11.6
+    v3_plus_line_plus_reading_change: 12.9
+    v3_plus_reading_change: 12.2
+- metric: cost_per_review
+  unit: USD at list price
+  direction: lower
+  values:
+    v3_prompt: 0.0279
+    v3_plus_changed_contract_line: 0.0230
+    v3_plus_line_plus_reading_change: 0.0236
+    v3_plus_reading_change: 0.0238
+- metric: composite_score
+  unit: ReviewBench-style composite (efficiency a quarter of it), kept for the record only
+  direction: higher
+  values:
+    v3_prompt: 0.491
+    v3_plus_changed_contract_line: 0.449
+    v3_plus_line_plus_reading_change: 0.481
+    v3_plus_reading_change: 0.478
+failures: 'The arms finished 57, 56, 56 and 56 PRs. The line shortened reviews (3.4 fewer turns, 17 % cheaper): the reviewer read fewer files and found fewer known issues, so the saving came out of recall. The result is for the single-stage finder on one model; the multi-stage bugs finder carries the same sentence and was not run.'
+limitations:
+- 'One run per PR per arm; the noise floor of a single run is about 1.3 points of recall, so the -6.2 is outside it, but it is one run and one model family (same-family reviewer and judge).'
+- 'The benchmark holds few cross-file contract breaks, so a caller check could matter more on a set chosen for them; the hypothesis'' held-out design with guarded callers and clean controls was not run.'
+- 'The comparison also moved the prompt''s length and its stopping behaviour (fewer turns); which of the two reduced recall was not separated.'
+reproducibility: 'Arms lang-base, lang-main, lang-adopt and lang-v3read (judged folders lang-*-je) are in the owner''s private results repository (agent-eval/README.md, Rounds 5 and 6) and, imported 2026-12-08 to 2026-12-11, in the strata-agent database (`bench_runs`, `bench_prs`; reviewer traces in `rd_runs` by run name). The v4 line was reverted in strata-agent #73; docs/review-prompt-changes.md there lists v4 to v6.'

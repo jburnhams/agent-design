@@ -2,7 +2,7 @@ id: HYP-REVIEW-CALLERS
 kind: hypothesis
 owner: jburnhams
 statement: Conditional caller checks increase high-severity recall at the same review token ceiling.
-status: untested
+status: exploratory-evidence
 comparison: Single-stage small model with the current finder versus the same finder with only the changed-contract instruction added.
 measures:
 - High-severity grounded F1 on final output
@@ -14,6 +14,9 @@ evidence:
 - ref: SRC-REVENGINE-CONTEXT
   relation: motivates
   scope: Bounded caller context in a public swarm prototype. It does not isolate the effect of caller lookup.
+- ref: EVAL-REVIEWBENCH-CONTRACT-LINE
+  relation: constrains
+  scope: 'Single-stage Ember on 57 PRs, one run: the added instruction cost 6.2 recall points (paired t -2.4) for 3.4 fewer turns, and strata-agent reverted it. The multi-stage bugs finder and a held-out set chosen for contract breaks were not run.'
 - ref: EVAL-REVIEWBENCH-PROMPT-V3
   relation: motivates
   scope: Existing exploratory small-model baseline changed both prompt scope and read batching.

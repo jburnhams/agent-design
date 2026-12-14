@@ -635,8 +635,11 @@ evidence. Keep the changed line as the anchor. An inaccessible consumer or
 an ambiguous name supplies no evidence for a posted defect. The scope prompt
 in `system-prompts.md` §2 carries this check. It uses the current finder and its
 existing token ceiling. The published swarm implementation supplies the caller
-lookup precedent [@SRC-REVENGINE-CONTEXT]. Its benefit in Forge remains
-untested [@HYP-REVIEW-CALLERS].
+lookup precedent [@SRC-REVENGINE-CONTEXT]. **Measured 2026-12-10, and not
+kept in the single-stage prompt.** Added to the single-stage finder on
+ReviewBench it cost 6.2 points of recall (paired t -2.4, 57 PRs, one run) for
+3.4 fewer turns, and strata-agent reverted it [@EVAL-REVIEWBENCH-CONTRACT-LINE]
+[@HYP-REVIEW-CALLERS]. The `bugs` specialist keeps its sentence, unmeasured.
 
 **Version-dependent findings.** The validator uses the affected component's
 runtime or library support declaration to check compatibility claims. A real

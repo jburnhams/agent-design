@@ -1,0 +1,45 @@
+kind: eval
+id: EVAL-REVIEW-REPORT-COMPACTION
+title: History compaction and a ReportFindings tool left recall on large PRs at 0.21 to 0.23 and cost 1.6 to 2.5 times the plain review
+headline: 'On 12 large PRs with 25 or more gold findings, uncapped, on the free model group, recall against gold was 0.21 to 0.23 in every arm; compaction cost 1.6 to 2.5 times the plain review and ReportFindings slightly more, so neither is on by default.'
+status: executed
+maturity: exploratory
+run_date: '2026-12-13'
+hypothesis: HYP-REVIEW-LONG-CONTEXT
+source: SRC-STRATA-AGENT-PR-104
+origin:
+  repository: jburnhams/strata-agent
+  revision: 17ee407ce2366562d469b848a5487aa5b362a2f5
+  path: src/strataagent/engine.py
+  locator: 'PR #104 (open): engine.Compaction, the ReportFindings tool, `review-data replay --large --min-gold`, replay arms u-* (uncapped) and r-*'
+workload:
+  dataset: 12 stored large PRs with 25 or more gold findings
+  n: 12
+  split: none
+model: the free model group of the model service (mix of vendors); judge as in the replay scorer
+arms:
+- plain_uncapped
+- compaction_full_light_mid
+- report_findings
+intervention: 'ReportFindings: a few findings per call linked by refs, with Complete still taking findings. Compaction: old tool results replaced by artifact:// stubs the model can Read again, off, or by characters and turns, or by a share of the model''s context (60 %). Findings caps were set so the arms ran uncapped.'
+results:
+- metric: recall
+  unit: share of gold findings
+  direction: higher
+  values:
+    lowest_arm: 0.21
+    highest_arm: 0.23
+  derived: 'range over all arms as stated in the PR description; per-arm figures are in the replay table (rd_replays, u-* arms scored) and were not read for this record'
+- metric: cost_relative_to_plain_review
+  unit: ratio
+  direction: lower
+  values:
+    compaction_lowest: 1.6
+    compaction_highest: 2.5
+failures: 'The empty-response failures came from per-turn output (Savant reasoning tokens against the 16,384 output cap), not from history size.'
+limitations:
+- '12 PRs and one run per arm; recall differences of 0.02 are well inside the noise.'
+- 'Per-arm numbers were not read; only the range and cost ratio as written in an open pull request.'
+- 'Free group answers by a mix of models; per-arm model mix not separated.'
+- 'The compact-* and non-u arms are mostly unscored in the database (2 to 52 rows each).'
+reproducibility: 'Replay rows are in the strata-agent database (`rd_replays`, arms compact-full, compact-light, compact-mid, u-compact-*, u-normal, u-report, normal-report; scored: only the u-* arms, 12 PRs) with their traces archived in `rd_runs`.'

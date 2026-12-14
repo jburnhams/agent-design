@@ -19,4 +19,7 @@ evidence:
 - ref: EVAL-REVIEWBENCH-FREE-GROUP
   relation: constrains
   scope: '57 PRs, one run; one pass on the free model group -3.2 recall points (t -0.9) at under half the cost; a mix of models'
+- ref: EVAL-REVIEW-ONESHOT-CHEAP
+  relation: constrains
+  scope: 'One-shot calls with no tools on 43 hand-checked bugs (not the ReviewBench protocol): the best cheap, free or local reviewer found 10 (23 %), a different benchmark, so not comparable with the ReviewBench arms'
 validation: 'Repeat each arm at least four times; change scope and turn wording separately; add a posting-quality check (how many minor comments reviewers would keep), because the benchmark rewards low-severity findings.'

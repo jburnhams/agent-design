@@ -92,4 +92,4 @@ limitations:
 - 'The judge matcher failed intermittently on PRs with about 56 or more findings (a single call listing every finding); failures were retried until every PR scored. It is the unmodified ReviewBench judge.'
 - 'Grouping by directory and by linked producers and consumers may behave differently on repositories where related files are not neighbours; the contiguous order won here because patch order keeps a change and its tests together.'
 - 'Same-family reviewer and judge (Muse Ember 1.1).'
-reproducibility: 'Scripts and per-run tables are in the owner''s private results repository; the live design is strata-agent main after #85 and the other arms are on the pinned research branch.'
+reproducibility: 'Scripts and per-run tables are in the owner''s private results repository; the live design is strata-agent main after #85 and the other arms are on the pinned research branch. Judged run folders were imported into the strata-agent database on 2026-12-14 (`bench_runs`, `bench_prs`; reviewer traces in `rd_runs` by run name) so they can be analysed further.'
