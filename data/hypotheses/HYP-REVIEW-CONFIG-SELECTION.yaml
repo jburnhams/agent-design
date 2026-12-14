@@ -1,7 +1,7 @@
 id: HYP-REVIEW-CONFIG-SELECTION
 kind: hypothesis
 owner: jburnhams
-status: untested
+status: exploratory-evidence
 statement: Pre-review features predict which feasible configuration improves aggregate high-severity
   grounded F1 over the strongest fixed small-model configuration.
 comparison: Paired fixed policy, rules router, regularized interaction regression and shallow XGBoost.
@@ -13,10 +13,13 @@ evidence:
 - ref: SRC-STRATA-AGENT-REVIEW-DATA
   relation: constrains
   scope: 'Where the replays and router inputs are stored; the in-progress status in the validation text (counts, invalidated runs) is from the owner''s private project thread of 2026-12-14, not a recorded result.'
+- ref: EVAL-REVIEW-ROUTER-REPLAYS
+  relation: constrains
+  scope: '1,380 own PRs, normal and extended once each on the free group: rules, ridge and XGBoost on 246 features and on diff embeddings did not beat always using extended; no feature survives correction for the label "extended better"; one run per arm leaves the label noisy'
 - ref: SRC-KLAUSSY-REVIEW-ROUTING
   relation: motivates
   scope: Existing conditional guidance motivates a controlled evaluation.
 validation: |-
   Use the Suite 3 configuration-selection protocol. Freeze heads, models, inputs and policies before held-out evaluation. Keep related PRs and repeats together.
 
-  Status 2026-12-14, in progress, no conclusion recorded: stored pull requests were replayed under the normal and extended profiles on the free group (1,389 PRs; rows in the strata-agent database, `rd_replays`, 82 not yet scored or failed) and a router comparison (fixed arm, rules, regression, shallow XGBoost) was run on them. A later rerun of the router on 1,251 PRs, the embedding-feature variants and the hint arms were invalidated because the background jobs did not receive the database setting and saw no PR features; they are being rerun. An earlier run on 458 of the owner's own PRs was not affected, but its numbers are not recorded here until the rerun lands. The router outputs, embeddings and hint files are not yet stored in the database.
+  Status 2026-12-14: first measured, not confirmed. On the owner's own pull requests replayed once per profile on the free group, the router variants and the embedding-feature variants did not beat the fixed extended arm (see the evaluation record); the label (extended better than normal on a PR) is mostly single-run noise, so the next step is a repeat study of three runs per arm on the 240 PRs where any arm found something, and the hint arms (the findings of earlier pull requests in the same repository shown to the reviewer) are still being replayed. The router outputs, embeddings and hint files are not yet stored in the database.

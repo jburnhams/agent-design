@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-14 (Review router measured)
+
+**Record the router results: no feature set picks a better review configuration than always using extended** (branch `claude/review-router-record`)
+
+Asked by Jonathan: record the router, embedding and hint results (the earlier ones were invalidated because the background jobs lacked the database setting). The router and embedding runs are redone with features and are recorded; the hint arms and a repeat study are still running and get their own record when they finish.
+
+- `data/evaluations/EVAL-REVIEW-ROUTER-REPLAYS.yaml`: **new**: 1,380 own PRs replayed once under normal and extended on the free group; rules, ridge and XGBoost on 246 features and on bge-m3 diff embeddings do not beat always using extended (F1 0.0462 fixed against 0.0435 to 0.0450 learned; the oracle is 0.0702); no feature survives correction for the label "extended better"; 735 of 965 PRs found nothing under either arm.
+- `data/hypotheses/HYP-REVIEW-CONFIG-SELECTION.yaml`: status `exploratory-evidence`, the new evaluation as `constrains`, and the validation text says what is next (a repeat study on the 240 PRs where any arm found something).
+
 ## 2026-12-14 (Audit of the review evals against the records)
 
 **Record the review evals that had no record, and say where their raw data is** (branch `claude/project-thread-v1174w`)
