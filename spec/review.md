@@ -1081,8 +1081,7 @@ pass is independent (it is not told what the first found): a second look told wh
 third pass added under one point [@EVAL-REVIEWBENCH-PASSES] [@F-REVIEW-REPEATED-PASSES]. Splitting a mid-size diff into groups instead of a
 second pass matched two passes on recall at a quarter more cost and better precision. The rule "two passes up to 18,000 diff characters, a split above", built as
 `review_split_chars` and tested on 57 PRs and on 54 held-out PRs, scored the same recall as two passes (+0.9 and +0.7 points, not significant) at a
-quarter to a third more turns, with more precision on the held-out set only [@EVAL-REVIEWBENCH-MID-SPLIT-RULE]; the `extended` profile uses it for diffs over
-18,000 characters, and whether it earns its cost is not settled. The split applies to a diff under the §2a size limits (over them §2a's groups of about 60,000 characters apply); it is capped at 8 groups like §2a, so
+quarter to a third more turns, with more precision on the held-out set only [@EVAL-REVIEWBENCH-MID-SPLIT-RULE]; the owner chose plain two passes, so the split is off in every profile (`review_split_chars` is 0 by default; strata-agent #107). When switched on, the split applies to a diff under the §2a size limits (over them §2a's groups of about 60,000 characters apply); it is capped at 8 groups like §2a, so
 past about 120,000 characters the groups grow beyond 15,000. It makes at least two groups; a one-file diff cannot be split and keeps the two passes. A follow-up review is split only when its scope is over the §2a limits (§7d). A group
 reviewer that fails is tolerated as in §2a (the review posts with that part unread; only a review in which no group finishes fails); a failed second
 pass is tolerated the same way.
