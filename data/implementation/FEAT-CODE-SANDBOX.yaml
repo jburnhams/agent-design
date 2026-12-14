@@ -1,0 +1,16 @@
+id: FEAT-CODE-SANDBOX
+kind: feature
+title: Persistent Python sandbox with host functions, provenance and XML inspection
+design_status: accepted
+implementation: prototype
+evidence_level: untested
+decisions:
+- DEC-KEEL-CODE-SANDBOX
+last_verified: '2026-12-14'
+verified_by: written with the code in strata-agent PR 116; unit tests only, not yet measured against direct output
+note: run_python and get_python_docs on a Monty runner with a subprocess fallback, host functions as the template's own tools capped at 500 per call, provenance and generator_source artifacts, ledger replay with output digests, and InspectXml with XSD validation. Used by the diagram svg arm; the evaluation ladder that would justify it is run but its result is not yet recorded here.
+code:
+- repository: jburnhams/strata-agent
+  revision: 47233bd9e5d43ec6a26753db05afc818580bb79a
+  path: src/strataagent/diagrams/sandbox.py
+  url: https://github.com/jburnhams/strata-agent/blob/47233bd9e5d43ec6a26753db05afc818580bb79a/src/strataagent/diagrams/sandbox.py

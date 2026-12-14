@@ -32,7 +32,8 @@ HARNESS_NAMES = {"Complete", "AskUser", "HandOff", "Expand", "Task", "Narrate"}
 FIXED_ARG = re.compile(r"^/tools/groups/\d+/tools/\d+/params/[^/]+/fixed$")
 # Keel's built-in tools and the uses each allows (tools-and-agents.md §4a).
 BUILTIN_USES = {"Read": {"call"}, "Edit": {"call"}, "Write": {"call"}, "Bash": {"call"}, "Grep": {"call"},
-                "List": {"call"}, "InspectImage": {"call"}, "RequestHelp": {"finish"}}
+                "List": {"call"}, "InspectImage": {"call"}, "InspectXml": {"call"}, "RunPython": {"call"},
+                "GetPythonDocs": {"call"}, "RequestHelp": {"finish"}}
 RESERVED_FINISH_ARGS = {"summary", "report"}
 
 errors = []

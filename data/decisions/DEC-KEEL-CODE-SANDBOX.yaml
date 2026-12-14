@@ -19,4 +19,5 @@ origin:
   locator: §14a rows "Code sandbox" and "Code sandbox, not adopted"
 features:
 - FEAT-ARTIFACT-STORE
-supersedes_note: Supersedes spec/future.md's item "Code Mode, as the escape hatch focused tools cannot reach" for Keel (rewritten to keep only the Forge data surface and the static program check) and its clause that the engine is chosen when the trigger fires.
+- FEAT-CODE-SANDBOX
+supersedes_note: Supersedes spec/future.md's item "Code Mode, as the escape hatch focused tools cannot reach" for Keel and its clause that the engine is chosen when the trigger fires. The item keeps the Forge data surface, the static program check, abort-and-replay as a way to bound a program, and a JavaScript engine as a possible other runner.
