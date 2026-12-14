@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-14 (resume eval data)
+
+**Say where the resume evaluation's runs and scores are** (branch `claude/resume-eval-data`)
+From the eval audit: the six resume runs (r-compact, r-full, r-resume, r-wide, r2-resume, r2-wide) are archived in the strata-agent database with traces, but their scores exist only in the judged folders of the scratch space (the PR counts are PRs attempted; the scored counts stay as the record states them). `data/evaluations/EVAL-REVIEWBENCH-RESUME.yaml`: the reproducibility note names the runs, their row counts and where each score lives.
+
 ## 2026-12-14 (Repository guide trial finished)
 
 EVAL-REVIEWBENCH-REPO-GUIDE gains a repeat guide-less control (37.0 % recall against 40.7 %, so the spread between two guide-less runs is 6.5 points, with a different model mix (Ember 92 % against 79 % of turns), t 1.9) and a rerun of the deterministic index guide on Ember (41.2 %). Every guide result sits within or near that spread; the hypothesis stays at exploratory-evidence with no effect found.
