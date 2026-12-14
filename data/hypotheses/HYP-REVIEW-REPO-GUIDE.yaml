@@ -19,6 +19,6 @@ evidence:
   scope: Pinned base loading supplies the fixed-path comparison for the guide.
 - ref: EVAL-REVIEWBENCH-REPO-GUIDE
   relation: constrains
-  scope: '57 PRs, one run, free group: 6,000-character excerpt, convention and risk guides -3.7, -3.2 and -2.2 recall points against a control from the same period (not significant); coupling guide -9.2 (t -2.2, 56 paired PRs) with a different model mix (Ember 49 % of turns); the deterministic index run was unusable'
+  scope: '57 PRs, one run per arm, free group: five 6,000-character guides (index, excerpts, conventions, risks, coupling) scored -9.2 to +5.1 recall points against two guide-less controls that themselves differ by 6.5 points (t 1.9); no guide effect is distinguishable from that spread. Small PRs only; no augmented or stale-guide arms.'
 validation: Use the Suite 3 configuration-selection protocol. Freeze heads, models, inputs and policies
   before held-out evaluation. Keep related PRs and repeats together.
