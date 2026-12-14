@@ -969,7 +969,7 @@ Is a git repository: {{true|false}}
 Platform: {{linux|darwin|win32}}
 Today's date: {{ISO_DATE}}
 Model: {{MODEL_ID}}
-Run limits: {{MAX_TURNS}} turns; context up to {{HIGH_WATER_TOKENS}} tokens; started {{START_TIME}}, must finish by {{DEADLINE}}
+Run limits: {{RUN_LIMITS}}
 </env>
 ```
 
@@ -977,8 +977,12 @@ Run limits: {{MAX_TURNS}} turns; context up to {{HIGH_WATER_TOKENS}} tokens; sta
 2026-12-14, weekly pass)*. The turn budget, the context high-water mark
 and the wall-clock deadline (`formats.md` §7, `keel/run-spec.md`
 `budgets`) are the numbers the harness enforces, written here so the
-agent can plan around them; a run with no wall-clock limit says `no
-deadline`. There is no per-turn countdown, and the final-turn steer
+agent can plan around them. `{{RUN_LIMITS}}` is built from the budgets
+that are set, one clause each, in this order: `N turns`, `context up to
+N tokens`, `started <time>, finish by <time>` (or `started <time>, no
+deadline` when `wall_seconds` is unset). A budget that is not set has no
+clause; with none set the line reads `no limits beyond the model's
+context window`. There is no per-turn countdown, and the final-turn steer
 stays as the backstop. Anthropic's harness guidance found a too-small
 budget with a countdown made the model stop early and write handoff notes
 nothing read (37 of 90 tickets resolved, against 90 of 90 with a budget

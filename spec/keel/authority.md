@@ -62,9 +62,12 @@ How the intersection is enforced depends on the server's auth mode:
 server's metadata (RFC 8414). If it lists
 `urn:ietf:params:oauth:grant-profile:wag` in
 `authorization_grant_profiles_supported`, the server is registered with
-`workload` by default, and registering it with a stored `service` secret
-needs a reason in the registration. Servers that do not advertise it keep
-`service` with a secret from the secret store, as before.
+`workload` by default; `:discover` records the advertised profiles in
+the snapshot's `auth_profiles`. Registering such a server with a stored
+`service` secret needs `auth.workload_declined_reason`, and registration
+is refused with `spec_invalid` without it, so a silent fallback to a
+shared secret cannot happen. Servers that do not advertise the profile
+keep `service` with a secret from the secret store, as before.
 
 Why: a stored secret shared by every run of every template is the
 credential the WAG draft describes as losing "any attribution of an

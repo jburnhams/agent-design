@@ -118,9 +118,12 @@ annotations, and every key and value in the input and output schemas,
 nested schemas included) holds a Unicode format (`Cf`) or control
 (`Cc`, except tab, newline and carriage return) character, U+2028 or
 U+2029, or a Tag character (U+E0000–U+E007F). The same check runs on the
-live list at run start, so a server that adds one later is refused as
-drift. A deployment may allow a named character for a named server (an
-emoji joiner in a description, say); nothing else is configurable.
+live list at run start, so a server that adds one later is refused with
+the same code, `tool_hidden_text`, whatever `drift_policy` says: a
+description change that would otherwise be tolerated is not, if it
+brings one of these characters. A deployment may exempt named code
+points for one server in `McpServer.hidden_text_allow` (U+200D for emoji
+sequences in descriptions, say); nothing else is configurable.
 
 Why: the snapshot is approved by a person reading it at publish, and
 hidden characters make the model read something the approver did not
@@ -467,9 +470,11 @@ result and `harness/Wait`** *(adopted 2026-12-14, weekly pass;
 the model API's own async shape where the model supports it, and the
 blocking poll where it does not:
 
-- **When the harness follows a task handle**, and when a harness tool
-  runs past `async_after_s` (default 30 s; `core.shell` and test or build
-  tools, set per tool in the group, §4b), the call's first result is a
+- **When the harness follows a task handle**, and when a tool runs past
+  its `limits.async_after_s` (`ToolLimits` in `tools.schema.json`, set
+  per tool in the group, §4b; suggested 30 s for `core.shell` and test or
+  build tools, unset elsewhere, so the call blocks), the call's first
+  result is a
   **running result**: on Anthropic models a `tool_result` with
   `status: "running"`, saying the call is running, its task id and what
   the model may do meanwhile. The run goes on; the model may call other
@@ -479,10 +484,15 @@ blocking poll where it does not:
   never text in another tool's result. A progress update is a further
   running result, sent only when the server reports progress, at most
   one a minute.
-- **`harness/Wait`** is declared whenever a call is running. The model
-  calls it when it has nothing else to do; the harness answers when the
-  next result arrives or after `wait_max_s` (default 300 s) with the
-  list of calls still running. A turn that ends with a call running does
+- **`harness/Wait`** is a generated tool (`endings.md` §5's catalogue):
+  present in the tools array of every run whose model tier sets
+  `supports_async_results` and whose grant has a tool with
+  `async_after_s` or a server that returns task handles, so the array
+  never changes mid-run (the cache rule). Called with no call running, it
+  returns at once saying so. The model calls it when it has nothing else
+  to do; the harness answers when the next result arrives or after 300
+  seconds (a harness constant, not a setting) with the list of calls
+  still running. A turn that ends with a call running does
   not end the run: the harness waits for the result itself, then
   continues. Only `Complete` and the final-turn steer end a run with a
   call running, and then the call is `outcome: unknown` as above.
@@ -494,8 +504,9 @@ blocking poll where it does not:
   result (untrusted, origin stated).
 - **Models without the async shape** get the 2026-11-09 behaviour: the
   call blocks, polled by the harness, and the result is the call's
-  result. Which shape a model gets is a fact of the model profile
-  (`../models.md`), not a template setting.
+  result. Which shape a model gets is the model tier's
+  `supports_async_results` in the deployment (`deployment.schema.json`,
+  beside `supports_reveal`), not a template setting.
 
 Why: a hands-off run that blocks on a twenty-minute test suite spends
 the wall clock doing nothing, and with parallel calls the quick results

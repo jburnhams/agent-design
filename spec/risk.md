@@ -351,15 +351,24 @@ it applies:
   1. **Same patch.** The new head's change against its merge-base has
      the same `git patch-id --stable` per file as the approved head's (a
      rebase or a merge of the base that changes nothing in the PR's own
-     diff), and the review policy and conventions at the new base are
-     unchanged (§11a). Tier and approvals carry; the base-drift rule
-     below still applies.
-  2. **A follow-up inside the approval.** The tier was `low` or `medium`
-     and stays so, the push touches only paths the approved head already
-     changed, adds no floor driver (§3a, recomputed on the new head), and
+     diff), every other field of `bound_to` except head and merge-base
+     is unchanged (policy and conventions revisions, model, prompt
+     revisions; §11a), and the base-drift check below finds no base
+     change to a file the PR changes since the bound merge-base. Tier and
+     approvals carry. If any of these fails, a review session is needed,
+     as before.
+  2. **A follow-up answering the approver's comments.** The tier was
+     `low` or `medium` and stays so; every hunk the push changes lies in
+     a file and line range that a review thread opened by an approver (or
+     by Forge's review on the approved head) points at, give or take 20
+     lines; it adds no floor driver (§3a, recomputed on the new head);
      the follow-up review of the push (`review.md` §7d, `delta` scope)
-     posts no blocking finding. Approvals carry; the status names the
-     carried approvals and the push they now cover.
+     posts no blocking finding; and the lines changed since the head a
+     person last approved, all carried pushes together, are no more than
+     50. Approvals carry, always measured from that **last approved
+     head**, which a carry never moves; only a person's approval does. So
+     carries cannot chain away from what was approved. The status names
+     the carried approvals and the pushes they cover.
   Anything else makes approvals on the old head stale, as with `/approve
   <sha>` in `agent-approval-check`. A `high` tier never carries: two
   people approve the head that merges. Why: Anthropic's Approvals, in
@@ -371,9 +380,12 @@ it applies:
   ([research](https://github.com/jburnhams/prompts/blob/main/code-review-approaches.md#24-who-must-approve-decided-per-change-anthropics-approvals-read-2026-12-14)).
   Stale-on-every-push makes people re-approve fixes to their own
   comments, which is the rubber-stamping the post saw in "stamp
-  channels". Forge's version is narrower than Anthropic's, whose "enough"
-  is a model's judgement: here every condition is a deterministic check
-  or an existing review, and `high` is excluded. Thin evidence: a vendor
+  channels". Forge's version is narrower than Anthropic's on every axis
+  it states: scope is the approver's own threads (as in the post), not
+  the files of the PR; the total drift is capped from the last approved
+  head; every condition is a deterministic check or an existing review
+  where Anthropic's "enough" is a model's judgement; and `high` is
+  excluded. The 20-line margin and 50-line cap are starting values. Thin evidence: a vendor
   self-report with no breakdown of how many reverts followed a carried
   approval. Reverse if, once §8a's outcome labels exist, follow-up fixes
   or reverts land more often after carried approvals than after fresh
@@ -608,9 +620,10 @@ gate's *approvals* to a SHA but left the *tier* unbound. Now:
   at once. Until a review session completes against the new head, the
   status shows `max(new floor, previous tier)` and stays pending. A
   rebase that changes nothing in the PR's own diff (same patch-ids, §6)
-  re-binds to the new head and merge-base without a new session, as
-  long as the review-policy and conventions revisions in `bound_to` are
-  unchanged
+  re-binds to the new head and merge-base without a new session only
+  under §6's condition 1: every other `bound_to` field unchanged and no
+  base change to a file the PR changes since the bound merge-base (so the
+  base-drift rule is never cleared by a rebind)
   *(amended 2026-12-14; previously "still a new head; only a fresh
   session can re-bind")*; any other new head needs a session, which for a
   follow-up push is the delta review of `review.md` §7d.

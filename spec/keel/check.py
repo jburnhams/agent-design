@@ -367,7 +367,7 @@ def check_spec(where, params, spec):
         err(where, "R14 completion.complete is false but the orchestrator has no tool marked use: finish")
 
 def r12(where, run_as, tool_addresses, servers):
-    """Service credentials plus write tools plus user principals need a harness entitlement check."""
+    """Actor credentials (service or workload) plus write tools plus user principals need a harness entitlement check."""
     if "user" not in run_as:
         return
     for address, annotations in tool_addresses:
@@ -377,7 +377,7 @@ def r12(where, run_as, tool_addresses, servers):
             continue
         auth = server["auth"]
         if auth["mode"] in ("service", "workload") and not annotations.get("read_only") and auth.get("entitlement_check") != "harness_policy":
-            err(where, f"R12 {address} writes with a service credential in something users can run, and {server['id']} has no harness_policy entitlement check")
+            err(where, f"R12 {address} writes as the actor ({auth['mode']} auth) in something users can run, and {server['id']} has no harness_policy entitlement check")
 
 
 def check_server_auth(where, spec, servers):
