@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-13 (Reviews carry on the earlier review)
+
+**Record that a re-review resumes and carries the earlier review** (branch `resume-reviews`; strata-agent #105)
+
+Asked by Jonathan: a PR updated while a review ran should not throw the review away (strata-reels#112); resume it with the new changes, interrupt a review in flight, one solution for updated, retriggered, retried and reopened PRs.
+
+- `spec/review.md` §7d (new), §6b, §2a text; `spec/keel/decisions.md` §14a row; `data/decisions/DEC-KEEL-REVIEW-RESUME`, `data/hypotheses/HYP-REVIEW-RESUME`.
+- `data/evaluations/EVAL-REVIEWBENCH-RESUME`: 10 PRs with a real earlier push (a fifth of the turns at the same recall) and 23 PRs for the scope of new findings (no difference; `delta` stays the default). Exploratory.
+- The implementation pin in `design.yaml` is not moved here.
+
 ## 2026-12-13 (Coupling guide arm added)
 
 EVAL-REVIEWBENCH-REPO-GUIDE gains the coupling guide: recall -9.2 points against the control (t -2.2, 56 PRs), answered by a different model mix (Ember 49 % of turns against 92 %), so the loss cannot be attributed to the guide. The third control and the index rerun were still not run.
