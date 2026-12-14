@@ -8,10 +8,10 @@ run_date: '2026-12-10'
 hypothesis: HYP-REVIEW-LANGUAGE-PROMPT
 source: SRC-REVIEWBENCH-RESULTS-LOG
 origin:
-  repository: jburnhams/strata-agent
-  revision: 1ad58a9dadbf759f43c5770ff8911aece072b230
-  path: src/strataagent/review/envelope.py
-  locator: 'SYSTEM_PROMPT as merged (strata-agent #73), the `none` arm; the guidance appended in the other arms (guidance.py.txt, principles_chunk*.md) is in the private results repository at checkout HEAD 568ebfc (agent-eval, Round 7), whose full revision hash was not read'
+  repository: jburnhams/reviewbench-results
+  revision: 568ebfc72287df61b3df2ad278d33b60c5062dde
+  path: agent-eval/README.md
+  locator: 'Round 7 (content-specific prompts, 61 PRs); guidance text in guidance.py.txt and the clustered principles in principles_chunk*.md of the same folder. The baseline arm is the prompt as merged in strata-agent #73 (commit 1ad58a9dadbf759f43c5770ff8911aece072b230, src/strataagent/review/envelope.py SYSTEM_PROMPT). The repository is private.'
 workload:
   dataset: all 61 eligible TypeScript and Python ReviewBench PRs, one run per PR per arm; 59, 57, 59 and 58 finished in the four arms
   n: 61
