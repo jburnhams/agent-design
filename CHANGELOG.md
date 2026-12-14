@@ -14,6 +14,7 @@ Asked: the scheduled weekly pass (tracked sources, new projects and posts, adopt
 - `spec/system-prompts.md` §1, `spec/forge-on-keel/prompts/forge.implement.v2.md`, `registry.json`, `forge.implement.template.json` v2, `spec/keel/README.md`, `spec/eval.md` Suite 2: the implement workflow names outcomes and fixes order only for reproduce-first and Complete-last; `@1` stays registered until Suite 2 compares them.
 - `spec/risk.md` §6, §11a: an approval carries to a new head with the same patch-ids, or after a `low`/`medium` follow-up inside the approved paths with no new floor driver and no blocking finding; `high` never carries.
 - Rejected (one row): quotas or prices on shared downstream limits, caps or sunsets on memory rules, a 400k working window for 1M-context models, subdirectory hints in tool results (already §9 of `spec/context-files.md`).
+- Review fixes (strata-agent on the PR): schema homes for the new settings (`ToolLimits.async_after_s`, `supports_async_results` on a deployment tier, `McpServer.hidden_text_allow`, `ToolSnapshot.auth_profiles`, `workload_declined_reason`), `harness/Wait` in `spec/keel/endings.md`, new publish rule R21 (workload auth against advertised profiles) with `contracts/examples/tracker.mcp-server.json`, approval carry scoped to the approver's threads and capped from the last approved head, and same-patch rebinds that never clear base drift.
 - Checks: `npm run validate`, `npm test`, `npm run build` and `python3 -I spec/keel/check.py` pass.
 
 ## 2026-12-14 (Audit of the review evals against the records)
