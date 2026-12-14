@@ -1,0 +1,24 @@
+id: DEC-KEEL-REVIEW-RESUME
+kind: decision
+title: A review of an updated or asked-for-again PR carries on the earlier review instead of starting over
+status: accepted
+date: '2026-12-13'
+decided_by: owner
+owner: jburnhams
+chosen: One follow-up path serves every later review of a PR (new commits, a push during a review, a forced or retriggered re-review, a retry). It reads the latest finished review, posted or not; an unposted review's findings are carried and answered by the reviewer (still valid, fixed, wrong); a single reviewer's conversation is resumed; a review whose PR is pushed to is told to finish at once and its unread files are read by the next review; an update over the size limits is split by group like a large PR; a same-head re-review is a second look. `NEW_FINDINGS_SCOPE` stays `delta` (new findings on the changed lines).
+rejected:
+- option: Discard a stale review and rerun the new head from scratch (the earlier behaviour)
+- option: A separate mechanism per trigger (update, retrigger, retry, reopen)
+- option: Wait for the review of the old head to finish before reviewing the new one
+- option: Allow new findings anywhere in the diff by default
+rationale: A review of a large PR took 30 minutes and was thrown away when the PR was pushed to. On 10 PRs resuming took a fifth of a fresh review's turns at the same recall [@EVAL-REVIEWBENCH-RESUME]. Allowing findings anywhere was not shown to help (23 PRs, +0.8 recall points, not significant) and is switched off by default; Anthropic's report that about 59 % of later-round findings were in code from the first pass is the reason it stays a setting.
+evidence:
+- ref: EVAL-REVIEWBENCH-RESUME
+  relation: supports
+  scope: '10 PRs with a real earlier push (resume a fifth of the turns at the same recall) and 23 PRs for the scope of new findings; exploratory, one run per PR'
+origin:
+  ref: SRC-STRATA-AGENT-PROGRESS
+  locator: strata-agent #105, docs/review.md "Pushed to while reviewing" and "One mechanism, a few variants"
+features:
+- FEAT-TRIGGERS
+supersedes_note: Supersedes the discard of a stale review and, for the reviewer's tools, the 'never chases the new head mid-run' clause of spec/review.md §8; replaces 'A follow-up review is never split' in §6b.

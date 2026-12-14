@@ -6,6 +6,7 @@ implementation: prototype
 evidence_level: untested
 decisions:
 - DEC-KEEL-GITHUB-REVIEW
+- DEC-KEEL-REVIEW-RESUME
 last_verified: '2026-12-06'
 verified_by: read the code at the pinned revision; its unit and integration tests pass in CI on that revision
 note: One trigger provider exists, GitHub pull requests, as a polling dispatcher keyed on (repo, number, head_sha)
