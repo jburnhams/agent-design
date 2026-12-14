@@ -12,7 +12,7 @@ measures:
 evidence:
 - ref: SRC-STRATA-AGENT-REVIEW-DATA
   relation: constrains
-  scope: 'Where the replays and router inputs are stored; the in-progress status in the validation text (counts, invalidated runs) is from the owner''s private project thread of 2026-12-14, not a recorded result.'
+  scope: 'Where the replays and router inputs are stored; the counts are recorded in EVAL-REVIEW-ROUTER-REPLAYS.'
 - ref: EVAL-REVIEW-ROUTER-REPLAYS
   relation: constrains
   scope: '1,380 own PRs, normal and extended once each on the free group: rules, ridge and XGBoost on 246 features and on diff embeddings did not beat always using extended; no feature survives correction for the label "extended better"; one run per arm leaves the label noisy'

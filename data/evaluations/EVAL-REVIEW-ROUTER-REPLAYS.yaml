@@ -1,7 +1,7 @@
 kind: eval
 id: EVAL-REVIEW-ROUTER-REPLAYS
 title: No feature set, embeddings included, picks a better review configuration per pull request than always using the extended profile
-headline: 'On 1,380 of the owner''s own pull requests replayed under the normal and extended profiles on the free group, rules, ridge regression and shallow XGBoost on 246 pull-request features (and on bge-m3 embeddings of the diff) did not beat always using extended; an oracle that picked the better arm per PR would gain about 0.024 F1, so the gap exists but the features do not find it. Most of that gap is likely luck of single runs: 735 of 965 PRs found nothing under either arm.'
+headline: 'On 1,380 of the owner''s own pull requests replayed under the normal and extended profiles on the free group, rules, ridge regression and shallow XGBoost on 246 pull-request features (and on bge-m3 embeddings of the diff) did not beat always using extended on unseen repositories (on the forward-in-time split the rules router was 0.0018 F1 above fixed extended, inside the noise); an oracle that picked the better arm per PR would gain about 0.024 F1, so the gap exists but the features do not find it. Most of that gap is likely luck of single runs: 735 of 965 PRs found nothing under either arm.'
 status: executed
 maturity: exploratory
 run_date: '2026-12-14'

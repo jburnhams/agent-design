@@ -1,0 +1,15 @@
+id: SRC-WAG-DRAFT
+kind: source
+title: Workload Authorization Grant (IETF individual draft) and MCP's workload identity federation extension
+type: specification
+origin:
+  repository: pcarleton/draft-carleton-workload-authz-grant
+  revision: 85437ecb4fdb4af1a8558aacdcd90b41c5b8048f
+  path: draft-carleton-workload-authz-grant.md
+  locator: Agent Identity; JWT Syntax; Authorization Server Metadata; Open Issues; Security Considerations
+  url: https://github.com/pcarleton/draft-carleton-workload-authz-grant/blob/85437ecb4fdb4af1a8558aacdcd90b41c5b8048f/draft-carleton-workload-authz-grant.md
+uri: https://datatracker.ietf.org/doc/draft-carleton-workload-authz-grant/
+access: public
+review_status: read
+synthesis: false
+note: Read in full 2026-12-14, with modelcontextprotocol/ext-auth at 7b5b697afaf985f029c25b70147c9689d75e0ab6 (specification/experimental/workload-identity-federation.mdx). An individual draft; proof of possession and jti replay are open issues in it. Vendor adoption (Datadog, PostHog, Okta) is stated only in Anthropic's announcement of 2026-12-08.

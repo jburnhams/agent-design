@@ -1093,7 +1093,7 @@ pass is tolerated the same way.
 | small (57) | one pass, 15-comment cap (`normal`) | 41.6 % | $0.026 | baseline, cheapest | [@EVAL-REVIEWBENCH-PASSES] |
 | small | two independent passes, no cap (`extended`) | 52.4 % | $0.051 | adopted | [@EVAL-REVIEWBENCH-PASSES] |
 | small | three passes | 52.8 % | $0.071 | within noise of two | [@EVAL-REVIEWBENCH-PASSES] |
-| small | two passes, split above 15k characters | 53.8 % | $0.064 | within noise of two, built, off | [@EVAL-REVIEWBENCH-PASSES] [@EVAL-REVIEWBENCH-MID-SPLIT-RULE] |
+| small | two passes, split above 15k characters | 53.8 % | $0.064 | within noise of two, built, off | [@EVAL-REVIEWBENCH-PASSES] |
 | small | a second look told what the first found | 43.3 to 43.8 % | $0.047 to $0.056 | noise | [@EVAL-REVIEWBENCH-PASSES] |
 | large (55) | one paged reviewer | 27.3 % | $0.055 | superseded | [@EVAL-REVIEWBENCH-LARGE-PR] |
 | large | contiguous split, no cap | 46.7 % | $0.14 | adopted | [@EVAL-REVIEWBENCH-LARGE-PR] |

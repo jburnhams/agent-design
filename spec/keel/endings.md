@@ -19,6 +19,7 @@ tool as run-ending.
 | `hatches.expand` | `harness/Expand` | no | reveals granted groups and sources |
 | `agents.*.spawns` | `harness/Task` | no | spawns a sub-agent under its own grant |
 | `human.narrate` | `harness/Narrate` | no | appends to the run narrative |
+| a tool with `limits.async_after_s`, or a server returning task handles, on a tier with `supports_async_results` | `harness/Wait` | no | returns when the next late result arrives, or after 300 s with the calls still running (`tools-and-agents.md` §4e) |
 
 Why not a `terminal: true` flag that authors could set on any tool:
 

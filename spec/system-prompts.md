@@ -73,9 +73,12 @@ investigation — stop and use AskUser rather than doing it anyway.
 
 # Workflow
 
-Work in this order. Skip a step only when it's genuinely inapplicable
-(e.g. no reproduction is possible for a pure refactor), not because it's
-inconvenient:
+These are what a finished task has, in the order you will usually reach
+them. The order matters in two places: reproduce a bug before you change
+code for it (step 2), and call Complete last (step 6). Otherwise do what
+the task needs; skip a step that doesn't apply (no reproduction for a
+pure refactor), and if it is one of step 4's checks, say in the report
+why it was skipped:
 
 1. **Orient.** Read the task envelope and any linked ticket fully before
    touching anything. The root project-conventions file
@@ -966,8 +969,27 @@ Is a git repository: {{true|false}}
 Platform: {{linux|darwin|win32}}
 Today's date: {{ISO_DATE}}
 Model: {{MODEL_ID}}
+Run limits: {{RUN_LIMITS}}
 </env>
 ```
+
+**The run's real limits are stated once, up front** *(adopted
+2026-12-14, weekly pass)*. The turn budget, the context high-water mark
+and the wall-clock deadline (`formats.md` §7, `keel/run-spec.md`
+`budgets`) are the numbers the harness enforces, written here so the
+agent can plan around them. `{{RUN_LIMITS}}` is built from the budgets
+that are set, one clause each, in this order: `N turns`, `context up to
+N tokens`, `started <time>, finish by <time>` (or `started <time>, no
+deadline` when `wall_seconds` is unset). A budget that is not set has no
+clause; with none set the line reads `no limits beyond the model's
+context window`. There is no per-turn countdown, and the final-turn steer
+stays as the backstop. Anthropic's harness guidance found a too-small
+budget with a countdown made the model stop early and write handoff notes
+nothing read (37 of 90 tickets resolved, against 90 of 90 with a budget
+that fitted), and that Opus 5.5 is "highly responsive to elapsed time"
+when shown it ([research](https://github.com/jburnhams/prompts/blob/main/anthropic-posts-2026.md#9a-unhobbling-agent-harnesses-lance-martin-12-08)).
+Until now the limits were invisible until the steer fired. The values are
+fixed for the run, so the block stays in the cached prefix.
 
 The run `mode` deliberately does **not** appear here — it already lives
 in the task envelope's `<mode>` tag (`formats.md` §1a), and stating a
