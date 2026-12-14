@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-14 (Repository guide trial finished)
+
+EVAL-REVIEWBENCH-REPO-GUIDE gains a repeat guide-less control (37.0 % recall against 40.7 %, so the spread between two guide-less runs is 6.5 points, with a different model mix (Ember 92 % against 79 % of turns), t 1.9) and a rerun of the deterministic index guide on Ember (41.2 %). Every guide result sits within or near that spread; the hypothesis stays at exploratory-evidence with no effect found.
+
 ## 2026-12-13 (Reviews carry on the earlier review)
 
 **Record that a re-review resumes and carries the earlier review** (branch `resume-reviews`; strata-agent #105)
