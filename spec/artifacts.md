@@ -258,6 +258,8 @@ system forces. Answered in order.
 | **Spill** | any non-write result over threshold | the harness, automatically (§4) |
 | **Explicit** | a tool that knows it produced a durable payload | the tool |
 
+The explicit path includes a sandbox's returned files (kind `code_output`, prefix `cod_`) with the `provenance` (`prv_`) and `generator_source` (`gen_`) artifacts that describe them (`keel/tools-and-agents.md` §4i); the three-letter prefix rule below holds, and the last two are the first artifact's `inputs`, so the persist closure keeps them with it.
+
 **Both ingest paths are built to the same standard** — images turn up on
 tickets and on pull requests about equally often (confirmed 2026-08-30), so
 neither side is the thin one. They are not equally *easy*: a Jira

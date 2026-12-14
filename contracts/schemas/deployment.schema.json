@@ -196,6 +196,15 @@
         }
       },
       "additionalProperties": false
+    },
+    "sandbox_runner": {
+      "type": "string",
+      "enum": [
+        "monty",
+        "subprocess"
+      ],
+      "default": "monty",
+      "description": "Which Runner executes a template's run_python programs (../keel/tools-and-agents.md §4i). monty: an in-process capability-free interpreter; subprocess: bubblewrap (else unshare -rn) with no network. With no runner that can run, the sandbox tools are not offered."
     }
   },
   "required": [

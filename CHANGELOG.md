@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026-12-14 (Code sandbox)
+
+**Adopt a persistent code sandbox for Keel templates, from the diagram work and the Code Mode research** (branch `claude/code-mode-sandbox`; research in `jburnhams/prompts` `code-mode/`)
+
+Asked by Jonathan: see what agent-design already has for code mode, learn from it and update it. It had Code Mode deferred in `future.md` with a trigger (a task needing results combined in a way no selector expresses), a decided placement (beside the loop, capability-free) and a gating rule borrowed from Claude Code; the diagram task in strata-agent PR #116 fired the trigger and built it.
+
+- `spec/keel/tools-and-agents.md` §4i: **new**: the `sandbox` tool group (`run_python`, `get_python_docs`): persistent REPL, a failed call has no effect, a swappable `Runner` (Monty, subprocess fallback, none means not offered), host functions as the template's own tools with their own checks and a 500-call cap, artifacts returned through the store with the generator source kept as the canonical form, replay with digest checks, `InspectXml` for big XML, and what is not adopted.
+- Review fixes: `RunPython`, `GetPythonDocs` and `InspectXml` in the §4a catalogue and `check.py`'s `BUILTIN_USES`; a failed call undoes only the interpreter, host-function writes need an undo or are not offered, and replay re-executes; `sandbox_runner` declared in `deployment.schema.json`; the artifact kinds (`code_output`, `provenance`, `generator_source`) tied into `artifacts.md` §5.1/§5.2; `FEAT-CODE-SANDBOX` added and linked; `supersedes_note` states what `future.md` keeps.
+- `spec/keel/decisions.md` §14a: two rows (adopted with thin evidence; not adopted). `data/decisions/DEC-KEEL-CODE-SANDBOX.yaml`: **new**.
+- `spec/future.md`: the Code Mode item is rewritten to keep only what is still deferred (Forge's data surface; a whole-program static check and abort-and-replay for a sandbox with writes; a JavaScript engine for a browser task), and the "engine is chosen when the trigger fires" clause is superseded. `spec/local.md` §2f and `spec/README.md` point at §4i.
+- Learned from the research and applied to the strata-agent implementation: batching guidance in the tool description (Claude Code's `REPL`), a cap on host calls per call, failed calls applying nothing (Pi).
+
 ## 2026-12-14 (Review router measured)
 
 **Record the router results: no feature set picks a significantly better review configuration than always using extended** (branch `claude/review-router-record`)

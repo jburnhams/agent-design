@@ -536,62 +536,33 @@ re-litigated later.
   adopt it with any enforcement layer that matches on command text: match
   per segment, and treat the shell-feature forms as unmatchable rather
   than as matching nothing.
-- **Code Mode, as the escape hatch focused tools cannot reach.**
-  `tools.md`'s not-configurable list rules out a general `execute(code)`
-  on the data surface, for reasons that are about what the harness can
-  see before execution rather than about expressiveness
-  ([`local.md`](./local.md) §2f). The cases it genuinely cannot express
-  are reshaping beyond SQL, joining a query result to a non-tabular
+- **Code Mode on Forge's data surface, and a static check of programs.**
+  *(Rewritten 2026-12-14: Keel adopted a code sandbox,
+  [`keel/tools-and-agents.md`](./keel/tools-and-agents.md) §4i, on the
+  first task that fired the trigger, drawing diagrams; this item keeps
+  only what is still deferred.)* `tools.md`'s not-configurable list still
+  rules out a general `execute(code)` on **Forge's data surface**
+  ([`local.md`](./local.md) §2f): the cases focused tools cannot express
+  there are reshaping beyond SQL, joining a query result to a non-tabular
   tool's output, and multi-step orchestration where each step depends on
-  the last. **The trigger is the first task where a data run needs two
-  tool results combined in a way no selector expresses** — not a
-  judgement that programs are nicer than tools. If it lands, two things
-  are already decided. The sandbox is the tier-2 shape
-  (`../agent-local-compute.md` §4): an opaque-origin iframe with
-  `default-src 'none'` in an injected CSP, providers passed as function
-  parameters rather than globals so a program cannot enumerate
-  `globalThis` for capabilities it was not handed, and a Worker inside
-  the frame so a synchronous loop is terminable — Cloudflare's own
-  executor documents the gap this last part closes, a timeout that
-  "cannot preempt tight synchronous loops". And approval inside a
-  program is a solved problem rather than an open one: a durable
-  tool-call log plus abort-and-replay, with an explicit `step()`
-  side-effect boundary (`../code-mode/cloudflare.md`). That is
-  substantial machinery this design does not have, which is the argument
-  for the trigger rather than for building it speculatively.
-  **The gating rule, if it lands** *(added 2026-11-09)*. Claude Code's
-  `REPL` (2.1.318–2.1.319, `../code-mode/README.md`) has answered "a
-  program is opaque until it runs" in a way this design would adopt as
-  written. (1) A static check reviews the whole program once, before it
-  starts. (2) Any inner call whose payload is model-authored text the
-  check could not read (starting a sub-agent, messaging an agent; for
-  Forge also `AddComment` and any MCP write whose body is a computed
-  string) is refused inside a program, with a note saying the refusal is
-  not a safety judgement and the step can be its own call. (3) A
-  program rewritten after the check (by a hook, a sanitiser, anything)
-  does not run. (4) Calls the check could read still go through
-  per-call harness checks (§4d), so the static check only ever adds
-  refusals. Persistence would follow Pi's codemode: a program's state
-  changes come back as a result for the harness to apply, and a failed
-  program applies none. The trigger is unchanged.
-  **Where the interpreter would run** *(added 2026-11-09)*. On the
-  harness side, beside the loop, not in the run's container. It would
-  be a capability-free engine whose only globals are the granted tool
-  functions, so each call leaves it as an ordinary tool call and reaches
-  the container or MCP server through Keel's harness checks
-  (`keel/tools-and-agents.md` §4d) as today. The
-  candidate engines are Codex's choice (V8 in a sidecar process with V8's
-  sandbox and outside termination) and Pi's (QuickJS on WASI in a
-  worker, with a heap limit). An in-process `node:vm` context is not
-  one, because it is not a boundary even in Claude Code's own use. A
-  step budget in the style of Claude Code's is worth having on whichever
-  engine is chosen, because a wall clock cannot stop a synchronous loop.
-  If a program were ever given APIs of its own (files, processes), it
-  would run in the container under `Bash`'s confinement instead, which
-  is DeepSeek's reasoning (`../code-mode/README.md`, "What runs the
-  program"). **The engine is chosen when the trigger fires, not now**
-  (owner, interview 2026-11-09): the three candidates stay recorded
-  here, and the choice is made against the task that fires the trigger.
+  the last. **The trigger is unchanged and is now narrower: the first
+  Forge data task that needs two tool results combined in a way no
+  selector expresses.** When it fires, Keel's sandbox (§4i) is the
+  mechanism: a granted `run_python` whose host functions are the data
+  tools, each run through the same harness checks (§4d). What §4i does
+  not have, and a data task with writes would need, is Claude Code's
+  whole-program static check before a program starts (a program rewritten
+  after the check does not run) and Cloudflare's durable tool-call log
+  with abort-and-replay and an explicit `step()` side-effect boundary
+  (`../code-mode/cloudflare.md`); a sandbox whose host functions are all
+  read-only, as the diagram one is, needs neither. Where a JavaScript
+  engine would be wanted (a browser tab, the tier-2 iframe of
+  `../agent-local-compute.md` §4 with providers as function parameters
+  and a Worker inside the frame so a synchronous loop is terminable) the
+  candidates stay Codex's V8 sidecar and Pi's QuickJS on WASI. The earlier
+  "engine is chosen when the trigger fires" clause is superseded: the
+  Keel engine is chosen (Monty, behind a swappable `Runner`), and a
+  JavaScript one waits for a browser-side task.
 - **A pure-TS engine as the `table://` resolver.** An implementation
   note rather than a design change — the ref contract is already
   substrate-neutral, which is the whole point of `data.md` §2a — but it

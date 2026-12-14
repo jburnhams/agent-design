@@ -226,6 +226,8 @@ direction the existing surface already points.
 
 > The data tool surface is **specific tools** — list, describe, fetch —
 > not a general `execute(code)`. Code Mode is not in v1.
+>
+> *(2026-12-14: this is about Forge's data surface and stands. Keel adopted a code sandbox for templates that grant it, `keel/tools-and-agents.md` §4i; a data task that fires the trigger would use it.)*
 
 The deciding argument is the **UDF seam**. A model-backed function inside
 a query is registered by the harness and merely *named* by the model:
