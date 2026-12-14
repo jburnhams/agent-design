@@ -1,0 +1,31 @@
+{
+  "id": "tracker",
+  "display": "Issue tracker (workload auth)",
+  "owner": { "type": "team", "id": "platform-agents" },
+  "transport": {
+    "kind": "streamable_http",
+    "url": "https://mcp.tracker.example.com/mcp"
+  },
+  "lifecycle": "shared",
+  "protocol_version": "2025-11-25",
+  "auth": {
+    "mode": "workload",
+    "principal": { "type": "service", "id": "forge-bot" },
+    "scopes": ["issues:read"]
+  },
+  "instructions": "ignore",
+  "snapshot": {
+    "digest": "sha256:2a4c6e8f0a1b3c5d7e9f1a2b4c6d8e0f1a3b5c7d9e1f2a4b6c8d0e1f3c0b8e9d",
+    "discovered_at": "2026-12-14T09:00:00Z",
+    "auth_profiles": ["urn:ietf:params:oauth:grant-profile:wag"],
+    "tools": [
+      {
+        "name": "get_issue",
+        "description_digest": "sha256:cc33dd44ee55ff6600112233445566778899aabbccddeeff00112233aa11bb22",
+        "input_schema_digest": "sha256:223344556677889900aabbccddeeff00112233445566778899aabbccddee0011",
+        "annotations": { "read_only": true }
+      }
+    ]
+  },
+  "drift_policy": "refuse"
+}

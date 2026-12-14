@@ -1,0 +1,96 @@
+kind: eval
+id: EVAL-REVIEWBENCH-LARGE-PR
+title: Splitting a very large PR into contiguous groups, one reviewer each, with no comment limit raised recall from 27 % to 47 % over a paged single reviewer
+headline: 'On 55 PRs over the size gate (1 500 changed lines or 40 files) a contiguous split with no comment limit scored recall 46.7 % and precision 96.0 % against 27.3 % and 90.9 % for one paged reviewer (paired +16.3, t 6.55) at $0.14 against $0.055; a limit of 10 comments erased the gain.'
+status: executed
+maturity: exploratory
+run_date: '2026-12-12'
+hypothesis: HYP-REVIEW-LARGE-PARTITION
+also_tests:
+- HYP-REVIEW-LARGE-ADMISSION
+- HYP-REVIEW-LARGE-COORDINATION
+- HYP-REVIEW-LARGE-REGROUP
+source: SRC-STRATA-AGENT-PROGRESS
+origin:
+  repository: jburnhams/strata-agent
+  revision: 59593d8f50f0794b153a0de7aba4f408b5399def
+  path: src/strataagent/review/large.py
+  locator: 'main after #85: contiguous split (large.make_plan), paged diff, pooling; arms for the other partitions and roles are on research/review-hypothesis-arms (9d4ae53fee0fd90aaa917e02f37ac95f7fb94323)'
+workload:
+  dataset: 55 ReviewBench PRs over the size gate (1 500 changed lines or 40 files), none in the test corpus; one run per PR per arm, the same PRs in every arm; paired by PR; known issues per PR in the benchmark go up to 114 (median 22, p90 61)
+  n: 55
+  split: none
+model: muse-ember-1.1-api (reviewer and judge)
+arms:
+- paged_single_reviewer_no_limit
+- contiguous_split_no_limit
+- directory_split_no_limit
+- linked_split_no_limit
+- contiguous_split_plus_contract_reviewer_no_limit
+- contiguous_split_plus_generic_reviewer_no_limit
+- paged_single_reviewer_limit_10
+- paged_risk_ordered_limit_10
+- whole_pr_single_reviewer_limit_10
+- contiguous_split_limit_10
+- contiguous_split_role_grid_limit_10
+- contiguous_split_proximity_merge_limit_20
+intervention: 'A large PR is read in pages (60 000 characters each, a DiffPage tool for the rest). Paged single: one reviewer reads every page. Splits: the files, in patch order (contiguous), grouped by directory or by linked producers and consumers, are cut into at most 8 groups; one reviewer per group, whose findings are limited to its own files, pooled. Roles: an extra whole-PR reviewer for contracts that cross groups, a generic extra reviewer, or a grid of local and global roles. Whole-PR single: the diff in one message (4 of 55 failed as too large). Paged-risk: pages ordered by file risk. Proximity merge: candidates within 3 lines merged and the best kept up to the limit.'
+results:
+- metric: recall
+  unit: share of known issues
+  direction: higher
+  values:
+    paged_single_reviewer_no_limit: 0.273
+    contiguous_split_no_limit: 0.467
+    directory_split_no_limit: 0.427
+    linked_split_no_limit: 0.434
+    contiguous_split_plus_contract_reviewer_no_limit: 0.479
+    contiguous_split_plus_generic_reviewer_no_limit: 0.507
+    paged_single_reviewer_limit_10: 0.245
+    paged_risk_ordered_limit_10: 0.263
+    whole_pr_single_reviewer_limit_10: 0.229
+    contiguous_split_limit_10: 0.224
+    contiguous_split_role_grid_limit_10: 0.229
+    contiguous_split_proximity_merge_limit_20: 0.339
+  derived: 'paired against the paged single reviewer with no limit (points, t): contiguous +16.3 (6.55), directory +10.8 (3.64), linked +14.6 (3.43), plus contract reviewer +18.3 (6.08), plus generic reviewer +19.2 (6.76). Against the contiguous split: contract reviewer +2.1 (0.86), generic reviewer +3.0 (1.41), directory -5.5 (-2.22), linked -1.6 (-0.43). At limit 10 against the paged single reviewer: whole-PR single -1.3 (-0.58), risk-ordered +2.6 (0.93), contiguous -1.9 (-0.75); the directory and linked splits at limit 10 (22.6 % both) are in the results repository, not declared as arms here. Proximity merge at limit 20 against the contiguous split at 10: +11.4 (7.28); against no limit: -9.6 (-6.10).'
+- metric: precision
+  unit: share of findings
+  direction: higher
+  values:
+    paged_single_reviewer_no_limit: 0.909
+    contiguous_split_no_limit: 0.960
+    directory_split_no_limit: 0.958
+    linked_split_no_limit: 0.953
+    contiguous_split_plus_contract_reviewer_no_limit: 0.939
+    contiguous_split_plus_generic_reviewer_no_limit: 0.939
+- metric: cost_per_review
+  unit: USD at list price
+  direction: lower
+  values:
+    paged_single_reviewer_no_limit: 0.0553
+    contiguous_split_no_limit: 0.1396
+    directory_split_no_limit: 0.1388
+    linked_split_no_limit: 0.1450
+    contiguous_split_plus_contract_reviewer_no_limit: 0.1997
+    contiguous_split_plus_generic_reviewer_no_limit: 0.1841
+    contiguous_split_role_grid_limit_10: 0.4694
+- metric: gain_of_split_by_pr_size
+  unit: recall points of the contiguous split over the paged single reviewer (both with no limit), paired
+  direction: higher
+  table:
+    columns: [size_quartile, gain]
+    rows:
+    - ['smallest quarter', 4.5]
+    - ['second', 15.3]
+    - ['third', 20.5]
+    - ['largest quarter', 25.5]
+  derived: 'quartiles of the 55 PRs by diff size; about 14 PRs each. Findings per PR with no limit: median 22, p75 36, p90 61, maximum 114.'
+failures: 'A limit of 10 comments made every arm look alike (22 to 26 %): the benchmark holds many more than 10 real issues on a very large PR, so the cap, not the reviewer, set the score. The role grid cost $0.47 a PR for no gain. A whole-PR reviewer for contracts added 2.1 points (t 0.9) at 43 % more cost; the generic extra reviewer 3.0 (t 1.4) at 32 % more, so the extra role gain is not separable from a second look. Directory grouping lost 5.5 points to contiguous (t -2.2). Proximity merging at a limit of 20 kept 34 % of known issues where no limit kept 47 %.'
+limitations:
+- 'One run per PR per arm; the largest arms differ by 2 to 3 points, below the noise at n 55.'
+- 'The benchmark scores every real finding, so recall with no limit rewards posting 28 comments a PR; whether a maintainer wants that many is not measured (the live default is no limit, a setting limits it).'
+- 'The judge matcher failed intermittently on PRs with about 56 or more findings (a single call listing every finding); failures were retried until every PR scored. It is the unmodified ReviewBench judge.'
+- 'Grouping by directory and by linked producers and consumers may behave differently on repositories where related files are not neighbours; the contiguous order won here because patch order keeps a change and its tests together.'
+- 'Same-family reviewer and judge (Muse Ember 1.1).'
+- 'The no-cap, uncapped and proximity-grouped variants (the L-* runs with nocap, uncapped and prox in their names) kept only their findings, no traces: the strata-agent database has their scores and findings where they were judged, but no settings, prompts or cost per run.'
+reproducibility: 'Scripts and per-run tables are in the owner''s private results repository; the live design is strata-agent main after #85 and the other arms are on the pinned research branch. Judged run folders were imported into the strata-agent database on 2026-12-14 (`bench_runs`, `bench_prs`; reviewer traces in `rd_runs` by run name) so they can be analysed further.'

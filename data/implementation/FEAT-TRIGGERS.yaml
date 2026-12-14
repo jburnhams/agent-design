@@ -6,6 +6,7 @@ implementation: prototype
 evidence_level: untested
 decisions:
 - DEC-KEEL-GITHUB-REVIEW
+- DEC-KEEL-REVIEW-RESUME
 last_verified: '2026-12-11'
 verified_by: read dispatcher.py, profiles.py and the strata-agent changelog at ed9eafc (CI not re-checked)
 note: One trigger provider exists, GitHub pull requests, as a polling dispatcher keyed on (repo, number, head_sha)
@@ -20,6 +21,7 @@ note: One trigger provider exists, GitHub pull requests, as a polling dispatcher
   or rate limit is asked again. Review profiles are normal (one pass, 15 comments) and extended (two pooled passes, no comment
   limit), the latter used only by the benchmark. Pull requests over a size limit are skipped in production; the partitioned
   review of large pull requests exists only in the benchmark path.
+  For resume, strata-agent #105 (7e3b709, 2026-12-13) interrupts a review whose pull request was pushed to and carries its findings into the next review rather than superseding it; not re-read at ed9eafc; its evaluation is EVAL-REVIEWBENCH-RESUME (exploratory).
 code:
 - repository: jburnhams/strata-agent
   revision: ed9eafc94570f4b1568dbe84a34d0a3a858006ad

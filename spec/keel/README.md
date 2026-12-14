@@ -219,7 +219,7 @@ are given different things:
 
 - **tools**: plan's grant has no `Edit`/`Write` and does have
   `AddComment`, and its workspace is read-only;
-- **prompt**: `forge.plan@1` versus `forge.implement@1`;
+- **prompt**: `forge.plan@1` versus `forge.implement@2`;
 - **model**: strong versus standard;
 - **completion contract**: plan can end `planned`; implement has the
   first-`done` checklist and spinoffs;

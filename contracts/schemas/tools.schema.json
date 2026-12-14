@@ -194,6 +194,15 @@
           ],
           "default": "none",
           "description": "bind: a per_run server process is started with the run's checkout mounted, so its tools can act on the working tree (commit, push, open a review). For a pipeline sink it is started against the stage's retained checkout. Its writes are its own; the git_write_blocklist check still stops the model's Bash from doing them."
+        },
+        "hidden_text_allow": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^U\\+[0-9A-F]{4,6}$"
+          },
+          "uniqueItems": true,
+          "description": "Code points exempt from the tool_hidden_text refusal for this server only, e.g. U+200D for emoji sequences (../keel/tools-and-agents.md §4a). Deployment configuration, never a template."
         }
       },
       "required": [
@@ -260,11 +269,62 @@
               ],
               "default": "none",
               "description": "harness_policy: before each write call the harness checks the run's principal may perform it on that resource. Required for write tools in templates a user may run (../authority.md §8)."
+            },
+            "workload_declined_reason": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Why a stored secret is used for a server whose authorization server advertises the WAG profile. Registration is refused (spec_invalid) without it when the snapshot's auth_profiles lists the profile (../keel/authority.md §8).",
+              "pattern": "\\S"
             }
           },
           "required": [
             "mode",
             "credential",
+            "principal"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "description": "Calls run as the actor with a Workload Authorization Grant signed per call by Keel's credential broker (../authority.md §8); no stored secret. Same confused-deputy rule as service (R12). Needs the WAG profile in the snapshot's auth_profiles (R21); a server that does not advertise it uses service.",
+          "properties": {
+            "mode": {
+              "const": "workload"
+            },
+            "principal": {
+              "$ref": "common.schema.json#/$defs/PrincipalRef",
+              "description": "The service identity calls appear as downstream; the grant's sub is the template's agent identifier under it."
+            },
+            "resource": {
+              "type": "string",
+              "format": "uri",
+              "description": "The RFC 8707 resource sent in the token request. Defaults to the server's canonical URI."
+            },
+            "scopes": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Scopes the grant asserts; the authorization server may grant a subset."
+            },
+            "grant_ttl_s": {
+              "type": "integer",
+              "minimum": 30,
+              "maximum": 300,
+              "default": 300
+            },
+            "entitlement_check": {
+              "type": "string",
+              "enum": [
+                "none",
+                "harness_policy"
+              ],
+              "default": "none",
+              "description": "As for service."
+            }
+          },
+          "required": [
+            "mode",
             "principal"
           ],
           "additionalProperties": false
@@ -384,6 +444,13 @@
             ],
             "additionalProperties": false
           }
+        },
+        "auth_profiles": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "authorization_grant_profiles_supported from the server's authorization server metadata (RFC 8414) at discovery, if any. A server whose list includes urn:ietf:params:oauth:grant-profile:wag and is registered with auth.mode service needs auth.workload_declined_reason (../keel/authority.md §8)."
         }
       },
       "required": [
@@ -438,6 +505,11 @@
         "timeout_s": {
           "type": "integer",
           "minimum": 1
+        },
+        "async_after_s": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "After this many seconds a running call answers with a running result and its final result arrives later for the same call id (../keel/tools-and-agents.md §4e). Unset: the call blocks. Used only on models whose tier sets supports_async_results."
         }
       },
       "additionalProperties": false

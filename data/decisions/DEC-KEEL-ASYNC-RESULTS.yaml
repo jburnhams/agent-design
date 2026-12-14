@@ -1,0 +1,24 @@
+id: DEC-KEEL-ASYNC-RESULTS
+kind: decision
+title: A long call answers first with a running result, and its final result arrives later for the same call
+status: accepted
+date: '2026-12-14'
+decided_by: weekly-pass
+owner: jburnhams
+chosen: 'A followed MCP task, or a harness tool past `async_after_s`, answers first with a running result; the final result is a late `tool_result` for the same call id; `harness/Wait` is declared while a call runs; a turn ending with a call running does not end the run; nothing in a late result is an approval or satisfies a gate; models without the async shape keep the blocking poll.'
+rejected:
+- option: Leaving "as an event if the model has moved on" unspecified
+- option: A system reminder per finished call, as Claude Code's background Bash does
+- option: Blocking on every call on every model
+- option: The async shape for every call
+rationale: A run blocked on a long test suite spends its wall clock doing nothing, and quick parallel results wait for the slow one. Tying the late result to the call id means text in another result cannot pose as it the way it could pose as a reminder; approvals stay in the event record.
+evidence:
+- ref: SRC-ANTHROPIC-ASYNC-TOOLS
+  relation: motivates
+  scope: the running, late and final result shapes, the wait tool, and the warning that other tool output can look like a running call's result
+origin:
+  ref: SRC-KEEL-DECISION-LOG
+  locator: §14a row "Async results for long calls"
+features:
+- FEAT-MCP-CLIENT
+supersedes_note: Amends DEC-KEEL-TASK-HANDLES on how a followed result reaches the model; the rules for a lost or expired handle stay.

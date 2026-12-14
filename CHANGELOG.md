@@ -1,5 +1,90 @@
 # Changelog
 
+## 2026-12-14 (Weekly research pass)
+
+**Seven design changes adopted and four items rejected from the week's research** (branch `claude/project-thread-ouldi4`; research in [jburnhams/prompts#65](https://github.com/jburnhams/prompts/pull/65))
+
+Asked: the scheduled weekly pass (tracked sources, new projects and posts, adopt or reject each design change in the same pass). Most of the week's material was five Anthropic posts of 2026-12-08 and 09 and the Workload Authorization Grant draft; each change has a §14a row in `spec/keel/decisions.md`.
+
+- `spec/keel/tools-and-agents.md` §4e, `data/decisions/DEC-KEEL-ASYNC-RESULTS`, `data/evidence/SRC-ANTHROPIC-ASYNC-TOOLS`: a long call answers with a running result, its final result arrives later for the same call id, `harness/Wait` while a call runs; a late result is never an approval. Amends `DEC-KEEL-TASK-HANDLES`.
+- `spec/keel/authority.md` §8, `contracts/schemas/tools.schema.json` (`ServerAuth` mode `workload`), `spec/keel/rules.md` R12, `spec/keel/check.py`, `DEC-KEEL-WORKLOAD-GRANT`, `SRC-WAG-DRAFT`: service calls use a per-call Workload Authorization Grant where the authorization server advertises the profile. Amends `DEC-KEEL-OBO`.
+- `spec/keel/tools-and-agents.md` §4a, `contracts/schemas/common.schema.json` (`tool_hidden_text`), `DEC-KEEL-HIDDEN-TEXT`, `SRC-GOOSE-UNICODE-TAGS`: a tool snapshot with hidden characters is refused, not cleaned. Amends `DEC-KEEL-TOOL-SNAPSHOTS`.
+- `spec/keel/tools-and-agents.md` §4g: a sub-agent reading the board sees evidence and verified posts, not other sub-agents' conclusions.
+- `spec/system-prompts.md` §6: `<env>` states the run's turn budget, high-water mark, start time and deadline.
+- `spec/system-prompts.md` §1, `spec/forge-on-keel/prompts/forge.implement.v2.md`, `registry.json`, `forge.implement.template.json` v2, `spec/keel/README.md`, `spec/eval.md` Suite 2: the implement workflow names outcomes and fixes order only for reproduce-first and Complete-last; `@1` stays registered until Suite 2 compares them.
+- `spec/risk.md` §6, §11a: an approval carries to a new head with the same patch-ids, or after a `low`/`medium` follow-up inside the approved paths with no new floor driver and no blocking finding; `high` never carries.
+- Rejected (one row): quotas or prices on shared downstream limits, caps or sunsets on memory rules, a 400k working window for 1M-context models, subdirectory hints in tool results (already §9 of `spec/context-files.md`).
+- Review fixes (strata-agent on the PR): schema homes for the new settings (`ToolLimits.async_after_s`, `supports_async_results` on a deployment tier, `McpServer.hidden_text_allow`, `ToolSnapshot.auth_profiles`, `workload_declined_reason`), `harness/Wait` in `spec/keel/endings.md`, new publish rule R21 (workload auth against advertised profiles) with `contracts/examples/tracker.mcp-server.json`, approval carry scoped to the approver's threads and capped from the last approved head, and same-patch rebinds that never clear base drift.
+- Checks: `npm run validate`, `npm test`, `npm run build` and `python3 -I spec/keel/check.py` pass.
+
+## 2026-12-14 (Audit of the review evals against the records)
+
+**Record the review evals that had no record, and say where their raw data is** (branch `claude/project-thread-v1174w`)
+
+Asked by Jonathan: check every eval run for the review agent, from the strata-agent pull requests and the project threads, and make sure hypotheses and results are here and consistent. The audit found five results held only in a thread, a private log or an open pull request, one result recorded only as a limitation line, and two hypotheses still marked untested that had been run. Not touched: PR 50 (the resume eval, with its decision row), PR 49 (repository guide reruns) and PR 48 (extended stays two passes), which cover three more of the audited items and are open.
+
+- `data/evaluations/EVAL-REVIEWBENCH-CONTRACT-LINE.yaml`, `data/hypotheses/HYP-REVIEW-CALLERS.yaml`, `spec/review.md` §4, `spec/system-prompts.md` §2 (`all` role), `spec/keel/decisions.md`: **new** eval (rounds 5 and 6): the changed-contract line cost 6.2 recall points (t -2.4) on 57 PRs and strata-agent reverted it on 2026-12-10, but the design only said so in a limitation of EVAL-REVIEWBENCH-READ-LESS and still carried the line in the single-stage prompt. The hypothesis moves to `exploratory-evidence`; the single-stage sentences are removed; a decision row reverses the single-stage half of the 2026-12-09 row and keeps the `bugs` finder's sentence, unmeasured. **Correction**: `spec/review.md` said the benefit "remains untested".
+- `data/evaluations/EVAL-REVIEWBENCH-PROMPT-CONTENT.yaml`, `data/hypotheses/HYP-REVIEW-LANGUAGE-PROMPT.yaml`, `data/evidence/SRC-REVIEWBENCH-RESULTS-LOG.yaml`: **new** (round 7): three generic lines, language and file-kind blocks and ten principles mined from 645 CodeRabbit comments left recall within noise on 61 TypeScript and Python PRs. The language hypothesis moves to `exploratory-evidence`; `HYP-REVIEW-CONTENT-PROMPT` (selection by edited operation) is still untested. The private results log is pinned at checkout `568ebfc72287df61b3df2ad278d33b60c5062dde` (agent-eval/README.md, Round 7).
+- `data/evaluations/EVAL-REVIEW-ONESHOT-CHEAP.yaml`, `data/evidence/SRC-DOCS-REVIEW-ONESHOT.yaml`, `data/hypotheses/HYP-REVIEW-SINGLE-STAGE.yaml`: **new**: the cheap, free and local one-shot reviewer eval of 2026-12-08, held only in the private docs repository. Hand-checked on 43 bugs, not the ReviewBench protocol; the local-model runs were pending in the note and are not recorded.
+- `data/evaluations/EVAL-REVIEW-REPORT-COMPACTION.yaml`, `data/hypotheses/HYP-REVIEW-LONG-CONTEXT.yaml`, `data/evidence/SRC-STRATA-AGENT-PR-104.yaml`: **new**: history compaction and ReportFindings on 12 large PRs (strata-agent #104, still open): recall 0.21 to 0.23 in every arm; cost 1.13 times the plain review for ReportFindings and 1.6 to 2.5 times for the three compaction arms. The first version of the record had only the range from the pull request description; the per-arm table was added from `rd_replays` in the follow-up bullet below.
+- `data/hypotheses/HYP-REVIEW-CONFIG-SELECTION.yaml`: a dated status in `validation`: replays and the router are in progress, and the router and hint results launched on 2026-12-13 were invalidated (the jobs lacked the database setting, so they saw no PR features) and are being rerun; no numbers recorded yet.
+- `data/evaluations/EVAL-REVIEWBENCH-*.yaml` (read-less, free-group, passes, repo-guide, small-options, mid-split-rule, large-pr): `reproducibility` now says the judged run folders are in the strata-agent database (`bench_runs`, `bench_prs`, traces in `rd_runs`). On 2026-12-14 the missing ones were imported (repository guide arms and controls, free group, mid-split and the three large-PR variants, plus the five resume runs); nothing was replaced.
+- `data/evaluations/EVAL-REVIEWBENCH-{PASSES,LARGE-PR,REPO-GUIDE,FREE-GROUP,MID-SPLIT-RULE}.yaml`: limitations record that the findings-only runs (no-cap, k1, k2, uncapped, prox) have scores but no traces in the database, and that the reviewer model on the imported rows was set by hand.
+- Follow-ups from the audit (2026-12-14): `EVAL-REVIEW-REPORT-COMPACTION.yaml` now has the per-arm table read from `rd_replays` (five arms, 12 PRs, 344 gold: recall 0.209 to 0.230, precision 0.131 to 0.200, turns 53.5 to 97.8, cost 1.0 to 2.5 times the plain review); `EVAL-REVIEWBENCH-PROMPT-CONTENT.yaml` reconciles the round 7 counts (59 / 57 / 59 / 58 reviewed in the log and `rd_runs`; `bench_runs` counts 60 / 58 / 60 / 59 because it includes the one PR skipped by the size rule; the rest failed or never started, listed); `SRC-REVIEWBENCH-RESULTS-LOG.yaml` records the full commit hash and that the six earliest runs (baseline-001, its two small-judge folders, review-muse-ember, judge-muse-ember, judge-muse-spark) have no traces in `rd_runs`, and where their reviews survive.
+- Still outside the database: the router outputs, embeddings and hint files; findings-only folders without traces (the no-cap, k1, k2 and prox runs); `h-part-15k-c10` (never judged); 82 replay rows that are in the database (`rd_replays`) but unscored or failed (a missing score, not a missing row). Still not recorded here: the hypotheses `HYP-REVIEW-FOCUSED-TEST` and `HYP-REVIEW-CONTENT-PROMPT` have no runs; the round 8 and 9 arms are in the existing records and PR 49.
+
+## 2026-12-14 (resume eval data)
+
+**Say where the resume evaluation's runs and scores are** (branch `claude/resume-eval-data`)
+From the eval audit: the six resume runs (r-compact, r-full, r-resume, r-wide, r2-resume, r2-wide) are archived in the strata-agent database with traces, but their scores exist only in the judged folders of the scratch space (the PR counts are PRs attempted; the scored counts stay as the record states them). `data/evaluations/EVAL-REVIEWBENCH-RESUME.yaml`: the reproducibility note names the runs, their row counts and where each score lives.
+
+## 2026-12-14 (Repository guide trial finished)
+
+EVAL-REVIEWBENCH-REPO-GUIDE gains a repeat guide-less control (37.0 % recall against 40.7 %, so the spread between two guide-less runs is 6.5 points, with a different model mix (Ember 92 % against 79 % of turns), t 1.9) and a rerun of the deterministic index guide on Ember (41.2 %). Every guide result sits within or near that spread; the hypothesis stays at exploratory-evidence with no effect found.
+
+## 2026-12-13 (Reviews carry on the earlier review)
+
+**Record that a re-review resumes and carries the earlier review** (branch `resume-reviews`; strata-agent #105)
+
+Asked by Jonathan: a PR updated while a review ran should not throw the review away (strata-reels#112); resume it with the new changes, interrupt a review in flight, one solution for updated, retriggered, retried and reopened PRs.
+
+- `spec/review.md` §7d (new), §6b, §2a text; `spec/keel/decisions.md` §14a row; `data/decisions/DEC-KEEL-REVIEW-RESUME`, `data/hypotheses/HYP-REVIEW-RESUME`.
+- `data/evaluations/EVAL-REVIEWBENCH-RESUME`: 10 PRs with a real earlier push (a fifth of the turns at the same recall) and 23 PRs for the scope of new findings (no difference; `delta` stays the default). Exploratory.
+- The implementation pin in `design.yaml` is not moved here.
+
+## 2026-12-13 (Coupling guide arm added)
+
+EVAL-REVIEWBENCH-REPO-GUIDE gains the coupling guide: recall -9.2 points against the control (t -2.2, 56 PRs), answered by a different model mix (Ember 49 % of turns against 92 %), so the loss cannot be attributed to the guide. The third control and the index rerun were still not run.
+
+## 2026-12-13 (Two passes or a split on mid-size PRs)
+
+**Record the 18 000-character rule: built and measured, same recall as two passes** (branch `claude/mid-split-rule`)
+
+Asked by Jonathan: build "two passes up to about 18 000 characters, a split above".
+
+- `data/evaluations/EVAL-REVIEWBENCH-MID-SPLIT-RULE`: 57 PRs and 54 held-out PRs, recall +0.9 and +0.7 points over two passes (not significant), a quarter to a third more turns, precision +4.1 on the held-out set only.
+- `HYP-REVIEW-REPEATED-DISCOVERY` evidence; `spec/review.md` §6b and the decision row in `spec/keel/decisions.md` §14a say the rule is built and not shown to help recall.
+
+## 2026-12-13 (Repository review guides tried on ReviewBench)
+
+Added EVAL-REVIEWBENCH-REPO-GUIDE: guides written from the pinned base tree (the repository's own documents, or conventions and risk questions written by the free group) did not raise recall on 57 PRs. The two guide-less controls on the free group differed by 24 recall points (paired over the 53 PRs both reviewed), and their model mix also differed (Ember 92 % against 36 % of turns); the cause was not isolated. HYP-REVIEW-REPO-GUIDE moves to exploratory-evidence; the coupling arm, an index rerun and a third control were not run.
+
+## 2026-12-13 (Free model group, all 57 PRs)
+
+**Complete the free-group evaluation**: the 18 PRs that failed on the data-policy refusal were re-run, so `EVAL-REVIEWBENCH-FREE-GROUP` now covers all 57 (recall 40.2 %, precision 91.1 %, about $0.012 a review against 41.6 %, 92.7 %, $0.026; paired recall -3.2, t -0.9). `HYP-REVIEW-SINGLE-STAGE` scope updated.
+
+## 2026-12-12 (Review hypotheses run on ReviewBench)
+
+**Record the runs of the review hypotheses, and what was adopted** (branch `claude/reviewbench-hypotheses`)
+
+Asked by Jonathan: test the new hypotheses on ReviewBench with the review agent, start with large PRs, adopt what helps, recall before cost.
+
+- `data/evaluations/EVAL-REVIEWBENCH-PASSES`, `-SMALL-OPTIONS`, `-LARGE-PR`, `-FREE-GROUP`: 57 PRs in six languages and 55 PRs over the size gate, one run per arm, paired by PR, the judge code unmodified. Muse Ember 1.1 was reviewer and judge for the first three; `-FREE-GROUP` used the free model group (a mix of models) as reviewer.
+- Eleven `HYP-REVIEW-*` records move from `untested` to `exploratory-evidence` with their evidence; `HYP-REVIEW-CALLERS`, `-CONTENT-PROMPT`, `-LANGUAGE-PROMPT`, `-REPO-GUIDE`, `-CONFIG-SELECTION` and `-FOCUSED-TEST` stay untested.
+- `content/findings/F-REVIEW-REPEATED-PASSES`, `F-REVIEW-LARGE-SPLIT`.
+- `spec/keel/decisions.md` §14a: a row for the review profiles and the large-PR split, built in strata-agent (#85, main).
+- Not run: the test-running tool (CI already runs the tests; sandboxed execution has no leaderboard evidence behind it). Open items: a switch from two passes to a split near 18 000 characters needs a larger sample; the ledger-recorded model mix of the free group is not broken down per model.
+
 ## 2026-12-11 (Catch-up with strata-agent's review work)
 
 **Record the review features strata-agent built since 2026-12-06, and settle "completion gate"** (branch `claude/catch-up-strata-agent-review`)

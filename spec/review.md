@@ -245,6 +245,17 @@ Worked example: `examples/review-envelope-initial.md`.
 
 ---
 
+### 2a. Very large pull requests *(adopted 2026-12-12)*
+
+A diff over 1,500 added plus deleted lines or 40 files is reviewed, not skipped. The harness cuts the changed files, in patch order, into at most
+8 contiguous groups of about 60,000 diff characters each (a file is never split across groups, and one over-long line is cut with a marker). One
+reviewer per group reads its group's diff in pages (the first page in its opening message, a `DiffPage` tool for the rest), may read any file, and
+may report only on its own files (the completion check refuses a finding outside them). The harness pools the groups' findings by the same
+proximity rule as extra passes (findings within 3 lines merged) and posts them with **no comment limit by default**; a setting limits it. A diff
+over 8 groups' worth (about 3.8 million characters) is skipped for size; a run in which no group finishes fails and is retried. A follow-up whose scope (the changes since the earlier review and the files it did not read) is over the limits is split by group over that scope (§7d). Grouping by directory, grouping by producers and consumers, and extra whole-PR reviewers did not beat contiguous
+groups on recall, and a limit of 10 comments erased the gain of splitting
+[@EVAL-REVIEWBENCH-LARGE-PR] [@F-REVIEW-LARGE-SPLIT].
+
 ## 3. The comment-thread model
 
 The interior of `<existing_comments>` (the tag name and envelope
@@ -615,16 +626,20 @@ Four rules with teeth:
 
 Worked example: `examples/specialist-brief-bugs.md`.
 
-**Changed contracts.** The bugs finder (or the single-stage finder) checks whether
-a changed contract breaks an unchanged caller. For example, if a lookup can now
+**Changed contracts.** The multi-stage bugs finder checks whether
+a changed contract breaks an unchanged caller; the single-stage finder does not
+(see the measurement below). For example, if a lookup can now
 return an empty list, check whether a consumer still treats only null as missing.
 Use the ordinary head-checkout search and narrow reads when the diff lacks that
 evidence. Keep the changed line as the anchor. An inaccessible consumer or
-an ambiguous name supplies no evidence for a posted defect. The scope prompt
+an ambiguous name supplies no evidence for a posted defect. The `bugs` scope prompt
 in `system-prompts.md` §2 carries this check. It uses the current finder and its
 existing token ceiling. The published swarm implementation supplies the caller
-lookup precedent [@SRC-REVENGINE-CONTEXT]. Its benefit in Forge remains
-untested [@HYP-REVIEW-CALLERS].
+lookup precedent [@SRC-REVENGINE-CONTEXT]. **Measured 2026-12-10, and not
+kept in the single-stage prompt.** Added to the single-stage finder on
+ReviewBench it cost 6.2 points of recall (paired t -2.4; 57 PRs attempted, 56 paired; one run) for
+3.4 fewer turns, and strata-agent reverted it [@EVAL-REVIEWBENCH-CONTRACT-LINE]
+[@HYP-REVIEW-CALLERS]. The `bugs` specialist keeps its sentence, unmeasured.
 
 **Version-dependent findings.** The validator uses the affected component's
 runtime or library support declaration to check compatibility claims. A real
@@ -1058,7 +1073,22 @@ changes that work but should not be there.
 
 ---
 
+### 6b. Review profiles *(adopted 2026-12-12)*
+
+A profile sets how much a review may spend. `normal`: one pass, at most 15 comments, a large pull request reviewed by group (§2a). `extended`:
+two independent passes of the same reviewer, pooled, no comment limit; for the benchmark and for a tier allowed to cost twice as much. The second
+pass is independent (it is not told what the first found): a second look told what was found or what was unread stayed within noise, and a
+third pass added under one point [@EVAL-REVIEWBENCH-PASSES] [@F-REVIEW-REPEATED-PASSES]. Splitting a mid-size diff into groups instead of a
+second pass matched two passes on recall at a quarter more cost and better precision. The rule "two passes up to 18,000 diff characters, a split above", built as
+`review_split_chars` and tested on 57 PRs and on 54 held-out PRs, scored the same recall as two passes (+0.9 and +0.7 points, not significant) at a
+quarter to a third more turns, with more precision on the held-out set only [@EVAL-REVIEWBENCH-MID-SPLIT-RULE]; the owner chose plain two passes, so the split is off in every profile (`review_split_chars` is 0 by default; strata-agent #107). When switched on, the split applies to a diff under the §2a size limits (over them §2a's groups of about 60,000 characters apply); it is capped at 8 groups like §2a, so
+past about 120,000 characters the groups grow beyond 15,000. It makes at least two groups; a one-file diff cannot be split and keeps the two passes. A follow-up review is split only when its scope is over the §2a limits (§7d). A group
+reviewer that fails is tolerated as in §2a (the review posts with that part unread; only a review in which no group finishes fails); a failed second
+pass is tolerated the same way.
+
 ## 7. Re-review sessions: state, the interdiff, and thread reconciliation *(phase 2 — `medium.md` §3f)*
+
+*§7d extends this section: the prior session may be a review that never posted, whose findings are carried as `<unposted_findings>` answered in `carried_updates`, and the interdiff base and thread base are then different heads.*
 
 V1 already handles a re-run on a previously-reviewed PR correctly but
 statelessly: review everything, dedup against open threads (README
@@ -1120,7 +1150,7 @@ three changes:
 
 - **Step 1 (warranted?)** gains a session-aware skip: an empty
   interdiff *and* no new replies on any Forge thread means nothing
-  happened since last session → `Complete(skipped)`.
+  happened since last session → `Complete(skipped)`, unless the prior session never posted and has unposted findings to carry (§7d): those are posted as they stand.
 - **Step 3 (finders)** — each brief carries the **full diff plus a
   `<scope>` tag**, not the interdiff alone:
 
@@ -1212,6 +1242,19 @@ Worked example: `examples/review-envelope-rereview.md`.
 
 ---
 
+### 7d. Carrying on an earlier review: unposted findings, resume, interrupt, retrigger
+
+One path serves every later review of a PR (new commits, a push during a review, a forced or retriggered re-review, a retry); what differs is what the context holds [@DEC-KEEL-REVIEW-RESUME].
+
+- **The prior session is the latest review that finished its agent work, posted or not.** A posted review (posted, clean, all held) supplies the state of §7. A review that did not post (the PR was pushed to while it ran, or a dry run) supplies its findings as `<unposted_findings>` with a `ref` each; the reviewer answers every one in `carried_updates` (`still_valid` with its line at the new head, `fixed`, or `wrong`, with a note saying what it read), a kept one must be on a line the diff shows, and what still holds is posted with the new findings. Open threads are measured from the head they were last settled at, which is further back than the latest review when that one never posted. With no code change and no reply since, no model is asked and the findings are posted as they stand.
+- **Resume.** When the earlier review was one reviewer (not a split review's group reviewers, and its conversation is under a size cap), the follow-up resumes that conversation: the earlier messages, then one message with the interdiff, the carried findings and the rules. Otherwise it is the compact follow-up of §7a with the same carried findings.
+- **Interrupt.** A review of a head that is no longer the PR's head cannot be posted, so waiting for it is waste. The reviewer's tools read the PR's head at most every 20 seconds; once it has moved, each tool result tells the reviewer to complete now with what it has checked, and its ending is marked `cut`. Stages not yet started (group reviewers, extra passes) are skipped. The merge records the files of the groups that did not finish, and the next review reads them whole as well as the changes since (`<update>` says the earlier review was cut). This replaces the reviewer's part of §8's "never chases the new head mid-run"; the harness's trigger policy of one review per PR at a time is unchanged.
+- **Update over the size limits.** The scope (the interdiff plus the unread files shown whole) is split by the large-PR rules of §2a; each group reconciles its own files' threads and answers for the carried findings on its files; findings on files nobody touched stand as they were; a group stopped before it answered leaves its files' findings standing for the next review.
+- **Retrigger.** A forced re-review or an `@mention` re-review of a head that already has a finished review is a second look: the earlier review is resumed with the threads and replies since, and new findings may be anywhere in the diff. A fresh review from nothing is a separate explicit option. A head that already has a finished review is otherwise skipped; reopening a PR has no special handling.
+- **Scope of new findings.** By default new findings in a follow-up must be on lines the changes since the earlier review touched (`delta`); `anywhere` lifts that. It is a setting because a first review does not find everything in the code it read, but allowing it was not shown to help [@EVAL-REVIEWBENCH-RESUME].
+
+Measured on 10 PRs with a real earlier push, resuming took 4.7 turns for the update against 21.2 for a fresh review, at recall 10.6 % against 9.5 % and precision 70.4 % against 81.3 % [@EVAL-REVIEWBENCH-RESUME]. Not measured: interruption, large updates, and a same-head retrigger. The last resumes the told conversation although §6b records that a second look told what the first found stayed within noise of, and cost more than, an independent pass [@EVAL-REVIEWBENCH-PASSES]; it is kept for its cost, with a fresh review one flag away.
+
 ## 8. Mid-run races: the snapshot contract
 
 The envelope is a **snapshot**: comments and diff as of dispatch time,
@@ -1240,6 +1283,11 @@ design's answers are deliberately asymmetric:
   it never chases the new head mid-run. Dispatching the follow-up
   session against the new head is the harness's trigger policy, not
   the agent's decision.
+  **Superseded for the GitHub batch pipeline (2026-12-13, §7d):** there the
+  reviewer's tools read the head while it works and, once it has moved,
+  tell it to complete at once with what it has checked; its work is not
+  posted but carried into the next review. The incremental `AddComment`
+  path above is unchanged.
 - **Serialization.** At most one review session per PR runs at a time;
   pushes and comments arriving during a session coalesce (debounce)
   into at most one queued follow-up session. Harness-side, but stated

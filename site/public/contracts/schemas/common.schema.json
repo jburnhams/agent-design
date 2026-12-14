@@ -345,6 +345,7 @@
         "tool_not_registered",
         "tools_drift",
         "skills_drift",
+        "tool_hidden_text",
         "git_config_untrusted",
         "param_invalid",
         "param_widens_authority",

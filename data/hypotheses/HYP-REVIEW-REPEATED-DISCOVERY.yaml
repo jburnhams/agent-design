@@ -1,7 +1,7 @@
 id: HYP-REVIEW-REPEATED-DISCOVERY
 kind: hypothesis
 owner: jburnhams
-status: untested
+status: exploratory-evidence
 statement: Independent passes on the same change discover complementary high-severity defects that survive
   validation.
 comparison: Compare one finder with four independent copies using identical prompts, model, tools and
@@ -15,6 +15,12 @@ evidence:
 - ref: SRC-REVENGINE-SWARM
   relation: motivates
   scope: Later public prototype supports independent copies. The four-copy arm is a Forge experiment.
+- ref: EVAL-REVIEWBENCH-PASSES
+  relation: supports
+  scope: '57 PRs, one run per arm, one reviewer model; two passes +10.3 recall points, a third +0.7; no gain under about 11k diff characters'
+- ref: EVAL-REVIEWBENCH-MID-SPLIT-RULE
+  relation: constrains
+  scope: 'two passes up to 18k diff characters and a split above: same recall as two passes on 57 and on 54 held-out PRs (+0.9, +0.7), a quarter to a third more turns'
 validation: Freeze the first copy as the paired baseline. Include clean PRs and cross-file regressions.
   After measuring the four-copy arm, replay nested subsets to estimate the marginal yield of copies two
   through four. Confirm the chosen reduction end to end on fresh heads.

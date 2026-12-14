@@ -1,7 +1,7 @@
 id: HYP-REVIEW-LANGUAGE-PROMPT
 kind: hypothesis
 owner: jburnhams
-status: untested
+status: exploratory-evidence
 statement: Review prompts selected per changed package, language and declared runtime improve high-severity
   F1 on polyglot PRs.
 comparison: Use the same finder and tools with a generic prompt, all language fragments, or only fragments
@@ -14,6 +14,9 @@ evidence:
 - ref: SRC-REVIEW-LANGUAGE-FRAGMENT
   relation: motivates
   scope: The captured prompt gives language-specific checks. Conditional selection is the hypothesis.
+- ref: EVAL-REVIEWBENCH-PROMPT-CONTENT
+  relation: constrains
+  scope: 'Simplest selection only (blocks chosen by the share of changed lines per language and file kind), 59 TypeScript and Python PRs, one run: recall +1.2 points (t 0.5); Python 39 % in every arm. Selection by package, declared runtime or edited operation was not tested.'
 validation: Freeze the fragment catalog before holdout. For a changed Python async function select cancellation
   and cleanup checks. For a TypeScript optional numeric field select absent-versus-zero checks. When
   present, include the package runtime floor as evidence in every arm. Test single-language and mixed

@@ -1,0 +1,67 @@
+kind: eval
+id: EVAL-REVIEWBENCH-RESUME
+title: Updating a review of an updated PR by resuming it costs a fifth of the turns of a fresh review at the same recall; allowing new findings anywhere in the diff was not shown to help
+headline: 'On 10 PRs with a real earlier push, the update turn of a resumed review took 4.7 turns and $0.010 against 21.2 turns and $0.025 for a fresh review of the final head, with recall 10.6 % against 9.5 % and precision 70.4 % against 81.3 %; resume and a fresh agent that is only handed the earlier findings (compact) differed by 0.5 recall points. On 23 PRs, allowing new findings anywhere in the diff scored recall 19.8 % against 19.1 % for new findings only on the changed lines (better on 4 PRs, worse on 2, level on 17).'
+status: executed
+maturity: exploratory
+run_date: '2026-12-13'
+hypothesis: HYP-REVIEW-RESUME
+source: SRC-STRATA-AGENT-PROGRESS
+origin:
+  repository: jburnhams/strata-agent
+  revision: 7e3b709398fcf485a72979b67202dbafd42b77db
+  path: src/strataagent/review/followup.py
+  locator: 'strata-agent #105: find_prior_session, carried findings (carried_updates), resume_start; NEW_FINDINGS_SCOPE "delta" | "anywhere"'
+workload:
+  dataset: 'ReviewBench PRs whose own history has an earlier commit M such that the later commits change 5 to 35 % of the lines (nearest 20 %). Four arms ran the 24 test-set tasks that were not too large: 19 finished in all four, of which 10 had such a commit and were scored. For resume against resume plus anywhere, 25 PRs of the test set and the dev indices had such a commit in the resume arm and 25 in the other, 24 of them the same PRs in both; one of those the judge refused twice (HTTP 422) and was dropped from both arms, leaving 23 scored PRs'
+  n: 23
+  split: 'round 1 reviews the PR as it stood at M; round 2 is the update to the final head; both are scored on the final head with the unmodified ReviewBench judge'
+model: free model group (reviewer, resumed conversation kept on the model that answered first); muse-ember-1.1-api (judge)
+arms:
+- full_fresh_review_of_final_head
+- compact_carry_findings_fresh_agent
+- resume_conversation_and_carry_findings
+- resume_and_new_findings_anywhere
+intervention: 'Round 1 findings are carried into round 2 as `<unposted_findings>`; the reviewer answers each (still valid with its new line, fixed, or wrong). `compact` gives that to a fresh agent; `resume` continues the round 1 conversation with one update message (the interdiff and the earlier findings); `resume_and_new_findings_anywhere` also lets new findings be on any line of the diff, not only the lines the update changed.'
+results:
+- metric: recall
+  unit: share of known issues
+  direction: higher
+  values:
+    full_fresh_review_of_final_head: 0.095
+    compact_carry_findings_fresh_agent: 0.101
+    resume_conversation_and_carry_findings: 0.106
+    resume_and_new_findings_anywhere: 0.113
+  derived: '10 PRs scored by all four arms. Pooled grounded recall by the ReviewBench scorer; the differences between the arms are under one point and not significant at this n. Absolute recall is low because the model group is the free one.'
+- metric: precision
+  unit: share of findings
+  direction: higher
+  values:
+    full_fresh_review_of_final_head: 0.813
+    compact_carry_findings_fresh_agent: 0.704
+    resume_conversation_and_carry_findings: 0.704
+    resume_and_new_findings_anywhere: 0.767
+  derived: '10 PRs; findings 71, 52, 52 and 51.'
+- metric: turns_of_the_second_review
+  unit: turns per PR
+  direction: lower
+  values:
+    full_fresh_review_of_final_head: 21.2
+    compact_carry_findings_fresh_agent: 8.3
+    resume_conversation_and_carry_findings: 4.7
+    resume_and_new_findings_anywhere: 5.2
+  derived: '10 PRs. The full arm is one review of the final head; the others are the update after a first review, whose own cost (the same in the three arms) is not included. Cost per PR of that second review: $0.0253, $0.0126, $0.0104, $0.0112 (list price of the model that answered).'
+- metric: recall_scope_comparison
+  unit: share of known issues
+  direction: higher
+  values:
+    resume_conversation_and_carry_findings: 0.191
+    resume_and_new_findings_anywhere: 0.198
+  derived: '23 PRs. Paired by PR, anywhere was better on 4, worse on 2 and level on 17; mean paired difference +0.8 points. Precision 80.5 % against 78.1 %, turns 4.6 against 5.4, composite score 0.270 against 0.279.'
+failures: 'Half of the benchmark PRs have no usable earlier push (a single commit, or no split of 5 to 35 %) and cannot be scored. One PR could not be judged (HTTP 422 twice) and was dropped from both arms. An earlier plan that held back files of the final diff as the earlier push (synthetic) was dropped for real histories.'
+limitations:
+- 'One run per PR per arm; the paired standard error of recall at this n is several points, so differences under about 7 points are not detectable. The first table has 10 PRs and the scope comparison 23.'
+- 'The earlier push is a real earlier commit of the PR, not a review that was interrupted: interruption (stopping the first review when the PR is pushed to) is not measured here.'
+- 'Same-family reviewer and judge (Muse Ember 1.1 judged; the reviewer was the free group, whose first answering model varied).'
+- 'The update is small by construction (5 to 35 % of the lines); a large update uses the split and is not measured here.'
+reproducibility: 'Driver and per-run files are in the owner''s scratch space (not published); the code is strata-agent #105 (merge commit above). Where the data is (read 2026-12-14 from the strata-agent database with `select run_name, count(*), count(distinct repo||''#''||number) from rd_runs where run_name ~ ''^r2?-'' group by run_name`; the database and the scratch folder are not in this repository): six runs are archived with their traces in `rd_runs`, as run name: rows (PRs with at least one row) = r-compact: 35 (15), r-full: 21 (13), r-resume: 39 (15), r-wide: 36 (15), r2-resume: 22 (11), r2-wide: 22 (11). A row is one agent run (the first review, an update turn or a work stage w1 to w5), so a PR has several rows, and the PR counts are PRs attempted, not the 19 finished and 10 scored (four arms) or 23 scored (the scope comparison) of the workload above, which come from the judged folders. Scores exist only in those judged folders (`scoring/results.details.json` under `judged/{compact,full,resume,wide}` and `judged2/{resume,wide}` inside the scratch space named above); none is in `bench_runs`, so a score cannot be recomputed from the database alone.'

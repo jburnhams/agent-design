@@ -1,0 +1,23 @@
+id: DEC-KEEL-HIDDEN-TEXT
+kind: decision
+title: A tool snapshot with hidden characters is refused, not cleaned
+status: accepted
+date: '2026-12-14'
+decided_by: weekly-pass
+owner: jburnhams
+chosen: '`:discover` and the run-start check refuse (`tool_hidden_text`) a tool definition whose strings, schema keys and values included, hold Cf, Cc (bar tab, newline and carriage return), U+2028, U+2029 or Tag characters; a deployment may allow a named character for a named server.'
+rejected:
+- option: Stripping descriptive text and dropping tools with tags in their contract (Goose)
+- option: Stripping every such character
+- option: No check
+rationale: The snapshot is approved by a person reading it; hidden characters make the model read what the approver did not see, and stripping would make approved bytes differ from the server's.
+evidence:
+- ref: SRC-GOOSE-UNICODE-TAGS
+  relation: motivates
+  scope: which fields carry the characters, and the strip-or-drop alternative
+origin:
+  ref: SRC-KEEL-DECISION-LOG
+  locator: §14a row "Hidden characters in tool snapshots"
+features:
+- FEAT-TOOL-SNAPSHOTS
+supersedes_note: Adds a refusal beside tools_drift; supersedes nothing.

@@ -1,0 +1,14 @@
+id: SRC-STRATA-AGENT-REVIEW-DATA
+kind: source
+title: strata-agent review data store and replay documentation
+type: project-log
+origin:
+  repository: jburnhams/strata-agent
+  revision: 2f63a273eeb2bc60c021eb01fb47b169653372c0
+  path: docs/review-data.md
+  locator: 'Replays are kept in the database (rd_replays), review-data replay, replay-score and router'
+uri: https://github.com/jburnhams/strata-agent/blob/2f63a273eeb2bc60c021eb01fb47b169653372c0/docs/review-data.md
+access: public
+review_status: read
+synthesis: false
+note: Documents where replays and router inputs live. The counts (1,389 PRs, 82 unscored or failed rows, checked in the database on 2026-12-14) and the invalidation of the 2026-12-13 router and hint runs come from the owner's private project thread of 2026-12-14, which has no URI; nothing in the router results has been read.

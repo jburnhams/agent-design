@@ -1,7 +1,7 @@
 id: HYP-REVIEW-LARGE-REGROUP
 kind: hypothesis
 owner: jburnhams
-status: untested
+status: exploratory-evidence
 statement: Merging evidence by failure mechanism preserves more distinct valid findings at a fixed
   posting cap.
 comparison: Replay identical candidates through chunk-order capping, proximity merging and cross-path
@@ -14,5 +14,8 @@ evidence:
 - ref: SRC-REVENGINE-SWARM
   relation: motivates
   scope: Source mechanism motivates the treatment. Its benefit requires a controlled comparison.
+- ref: EVAL-REVIEWBENCH-LARGE-PR
+  relation: supports
+  scope: '55 PRs; a replay of the same candidates: proximity merge at a limit of 20 kept 33.9 % against 22.4 % for chunk-order at 10; no limit kept 46.7 %; cross-path merging by mechanism not run'
 validation: Use Suite 3 massive pull requests, including paired repeats, frozen boundary labels, clean
   controls and held-out real PRs. Report partial and skipped PRs.

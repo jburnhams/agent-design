@@ -1,0 +1,82 @@
+kind: eval
+id: EVAL-REVIEWBENCH-PASSES
+title: A second independent review pass adds about ten points of recall on any PR over about 11 000 diff characters; a third adds nothing; a second look told what the first read does not do better
+headline: 'On 57 PRs in six languages two independent passes took recall from 41.6 % to 52.4 % (paired +10.3, t 2.76) at 1.9 times the cost; a third pass added 0.4 points; second looks with a different brief added 2.9 to 3.9 points (not significant).'
+status: executed
+maturity: exploratory
+run_date: '2026-12-11'
+hypothesis: HYP-REVIEW-REPEATED-DISCOVERY
+also_tests:
+- HYP-REVIEW-COVERAGE-PROMPT
+source: SRC-STRATA-AGENT-PROGRESS
+origin:
+  repository: jburnhams/strata-agent
+  revision: 9d4ae53fee0fd90aaa917e02f37ac95f7fb94323
+  path: src/strataagent/review/arms.py
+  locator: 'research branch research/review-hypothesis-arms: the named arms (passes, second look) and review/passes.py (pooling, proximity merge)'
+workload:
+  dataset: 57 ReviewBench PRs, TypeScript 10, Python 10, Go 10, C# 10, JavaScript 9, Rust 8, none in the test corpus; one run per PR per arm, the same PRs in every arm; paired by PR
+  n: 57
+  split: none (the set was not used to choose the prompt; passes were specified before the run)
+model: muse-ember-1.1-api (reviewer and judge)
+arms:
+- single_pass_baseline
+- two_independent_passes_no_comment_limit
+- three_independent_passes_no_comment_limit
+- second_look_generic
+- second_look_names_unread_files
+- two_passes_split_diff_over_15k_chars
+intervention: 'The baseline is the strata-agent main review (prompt v6): one reviewer, up to 15 comments. Independent passes are the same prompt, model and tools run again on the same PR and pooled (findings within 3 lines merged, no comment limit). The second look is a second pass told what the first found: generic (find what was missed) or naming the changed files the first pass never read. Split: a diff over 15 000 characters is cut into contiguous groups, one reviewer per group, the findings pooled.'
+results:
+- metric: recall
+  unit: share of known issues
+  direction: higher
+  values:
+    single_pass_baseline: 0.416
+    two_independent_passes_no_comment_limit: 0.524
+    three_independent_passes_no_comment_limit: 0.528
+    second_look_generic: 0.438
+    second_look_names_unread_files: 0.433
+    two_passes_split_diff_over_15k_chars: 0.538
+  derived: 'paired differences against the baseline over the PRs both finished (points, paired t): two passes +10.3 (2.76), three passes +11.0 (3.72), generic second look +3.9 (1.48), coverage second look +2.9 (1.04), split +8.4 (2.25). Split against two passes: -2.0 (t -0.62).'
+- metric: precision
+  unit: share of findings
+  direction: higher
+  values:
+    single_pass_baseline: 0.927
+    two_independent_passes_no_comment_limit: 0.904
+    three_independent_passes_no_comment_limit: 0.904
+    second_look_generic: 0.937
+    second_look_names_unread_files: 0.936
+    two_passes_split_diff_over_15k_chars: 0.946
+  derived: 'split against two passes +4.2 points (paired t 2.78); split against the baseline +3.1 (t 1.8).'
+- metric: cost_per_review
+  unit: USD at list price
+  direction: lower
+  values:
+    single_pass_baseline: 0.0263
+    two_independent_passes_no_comment_limit: 0.0513
+    three_independent_passes_no_comment_limit: 0.0709
+    second_look_generic: 0.0561
+    second_look_names_unread_files: 0.0465
+    two_passes_split_diff_over_15k_chars: 0.0640
+- metric: gain_of_two_passes_by_diff_size
+  unit: recall points over one pass (paired)
+  direction: higher
+  table:
+    columns: [diff_characters, gain_two_passes, gain_split]
+    rows:
+    - ['up to 11k', 0.7, -5.4]
+    - ['11k to 18k', 15.0, 7.2]
+    - ['18k to 42k', 15.2, 19.5]
+    - ['over 42k', 11.2, 13.1]
+  derived: 'quartiles of the 57 PRs by diff size; about 14 PRs each, so every cell is noisy (the split gain over 42k has t 1.7, over 18k to 42k t 2.6).'
+failures: 'A second look that is told what the first pass found (generic or naming unread files) cost 77 to 113 % more for 2.9 to 3.9 points, within the noise; two plain independent passes did better because the second reviewer does not anchor on the first answer. A third pass added 0.4 points over two (0.7 in paired terms, not significant). On PRs under about 11 000 diff characters a second pass added 0.7 points: the first pass already reads everything.'
+limitations:
+- 'One run per PR per arm; the noise floor of a single run is about 1.3 points of recall, and a quartile has about 14 PRs, so the size breakdown only shows the shape.'
+- 'The switch from two passes to a split near 18 000 characters is suggested by the quartiles but was not tested as a rule; it needs a larger sample.'
+- 'Precision is the share of findings matching a known issue or judged a real novel one; two passes lowered it 2.3 points, not significant.'
+- 'Same-family reviewer and judge (Muse Ember 1.1); Ember was free until 2026-12-15, and cost is at list price.'
+- 'The judge is the ReviewBench judge code unmodified; its matcher failed intermittently on PRs with about 56 or more findings and was retried.'
+- 'The reviewer runs of the no-cap, k1 and k2 variants (h-repeat2-nocap, h-repeat3-nocap, h-repeat3-k1, h-repeat3-k2) kept only their findings, no traces: the strata-agent database has their scores and findings (`bench_runs`) but no settings, prompts or cost per run (`rd_runs`).'
+reproducibility: 'Scripts (arm runner, paired comparison, size breakdown) and per-run tables are in the owner''s private results repository; the arm code is the pinned research branch. Judged run folders were imported into the strata-agent database on 2026-12-14 (`bench_runs`, `bench_prs`; reviewer traces in `rd_runs` by run name) so they can be analysed further.'

@@ -73,9 +73,12 @@ investigation — stop and use AskUser rather than doing it anyway.
 
 # Workflow
 
-Work in this order. Skip a step only when it's genuinely inapplicable
-(e.g. no reproduction is possible for a pure refactor), not because it's
-inconvenient:
+These are what a finished task has, in the order you will usually reach
+them. The order matters in two places: reproduce a bug before you change
+code for it (step 2), and call Complete last (step 6). Otherwise do what
+the task needs; skip a step that doesn't apply (no reproduction for a
+pure refactor), and if it is one of step 4's checks, say in the report
+why it was skipped:
 
 1. **Orient.** Read the task envelope and any linked ticket fully before
    touching anything. The root project-conventions file
@@ -877,7 +880,7 @@ return an empty list, not a note explaining that you looked.
 | `bugs` | multi-stage | "Logic errors, incorrect conditionals, off-by-one mistakes, and defects that make the changed code behave incorrectly — introduced by this diff, in the diff's own lines. Two checks to run every time: for each line the diff deletes or replaces, name what it guaranteed (a guard, an error path, a validation, a test case) and find where the new code guarantees it again — if nowhere, that is a candidate; and where the diff adds or changes a wrapper (a cache, proxy, decorator or adapter), check that every method calls the wrapped object rather than going back through a registry, session or global, which re-enters the wrapper or recurses, and that it forwards every method its callers use. When a changed return value, accepted input or error can break an unchanged consumer, use the diff first. If the consumer is missing, search for uses and batch narrow reads of relevant callers. Trace one reachable input to the wrong outcome. Stop reading that path when a guard rules it out or the failure is established. Anchor the finding on the changed line." |
 | `security` | multi-stage | "Vulnerabilities introduced by this diff: injection, auth/authz gaps, secret handling, unsafe deserialization, and similar — introduced by this diff, in the diff's own lines." |
 | `conventions` | multi-stage | "Violations of the project's own documented conventions (the text you were given alongside the diff) — only where you can quote the specific rule being broken and point to exactly where the diff breaks it." |
-| `all` | single-stage only (§2b) — a prompt-assembly value, never passed through the Task tool; its `role` enum is unchanged | "Everything the bugs, security, and conventions specialists cover: logic defects, vulnerabilities, and quotable convention violations introduced by this diff, including the bugs specialist's checks on removed lines and wrappers. For a changed contract, use the diff first. If needed, search for consumers and batch narrow reads. Stop once a reachable failure or guard settles the path and anchor any finding on the changed line. You are the only finder on this review — cover all three, and skip the conventions specialist only if no conventions file applies to the changed paths." |
+| `all` | single-stage only (§2b) — a prompt-assembly value, never passed through the Task tool; its `role` enum is unchanged | "Everything the bugs, security, and conventions specialists cover: logic defects, vulnerabilities, and quotable convention violations introduced by this diff, including the bugs specialist's checks on removed lines and wrappers. Stop once a reachable failure or guard settles the path and anchor any finding on the changed line. You are the only finder on this review — cover all three, and skip the conventions specialist only if no conventions file applies to the changed paths." |
 
 ---
 
@@ -966,8 +969,27 @@ Is a git repository: {{true|false}}
 Platform: {{linux|darwin|win32}}
 Today's date: {{ISO_DATE}}
 Model: {{MODEL_ID}}
+Run limits: {{RUN_LIMITS}}
 </env>
 ```
+
+**The run's real limits are stated once, up front** *(adopted
+2026-12-14, weekly pass)*. The turn budget, the context high-water mark
+and the wall-clock deadline (`formats.md` §7, `keel/run-spec.md`
+`budgets`) are the numbers the harness enforces, written here so the
+agent can plan around them. `{{RUN_LIMITS}}` is built from the budgets
+that are set, one clause each, in this order: `N turns`, `context up to
+N tokens`, `started <time>, finish by <time>` (or `started <time>, no
+deadline` when `wall_seconds` is unset). A budget that is not set has no
+clause; with none set the line reads `no limits beyond the model's
+context window`. There is no per-turn countdown, and the final-turn steer
+stays as the backstop. Anthropic's harness guidance found a too-small
+budget with a countdown made the model stop early and write handoff notes
+nothing read (37 of 90 tickets resolved, against 90 of 90 with a budget
+that fitted), and that Opus 5.5 is "highly responsive to elapsed time"
+when shown it ([research](https://github.com/jburnhams/prompts/blob/main/anthropic-posts-2026.md#9a-unhobbling-agent-harnesses-lance-martin-12-08)).
+Until now the limits were invisible until the steer fired. The values are
+fixed for the run, so the block stays in the cached prefix.
 
 The run `mode` deliberately does **not** appear here — it already lives
 in the task envelope's `<mode>` tag (`formats.md` §1a), and stating a
