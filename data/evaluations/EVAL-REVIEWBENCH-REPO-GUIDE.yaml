@@ -59,4 +59,5 @@ limitations:
 - 'The model mix differs between arms (Ember 49 to 96 % of turns) and between time windows, and the control ran earlier than the guide arms; per-model recall was not computed. The cost difference may reflect the mix; the record does not separate the mix from the guide''s effect on cost.'
 - 'Only small PRs, only one guide size (6,000 characters), no augmentation with accepted feedback, no PRs chosen for repository-specific defects, and no stale or contradictory guide arm as the hypothesis specifies.'
 - 'The guides of our own repositories were generated but not evaluated: there is no gold set for them.'
+- 'The `reviewer_model` stored on the imported `bench_runs` rows (gd-*) was set by hand to muse-ember-1.1-api; the runs were answered by a mix of Ember, Savant and Nemotron, which is recorded per turn in `rd_runs`.'
 reproducibility: 'Scripts (guide builder, arm runner) and the paired tables are in the owner''s private results repository, agent-eval/round9-guides. Judged run folders were imported into the strata-agent database on 2026-12-14 (`bench_runs`, `bench_prs`; reviewer traces in `rd_runs` by run name) so they can be analysed further.'

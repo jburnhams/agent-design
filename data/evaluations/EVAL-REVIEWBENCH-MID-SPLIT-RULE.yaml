@@ -57,4 +57,5 @@ limitations:
 - 'The held-out PRs were chosen as those of the earlier development sets not among the 57, so they are not a random sample of the benchmark.'
 - 'A failed group reviewer or second pass is tolerated by the pipeline; the runs here are whole after discarding the incomplete ones, but the earlier large-PR and split runs on the experimental branch kept no per-stage record to check.'
 - 'Same-family reviewer and judge (Muse Ember 1.1).'
+- 'The `reviewer_model` stored on the imported `bench_runs` rows (s-*) was set by hand to muse-ember-1.1-api; check per-turn models in `rd_runs` before comparing costs.'
 reproducibility: 'Scripts and per-run tables are in the owner''s private results repository (round 9); the code is strata-agent #107. Judged run folders were imported into the strata-agent database on 2026-12-14 (`bench_runs`, `bench_prs`; reviewer traces in `rd_runs` by run name) so they can be analysed further.'

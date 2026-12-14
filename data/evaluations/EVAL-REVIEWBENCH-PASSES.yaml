@@ -78,4 +78,5 @@ limitations:
 - 'Precision is the share of findings matching a known issue or judged a real novel one; two passes lowered it 2.3 points, not significant.'
 - 'Same-family reviewer and judge (Muse Ember 1.1); Ember was free until 2026-12-15, and cost is at list price.'
 - 'The judge is the ReviewBench judge code unmodified; its matcher failed intermittently on PRs with about 56 or more findings and was retried.'
+- 'The reviewer runs of the no-cap, k1 and k2 variants (h-repeat2-nocap, h-repeat3-nocap, h-repeat3-k1, h-repeat3-k2) kept only their findings, no traces: the strata-agent database has their scores and findings (`bench_runs`) but no settings, prompts or cost per run (`rd_runs`).'
 reproducibility: 'Scripts (arm runner, paired comparison, size breakdown) and per-run tables are in the owner''s private results repository; the arm code is the pinned research branch. Judged run folders were imported into the strata-agent database on 2026-12-14 (`bench_runs`, `bench_prs`; reviewer traces in `rd_runs` by run name) so they can be analysed further.'
