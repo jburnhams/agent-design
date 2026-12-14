@@ -250,7 +250,7 @@ Worked example: `examples/review-envelope-initial.md`.
 A diff over 1,500 added plus deleted lines or 40 files is reviewed, not skipped. The harness cuts the changed files, in patch order, into at most
 8 contiguous groups of about 60,000 diff characters each (a file is never split across groups, and one over-long line is cut with a marker). One
 reviewer per group reads its group's diff in pages (the first page in its opening message, a `DiffPage` tool for the rest), may read any file, and
-may report only on its own files (the completion check refuses a finding outside them). The harness pools the groups' findings by the same
+may report only on its own files (the completion gate refuses a finding outside them). The harness pools the groups' findings by the same
 proximity rule as extra passes (findings within 3 lines merged) and posts them with **no comment limit by default**; a setting limits it. A diff
 over 8 groups' worth (about 3.8 million characters) is skipped for size; a run in which no group finishes fails and is retried. A follow-up whose scope (the changes since the earlier review and the files it did not read) is over the limits is split by group over that scope (§7d). Grouping by directory, grouping by producers and consumers, and extra whole-PR reviewers did not beat contiguous
 groups on recall, and a limit of 10 comments erased the gain of splitting

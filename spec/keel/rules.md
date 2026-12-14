@@ -18,7 +18,7 @@ publish against the real snapshot.
 | R2 | every `mcp:<server>` tool names a server in `tools.servers` |
 | R3 | the spawn graph names real agents |
 | R4 | params: declared; `external`/`principal` bind only to inputs; config-bound params are constrained; grant-bearing fields take no params |
-| R5 | `completion.form: text` has no report schema, completion checks, spinoffs or ending tools, and status `done` only |
+| R5 | `completion.form: text` has no report schema, completion gates, spinoffs or ending tools, and status `done` only |
 | R6 | monitor handoffs name declared reasons; a template with HandOff reasons that no pipeline wires is a warning, since alone it has no HandOff |
 | R7 | continuations (to `self` only, by schema): required params bound, carry inputs accept what is carried, spinoff edges have spinoffs enabled; `at` appears only on pipeline sinks; `approve` questions have an execute edge |
 | R8 | `Expand` reveals only what the orchestrator is granted; `array_growth.bundle` is revealable; hidden groups have a reveal path (warning) |

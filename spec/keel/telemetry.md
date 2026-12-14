@@ -116,7 +116,7 @@ default with a switch for cumulative backends.
 A `Score` is a resource of its own (`/v1/scores`), because scores arrive
 later and from elsewhere: `{name, value | label, explanation, source:
 check | eval | judge | human | outcome, judge_run_id?}`, keyed by run,
-model call, tool call, pipeline run or root run. Completion checks,
+model call, tool call, pipeline run or root run. Completion gates,
 report validation, `../eval.md` suites, Forge's finding outcomes, Lens's
 answer gate and human reactions on a delivered result all write them.
 They export as `gen_ai.evaluation.result` events on the scored span
