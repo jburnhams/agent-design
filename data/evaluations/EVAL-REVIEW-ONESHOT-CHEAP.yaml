@@ -1,0 +1,79 @@
+kind: eval
+id: EVAL-REVIEW-ONESHOT-CHEAP
+title: No cheap, free or local model found more than 10 of 43 hand-checked known bugs in a one-shot review; the best was Haiku, one file per call (10, or 9 with a second check)
+headline: 'Against 43 bugs that CodeRabbit marked Major, hand-checked, the best one-shot reviewer found 10 (23 %, Wilson 95 % 13 to 38 %; Haiku, one file per call, asked to list more) and 9 with a second check (21 %); on whole diffs Haiku found 7 (16 %) and Sonnet 5 (12 %); the automatic file-and-line score overstated hits by two to three times.'
+status: executed
+maturity: exploratory
+run_date: '2026-12-08'
+hypothesis: HYP-REVIEW-SINGLE-STAGE
+source: SRC-DOCS-REVIEW-ONESHOT
+origin:
+  repository: jburnhams/strata-models
+  revision: 65e432fae06eaa09b08de41722e2da29ff42722b
+  path: scripts/evals/review_oneshot.py
+  locator: 'strata-models PR 274 (merged 2026-12-08): the review-oneshot and review-oneshot-file evals; numbers from the owner''s note, not from the code'
+workload:
+  dataset: 21 PRs (whole diff) and 30 files (one file's diff) from the owner's repositories, each containing a bug that CodeRabbit marked Major; 43 known bugs
+  n: 43
+  split: none
+model: claude-haiku (recall prompt, two-step), claude-sonnet (v2), Gemini 3.8 Flash (paid), Gemini Flash-Lite (free), Gemini Hydrogen on the owner's AI Pro plan; local models pending
+arms:
+- file_haiku_recall
+- file_haiku_two_step
+- file_haiku_checklist_v2
+- file_hydrogen
+- diff_haiku_recall
+- diff_haiku_two_step
+- diff_haiku_checklist_v2
+- diff_sonnet_v2
+- diff_hydrogen
+- diff_flash_lite_free
+intervention: 'A one-shot review call over a whole diff or one file, no tools; haiku-recall adds a system prompt asking for up to 10 findings, two-step adds a second call per item (suspects and the code within 30 lines, score 1 to 5, keep 3 or more). The owner''s rule: reviews are only worth it if cheap and effective.'
+results:
+- metric: known_bugs_found_hand_checked
+  unit: bugs of 43
+  direction: higher
+  values:
+    file_haiku_recall: 10
+    file_haiku_two_step: 9
+    file_haiku_checklist_v2: 7
+    file_hydrogen: 5
+    diff_haiku_recall: 7
+    diff_haiku_two_step: 6
+    diff_haiku_checklist_v2: 5
+    diff_sonnet_v2: 5
+    diff_hydrogen: 4
+    diff_flash_lite_free: 0
+  derived: 'found = a finding within 10 lines that describes the bug CodeRabbit described; one Claude judge, only line-window hits read plus one clear match at another line; Wilson 95 % intervals on 43 bugs ignore clustering by PR and overlap across the top rows, so no ordering among them is established. The paid Flash arms were not read (at most 2).'
+- metric: automatic_score
+  unit: share of known bugs matched by file plus 10 lines
+  direction: higher
+  values:
+    file_haiku_recall: 0.65
+    file_haiku_two_step: 0.51
+    file_haiku_checklist_v2: 0.37
+    file_hydrogen: 0.19
+    diff_haiku_recall: 0.47
+    diff_haiku_two_step: 0.26
+    diff_haiku_checklist_v2: 0.26
+    diff_sonnet_v2: 0.40
+    diff_hydrogen: 0.19
+    diff_flash_lite_free: 0.0
+- metric: cost_per_item
+  unit: USD
+  direction: lower
+  values:
+    file_haiku_recall: 0.0007
+    file_haiku_two_step: 0.0009
+    file_haiku_checklist_v2: 0.0006
+    diff_haiku_recall: 0.0014
+    diff_haiku_two_step: 0.0017
+    diff_haiku_checklist_v2: 0.0015
+    diff_sonnet_v2: 0.019
+failures: 'Claude refused the analysis-first prompts (17 of 21 whole diffs and 22 of 30 files); Gemini 3.8 Flash spent its 8,000 output tokens on thinking so the analysis-first prompts mostly returned no JSON (12 and 18 of 21); the registry model for Hydrogen was dead and the run used an override; free Flash-Lite answered 503 on 35 of 51 calls. The dataset numbers every diff header after the first file, which is cosmetic.'
+limitations:
+- 'Every file holds a known bug, so noise on clean files is unmeasured.'
+- 'One judge (Claude) and one hand reading; 43 bugs; intervals overlap.'
+- 'Not the ReviewBench protocol: the known bugs are CodeRabbit Major comments on the owner''s own PRs, not the benchmark''s golden findings, so figures here are not comparable with the 41 to 55 % recall of the ReviewBench arms.'
+- 'Local models were pending (queued behind a video job on the GPU) at the time of the note; their results, if any, are not recorded here.'
+reproducibility: 'The note is in the owner''s private docs repository; the dataset driver, spec overrides and second step are on the owner''s machine (strata-models data/evals/specs/review-oneshot*.toml and a working folder); no run folders are in the strata-agent database because these runs did not go through the review pipeline.'

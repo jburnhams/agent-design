@@ -77,4 +77,4 @@ limitations:
 - 'The 57 PRs are mostly modest diffs; a reference lookup or base read could matter more on cross-file contract breaks that the benchmark holds few of.'
 - 'The caller-check and focused-test hypotheses were not run; run-test was left out because CI already runs the tests and sandboxed execution has no leaderboard evidence behind it.'
 - 'Same-family reviewer and judge (Muse Ember 1.1).'
-reproducibility: 'Scripts and per-run tables are in the owner''s private results repository; the arm code is the pinned research branch.'
+reproducibility: 'Scripts and per-run tables are in the owner''s private results repository; the arm code is the pinned research branch. Judged run folders were imported into the strata-agent database on 2026-12-14 (`bench_runs`, `bench_prs`; reviewer traces in `rd_runs` by run name) so they can be analysed further.'

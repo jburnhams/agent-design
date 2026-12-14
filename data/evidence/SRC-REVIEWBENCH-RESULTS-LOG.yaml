@@ -1,0 +1,13 @@
+id: SRC-REVIEWBENCH-RESULTS-LOG
+kind: source
+title: The owner's ReviewBench rounds log (agent-eval/README.md in the private results repository)
+type: project-log
+origin:
+  repository: jburnhams/reviewbench-results
+  revision: 568ebfc72287df61b3df2ad278d33b60c5062dde
+  path: agent-eval/README.md
+  locator: 'Rounds 1 to 9, as read 2026-12-14 at checkout HEAD 568ebfc ("Round 9: repeat control and index rerun")'
+access: private
+review_status: read
+synthesis: false
+note: 'Private repository; no URI. Author-written log of the review-agent runs with tables and the scripts that produced them; it holds scripts, index lists and tables only, not the raw findings or traces, which are in the strata-agent database (bench_runs, bench_prs, rd_runs). The six earliest runs (baseline-001, baseline-001-small-haiku, baseline-001-small-sonnet, review-muse-ember, judge-muse-ember, judge-muse-spark, 2026-12-08) have findings and scores on their own branches of the results repository (`baseline-001`, `muse-001`) but no agent traces in `rd_runs`: baseline-001''s 19 Haiku reviews exist as runs only in the machine''s earlier private SQLite file (matched by repository and head commit; the file also holds the older back-test runs) and were never imported; review-muse-ember''s Ember reviews are not in that file at all (it holds one Ember run), so their traces are lost; judge-muse-ember, judge-muse-spark and the two baseline-001-small-* folders re-judged baseline-001''s findings (judge calls, no reviewer run by design). The smoke-001 runs are the same case as baseline-001 (one Haiku run each).'

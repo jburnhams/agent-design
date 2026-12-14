@@ -1,0 +1,15 @@
+id: HYP-REVIEW-LONG-CONTEXT
+kind: hypothesis
+owner: jburnhams
+status: exploratory-evidence
+statement: On a large PR, managing one reviewer's context (compacting old tool results, or streaming findings out through a report tool) recovers more known issues than the plain uncapped reviewer.
+comparison: The same free-group reviewer on the same large PRs with no findings cap, with and without history compaction at several thresholds, and with a ReportFindings tool that takes a few findings per call.
+measures:
+- Recall against the gold findings at no findings cap
+- Cost and turns per review, and failed or empty-response reviews with their cause
+- Tokens per request and completion
+evidence:
+- ref: EVAL-REVIEW-REPORT-COMPACTION
+  relation: constrains
+  scope: '12 large PRs with 25 or more gold findings, one run per arm: recall 0.21 to 0.23 in every arm, compaction 1.6 to 2.5 times the cost of the plain review, ReportFindings slightly more; both off by default.'
+validation: Repeat on more large PRs than 12 with several runs per arm before a decision; separate the per-turn output cap (reasoning tokens against 16,384) from history size, since the empty-response failures came from the first, not the second.

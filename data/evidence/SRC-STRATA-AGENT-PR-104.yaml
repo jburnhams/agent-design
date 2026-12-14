@@ -1,0 +1,14 @@
+id: SRC-STRATA-AGENT-PR-104
+kind: source
+title: strata-agent pull request 104 (ReportFindings, history compaction and resume evals, off by default)
+type: pull-request
+origin:
+  repository: jburnhams/strata-agent
+  revision: 17ee407ce2366562d469b848a5487aa5b362a2f5
+  path: src/strataagent/engine.py
+  locator: 'PR #104, branch claude/report-findings, read at its head 2026-12-14 (the PR was still open); the description''s "Measured" paragraph'
+uri: https://github.com/jburnhams/strata-agent/pull/104
+access: public
+review_status: read
+synthesis: false
+note: The only record of the numbers is the PR description; the replay results are in the strata-agent database (rd_replays, arms compact-*, u-compact-*, u-normal, u-report, normal-report; only the u-* arms are scored).

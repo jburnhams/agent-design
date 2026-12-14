@@ -1,7 +1,7 @@
 kind: eval
 id: EVAL-REVIEWBENCH-REPO-GUIDE
-title: Repository review guides of 6,000 characters did not raise recall on 57 ReviewBench PRs; two guide-less controls on the free group differed more than any guide arm did
-headline: 'Paired with the control run in the same period (Ember 92 % of turns), the excerpts, conventions and risks guides scored recall -3.7, -3.2 and -2.2 points (t -1.2, -1.2, -0.8) and the coupling guide -9.2 (t -2.2; Ember only 49 % of its turns) with precision within 2.3 points; two guide-less controls on the free group differed by 24.0 recall points (paired over the 53 PRs both reviewed; 40.7 % over 57 against 19.2 % over 53), and the models that answered differed too (Ember 92 % against 36 % of turns).'
+title: No repository review guide beat the spread between two guide-less runs on 57 ReviewBench PRs
+headline: 'Two guide-less control runs on the free group differed by 6.5 recall points on the same PRs (40.7 % and 37.0 %, t 1.9); the five guides of 6,000 characters scored between -9.2 and +5.1 points against one control or the other, all within or near that spread except the coupling guide against the first control (-9.2, t -2.2, a different model mix). The deterministic index guide, rerun on Ember (97 % of turns), scored 41.2 %.'
 status: executed
 maturity: exploratory
 run_date: '2026-12-13'
@@ -19,6 +19,8 @@ workload:
 model: the free model group of the model service (mix of vendors; the ledger records which model answered each call); guides written by the same group (Ember on 171 of 183 calls, one Nemotron entry on the rest); judge Ember
 arms:
 - control_no_guide
+- control_no_guide_repeat
+- index_guide
 - excerpts_guide
 - conventions_guide
 - risks_guide
@@ -30,16 +32,20 @@ results:
   direction: higher
   values:
     control_no_guide: 0.407
+    control_no_guide_repeat: 0.370
+    index_guide: 0.412
     excerpts_guide: 0.387
     conventions_guide: 0.390
     risks_guide: 0.399
     coupling_guide: 0.357
-  derived: 'paired against the control over the same PRs: excerpts -3.7 (t -1.22), conventions -3.2 (t -1.23), risks -2.2 (t -0.76, 56 PRs), coupling -9.2 (t -2.24, 56 PRs; answered by Ember 49 %, Savant 32 %, Nemotron 19 % of turns, so the model mix is a confounder)'
+  derived: 'repeat control against the first: -6.5 (t -1.89, 56 PRs; the spread between two guide-less runs, with a different model mix: see limitations). Index guide, answered by Ember on 97 % of turns: 41.2 % against 40.7 % for the first control (aggregate), and +5.1 (t 1.39, 56 PRs) against the repeat. Paired against the first control over the same PRs: excerpts -3.7 (t -1.22), conventions -3.2 (t -1.23), risks -2.2 (t -0.76, 56 PRs), coupling -9.2 (t -2.24, 56 PRs; answered by Ember 49 %, Savant 32 %, Nemotron 19 % of turns, so the model mix is a confounder)'
 - metric: precision
   unit: share of findings
   direction: higher
   values:
     control_no_guide: 0.900
+    control_no_guide_repeat: 0.937
+    index_guide: 0.941
     excerpts_guide: 0.929
     conventions_guide: 0.913
     risks_guide: 0.907
@@ -49,14 +55,18 @@ results:
   direction: lower
   values:
     control_no_guide: 0.0139
+    control_no_guide_repeat: 0.0127
+    index_guide: 0.0137
     excerpts_guide: 0.0103
     conventions_guide: 0.0103
     risks_guide: 0.0098
     coupling_guide: 0.0215
-failures: 'The first control (53 PRs) was answered by Ember 36 %, beam-contributor 30 % and Gemini Flash 30 % and scored recall 19.2 %; the deterministic index arm was answered 99 % by beam-contributor and posted 0.25 findings a PR. Neither is comparable and neither is a guide result. A third control and an index rerun were not run at the time of recording. Risks and coupling completed 56 of 57 PRs each.'
+failures: 'The first control (53 PRs) was answered by Ember 36 %, beam-contributor 30 % and Gemini Flash 30 % and scored recall 19.2 %; the first index run was answered 99 % by beam-contributor and posted 0.25 findings a PR. Neither is a guide result and both are excluded. Control 3, the index rerun, risks and coupling each completed 56 or 57 of 57 PRs.'
 limitations:
+- 'The guides were compared against two controls that differ from each other by 6.5 points (t 1.9): against the first control the guides are -2.2 to -3.7 (index 41.2 % against 40.7 % aggregate), against the repeat +3.3 to +5.1 (coupling -1.7). The repeat control had Ember on 79 % of turns, the first on 92 %. No guide effect is distinguishable from that spread.'
 - 'One run per PR; the paired recall difference has a standard error of about 3 points, so a difference under about 7 points is not detectable; the coupling comparison (56 PRs) has a larger one, about 4.1 points (-9.2 at t -2.24), so that threshold does not apply to it.'
-- 'The model mix differs between arms (Ember 49 to 96 % of turns) and between time windows, and the control ran earlier than the guide arms; per-model recall was not computed. The cost difference may reflect the mix; the record does not separate the mix from the guide''s effect on cost.'
+- 'The model mix differs between arms (Ember 49 to 97 % of turns) and between time windows, and the control ran earlier than the guide arms; per-model recall was not computed. The cost difference may reflect the mix; the record does not separate the mix from the guide''s effect on cost.'
 - 'Only small PRs, only one guide size (6,000 characters), no augmentation with accepted feedback, no PRs chosen for repository-specific defects, and no stale or contradictory guide arm as the hypothesis specifies.'
 - 'The guides of our own repositories were generated but not evaluated: there is no gold set for them.'
-reproducibility: 'Scripts (guide builder, arm runner) and the paired tables are in the owner''s private results repository, agent-eval/round9-guides.'
+- 'The `reviewer_model` stored on the imported `bench_runs` rows (gd-*) was set by hand to muse-ember-1.1-api; the runs were answered by a mix of Ember, Savant and Nemotron, which is recorded per turn in `rd_runs`.'
+reproducibility: 'Runs (Ember-judged, folders runs/NAME-je): gd-none-r1 (excluded), gd-none-r2 (control), gd-none-r3 (repeat control), gd-index (excluded), gd-index-b, gd-excerpts, gd-conventions, gd-risks, gd-coupling. All nine are imported in the owner''s omarchy Postgres database (database omarchy, table strataagent.bench_runs, rows 112 to 120, names NAME-je, with the models that answered recorded per review in each findings file). Scripts (guide builder, arm runner) and the paired tables are in the owner''s private results repository, agent-eval/round9-guides.'

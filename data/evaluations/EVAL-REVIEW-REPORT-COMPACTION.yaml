@@ -1,0 +1,91 @@
+kind: eval
+id: EVAL-REVIEW-REPORT-COMPACTION
+title: History compaction and a ReportFindings tool left recall on large PRs at 0.21 to 0.23; compaction cost 1.6 to 2.5 times the plain review and ReportFindings 1.13 times
+headline: 'On 12 large PRs with 25 or more gold findings, uncapped, on the free model group, recall against gold was 0.21 to 0.23 in every arm; compaction cost 1.6 to 2.5 times the plain review and ReportFindings 1.13 times, so neither is on by default.'
+status: executed
+maturity: exploratory
+run_date: '2026-12-13'
+hypothesis: HYP-REVIEW-LONG-CONTEXT
+source: SRC-STRATA-AGENT-PR-104
+origin:
+  repository: jburnhams/strata-agent
+  revision: 17ee407ce2366562d469b848a5487aa5b362a2f5
+  path: src/strataagent/engine.py
+  locator: 'PR #104 (open): engine.Compaction, the ReportFindings tool, `review-data replay --large --min-gold`, replay arms u-* (uncapped) and r-*'
+workload:
+  dataset: 12 stored large PRs with 25 or more gold findings
+  n: 12
+  split: none
+model: the free model group of the model service (mix of vendors); judge as in the replay scorer
+arms:
+- u_normal
+- u_report
+- u_compact_full
+- u_compact_light
+- u_compact_mid
+intervention: 'ReportFindings: a few findings per call linked by refs, with Complete still taking findings. Compaction: old tool results replaced by artifact:// stubs the model can Read again, off, or by characters and turns, or by a share of the model''s context (60 %). Findings caps were set so the arms ran uncapped.'
+results:
+- metric: recall
+  unit: share of gold findings (344 gold over 12 PRs)
+  direction: higher
+  values:
+    u_normal: 0.230
+    u_report: 0.215
+    u_compact_full: 0.209
+    u_compact_light: 0.221
+    u_compact_mid: 0.218
+  derived: 'matched / gold: 79, 74, 72, 76 and 75 of 344, summed over the 12 PRs (read 2026-12-14 from rd_replays score_json, arms u-*; every row done and scored). The PR description gives the range 0.21 to 0.23.'
+- metric: recall_on_high_severity_gold
+  unit: share of high-severity gold findings
+  direction: higher
+  values:
+    u_normal: 0.304
+    u_report: 0.290
+    u_compact_full: 0.290
+    u_compact_light: 0.295
+    u_compact_mid: 0.304
+- metric: precision
+  unit: share of posted findings that matched a gold finding
+  direction: higher
+  values:
+    u_normal: 0.196
+    u_report: 0.131
+    u_compact_full: 0.200
+    u_compact_light: 0.150
+    u_compact_mid: 0.147
+  derived: 'matching posted / posted: 42/214, 28/213, 40/200, 33/220 and 31/211'
+- metric: turns_per_review
+  unit: turns
+  direction: lower
+  values:
+    u_normal: 53.5
+    u_report: 59.2
+    u_compact_full: 97.8
+    u_compact_light: 72.3
+    u_compact_mid: 91.9
+- metric: cost_per_review
+  unit: USD at list price
+  direction: lower
+  values:
+    u_normal: 0.0475
+    u_report: 0.0539
+    u_compact_full: 0.0780
+    u_compact_light: 0.1098
+    u_compact_mid: 0.1169
+  derived: 'relative to u_normal (calculated): 1.13, 1.64, 2.31 and 2.46, the 1.6 to 2.5 times of the PR description for the three compaction arms; the free group was charged nothing, these are list-price costs'
+- metric: input_tokens_cached_share
+  unit: share of prompt tokens read from cache
+  direction: higher
+  values:
+    u_normal: 0.73
+    u_report: 0.80
+    u_compact_full: 0.67
+    u_compact_light: 0.59
+    u_compact_mid: 0.64
+failures: 'The empty-response failures came from per-turn output (Savant reasoning tokens against the 16,384 output cap), not from history size.'
+limitations:
+- '12 PRs and one run per arm; recall differences of 0.02 are well inside the noise.'
+- 'Per-arm numbers are summed over the 12 PRs from the replay score rows; no paired test was run. With 344 gold findings the recall spread of 0.021 (7 findings) is inside what one rerun would move; the precision differences are larger (ReportFindings 0.131 against 0.196 plain) but unrepeated.'
+- 'Free group answers by a mix of models; per-arm model mix not separated.'
+- 'The compact-* and non-u arms are mostly unscored in the database (2 to 52 rows each).'
+reproducibility: 'The five arms (compact-full is u-compact-full with compaction [30000 characters, 2 turns]; light and mid are the other thresholds in the arm settings) are rows of `rd_replays` (arms u-normal, u-report, u-compact-full, u-compact-light, u-compact-mid; 12 rows each, all done and scored). Replay rows are in the strata-agent database (`rd_replays`, arms compact-full, compact-light, compact-mid, u-compact-*, u-normal, u-report, normal-report; scored: only the u-* arms, 12 PRs) with their traces archived in `rd_runs`.'
