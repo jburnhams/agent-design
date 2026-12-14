@@ -23,6 +23,8 @@ arms:
 - ridge_router
 - xgboost_router
 - oracle_best_arm_per_pr
+- embedding_routers_ridge_and_xgboost_on_intent_diff_and_both_embeddings
+- normal_and_extended_fixed_replay_arms
 intervention: 'Normal is one pass with at most 15 comments; extended is two independent passes pooled, no comment limit. Router features were the 246 numeric pull-request features the review data store keeps (size, file kinds, patch statistics, repository history); the embedding variants add 24 principal components each of bge-m3 vectors of the title and file list and of the diff in chunks. The router chooses the arm whose predicted F1 is higher.'
 results:
 - metric: f1_unseen_repositories
@@ -55,15 +57,15 @@ results:
     diff_embedding_xgboost: 0.0450
     both_embeddings_ridge: 0.0440
     both_embeddings_xgboost: 0.0450
-    all_features_and_embeddings_for_comparison: 0.0462
-  derived: 'The rules router picked the fixed arm for every PR on embedding features alone (0.0462). The fixed arm is the last entry.'
+    fixed_extended: 0.0462
+  derived: 'The rules router picked the fixed arm for every PR on embedding features alone, so its F1 equals fixed extended (0.0462, the last entry, repeated for comparison). Adding all 246 base features to the embeddings gave the rules router 0.0447, as with base features alone (the `everything` section of emb-router-high.txt).'
 - metric: replay_recall_by_profile
   unit: share of high and medium gold findings matched
   direction: higher
   values:
     normal: 0.097
     extended: 0.118
-  derived: 'Over 1,231 and 1,220 PRs with gold findings; cost per PR 0.0248 and 0.0348 USD; findings posted per clean PR 3.08 and 4.03.'
+  derived: 'Recall over the 1,231 (normal) and 1,220 (extended) scored PRs that have gold findings of any severity (score-final.txt reports these counts for the overall recall of 0.089 and 0.113 and gives the high and medium figure without its own count). The 965 below is a different population: PRs with at least one high or medium gold finding and both arms measured; the two counts are not parts of one partition and cannot be combined by inclusion-exclusion. Cost per PR 0.0248 and 0.0348 USD; findings posted per clean PR 3.08 and 4.03.'
 - metric: which_prs_extended_helps
   unit: pull requests
   direction: higher
@@ -76,12 +78,12 @@ results:
   unit: features
   direction: lower
   values:
-    tested: 234
+    tested: 234  # of the 246 base features, the 234 that vary; the other 12 are constant (feature-audit.txt: '234 features vary')
     significant_after_correction: 0
   derived: 'Each feature against "extended better than normal": the smallest permutation p-value was 0.003, and no feature has a Benjamini-Hochberg q below 0.1; 17 feature pairs correlate above 0.95. Extended-better and extended-worse PRs have similar sizes; the worse group has more gold from one review bot and more concurrency findings, which reflects who reviewed the PR.'
 failures: 'The first runs on 1,251 PRs and the embedding variants of 2026-12-13 are not recorded: the background jobs did not receive the database setting, so the router saw no features and every learned policy equalled the fixed arm exactly. The numbers above are the reruns with features.'
 limitations:
-- 'One run per PR per arm: the benefit of extended on a single PR is mostly noise, so a router trained on it learns little; a repeat study (three runs per arm on the 240 PRs where any arm found something) is the proposed fix.'
+- 'One run per PR per arm: the benefit of extended on a single PR is mostly noise, so a router trained on it learns little; a repeat study (three runs per arm on the PRs where any arm found something: 230 by this record's counts, 101 extended better + 56 worse + 73 equal with something found; a list of 240 PRs in the owner's ~/work/review-router/hit-prs.json has no recorded definition and may use a wider gold set) is the proposed fix.'
 - 'Reviewer and matcher are free-group models, not the models of the ReviewBench rounds; recall of 0.1 is low because the gold includes findings other review bots raised that the free reviewer rarely finds.'
 - 'Gold depends on which bots reviewed a repository, so repository-level differences confound the label.'
 - 'Only two arms (normal and extended) were measured on all PRs; the other arms of the ReviewBench rounds exist on 112 PRs, too few for a router.'
