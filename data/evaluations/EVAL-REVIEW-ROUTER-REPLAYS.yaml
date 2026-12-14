@@ -1,7 +1,7 @@
 kind: eval
 id: EVAL-REVIEW-ROUTER-REPLAYS
-title: No feature set, embeddings included, picks a better review configuration per pull request than always using the extended profile
-headline: 'On 1,380 of the owner''s own pull requests replayed under the normal and extended profiles on the free group, rules, ridge regression and shallow XGBoost on 246 pull-request features (and on bge-m3 embeddings of the diff) did not beat always using extended on unseen repositories (on the forward-in-time split the rules router was 0.0018 F1 above fixed extended, inside the noise); an oracle that picked the better arm per PR would gain about 0.024 F1, so the gap exists but the features do not find it. Most of that gap is likely luck of single runs: 735 of 965 PRs found nothing under either arm.'
+title: No feature set, embeddings included, picks a significantly better review configuration per pull request than always using the extended profile
+headline: 'On 1,380 of the owner''s own pull requests replayed under the normal and extended profiles on the free group, rules, ridge regression and shallow XGBoost on 246 pull-request features (and on bge-m3 embeddings of the diff) did not beat always using extended on unseen repositories (on the forward-in-time split the rules router was 0.0018 F1 above fixed extended, inside the noise); an oracle that picked the better arm per PR would gain about 0.024 F1, so the gap exists but the features do not find it. Most of that gap is likely luck of single runs: 735 of 965 PRs with a high or medium gold finding and both arms measured found nothing under either arm (counts in this record are from the 2026-12-14 scoring snapshot before 30 failed replays were retried; after that, 974 PRs have both arms and such a finding).'
 status: executed
 maturity: exploratory
 run_date: '2026-12-14'
@@ -18,11 +18,16 @@ workload:
   split: repository-grouped folds (unseen repositories, 1,380 PRs) and the latest 20 percent in time (forward in time, 276 PRs); related PRs stay together
 model: free group of the model service (reviewer); the same group matches posted findings to gold
 arms:
+- normal
+- extended
 - fixed_extended
 - rules_router
 - ridge_router
 - xgboost_router
 - oracle_best_arm_per_pr
+- ridge_on_embeddings
+- xgboost_on_embeddings
+- rules_router_on_embeddings
 - embedding_routers_ridge_and_xgboost_on_intent_diff_and_both_embeddings
 - normal_and_extended_fixed_replay_arms
 intervention: 'Normal is one pass with at most 15 comments; extended is two independent passes pooled, no comment limit. Router features were the 246 numeric pull-request features the review data store keeps (size, file kinds, patch statistics, repository history); the embedding variants add 24 principal components each of bge-m3 vectors of the title and file list and of the diff in chunks. The router chooses the arm whose predicted F1 is higher.'
@@ -73,14 +78,14 @@ results:
     extended_better: 101
     extended_worse: 56
     equal: 808
-  derived: 'Of 965 PRs with a gold finding and both arms measured; 735 of the equal ones found nothing under either arm. Mean gain of extended 0.052 gold findings per PR (calculated). Each arm ran once per PR, so many differences are sampling noise.'
+  derived: 'Of 965 PRs with a high or medium gold finding and both arms measured (the snapshot before the retries; 974 after); 735 of the equal ones found nothing under either arm. Mean gain of extended 0.052 gold findings per PR (calculated). Each arm ran once per PR, so many differences are sampling noise.'
 - metric: feature_screening
   unit: features
   direction: lower
   values:
     tested: 234  # of the 246 base features, the 234 that vary; the other 12 are constant (feature-audit.txt: '234 features vary')
     significant_after_correction: 0
-  derived: 'Each feature against "extended better than normal": the smallest permutation p-value was 0.003, and no feature has a Benjamini-Hochberg q below 0.1; 17 feature pairs correlate above 0.95. Extended-better and extended-worse PRs have similar sizes; the worse group has more gold from one review bot and more concurrency findings, which reflects who reviewed the PR.'
+  derived: 'Each of the 246 features against "extended better than normal", after leaving out 12 that are constant or empty on the 965 screened PRs (234 tested): the smallest permutation p-value was 0.003, and no feature has a Benjamini-Hochberg q below 0.1; 17 feature pairs correlate above 0.95. Extended-better and extended-worse PRs have similar sizes; the worse group has more gold from one review bot and more concurrency findings, which reflects who reviewed the PR.'
 failures: 'The first runs on 1,251 PRs and the embedding variants of 2026-12-13 are not recorded: the background jobs did not receive the database setting, so the router saw no features and every learned policy equalled the fixed arm exactly. The numbers above are the reruns with features.'
 limitations:
 - 'One run per PR per arm: the benefit of extended on a single PR is mostly noise, so a router trained on it learns little; a repeat study (three runs per arm on the PRs where any arm found something: 230 by this record's counts, 101 extended better + 56 worse + 73 equal with something found; a list of 240 PRs in the owner's ~/work/review-router/hit-prs.json has no recorded definition and may use a wider gold set) is the proposed fix.'

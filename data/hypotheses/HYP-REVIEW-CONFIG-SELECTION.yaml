@@ -15,11 +15,11 @@ evidence:
   scope: 'Where the replays and router inputs are stored; the counts are recorded in EVAL-REVIEW-ROUTER-REPLAYS.'
 - ref: EVAL-REVIEW-ROUTER-REPLAYS
   relation: constrains
-  scope: '1,380 own PRs, normal and extended once each on the free group: rules, ridge and XGBoost on 246 features and on diff embeddings did not beat always using extended; no feature survives correction for the label "extended better"; one run per arm leaves the label noisy'
+  scope: '1,380 own PRs, normal and extended once each on the free group: rules, ridge and XGBoost on 246 features and on diff embeddings did not significantly beat always using extended; no feature survives correction for the label "extended better"; one run per arm leaves the label noisy'
 - ref: SRC-KLAUSSY-REVIEW-ROUTING
   relation: motivates
   scope: Existing conditional guidance motivates a controlled evaluation.
 validation: |-
   Use the Suite 3 configuration-selection protocol. Freeze heads, models, inputs and policies before held-out evaluation. Keep related PRs and repeats together.
 
-  Status 2026-12-14: first measured, not confirmed. On the owner's own pull requests replayed once per profile on the free group, the router variants and the embedding-feature variants did not beat the fixed extended arm (see the evaluation record); the label (extended better than normal on a PR) is mostly single-run noise, so the next step is a repeat study of three runs per arm on the 230 PRs where any arm found something (by the evaluation record's counts), and the hint arms (the findings of earlier pull requests in the same repository shown to the reviewer) are still being replayed. The router outputs, embeddings and hint files are not yet stored in the database.
+  Status 2026-12-14: first measured, not confirmed. On the owner's own pull requests replayed once per profile on the free group, the router variants and the embedding-feature variants did not significantly beat the fixed extended arm (see the evaluation record); the label (extended better than normal on a PR) is mostly single-run noise, so the next step is a repeat study of three runs per arm on the 230 PRs where any arm found something (by the evaluation record's counts), and the hint arms (the findings of earlier pull requests in the same repository shown to the reviewer) are still being replayed. The router outputs, embeddings and hint files are not yet stored in the database.

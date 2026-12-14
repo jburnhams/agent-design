@@ -1100,9 +1100,9 @@ pass is tolerated the same way.
 | large | split plus a generic second reviewer | 50.7 % | $0.18 | +3.0, not significant | [@EVAL-REVIEWBENCH-LARGE-PR] |
 | large | directory split / linked split | 42.7 % / 43.4 % | | worse than contiguous | [@EVAL-REVIEWBENCH-LARGE-PR] |
 | both | prompt content, repo guide, read less, small options | | | no gain | [@EVAL-REVIEWBENCH-PROMPT-CONTENT] [@EVAL-REVIEWBENCH-REPO-GUIDE] [@EVAL-REVIEWBENCH-READ-LESS] [@EVAL-REVIEWBENCH-SMALL-OPTIONS] |
-| both | per-PR choice of arm by features or embeddings | no better than fixed `extended` | | not adopted | [@EVAL-REVIEW-ROUTER-REPLAYS] |
+| both | per-PR choice of arm by features or embeddings | not significantly better than fixed `extended` | | not adopted | [@EVAL-REVIEW-ROUTER-REPLAYS] |
 
-On the owner's own 1,389 PRs on the free group `extended` found 0.118 of the high and medium gold findings and `normal` 0.097, at $0.035 and $0.025 a review [@EVAL-REVIEW-ROUTER-REPLAYS]. Still unmeasured: a second reviewer from a different model, findings of earlier pull requests shown to the reviewer (replays running), and running a focused test.
+On the owner's own PRs (1,389 replayed) on the free group `extended` found 0.118 of the high and medium gold findings and `normal` 0.097, at $0.035 and $0.025 a review [@EVAL-REVIEW-ROUTER-REPLAYS]. Still unmeasured: a second reviewer from a different model, findings of earlier pull requests shown to the reviewer (replays running), and running a focused test.
 
 ## 7. Re-review sessions: state, the interdiff, and thread reconciliation *(phase 2 — `medium.md` §3f)*
 
