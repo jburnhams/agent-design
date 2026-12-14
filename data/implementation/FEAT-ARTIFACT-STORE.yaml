@@ -4,7 +4,8 @@ title: Content-addressed artifact store
 design_status: accepted
 implementation: implemented
 evidence_level: untested
-decisions: []
+decisions:
+- DEC-KEEL-CODE-SANDBOX
 last_verified: '2026-12-02'
 verified_by: read the code at the pinned revision; not executed
 note: SHA-256 blobs with database provenance; large results and images are passed by reference.

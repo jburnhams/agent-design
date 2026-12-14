@@ -1,0 +1,22 @@
+id: DEC-KEEL-CODE-SANDBOX
+kind: decision
+title: A template may grant a persistent Python sandbox whose host functions are its own tools
+status: accepted
+date: '2026-12-14'
+decided_by: owner
+owner: jburnhams
+chosen: A template may grant `run_python` and `get_python_docs`. The REPL is persistent for the run and a failed call has no effect. The interpreter has no filesystem, network or imports, behind a swappable `Runner` (Pydantic Monty by default, a bubblewrap or `unshare` subprocess as the fallback; with neither the tools are not offered). Host functions are the template's own tools, each run with its own checks and capped at 500 calls per call, and none carries model-authored text to another model. Files come back as artifacts, with the source that made them kept as the canonical form; replay re-runs the calls in order and checks their output digests; big XML is inspected by mode (`InspectXml`) rather than read whole.
+rejected:
+- option: A general `execute(code)` on every surface
+- option: Keeping Code Mode deferred until a Forge data task needs it
+- option: A JavaScript engine (V8 sidecar or QuickJS on WASI) for Keel
+- option: Interpreter snapshots as the stored state
+- option: Child agents started from code, typed declarations or an on-disk catalogue of host functions, dispatched long scripts, a source-level step budget
+rationale: The trigger `spec/future.md` named for Code Mode (a task whose run needs results combined in a way no selector expresses) fired on drawing diagrams as SVG, where repeated elements and read-then-reshape changes are programs. Claude Code's REPL and Pi's codemode give the shape (persistent state, batching, what returns is the program's choice, a failed program applies nothing); Cloudflare, Codex and DeepSeek settle what bounds it. The engine is Python because every task, schema and artifact in Keel Core is Python-native, and the sandbox is bounded by the interpreter's own limits (10 s, 256 MB, recursion depth, output size) rather than a source-level step budget.
+basis: Thin evidence. The decision follows the owner's direction and the research read in jburnhams/prompts code-mode/ (Claude Code REPL, Pi codemode, Cloudflare, Codex, DeepSeek, read 2026-11-09). No evaluation yet shows that code beats direct output; the five-step ladder in strata-agent docs/diagrams.md is the measure, and a result where no step beats direct XML reverses the default for diagram templates, not the capability.
+origin:
+  ref: SRC-KEEL-DECISION-LOG
+  locator: §14a rows "Code sandbox" and "Code sandbox, not adopted"
+features:
+- FEAT-ARTIFACT-STORE
+supersedes_note: Supersedes spec/future.md's item "Code Mode, as the escape hatch focused tools cannot reach" for Keel (rewritten to keep only the Forge data surface and the static program check) and its clause that the engine is chosen when the trigger fires.
