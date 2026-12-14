@@ -393,6 +393,25 @@ def r21(where, server):
         err(where, f"R21 spec_invalid: {server['id']} is registered with workload auth but its snapshot's auth_profiles does not list the WAG profile; use service")
 
 
+def r21_self_test():
+    """R21's refusals fire on the cases authority.md §8 names (no failing example ships in contracts/)."""
+    cases = [
+        ({"mode": "workload"}, [], 1),
+        ({"mode": "service"}, [WAG_PROFILE], 1),
+        ({"mode": "service", "workload_declined_reason": "  "}, [WAG_PROFILE], 1),
+        ({"mode": "service", "workload_declined_reason": "grant TTL too short for batch jobs"}, [WAG_PROFILE], 0),
+        ({"mode": "workload"}, [WAG_PROFILE], 0),
+        ({"mode": "service"}, [], 0),
+    ]
+    for auth, profiles, want in cases:
+        before = len(errors)
+        r21("self-test", {"id": "fixture", "auth": auth, "snapshot": {"auth_profiles": profiles}})
+        got = len(errors) - before
+        del errors[before:]
+        if got != want:
+            err("check.py self-test", f"R21 on auth={auth} auth_profiles={profiles} gave {got} errors, expected {want}")
+
+
 def check_server_auth(where, spec, servers):
     _, tools_by_group = group_tools(spec)
     by_address = {t["tool"]: t.get("annotations", {}) for tools in tools_by_group.values() for t in tools}
@@ -626,6 +645,7 @@ def main():
     for path in sorted(SCHEMAS.glob("*.schema.json")):
         Draft202012Validator.check_schema(json.loads(path.read_text()))
     check_openapi()
+    r21_self_test()
 
     docs = {p.name: json.loads(p.read_text()) for d in EXAMPLES for p in sorted(d.glob("*.json")) if p.name != "registry.json"}
     registry = load_registries()
@@ -647,6 +667,7 @@ def main():
         if ref is None:
             err(fname, "no rule says what this example is")
             continue
+        before = len(errors)
         validate(fname, ref, doc)
         if fname.endswith(".template.json"):
             templates[(doc["name"], doc["version"])] = doc
@@ -656,7 +677,8 @@ def main():
             saved[(doc["name"], doc["version"])] = doc
         elif fname.endswith(".mcp-server.json"):
             servers[doc["id"]] = doc
-            r21(fname, doc)
+            if len(errors) == before:  # R21 reads auth fields the schema guarantees; skip on a schema-invalid doc
+                r21(fname, doc)
 
     flat_specs, params_by_template = {}, {}
     base_templates = {name for (name, _), t in templates.items() if t.get("runnable") is False}
