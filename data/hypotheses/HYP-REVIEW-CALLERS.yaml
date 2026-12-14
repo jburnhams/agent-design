@@ -16,7 +16,7 @@ evidence:
   scope: Bounded caller context in a public swarm prototype. It does not isolate the effect of caller lookup.
 - ref: EVAL-REVIEWBENCH-CONTRACT-LINE
   relation: constrains
-  scope: 'Single-stage Ember on 57 PRs, one run: the added instruction cost 6.2 recall points (paired t -2.4) for 3.4 fewer turns, and strata-agent reverted it. The multi-stage bugs finder and a held-out set chosen for contract breaks were not run.'
+  scope: 'Single-stage Ember on 57 PRs attempted (56 paired), one run: the added instruction cost 6.2 recall points (paired t -2.4) for 3.4 fewer turns, and strata-agent reverted it. The multi-stage bugs finder and a held-out set chosen for contract breaks were not run.'
 - ref: EVAL-REVIEWBENCH-PROMPT-V3
   relation: motivates
   scope: Existing exploratory small-model baseline changed both prompt scope and read batching.

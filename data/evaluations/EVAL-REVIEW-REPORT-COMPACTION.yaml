@@ -1,7 +1,7 @@
 kind: eval
 id: EVAL-REVIEW-REPORT-COMPACTION
-title: History compaction and a ReportFindings tool left recall on large PRs at 0.21 to 0.23 and cost 1.6 to 2.5 times the plain review
-headline: 'On 12 large PRs with 25 or more gold findings, uncapped, on the free model group, recall against gold was 0.21 to 0.23 in every arm; compaction cost 1.6 to 2.5 times the plain review and ReportFindings slightly more, so neither is on by default.'
+title: History compaction and a ReportFindings tool left recall on large PRs at 0.21 to 0.23; compaction cost 1.6 to 2.5 times the plain review and ReportFindings 1.13 times
+headline: 'On 12 large PRs with 25 or more gold findings, uncapped, on the free model group, recall against gold was 0.21 to 0.23 in every arm; compaction cost 1.6 to 2.5 times the plain review and ReportFindings 1.13 times, so neither is on by default.'
 status: executed
 maturity: exploratory
 run_date: '2026-12-13'

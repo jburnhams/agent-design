@@ -637,7 +637,7 @@ in `system-prompts.md` §2 carries this check. It uses the current finder and it
 existing token ceiling. The published swarm implementation supplies the caller
 lookup precedent [@SRC-REVENGINE-CONTEXT]. **Measured 2026-12-10, and not
 kept in the single-stage prompt.** Added to the single-stage finder on
-ReviewBench it cost 6.2 points of recall (paired t -2.4, 57 PRs, one run) for
+ReviewBench it cost 6.2 points of recall (paired t -2.4; 57 PRs attempted, 56 paired; one run) for
 3.4 fewer turns, and strata-agent reverted it [@EVAL-REVIEWBENCH-CONTRACT-LINE]
 [@HYP-REVIEW-CALLERS]. The `bugs` specialist keeps its sentence, unmeasured.
 

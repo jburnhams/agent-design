@@ -1,6 +1,6 @@
 kind: eval
 id: EVAL-REVIEW-ONESHOT-CHEAP
-title: No cheap, free or local model found more than 9 of 43 hand-checked known bugs in a one-shot review; the best was Haiku, one file per call, then a second check
+title: No cheap, free or local model found more than 10 of 43 hand-checked known bugs in a one-shot review; the best was Haiku, one file per call (10, or 9 with a second check)
 headline: 'Against 43 bugs that CodeRabbit marked Major, hand-checked, the best one-shot reviewer found 10 (23 %, Wilson 95 % 13 to 38 %; Haiku, one file per call, asked to list more) and 9 with a second check (21 %); on whole diffs Haiku found 7 (16 %) and Sonnet 5 (12 %); the automatic file-and-line score overstated hits by two to three times.'
 status: executed
 maturity: exploratory

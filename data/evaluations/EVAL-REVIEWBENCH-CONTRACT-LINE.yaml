@@ -1,7 +1,7 @@
 kind: eval
 id: EVAL-REVIEWBENCH-CONTRACT-LINE
-title: Adding the conditional changed-contract check to the single-stage review prompt cost 6.2 points of recall on 57 PRs, for 3.4 fewer turns; it was reverted
-headline: 'Against the v3 prompt on 57 PRs in six languages, v3 plus the changed-contract line scored recall 36.5 % against 41.6 % (paired -6.2 points, t -2.4) with precision 90.8 % against 91.9 %, 11.6 turns against 15.0 and $0.0230 against $0.0279; v3 plus only the reading change scored 40.4 % (-1.3, t -0.5), so the line, not the reading change, carried the loss.'
+title: Adding the conditional changed-contract check to the single-stage review prompt cost 6.2 points of recall on 57 PRs attempted (56 paired), for 3.4 fewer turns; it was reverted
+headline: 'Against the v3 prompt on 57 PRs in six languages (the line arm finished 56, so the paired figures are over 56), v3 plus the changed-contract line scored recall 36.5 % against 41.6 % (paired -6.2 points, t -2.4) with precision 90.8 % against 91.9 %, 11.6 turns against 15.0 and $0.0230 against $0.0279; v3 plus only the reading change scored 40.4 % (-1.3, t -0.5), so the line, not the reading change, carried the loss.'
 status: executed
 maturity: exploratory
 run_date: '2026-12-10'

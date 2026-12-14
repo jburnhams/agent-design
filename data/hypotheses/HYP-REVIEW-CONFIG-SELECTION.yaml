@@ -10,6 +10,9 @@ measures:
 - Unseen-repository and forward-time quality differences
 - Cost and tokens per attempted PR including preprocessing
 evidence:
+- ref: SRC-STRATA-AGENT-REVIEW-DATA
+  relation: constrains
+  scope: 'Where the replays and router inputs are stored; the in-progress status in the validation text (counts, invalidated runs) is from the owner''s private project thread of 2026-12-14, not a recorded result.'
 - ref: SRC-KLAUSSY-REVIEW-ROUTING
   relation: motivates
   scope: Existing conditional guidance motivates a controlled evaluation.
