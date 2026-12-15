@@ -14,7 +14,7 @@ origin:
   locator: 'review-data replay-hints, replay (arms normal-similar and normal-themes, --prs, --repeats) and replay-score'
 workload:
   dataset: the owner's own merged pull requests of the router study (1,389 replayed, high-severity gold from other reviewers confirmed by the judge); the repeat study used the 240 PRs where a normal or extended run had matched a high or medium gold finding, 204 of which have a high gold finding and all three runs of both arms scored
-  n: 204
+  n: 322  # the larger hint comparison (normal-similar); the other populations are named per result: 92 PRs for normal-themes, 204 for the repeat study
   split: 'paired by pull request; hints use only pull requests created before the one reviewed (themes, before the first of its month)'
 model: free group of the model service (reviewer and matcher); bge-m3 embeddings
 arms:
@@ -22,7 +22,7 @@ arms:
 - extended
 - normal_similar
 - normal_themes
-intervention: 'normal-similar adds up to three earlier pull requests of the same repository whose diff embedding is within cosine 0.45 of this one, with their gold findings, to the repository conventions; normal-themes clusters the repository''s earlier gold findings (cosine 0.72, at least three findings from two pull requests) and adds up to eight rules written from the clusters. Everything else is the normal profile (one pass, 15 comments). Repeat study: normal and extended, three runs each.'
+intervention: 'Normal is one pass with at most 15 comments; extended is two independent passes pooled, with no comment limit. normal-similar adds up to three earlier pull requests of the same repository whose diff embedding is within cosine 0.45 of this one, with their gold findings, to the repository conventions; normal-themes clusters the repository''s earlier gold findings (cosine 0.72, at least three findings from two pull requests) and adds up to eight rules written from the clusters. The hint arms are otherwise the normal profile. Repeat study: normal and extended, three runs each.'
 results:
 - metric: recall_of_high_gold_paired_with_plain_normal
   unit: share of high-severity gold findings matched, per pull request, averaged
@@ -46,8 +46,8 @@ results:
   values:
     run_zero_says_extended_ahead: 88
     still_ahead_in_runs_one_and_two: 27
-  derived: 'Mean difference in the held-out runs for those 88 PRs is +0.034, about the overall +0.048: choosing the PRs by run 0 selects no PR where extended is reliably better. A router trained on a one-run label learns that noise.'
-failures: 'An earlier hints run (2026-12-13) wrote no hint files because the units did not receive the database setting; the numbers here are the reruns. Hint arms were first measured on 320 and 91 PRs before 2 more were scored; the figures above use the final scoring. 30 of the original 1,389 replays failed on infrastructure errors and were retried.'
+  derived: 'Mean difference in the held-out runs for those 88 PRs is +0.034, about the overall +0.048: choosing the PRs by run 0 selects no PR where extended is reliably better. Single-run labels are unstable, so they give a router nothing reliable to learn from; this does not rule out a conditional benefit that a different signal or more runs per PR could find.'
+failures: 'An earlier hints run (2026-12-13) wrote no hint files because the units did not receive the database setting; the numbers here are the reruns. An earlier reading of the hint arms (320 and 91 PRs) counted gold findings of high and medium severity; this record counts high severity only, which is why the PR counts are 322 and 92. 30 of the original 1,389 replays failed on infrastructure errors and were retried.'
 limitations:
 - 'Free-group reviewer and matcher, not the ReviewBench models; recall near 0.1 leaves little to detect: a gain of a few points would not show in 322 PRs.'
 - 'Hints use gold findings of earlier PRs of the same repository, mostly from review bots; repositories with little history have no hint (normal-themes covers 92 PRs).'

@@ -18,11 +18,13 @@ evidence:
   scope: '1,380 own PRs, normal and extended once each on the free group: rules, ridge and XGBoost on 246 features and on diff embeddings did not significantly beat always using extended; no feature survives correction for the label "extended better"; one run per arm leaves the label noisy'
 - ref: EVAL-REVIEW-HINTS-AND-REPEATS
   relation: constrains
-  scope: 'Three runs per arm on 204 PRs: extended is better on average (+0.048 recall) but the per-PR label does not repeat, so it cannot be learned; hints from earlier PRs findings did not raise recall'
+  scope: 'Hints from earlier PRs findings did not raise recall (322 and 92 PRs); three runs per arm on 204 PRs: extended is better on average (+0.048 recall) but the single-run per-PR label is unstable, so it offers a router nothing reliable to learn from (not proof that no conditional benefit exists)'
 - ref: SRC-KLAUSSY-REVIEW-ROUTING
   relation: motivates
   scope: Existing conditional guidance motivates a controlled evaluation.
 validation: |-
   Use the Suite 3 configuration-selection protocol. Freeze heads, models, inputs and policies before held-out evaluation. Keep related PRs and repeats together.
 
-  Status 2026-12-14: first measured, not confirmed. On the owner's own pull requests replayed once per profile on the free group, the router variants and the embedding-feature variants did not significantly beat the fixed extended arm (see the evaluation record); the label (extended better than normal on a PR) is mostly single-run noise, so the next step is a repeat study of three runs per arm on the 240 PRs where a normal or extended run matched a high or medium gold finding (231 with both arms measured, 9 with one), and the hint arms (the findings of earlier pull requests in the same repository shown to the reviewer) are still being replayed. The router outputs, embeddings and hint files are not yet stored in the database.
+  Status 2026-12-14: first measured, not confirmed. On the owner's own pull requests replayed once per profile on the free group, the router variants and the embedding-feature variants did not significantly beat the fixed extended arm (see the evaluation record); the label (extended better than normal on a PR) is mostly single-run noise, so a repeat study followed.
+
+  Status 2026-12-15: the repeat study (three runs per arm on 204 of the 240 PRs, EVAL-REVIEW-HINTS-AND-REPEATS) found extended better on average (+0.048 recall) but the single-run per-PR label unstable (27 of 88 PRs showing extended ahead in one run stayed ahead in two more), and the two hint arms (findings of earlier pull requests in the same repository shown to the reviewer) did not change recall on paired PRs. Still not confirmed: no feature set found a per-PR benefit, and stored data is the one-run label; the router outputs, embeddings and hint files are not yet stored in the database.

@@ -4,7 +4,7 @@
 
 **Record that hints from earlier pull requests did not raise review recall, and that the per-PR "extended helps" label does not repeat** (branch `claude/review-hints-repeat-record`)
 
-Asked by Jonathan to check whether earlier PRs' findings (embeddings, themes) help the reviewer and whether the router's label is noise. New `data/evaluations/EVAL-REVIEW-HINTS-AND-REPEATS.yaml`: two hint arms made no difference to high-severity recall against plain normal on paired PRs; three runs per arm on 204 PRs show extended better on average (+0.048) but only 27 of 88 PRs where one run showed extended ahead stayed ahead, so a router cannot learn the label. `HYP-REVIEW-CONFIG-SELECTION` cites it.
+Asked by Jonathan to check whether earlier PRs' findings (embeddings, themes) help the reviewer and whether the router's label is noise. New `data/evaluations/EVAL-REVIEW-HINTS-AND-REPEATS.yaml`: two hint arms made no difference to high-severity recall against plain normal on paired PRs; three runs per arm on 204 PRs show extended better on average (+0.048) but only 27 of 88 PRs where one run showed extended ahead stayed ahead, so single-run labels are too unstable for a router to learn from. `HYP-REVIEW-CONFIG-SELECTION` cites it.
 
 ## 2026-12-14 (Code sandbox)
 
