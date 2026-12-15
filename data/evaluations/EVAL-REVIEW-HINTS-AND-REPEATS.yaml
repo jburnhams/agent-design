@@ -1,0 +1,56 @@
+kind: eval
+id: EVAL-REVIEW-HINTS-AND-REPEATS
+title: Hints drawn from earlier pull requests' findings did not raise review recall, and the "extended helps on this PR" label does not repeat between runs
+headline: 'On the owner''s own pull requests replayed on the free group, adding the findings of earlier similar pull requests (normal-similar, 322 PRs) or recurring themes of earlier findings (normal-themes, 92 PRs) as repository conventions did not change recall of high-severity gold findings against plain normal (similar 0.101 against 0.102, themes 0.067 against 0.079; both paired intervals include zero). A repeat study of three runs per arm on 204 PRs found extended better than normal on average (recall 0.403 against 0.354, difference +0.048, 95 percent interval +0.013 to +0.086), but the PRs where one run showed extended ahead did not stay ahead in two further runs (27 of 88 did), so the per-PR label a router would learn is mostly noise.'
+status: executed
+maturity: exploratory
+run_date: '2026-12-15'
+hypothesis: HYP-REVIEW-CONFIG-SELECTION
+source: SRC-STRATA-AGENT-REVIEW-DATA
+origin:
+  repository: jburnhams/strata-agent
+  revision: ad15b7018736acc31eddbc560ab91f9e58f0a17e
+  path: src/strataagent/reviewdata/hints.py
+  locator: 'review-data replay-hints, replay (arms normal-similar and normal-themes, --prs, --repeats) and replay-score'
+workload:
+  dataset: the owner's own merged pull requests of the router study (1,389 replayed, high-severity gold from other reviewers confirmed by the judge); the repeat study used the 240 PRs where a normal or extended run had matched a high or medium gold finding, 204 of which have a high gold finding and all three runs of both arms scored
+  n: 322  # the larger hint comparison (normal-similar); the other populations are named per result: 92 PRs for normal-themes, 204 for the repeat study
+  split: 'paired by pull request; hints use only pull requests created before the one reviewed (themes, before the first of its month)'
+model: free group of the model service (reviewer and matcher); bge-m3 embeddings
+arms:
+- normal
+- extended
+- normal_similar
+- normal_themes
+intervention: 'Normal is one pass with at most 15 comments; extended is two independent passes pooled, with no comment limit. normal-similar adds up to three earlier pull requests of the same repository whose diff embedding is within cosine 0.45 of this one, with their gold findings, to the repository conventions; normal-themes clusters the repository''s earlier gold findings (cosine 0.72, at least three findings from two pull requests) and adds up to eight rules written from the clusters. The hint arms are otherwise the normal profile. Repeat study: normal and extended, three runs each.'
+results:
+- metric: recall_of_high_gold_paired_with_plain_normal
+  unit: share of high-severity gold findings matched, per pull request, averaged
+  direction: higher
+  values:
+    normal_similar: 0.101
+    normal_similar_plain_normal_same_prs: 0.102
+    normal_themes: 0.067
+    normal_themes_plain_normal_same_prs: 0.079
+  derived: 'normal-similar: 322 PRs, 23 better, 24 worse, mean difference 0.000 (bootstrap interval -0.028 to +0.027). normal-themes: 92 PRs (themes need a repository history), 8 better, 5 worse, mean -0.012 (interval -0.056 to +0.028). Share of posted findings that match a gold one is 0.060 and 0.062 for the hint arms over their own PR sets against 0.055 for normal over all PRs (not paired, not comparable). Cost per PR 0.0087 and 0.0082 is lower than normal''s 0.023 only because the arms were run on the cheaper free group days later (calculated by the replay report).'
+- metric: recall_of_high_gold_three_runs_per_arm
+  unit: share of high-severity gold findings matched, per pull request, averaged over three runs
+  direction: higher
+  values:
+    normal: 0.354
+    extended: 0.403
+  derived: 'Difference +0.048 over 204 PRs (bootstrap 95 percent interval +0.013 to +0.086); extended ahead on 99, behind on 58, equal on 47 by the three-run mean. The same PR varies between runs of one arm by a mean standard deviation of 0.155 (normal) and 0.164 (extended). The PRs are the ones where an earlier run found something, so the recall is higher than over all PRs.'
+- metric: does_the_label_repeat
+  unit: pull requests
+  direction: higher
+  values:
+    run_zero_says_extended_ahead: 88
+    still_ahead_in_runs_one_and_two: 27
+  derived: 'Mean difference in the held-out runs for those 88 PRs is +0.034, about the overall +0.048: choosing the PRs by run 0 selects no PR where extended is reliably better. Single-run labels are unstable, so they give a router nothing reliable to learn from; this does not rule out a conditional benefit that a different signal or more runs per PR could find.'
+failures: 'An earlier hints run (2026-12-13) wrote no hint files because the units did not receive the database setting; the numbers here are the reruns. An earlier reading of the hint arms (320 and 91 PRs) counted gold findings of high and medium severity; this record counts high severity only, which is why the PR counts are 322 and 92. 30 of the original 1,389 replays failed on infrastructure errors and were retried.'
+limitations:
+- 'Free-group reviewer and matcher, not the ReviewBench models; recall near 0.1 leaves little to detect: a gain of a few points would not show in 322 PRs.'
+- 'Hints use gold findings of earlier PRs of the same repository, mostly from review bots; repositories with little history have no hint (normal-themes covers 92 PRs).'
+- 'The repeat study is restricted to PRs where an earlier run already found a gold finding, which inflates recall and may understate how often both arms find nothing.'
+- 'Hints were added as repository conventions in the opening message; other placements (a separate message, the tool results) were not tried.'
+reproducibility: 'Results and scores are under ~/work/review-replays and, for replays and scores, in the strata-agent database (`rd_replays`); the analysis outputs are repeat-study.txt and hints-paired.txt under ~/work/review-router on the owner''s machine; the arms, hint builder and replay options are in strata-agent PR 112.'
