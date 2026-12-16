@@ -1,0 +1,15 @@
+id: HYP-DIAGRAM-SANDBOX-ENGINE
+kind: hypothesis
+statement: The choice of Python sandbox engine (Monty, a subprocess, Eryx) changes how well an author agent draws diagrams, once the engine's habits no longer make the model's code fail.
+status: exploratory-evidence
+comparison: the same profiles on each engine over the same briefs, by share of briefs met, fidelity score, wall time and per-call error rate of the code tool
+measures:
+- share of briefs met
+- fidelity score against the brief's checks (0 to 1)
+- run_python calls that failed
+evidence:
+- ref: EVAL-DIAGRAM-SANDBOX-ENGINES
+  relation: constrains
+  scope: 30 to 33 of 36 runs met and fidelity 0.80 to 0.85 on every engine, so quality did not separate them; the per-call error rate fell from 0.20 to 0.27 to 0.08 to 0.10 once `await` became optional and failures carried a hint
+validation: A larger and harder brief set (more tier 5 briefs, repeats) on one paid author model, so differences of a few briefs are not drowned by a free model's truncated tool calls.
+owner: jburnhams

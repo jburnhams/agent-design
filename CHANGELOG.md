@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-16 (Specialist SVG models and the sandbox engines)
+
+**Record the specialist text-to-SVG evaluation, the sandbox engine comparison and the leniency change** (branch `claude/specialist-svg-record2`)
+
+Asked by Jonathan to write results and decisions up here. New `data/evaluations/EVAL-DIAGRAM-SPECIALISTS.yaml` (30 briefs: five specialists alone scored 0.016 to 0.067 against 0.855 for the author agent, which was no better started from a specialist's drawing, 0.852), `EVAL-DIAGRAM-SANDBOX-ENGINES.yaml` (36-run batches: no engine separated briefs met or fidelity; optional `await` and failure hints took failed code-tool calls from about a quarter to about a tenth), hypotheses `HYP-DIAGRAM-SPECIALIST-SVG` and `HYP-DIAGRAM-SANDBOX-ENGINE`, decisions `DEC-DIAGRAM-SPECIALIST-SVG` (an option the author can start from, not the drawer or the default first draft) and `DEC-DIAGRAM-SANDBOX-LENIENCY` (lenient where the intent is clear, a remedy on common failures, engine not chosen on quality), two rows in `spec/keel/decisions.md` §14a, point 10 in `spec/keel/tools-and-agents.md` §4i, and `FEAT-CODE-SANDBOX` points at both. Thin evidence all round (one free author, one drawing per arm, no person has judged yet); the blind human eval is `diagram-arms-blind` in strata-models, and the agent arms are being rerun on one paid author, to be recorded when they finish.
+
 ## 2026-12-15 (Review hints and repeat study)
 
 **Record that hints from earlier pull requests did not raise review recall, and that the per-PR "extended helps" label does not repeat** (branch `claude/review-hints-repeat-record`)

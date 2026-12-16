@@ -1,0 +1,81 @@
+kind: eval
+id: EVAL-DIAGRAM-SANDBOX-ENGINES
+title: The Python sandbox engine did not change how well the diagram agent drew; making `await` optional and adding hints cut the code tool's failed calls from about a quarter to a tenth
+headline: 'On 18 briefs of difficulty tiers 3 to 5, two runs each (36 runs per batch), the diagram author met 30 to 33 of 36 briefs with a mean fidelity of 0.80 to 0.85 on every engine and profile tried (Monty, subprocess, Eryx), so the engine did not separate them. What did differ was how often the code tool failed: 17 of 64 calls (monty_xml on Monty), 12 of 48 (on Eryx) and 13 of 61 (monty_strings on Eryx) before, and 5 of 51, 6 of 61 and 3 of 38 after the sandbox accepted `await` or no `await` on any engine and put a one-line remedy on the failures models meet most.'
+status: executed
+maturity: exploratory
+run_date: '2026-12-15'
+hypothesis: HYP-DIAGRAM-SANDBOX-ENGINE
+source: SRC-STRATA-AGENT-PROGRESS
+origin:
+  repository: jburnhams/strata-agent
+  revision: 2cde6ce64d1f9539821661623ef9b2ea8cb425e3
+  path: src/strataagent/sandbox.py
+  locator: 'diagram-arms --arms svg:monty_xml / svg:monty_strings with STRATA_AGENT_SANDBOX_RUNNER monty, subprocess or eryx; the await adapter and hints (adapt_awaits, _hint) are in the pull request that follows this revision'
+workload:
+  dataset: the diagram brief corpus of strata-agent (docs/diagram-briefs/corpus), tiers 3 to 5, 18 briefs
+  n: 36  # runs per batch: 18 briefs, two runs each
+  split: 'the same briefs and repeats for every batch; batches tagged sandbox-* (before the change) and sandbox2-* (after)'
+model: 'author on the free group of the model service (Muse Ember at the time), judge and strict scorer on free models'
+arms:
+- monty_xml on Monty
+- monty_xml on Eryx
+- monty_strings on Monty
+- monty_strings on the subprocess runner
+- monty_strings on Eryx
+intervention: 'Two author profiles (code that builds the drawing as XML or as strings, `monty_xml` and `monty_strings`) run on each Python engine in turn, and the sandbox then changed: `await` optional on every engine (host functions and the functions that call them awaited automatically on Eryx, awaits on plain functions dropped, awaits stripped elsewhere) and a one-line remedy appended to the failures models met most (file access, a callable passed to `re.sub`, `globals`/`eval`/`open`, keyword arguments to `emit`, timeouts). The batches were rerun after the change for the three cases that had failed on habits.'
+results:
+- metric: briefs_met
+  unit: runs out of 36 whose approved drawing passed the brief's checks
+  direction: higher
+  values:
+    monty_xml_monty_before: 30
+    monty_xml_monty_after: 30
+    monty_xml_eryx_before: 30
+    monty_xml_eryx_after: 31
+    monty_strings_monty: 30
+    monty_strings_subprocess: 30
+    monty_strings_eryx_before: 33
+    monty_strings_eryx_after: 31
+  derived: 'No engine or profile is ahead by more than three runs in 36; the failures were mostly truncated tool-call JSON from the free author and the step budget on the hardest briefs, not the engine (hand-read, not counted).'
+- metric: mean_fidelity
+  unit: strict vision score of the approved drawing against the brief's own checks, 0 to 1 (a run with no approved drawing scores 0)
+  direction: higher
+  values:
+    monty_xml_monty_before: 0.851
+    monty_xml_monty_after: 0.835
+    monty_xml_eryx_before: 0.810
+    monty_xml_eryx_after: 0.798
+    monty_strings_monty: 0.812
+    monty_strings_subprocess: 0.816
+    monty_strings_eryx_before: 0.804
+    monty_strings_eryx_after: 0.832
+- metric: wall_seconds_per_run
+  unit: seconds over the run tree, mean
+  direction: lower
+  values:
+    monty_xml_monty_before: 289
+    monty_xml_monty_after: 231
+    monty_xml_eryx_before: 192
+    monty_xml_eryx_after: 164
+  derived: 'Eryx runs were faster than Monty runs in both batches, but the batches ran at different times against a rate-limited free model, so the difference is not attributed to the engine.'
+- metric: failed_run_python_call_rate
+  unit: share of `run_python` calls in the batch that the tool answered with an error (calculated from the counts in derived)
+  direction: lower
+  values:
+    monty_xml_monty_before: 0.27
+    monty_xml_monty_after: 0.10
+    monty_xml_eryx_before: 0.25
+    monty_xml_eryx_after: 0.10
+    monty_strings_monty_before: 0.20
+    monty_strings_subprocess_before: 0.03
+    monty_strings_eryx_before: 0.21
+    monty_strings_eryx_after: 0.08
+  derived: 'Failed of all calls: monty_xml on Monty 17 of 64 then 5 of 51; on Eryx 12 of 48 then 6 of 61; monty_strings on Monty 9 of 46, on the subprocess runner 1 of 30, on Eryx 13 of 61 then 3 of 38. Before the change a hand reading of the monty_xml on Monty failures found 3 caused by the code and 14 by a brief rule the tool refused; on Eryx 5 and 7. The subprocess runner failed least, probably because it lets more code run than the in-process engines (it runs the code in a separate confined process that can write files inside its own sandbox directory), a looser capability set it is kept for only as the fallback.'
+failures: 'The Monty sandbox cannot call a callable as the replacement of `re.sub`, use `globals`, or write to `/tmp`; the Eryx sandbox failed once on an `await` of a plain function and once on a 10 second limit. Batches for three profile-engine pairs were not rerun after the change, only the three that had failed on habits. Counts of failed calls include refusals the brief itself causes, which no engine change removes.'
+limitations:
+- 'One free author model, one run of each batch after the change; a difference of one to three briefs in 36 is within what rerunning the same batch gives, so no engine is ranked.'
+- 'The free model''s quota and truncation limits dominated the failures on the hardest briefs, which hides what the engine itself adds.'
+- 'The before and after batches ran hours apart; the after batches also used a changed sandbox, so their fidelity is not a controlled comparison with the earlier ones.'
+- 'The failed-call counts were tallied from the run events in the database after the fact and the before-change classification into code and brief-rule failures was done by reading, not by a rule.'
+reproducibility: 'Runs are in the strata-agent database with the experiment tags sandbox-xml-monty, sandbox-xml-eryx, sandbox-strings-monty, sandbox-strings-subprocess, sandbox-strings-eryx (before) and sandbox2-xml-monty, sandbox2-xml-eryx, sandbox2-strings-eryx (after); `strata-agent diagram-report --experiment NAME` reads one back and `diagram-arms` with `STRATA_AGENT_SANDBOX_RUNNER` set runs one. Failed-call counts come from the `tool_result` events named `run_python` of those runs.'
