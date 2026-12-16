@@ -12,5 +12,5 @@ rejected:
 rationale: Live reviews and evals have different goals (quality and reliability of what is posted, against many comparable runs at no cost), and a single setting makes a live change move every eval baseline and an eval run spend money by accident. The same rule already holds for the diagram evals.
 basis: Owner decision, no external source or evaluation.
 origin:
-  ref: SRC-STRATA-AGENT-PROGRESS
+  ref: SRC-STRATA-AGENT-PROGRESS-2026-12-16
   locator: strata-agent #137, docs/review.md "Benchmark: ReviewBench"

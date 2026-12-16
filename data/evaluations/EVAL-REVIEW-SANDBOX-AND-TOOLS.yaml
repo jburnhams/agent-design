@@ -1,12 +1,12 @@
 kind: eval
 id: EVAL-REVIEW-SANDBOX-AND-TOOLS
 title: A Python sandbox gave the review agent no recall gain, and what it wrote was turned into plain tool options at no loss
-headline: 'On 57 ReviewBench PRs no sandbox engine raised recall over the plain tools (eryx 38.4 to 39.5 %, Monty 35.5 to 39.6 %, QuickJS 38.2 %, plain tools 37.4 to 40.6 % on the same code, judge noise about 2 points); eryx made the fewest tool errors (8 to 13 % against 22 to 28 %). Reading what the sandbox was used for produced batch, glob, history, block and grep options; with them in the plain tools the sandbox calls fell from 295 to 197 and git cells from 43 to 22, at recall within noise and fewer turns.'
+headline: 'On 57 ReviewBench PRs no sandbox engine raised recall over the plain tools (eryx 38.4 to 39.5 %, Monty 35.5 to 39.6 %, QuickJS 38.2 %, plain tools 37.4 to 40.6 % on earlier and later code states, so only the three first-screen engines, run on identical tools and wording, are a paired comparison; judge noise about 2 points); eryx made the fewest tool errors (8 to 13 % against 22 to 28 %). Reading what the sandbox was used for produced batch, glob, history, block and grep options; with them in the plain tools the sandbox calls fell from 295 to 197 and git cells from 43 to 22, at recall within noise and fewer turns.'
 status: executed
 maturity: exploratory
 run_date: '2026-12-16'
 hypothesis: HYP-REVIEW-CODE-SANDBOX
-source: SRC-STRATA-AGENT-PROGRESS
+source: SRC-STRATA-AGENT-PROGRESS-2026-12-16
 origin:
   repository: jburnhams/strata-agent
   revision: "29a2c5ba9c156572480b9071511be455af626d67"

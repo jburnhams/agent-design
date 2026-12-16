@@ -17,7 +17,7 @@ evidence:
   relation: supports
   scope: '57 PRs, one run per PR per arm, judge noise about 2 points; no recall gain from the sandbox; the options were adopted as bug fixes and features, not proven arms'
 origin:
-  ref: SRC-STRATA-AGENT-PROGRESS
+  ref: SRC-STRATA-AGENT-PROGRESS-2026-12-16
   locator: strata-agent #126, #127, #130, #132, #134, #135, #136; docs/progress.md "What the reviewer does in a Python sandbox, and the tools that came from it"
 hypotheses:
 - HYP-REVIEW-CODE-SANDBOX
