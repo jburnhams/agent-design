@@ -1,0 +1,24 @@
+id: DEC-REVIEW-TOOL-SURFACE-AND-SHARES
+kind: decision
+title: Give the reviewer what it builds in a sandbox as a few flexible tools; keep the sandbox off and offer any tool to a share of reviews to keep watching
+status: accepted
+date: '2026-12-16'
+decided_by: owner
+owner: jburnhams
+chosen: 'The review tools stay few and each does a lot with lenient parameters: ReadFile (windows, a pattern, a block between two patterns, plain text, another revision, several files and globs), Grep (ripgrep-style options), ListFiles (a glob across folders, another revision), a History tool (commits, blame, a commit, message and pickaxe search) and batch arguments (reads, patterns). A Python sandbox (run_python, read-only, source reading only: no processes, no network, no writes, no project build) exists but is off in every profile, because it gave no recall gain. Any tool can be offered to a share of live reviews (review_tool_shares: name=percent), drawn once per pull request and tool and recorded in the run, so a new tool is A/B tested on real reviews and the sandbox keeps showing what the reviewer reaches for.'
+rejected:
+- option: Leave the sandbox on for every review
+- option: Make the sandbox an execution environment for the project (run tests, build, call git)
+- option: A separate tool for each thing the sandbox cells did
+- option: Tune the sandbox instructions only, without tools
+rationale: 'On 57 PRs the sandbox did not raise recall on any engine, while the cells showed the same few jobs again and again (batching reads and greps, finding files in every folder, git history, blocks of a file, regex across files); building them as plain options kept recall within noise and cut turns, and the sandbox calls fell from 295 to 197 (git cells 43 to 22). A reviewer role with a shell is the confused-deputy case spec/review.md already rejects, so the sandbox reads source only. A per-tool share lets a tool be tested on live reviews without an offline arm.'
+evidence:
+- ref: EVAL-REVIEW-SANDBOX-AND-TOOLS
+  relation: supports
+  scope: '57 PRs, one run per PR per arm, judge noise about 2 points; no recall gain from the sandbox; the options were adopted as bug fixes and features, not proven arms'
+origin:
+  ref: SRC-STRATA-AGENT-PROGRESS
+  locator: strata-agent #126, #127, #130, #132, #134, #135, #136; docs/progress.md "What the reviewer does in a Python sandbox, and the tools that came from it"
+hypotheses:
+- HYP-REVIEW-CODE-SANDBOX
+supersedes_note: Adds to spec/review.md §6b a tool surface and the per-tool share (§6c). Supersedes nothing earlier; the no-shell rule of DEC-KEEL-GITHUB-REVIEW stands.
