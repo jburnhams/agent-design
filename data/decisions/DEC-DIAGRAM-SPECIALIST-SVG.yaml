@@ -1,0 +1,23 @@
+id: DEC-DIAGRAM-SPECIALIST-SVG
+kind: decision
+title: A specialist text-to-SVG model is an option the diagram task can start from, not its drawer and not its default first draft
+status: accepted
+date: '2026-12-16'
+decided_by: owner
+owner: jburnhams
+chosen: 'Specialist text-to-SVG models (SVGThinker-7B, IntroSVG-7B, SVGen-coder-7B, InternSVG-8B, OmniSVG 1.1 4B; image-to-SVG Unlimited-SVG and RefineSVG-7B) are kept in the model service under their own roles (`svg-draw`, `vectorise`) and the diagram task can start the author from one (`svg:<profile>@<model>`) or score one alone (`specialist:<model>`), but the diagram task does not use one to draw a brief by itself, and a specialist drawing is not the default first draft. SVGThinker-7B stays the default `svg-draw` model. A drawing is made once per brief and model and reused by every arm that wants it.'
+rejected:
+- option: A specialist alone as the diagram drawer
+- option: A specialist's drawing as the default first draft for the author agent
+- option: Replacing the default `svg-draw` model with a newer specialist
+rationale: 'On 30 briefs a specialist alone scored a mean strict fidelity of 0.016 to 0.067 against 0.855 for the author agent alone, because the specialists draw a picture but not the labels, relations and requirements a diagram brief states [@EVAL-DIAGRAM-SPECIALISTS]. Started from SVGThinker-7B''s drawing the agent scored 0.852 (29 of 30 met against 27), so the draft did not raise quality, only perhaps the run time; against one another a local vision judge preferred SVGThinker-7B to each of the others on most briefs and only it returned a valid, complete SVG every time [@EVAL-DIAGRAM-SPECIALISTS]. Thin evidence. One drawing per brief per arm, free-group author at different times, a vision judge that agreed with itself on 69 percent of swapped pairs, and no person has judged yet. Reverse it if the blind human eval (`diagram-arms-blind` in strata-models) prefers the agent started from a specialist''s drawing to the agent alone, or if the agent arms rerun on one paid author show a quality gain from the draft.'
+evidence:
+- ref: EVAL-DIAGRAM-SPECIALISTS
+  relation: motivates
+  scope: fidelity of specialists alone against the agent and the agent started from a draft; specialist against specialist
+origin:
+  ref: SRC-KEEL-DECISION-LOG
+  locator: §14a row "Specialist SVG models"
+hypotheses:
+- HYP-DIAGRAM-SPECIALIST-SVG
+supersedes_note: 'Narrows the earlier plan to see whether a specialist could be the agent''s starting point or a sub-agent it calls (strata-agent `monty_specialist` profile): a specialist is a draft source an author may start from, not a tool the author is expected to call.'

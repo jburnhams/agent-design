@@ -1,0 +1,61 @@
+kind: eval
+id: EVAL-DIAGRAM-SPECIALISTS
+title: Specialist text-to-SVG models drew pictures but not the diagram the brief asks for; started from one of their drawings the author agent was no better, only quicker in this run
+headline: 'On 30 briefs, five specialist text-to-SVG models alone scored a mean strict fidelity of 0.016 to 0.067 against the brief''s own checks, where strata-agent''s author agent alone scored 0.855 (27 of 30 met) and the same agent started from SVGThinker-7B''s drawing 0.852 (29 of 30 met, in 81 seconds a run against 190). The specialists draw a plausible picture but not the labels, relations and requirements a diagram brief states. Among the specialists themselves, a local vision judge preferred SVGThinker-7B to each of the other four on most briefs (the best of them, IntroSVG-7B, won 6 against it, lost 16 and tied 8), and SVGThinker-7B was the only one to return a valid, complete SVG on every brief.'
+status: executed
+maturity: exploratory
+run_date: '2026-12-16'
+hypothesis: HYP-DIAGRAM-SPECIALIST-SVG
+source: SRC-STRATA-AGENT-PROGRESS
+origin:
+  repository: jburnhams/strata-agent
+  revision: b5ee71370fd1ddcf62413ba3b140af81be7bc3f3
+  path: src/strataagent/diagrams/specialist_eval.py
+  locator: 'diagram-arms --arms specialist:<model> and svg:monty_xml@<model> (experiments specialist-vs-agent, specialist-start); the specialist models and the svg-draw-briefs eval are in jburnhams/strata-models at 269a893643b28632272f3791f5237657ac949cac'
+workload:
+  dataset: the 30 diagram and illustration briefs of strata-agent's corpus (docs/diagram-briefs/corpus, tiers 1 to 5)
+  n: 30
+  split: 'each brief drawn once per arm; arms compared on the same briefs; the specialist-alone and svg-draw-briefs comparisons are one drawing per brief per model'
+model: 'specialists: SVGThinker-7B, IntroSVG-7B, SVGen-coder-7B, InternSVG-8B and OmniSVG 1.1 4B run locally through the model service; author agent: the free group (Muse Ember at the time); judge and scorer: a free vision model (Nemotron) for the agent comparison, the local Qwen 3.5 9B vision model for the specialist-against-specialist pairs'
+arms:
+- agent (svg:monty_xml, no starting drawing)
+- agent started from SVGThinker-7B's drawing
+- agent started from OmniSVG 1.1 4B's drawing
+- specialist alone (five models)
+intervention: 'A specialist arm asks the model for one SVG of the brief (words only, with labels and sizes removed from the prompt), fits it to the brief''s canvas and palette, and scores it like an author''s drawing. A start arm hands that drawing to the author agent as a removable `draft` group and lets it refine or replace it. A stored specialist drawing is reused by every start arm instead of asked for again.'
+results:
+- metric: mean_fidelity
+  unit: strict vision score against the brief's own checks, 0 to 1 (a brief without a drawing is not counted for that model)
+  direction: higher
+  values:
+    agent: 0.855
+    agent_from_svgthinker_7b: 0.852
+    specialist_svgthinker_7b: 0.067
+    specialist_introsvg_7b: 0.031
+    specialist_svgen_coder_7b: 0.034
+    specialist_internsvg_8b: 0.030
+    specialist_omnisvg_4b: 0.016
+  derived: 'Specialist drawings counted: 30 for SVGThinker-7B and 13 for InternSVG-8B (the others lost rows to a database timeout during a long model load, since fixed), 22 for OmniSVG. Illustrations (corpus briefs without a diagram layout) scored 0.797 for the agent started from a draft against 0.794 for the agent alone. The agent run counts are from the batch tagged specialist-vs-agent and specialist-start; the specialist counts are as stored.'
+- metric: briefs_met
+  unit: runs out of 30 whose approved drawing passed the brief's checks
+  direction: higher
+  values:
+    agent: 27
+    agent_from_svgthinker_7b: 29
+  derived: 'Mean steps (agent turns over the run tree) 9.4 for the agent and 9.6 started from a draft; mean wall time 190 and 81 seconds. The two batches ran at different times against a rate-limited free model, so the time difference is not attributed to the draft.'
+- metric: briefs_won_against_svgthinker_7b
+  unit: briefs out of 30 on which a local vision judge preferred the model's drawing to SVGThinker-7B's (118 of 120 pairs judged; two failed on the token limit)
+  direction: higher
+  values:
+    introsvg_7b: 6
+    svgen_coder_7b: 5
+    internsvg_8b: 4
+    omnisvg_4b: 3
+  derived: 'Lost and tied: IntroSVG-7B 16 and 8, SVGen-coder-7B 15 and 10, InternSVG-8B 15 and 10, OmniSVG 17 and 9. Valid and complete SVG (checked mechanically): SVGThinker-7B 100 and 100 percent, IntroSVG-7B 100 and 80, SVGen-coder-7B 80 and 46.7, InternSVG-8B 100 and 46.7, OmniSVG 70 and 70. Seconds per drawing (as the eval reports them) 27.8, 62.2, 45.6, 74.9, 63.6 in that order; OmniSVG''s first load took 598 seconds.'
+failures: 'InternSVG and OmniSVG specialist rows and the agent-from-draft rows for them failed twice on a Postgres idle-in-transaction timeout while a large model loaded (fixed by committing before the model is asked) and then on the free model''s daily quota (900 calls a day, limits reported as a wait of about 15,000 seconds); those are not model failures and the arms are missing rows. StarVector 8B did not load on a 12 GB card and was dropped. Image-to-SVG specialists (Unlimited-SVG, RefineSVG-7B) were added to the model service but not yet run in their eval.'
+limitations:
+- 'One drawing per brief per arm; the agent figures come from the free group at different times, and the free model''s quota ended runs for two of the start arms.'
+- 'The local vision judge agreed with itself on only 69 percent of order-swapped pairs and no person has judged yet: the specialist-against-specialist ranking is weak evidence. A blind human eval (`diagram-arms-blind` in strata-models) is ready for it.'
+- 'The fidelity score is strict against the brief''s checks (labels, relations, requirements); a specialist that draws a good picture without the labels scores near zero, which is the brief''s point but says little about the picture alone.'
+- 'The agent arms used a free model that may leave the free group; they are rerun on one paid small-group author so every arm shares an author (not done at the time of this record).'
+reproducibility: 'Runs are in the strata-agent database under the experiment tags specialist-vs-agent, specialist-vs-agent-2, specialist-start and specialist-start-2; `strata-agent diagram-report --experiment NAME` reads one back and `diagram-export` writes the drawings and the spec for judging. The svg-draw-briefs eval outputs and judgments are in the strata-models database (`strata-models eval report svg-draw-briefs`).'
