@@ -1,0 +1,26 @@
+id: DEC-DIAGRAM-SANDBOX-LENIENCY
+kind: decision
+title: The code sandbox accepts a model's habits where the intent is clear, and says what to do instead where it is not; the engine is not chosen on quality
+status: accepted
+date: '2026-12-16'
+decided_by: owner
+owner: jburnhams
+chosen: 'In the persistent code sandbox (§4i) `await` is optional on every engine: a program is rewritten once before it runs, so host functions (and functions that call them) are awaited where the engine needs it and an `await` on a plain function is dropped, and code that needs no change is left as written. A failure a model meets often (file access, a callable passed to `re.sub`, `globals`/`locals`/`eval`/`exec`/`open`, keyword arguments to `emit`, a timeout) carries a one-line remedy. The engine stays a deployment choice behind the `Runner` (Monty default, Eryx and the subprocess runner as Python alternatives): quality did not separate them.'
+rejected:
+- option: Telling the model, in the tool description, to use `await` on one engine and not on another
+- option: Refusing code that awaits a plain function or forgets to await a host function
+- option: Choosing one engine for diagram drawing on the batch results
+- option: Giving the model engine-specific prompts for the habits that fail
+rationale: 'The code tool failed on about a quarter of calls before the change (17 of 64, 12 of 48, 13 of 61) and about a tenth after (5 of 51, 6 of 61, 3 of 38), the difference being habits the engine did not share, not the task [@EVAL-DIAGRAM-SANDBOX-ENGINES]. Met rates (30 to 33 of 36) and fidelity (0.80 to 0.85) were level across engines, so no engine is ranked [@EVAL-DIAGRAM-SANDBOX-ENGINES]. The project rule is to be lenient where intent is clear and strict with a helpful error otherwise. Thin evidence for the engine question (one free author, 36 runs a batch, differences of one to three runs), solid enough for the leniency (the failed-call counts are calculated from stored run events). Reopen the engine choice with a larger, harder brief set on one paid author.'
+evidence:
+- ref: EVAL-DIAGRAM-SANDBOX-ENGINES
+  relation: motivates
+  scope: per-call failure rate before and after the change; met rate and fidelity by engine
+origin:
+  ref: SRC-KEEL-DECISION-LOG
+  locator: §14a row "Code sandbox leniency"
+features:
+- FEAT-CODE-SANDBOX
+hypotheses:
+- HYP-DIAGRAM-SANDBOX-ENGINE
+supersedes_note: 'Amends DEC-KEEL-CODE-SANDBOX where it says the runner is Monty with a subprocess fallback: Eryx (CPython in WebAssembly) is a supported Python runner too and the runner is chosen by setting; the clause that a failed call returns the interpreter''s bare error is replaced by the error plus a remedy.'

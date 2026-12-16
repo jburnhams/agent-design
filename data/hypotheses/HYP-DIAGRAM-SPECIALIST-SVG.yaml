@@ -1,0 +1,16 @@
+id: HYP-DIAGRAM-SPECIALIST-SVG
+kind: hypothesis
+statement: A specialist text-to-SVG model is useful for drawing diagrams and illustrations, either on its own or as the first draft an author agent refines.
+status: exploratory-evidence
+comparison: specialist alone against the author agent alone against the agent started from the specialist's drawing, on the same briefs, by a strict vision score against each brief's own checks and by blind human judging
+measures:
+- fidelity score against the brief's checks (0 to 1)
+- share of briefs met
+- agent steps and wall time
+- list cost per run
+evidence:
+- ref: EVAL-DIAGRAM-SPECIALISTS
+  relation: constrains
+  scope: no specialist drew the labels and arrangement the briefs require (fidelity 0.016 to 0.067 against 0.855 for the agent), and an agent started from a specialist's drawing was no better than the agent alone (0.852 against 0.855), only faster in this run
+validation: Blind human judging of specialist, agent and agent-from-specialist drawings side by side with each brief's spec (eval `diagram-arms-blind` in strata-models), and a rerun of the start-from-draft arm on one paid author model so the arms share an author.
+owner: jburnhams
