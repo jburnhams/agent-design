@@ -1,0 +1,108 @@
+kind: eval
+id: EVAL-REVIEW-SANDBOX-AND-TOOLS
+title: A Python sandbox gave the review agent no recall gain, and what it wrote was turned into plain tool options at no loss
+headline: 'On 57 ReviewBench PRs no sandbox engine raised recall over the plain tools (eryx 38.4 to 39.5 %, Monty 35.5 to 39.6 %, QuickJS 38.2 %, plain tools 37.4 to 40.6 % on earlier and later code states, so only the three first-screen engines, run on identical tools and wording, are a paired comparison; judge noise about 2 points); eryx made the fewest tool errors (8 to 13 % against 22 to 28 %). Reading what the sandbox was used for produced batch, glob, history, block and grep options; with them in the plain tools the sandbox calls fell from 295 to 197 and git cells from 43 to 22, at recall within noise and fewer turns.'
+status: executed
+maturity: exploratory
+run_date: '2026-12-16'
+hypothesis: HYP-REVIEW-CODE-SANDBOX
+source: SRC-STRATA-AGENT-PROGRESS-2026-12-16
+origin:
+  repository: jburnhams/strata-agent
+  revision: "29a2c5ba9c156572480b9071511be455af626d67"
+  path: docs/progress.md
+  locator: '2026-12-16: What the reviewer does in a Python sandbox, and the tools that came from it'
+workload:
+  dataset: 57 ReviewBench PRs, TypeScript 10, Python 10, Go 10, C# 10, JavaScript 9, Rust 8; one run per PR per arm, the same PRs in every arm
+  n: 57
+  split: none; arms are compared on the same PRs
+model: muse-ember-1.1-api (reviewer and judge)
+arms:
+- plain_tools
+- plain_tools_batch
+- plain_tools_batch_glob
+- plain_tools_new_options
+- sandbox_monty
+- sandbox_eryx
+- sandbox_quickjs
+- sandbox_eryx_batch_glob
+- sandbox_eryx_new_options
+intervention: 'The reviewer gets run_python (read-only Python over the checkout, no processes, no network, no writes; the repository tools as host functions and the tool docs as a function) on one of three engines: Monty, eryx (full CPython in WebAssembly) or QuickJS (JavaScript). Then the plain tools gain, one set at a time, what the sandbox cells showed the model building: reads and patterns batches, ListFiles with a glob, then History (commits, blame, a commit, message search, pickaxe), ReadFile lines and match and revision, Grep options (glob, case, word, output modes, multiline, before and after, revision). The same prompt, caps and model in every arm; each arm run from a frozen worktree of the code under test.'
+results:
+- metric: recall
+  unit: share of known issues
+  direction: higher
+  values:
+    plain_tools: 0.406
+    plain_tools_batch: 0.384
+    plain_tools_batch_glob: 0.396
+    plain_tools_new_options: 0.374
+    sandbox_monty: 0.396
+    sandbox_eryx: 0.395
+    sandbox_quickjs: 0.382
+    sandbox_eryx_batch_glob: 0.389
+    sandbox_eryx_new_options: 0.370
+  derived: 'Arms come from runs on different code states, so only some are paired: sandbox_monty, sandbox_eryx and sandbox_quickjs (39.6, 39.5, 38.2) ran the same tools and wording; with the tool docs as a function and the batch tools merged eryx scored 38.4 and Monty 35.5; plain_tools_batch_glob and sandbox_eryx_batch_glob (39.6 and 38.9) and plain_tools_new_options and sandbox_eryx_new_options (37.4 and 37.0) ran on the same code. The plain_tools run (40.6) is on an earlier code state than the sandbox arms above. Identical runs differ by about 2 points, so none of these differences is established.'
+- metric: precision
+  unit: share of findings
+  direction: higher
+  values:
+    plain_tools: 0.944
+    plain_tools_batch_glob: 0.919
+    plain_tools_new_options: 0.897
+    sandbox_eryx_batch_glob: 0.895
+    sandbox_eryx_new_options: 0.901
+- metric: tool_error_share_of_sandbox_calls
+  unit: share of run_python calls that errored
+  direction: lower
+  values:
+    sandbox_monty: 0.28
+    sandbox_eryx: 0.13
+    sandbox_quickjs: 0.22
+  derived: 'With the tool docs as a function and the batch tools merged: eryx 8 %, Monty 25 %. The engines were compared with the same tools and wording.'
+- metric: turns_per_review
+  unit: turns
+  direction: lower
+  values:
+    plain_tools: 13.9
+    plain_tools_batch: 13.0
+    plain_tools_batch_glob: 12.0
+    plain_tools_new_options: 11.6
+    sandbox_eryx_batch_glob: 14.1
+    sandbox_eryx_new_options: 14.1
+- metric: cost_per_review
+  unit: USD at list price
+  direction: lower
+  values:
+    plain_tools: 0.0137
+    plain_tools_batch: 0.0132
+    plain_tools_batch_glob: 0.0123
+    plain_tools_new_options: 0.0122
+    sandbox_eryx_batch_glob: 0.0139
+    sandbox_eryx_new_options: 0.0129
+  derived: 'Cost per review only compares runs on the same code: cache hit rate was 93 to 95 % on these; an earlier 60 % baseline was not comparable and is not used.'
+- metric: sandbox_calls
+  unit: run_python calls over 57 PRs
+  direction: lower
+  values:
+    sandbox_eryx_batch_glob: 295
+    sandbox_eryx_new_options: 197
+  derived: 'Cells that touched git fell from 43 to 22. In the last run 81 % of the 197 cells read raw files with open() (26 % three or more files in one cell), about 15 % checked names defined against used across files, 14 % tallied across files, 7 % extracted multi-line blocks, 4 % checked JSON or TOML invariants, 10 % tried to import or run the project or call a subprocess (refused).'
+- metric: use_of_the_new_tool_options
+  unit: calls over 57 PRs in the plain-tools run with the new options
+  direction: higher
+  values:
+    history_calls: 53
+    grep_output_mode_calls: 50
+    grep_at_calls: 13
+    readfile_at_calls: 8
+    readfile_match_calls: 1
+  derived: 'History calls: a commit 24, a log 18, message or pickaxe search 10, blame 1. The earlier batch run used reads on about 70 % of ReadFile calls and patterns on about 55 % of Grep calls; ListFiles with a pattern on 20 of 96 ListFiles calls.'
+failures: 'Two early runs mixed code states because a worktree was edited while an arm ran from it; they were discarded and every later arm ran from a frozen worktree. On Monty 28 % of calls errored, the most of the three engines, mostly on Python features it lacks; the owner chose to add eryx and QuickJS rather than only add instructions.'
+limitations:
+- 'One run per PR per arm; judge noise between identical runs is about 2 recall points, so none of the recall differences here is established, and a gain of one to two points from a sandbox could not have been seen.'
+- 'The arms on different code states are not paired with each other; the plain-tools baseline moved from 40.6 % to 37.4 % over the three states without the sandbox, which the judge noise explains.'
+- 'Same-family reviewer and judge (Muse Ember), as in the other ReviewBench records.'
+- 'The tools built from the screens were not tested one at a time; they were adopted as bug fixes and features, with a recurrence check (do sandbox cells doing the same thing disappear) rather than an arm.'
+- 'The sandbox arms used the engine and wording of their date; Monty with the earliest wording is not the same as Monty with the last.'
+reproducibility: 'Run folders, scores and the analysis scripts (cell classification, batch use, tool-call counts) are in the owner''s private results directories; progress.md copies the numbers. The sandbox is strata-agent review/codetools.py and sandbox.py (engines selectable with sandbox_runner), the arms ran with review bench --sandbox.'

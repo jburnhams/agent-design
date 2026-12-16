@@ -1,0 +1,15 @@
+id: HYP-REVIEW-CODE-SANDBOX
+kind: hypothesis
+owner: jburnhams
+status: exploratory-evidence
+statement: A review agent that can write and run code over the checkout (a read-only Python sandbox with the repository tools as functions) finds more of the known defects than one with the plain tools alone, and what it writes shows which tools the plain set lacks.
+comparison: The same reviewer, prompt and plain tools with and without a code tool, on the same pull requests, on three engines (Monty, eryx, QuickJS), then with the tools the screens suggested.
+measures:
+- Recall of known issues and precision on ReviewBench's 57 small pull requests, judge unmodified
+- Turns, cost per review and tool errors per engine
+- What the code is used for, as a share of cells, before and after each tool is built
+evidence:
+- ref: EVAL-REVIEW-SANDBOX-AND-TOOLS
+  relation: constrains
+  scope: '57 PRs, one run per PR per arm, judge noise about 2 recall points: no engine raised recall over the plain tools; eryx made the fewest tool errors; the screens produced the batch, glob, history, block and grep options now in the plain tools'
+validation: A second population (the held-out PRs or the owner's own PRs) and several runs per arm would separate a gain below two points from noise. A share of live reviews (`review_tool_shares`) keeps recording what the reviewer reaches for.

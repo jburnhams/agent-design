@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-16 (Review sandbox, tools, shares and models)
+
+**Record the Python sandbox trial, the tools built from it, per-tool shares and the model policy** (branch `claude/review-sandbox-tools-record`)
+
+Asked by Jonathan to write results and changes up here. New `data/evaluations/EVAL-REVIEW-SANDBOX-AND-TOOLS.yaml` (57 PRs: no engine raised recall, eryx fewest tool errors, the sandbox's uses became tool options), `data/hypotheses/HYP-REVIEW-CODE-SANDBOX.yaml`, `data/decisions/DEC-REVIEW-TOOL-SURFACE-AND-SHARES.yaml` and `DEC-REVIEW-MODEL-POLICY.yaml`; `spec/review.md` §6c and a row in §6b's table. Sourced from strata-agent's `docs/progress.md` (strata-agent #138); the tools are strata-agent #126, #127, #130, #132, #134, #135, #136 and the models #137.
+
 ## 2026-12-16 (Specialist SVG models and the sandbox engines)
 
 **Record the specialist text-to-SVG evaluation, the sandbox engine comparison and the leniency change** (branch `claude/specialist-svg-record2`)

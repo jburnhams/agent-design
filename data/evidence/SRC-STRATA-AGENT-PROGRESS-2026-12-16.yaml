@@ -1,0 +1,14 @@
+id: SRC-STRATA-AGENT-PROGRESS-2026-12-16
+kind: source
+title: strata-agent progress log, as of 2026-12-16
+type: project-log
+origin:
+  repository: jburnhams/strata-agent
+  revision: 29a2c5ba9c156572480b9071511be455af626d67
+  path: docs/progress.md
+  locator: '2026-12-16: What the reviewer does in a Python sandbox, and the tools that came from it'
+uri: https://github.com/jburnhams/strata-agent/blob/29a2c5ba9c156572480b9071511be455af626d67/docs/progress.md
+access: public
+review_status: read
+synthesis: false
+note: The same log as SRC-STRATA-AGENT-PROGRESS at a newer revision, which holds the December 16 sandbox and tool-surface section; the older pin stays for citations that rely on the older sections.
