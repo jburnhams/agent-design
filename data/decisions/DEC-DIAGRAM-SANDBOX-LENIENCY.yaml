@@ -23,4 +23,4 @@ features:
 - FEAT-CODE-SANDBOX
 hypotheses:
 - HYP-DIAGRAM-SANDBOX-ENGINE
-supersedes_note: 'Amends DEC-KEEL-CODE-SANDBOX where it says the runner is Monty with a subprocess fallback: Eryx (CPython in WebAssembly) is a supported Python runner too and the runner is chosen by setting; the clause that a failed call returns the interpreter''s bare error is replaced by the error plus a remedy.'
+supersedes_note: 'Amends DEC-KEEL-CODE-SANDBOX where it says the runner is Monty with a subprocess fallback: Eryx (CPython in WebAssembly) is a supported Python runner too and the runner is chosen by setting; a failed call now returns the error plus a remedy where one is known.'

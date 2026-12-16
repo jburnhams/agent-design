@@ -3,12 +3,12 @@ kind: feature
 title: Persistent Python sandbox with host functions, provenance and XML inspection
 design_status: accepted
 implementation: prototype
-evidence_level: untested
+evidence_level: exploratory
 decisions:
 - DEC-KEEL-CODE-SANDBOX
 - DEC-DIAGRAM-SANDBOX-LENIENCY
-last_verified: '2026-12-14'
-verified_by: written with the code in strata-agent PR 116; unit tests only, not yet measured against direct output
+last_verified: '2026-12-16'
+verified_by: written with the code in strata-agent PR 116; measured on diagram batches 2026-12-16 (EVAL-DIAGRAM-SANDBOX-ENGINES), exploratory, one free author
 note: run_python and get_python_docs on a Monty runner with a subprocess fallback, host functions as the template's own tools capped at 500 per call, provenance and generator_source artifacts, ledger replay with output digests, and InspectXml with XSD validation. Used by the diagram svg arm; the evaluation ladder that would justify it is run but its result is not yet recorded here. On 2026-12-16 it was measured on 36-run diagram batches across Monty, a subprocess runner and Eryx (EVAL-DIAGRAM-SANDBOX-ENGINES), and the engine did not separate briefs met or fidelity, and optional await plus failure hints took failed calls from about a quarter to about a tenth (strata-agent pull request 144, not yet merged when this was written).
 code:
 - repository: jburnhams/strata-agent
