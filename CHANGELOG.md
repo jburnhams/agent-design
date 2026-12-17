@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-17 (Authored artifacts)
+
+**Adopt one harness for artifacts an author agent writes and checks, with a kind for each (§4j)** (branch `claude/authored-artifacts`)
+
+Asked by Jonathan while planning agents that create, edit and judge Flashtap round specs: stories, lessons, redraw and diagrams in `strata-agent` already do the same job, so the pattern should be written down once. §4h covered the judge only. `spec/keel/tools-and-agents.md` §4j (new): the author loop (whole write, then exact patches; a fixed loop is the same harness with a scripted author), three independent check layers on three different models, the completion gate bound to a hash of the exact text, the last passing text as the result (a draft a person adopts), every candidate kept, ledger rebuild, and a kind as a definition (brief, artifact and patch form, checks, readers, adoption). `spec/keel/decisions.md` §14a: one row (adopted, thin evidence: a reading of the four harnesses, not a measurement). `data/decisions/DEC-KEEL-AUTHORED-ARTIFACTS.yaml`: new. The §4 table in `spec/keel/README.md` lists §4j.
+
+
 ## 2026-12-16 (Review sandbox, tools, shares and models)
 
 **Record the Python sandbox trial, the tools built from it, per-tool shares and the model policy** (branch `claude/review-sandbox-tools-record`)

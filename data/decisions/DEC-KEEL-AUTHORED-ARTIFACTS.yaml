@@ -1,0 +1,18 @@
+id: DEC-KEEL-AUTHORED-ARTIFACTS
+kind: decision
+title: Work an author agent writes and checks runs on one harness, with a kind for each artifact
+status: accepted
+date: '2026-12-17'
+decided_by: owner
+owner: jburnhams
+chosen: One harness for authored artifacts. The author writes the whole artifact and then patches it by exact replacement. Code checks, a judge and a sanity reader run outside the author on three different models, and the completion gate refuses `Complete(done)` unless each has read the exact current text (a hash). The result is the last text that passed, stored as a draft for a person to adopt, with every candidate kept (parent, patch, readings, scores). A kind is a definition (brief, artifact and patch form, code checks, readers, extra checks, adoption) handed to the harness.
+rejected:
+- option: A harness and candidate table for each kind, as stories, lessons, redraw and diagrams have today
+- option: A fixed edit loop only
+- option: A numeric score deciding the result
+- option: Porting the live story and lesson harnesses before the shared one reproduces their results
+rationale: The four implemented tasks have the same parts (author loop, three independent layers of check, a hash-bound completion gate, last-passing result, every candidate kept, ledger rebuild) and differ in the brief, the checks, the rubrics and the adoption step, which is what a kind carries. A fixed loop cannot make a larger rewrite or fix a problem of meaning, which the agent loop can.
+basis: Thin evidence. The decision follows the owner's direction and a reading of the four harnesses and their docs in jburnhams/strata-agent (stories, lessons, still-redraw, diagrams), not a measurement. It would be reversed by a kind whose checks cannot be expressed as the three layers, or by a port of stories or lessons that cannot reproduce the old results.
+origin:
+  ref: SRC-KEEL-DECISION-LOG
+  locator: §14a row "Authored artifacts"
