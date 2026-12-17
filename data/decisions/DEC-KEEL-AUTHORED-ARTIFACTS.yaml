@@ -5,7 +5,7 @@ status: accepted
 date: '2026-12-17'
 decided_by: owner
 owner: jburnhams
-chosen: One harness for authored artifacts. The author writes the whole artifact and then patches it by exact replacement. Code checks, a judge and a sanity reader run outside the author on three different models, and the completion gate refuses `Complete(done)` unless each has read the exact current text (a hash). The result is the last text that passed, stored as a draft for a person to adopt, with every candidate kept (parent, patch, readings, scores). A kind is a definition (brief, artifact and patch form, code checks, readers, extra checks, adoption) handed to the harness.
+chosen: One harness for authored artifacts. The author writes the whole artifact and then patches it by exact replacement. Code checks, a judge and a sanity reader run outside the author on different models, and the completion gate refuses `Complete(done)` unless each has read the exact current text (a hash). The result is the last text that passed, stored as a draft for a person to adopt, with every candidate kept (parent, patch, readings, scores). A kind is a definition (brief, artifact and patch form, code checks, readers, extra checks, adoption) handed to the harness.
 rejected:
 - option: A harness and candidate table for each kind, as stories, lessons, redraw and diagrams have today
 - option: A fixed edit loop only
