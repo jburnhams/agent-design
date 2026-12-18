@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-18 (Judge no-progress)
+
+**Design a judge that notices it is repeating itself** (branch `claude/stall-detection`)
+
+Asked by Jonathan: runs need a way to detect lack of progress; when the judge gives the same finding as last time it is reprompted, or the author may complete saying no further progress is possible. Adopted in `spec/keel/tools-and-agents.md` §4h item 8 and the decision log row "Judge no-progress" (`DEC-KEEL-JUDGE-NO-PROGRESS`): the same complaint twice in a row re-asks the judge once and tells the author to change approach; a third time marks the result `stalled` and lets the author end with `Complete(blocked)`, never as a pass. Thin evidence, stated as such: a hand reading of five runs, not an evaluation. New `FEAT-JUDGE-NO-PROGRESS` (prototype: strata-agent pull request 166, not merged).
+
 ## 2026-12-17 (Diagram layout starts)
 
 **Record the layout-first experiments** (branch `claude/layout-start-results`)
