@@ -10,8 +10,8 @@ function FeatureMap() {
   const groups = ['Configure', 'Start', 'Execute', 'Finish', 'Operate', 'External'];
   const placed = new Map<string, string>();
   for (const c of D.components) for (const f of c.features ?? []) if (!placed.has(f)) placed.set(f, c.group);
-  const word = (s: string) => (s === 'not-started' ? 'not in code' : s === 'prototype' ? 'prototype' : 'in code');
-  const dot = (s: string) => (s === 'not-started' ? 'bg-transparent border border-muted-foreground' : s === 'prototype' ? 'bg-warning' : 'bg-success');
+  const word = (s: string) => (s === 'not-started' ? 'not in code' : s === 'prototype' ? 'prototype' : s === 'partial' ? 'partial' : 'in code');
+  const dot = (s: string) => (s === 'not-started' ? 'bg-transparent border border-muted-foreground' : s === 'prototype' || s === 'partial' ? 'bg-warning' : 'bg-success');
   return (
     <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
       {groups.map((g) => {
@@ -71,6 +71,12 @@ export function FeaturePage() {
       <Back to="/implementation">Implementation</Back>
       <PageHeader title={f.title} scope={<Triad design={f.design_status} impl={f.implementation} evidence={f.evidence_level} />} />
       <p className="mt-4 max-w-[68ch]">{f.note}</p>
+      {(f.missing ?? []).length > 0 && (
+        <section className="mt-4 max-w-[68ch]">
+          <h2 className="text-base font-medium">Missing or different from the design</h2>
+          <ul className="mt-1 grid list-disc gap-1 pl-5">{(f.missing as string[]).map((m, i) => <li key={i}>{m}</li>)}</ul>
+        </section>
+      )}
       <PropertyList className="mt-4 max-w-xl" items={[{ term: 'Last checked', value: f.last_verified }, { term: 'How', value: f.verified_by }]} />
       <Section title="Code at the pinned revision">
         {f.code ? <ul className="grid gap-1">{f.code.map((c: any) => <li key={c.path}><TextLink href={c.url}>{`${c.repository}/${c.path} @ ${c.revision.slice(0, 7)}`}</TextLink></li>)}</ul> : <p className="text-muted-foreground">None found.</p>}

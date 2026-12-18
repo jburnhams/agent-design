@@ -8,7 +8,13 @@ For people and coding agents. The records in `data/` are canonical; Markdown in 
 2. Never invent an id, quotation, date, benchmark number or commit hash. Numbers are copied from the pinned source with their unit; derived values are marked "calculated".
 3. A source not read is `needs-verification`. A private source has no `uri`. Do not cite an AI summary instead of the underlying source.
 4. Proposals stay proposals: a hypothesis is `confirmed` only with a controlled evaluation record. Label n and `exploratory` on every result; list limitations and provenance gaps.
-5. Implementation status comes from code at a pinned revision (`data/implementation/`), never from the design. Record how and when it was checked.
+5. Implementation status comes from code at a pinned revision (`data/implementation/`), never from the design. Record how and when it was checked. Status is strict and is judged against the accepted design, clause by clause:
+   - `not-started`: no code found for it.
+   - `prototype`: code exists for a narrow use, or the design is only a proposal; most clauses are missing or unchecked.
+   - `partial`: the core is built, and some clause of the accepted design is missing or differs. This is the default for anything not checked clause by clause.
+   - `implemented`: every clause of the accepted decision and spec section is present in code as designed, a test names it, and nothing is listed under `missing`. Read once and "it looks done" is not enough; a feature with no design clause to check against cannot be `implemented`.
+   - `deployed`: `implemented` and running in live use, with a record of it.
+   `missing` lists what was searched for and not found, or found different; it is required for `prototype` and `partial`. A search that finds nothing is recorded as such, because an unreferenced file would be missed. Evidence (that it works, or helps) is a separate axis and never raises the status.
 6. Maturity is three axes: design, code, evidence. No percentage complete.
 
 ## Workflow

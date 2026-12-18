@@ -32,3 +32,8 @@ code:
   revision: 915ef116c0238f2d59b933c98320f6917ccb485c
   path: src/strataagent/review/dispatcher.py
   url: https://github.com/jburnhams/strata-agent/blob/915ef116c0238f2d59b933c98320f6917ccb485c/src/strataagent/review/dispatcher.py
+missing:
+- webhooks
+- providers other than GitHub pull requests
+- general event rules
+- any evaluation beyond exploratory back-tests

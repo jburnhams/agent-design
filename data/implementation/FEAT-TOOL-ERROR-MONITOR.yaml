@@ -2,12 +2,12 @@ id: FEAT-TOOL-ERROR-MONITOR
 kind: feature
 title: consecutive_tool_errors monitor
 design_status: accepted
-implementation: implemented
+implementation: partial
 evidence_level: untested
 decisions:
 - DEC-KEEL-TOOL-ERROR-STREAKS
-last_verified: '2026-12-03'
-verified_by: read the code at the pinned revision; not executed
+last_verified: '2026-12-18'
+verified_by: 'clause-by-clause audit against the design on 2026-12-18: read strata-agent main at 915ef11 (engine.py, tools.py, store.py, models.py, builtins.py, llm.py) and searched src and tests by name; not executed'
 note: Per-tool error streaks with a steer note at a threshold (default 3). Implemented 2026-12-02; the
   log reports no evaluation.
 code:
@@ -15,3 +15,7 @@ code:
   revision: 44fac6475e3f70d426ae5e00366a8dc5690fa5c3
   path: src/strataagent/engine.py
   url: https://github.com/jburnhams/strata-agent/blob/44fac6475e3f70d426ae5e00366a8dc5690fa5c3/src/strataagent/engine.py
+missing:
+- 'streaks count model responses, not calls: engine.py counts each failing call'
+- 'a streak continues only on the same failure (same validation pairs, or same error code and argument digest): engine.py keys the streak by tool name alone'
+- a smaller set of failing fields starting a new streak

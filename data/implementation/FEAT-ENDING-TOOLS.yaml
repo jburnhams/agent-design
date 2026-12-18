@@ -2,13 +2,13 @@ id: FEAT-ENDING-TOOLS
 kind: feature
 title: Tools marked as endings
 design_status: accepted
-implementation: implemented
+implementation: partial
 evidence_level: exploratory
 decisions:
 - DEC-KEEL-GENERATED-ENDINGS
 - DEC-KEEL-FINISHERS
-last_verified: '2026-12-02'
-verified_by: read the code at the pinned revision; not executed
+last_verified: '2026-12-18'
+verified_by: 'clause-by-clause audit against the design on 2026-12-18: read strata-agent main at 915ef11 (engine.py, tools.py, store.py, models.py, builtins.py, llm.py) and searched src and tests by name; not executed'
 note: Tool specs carry a use of call, finish or both, and the final-turn steer restricts to endings. Generation
   of ending tools from a contract was not checked.
 code:
@@ -16,3 +16,6 @@ code:
   revision: 73e5934f7eb28c06d3c777aaa63a11257f302045
   path: src/strataagent/tools.py
   url: https://github.com/jburnhams/strata-agent/blob/73e5934f7eb28c06d3c777aaa63a11257f302045/src/strataagent/tools.py
+missing:
+- 'ending tools generated from the completion contract, human.ask_user and hatches.handoff (DEC-KEEL-GENERATED-ENDINGS): tools only carry a use of during, finish or both'
+- 'completion.finishers as separate generated tools with the completion gates run before the action (DEC-KEEL-FINISHERS): no finisher code found'

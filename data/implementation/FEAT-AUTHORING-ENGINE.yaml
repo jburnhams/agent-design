@@ -27,3 +27,6 @@ code:
   revision: 915ef116c0238f2d59b933c98320f6917ccb485c
   path: src/strataagent/authoring/kinds/round_spec.py
   url: https://github.com/jburnhams/strata-agent/blob/915ef116c0238f2d59b933c98320f6917ccb485c/src/strataagent/authoring/kinds/round_spec.py
+missing:
+- story, lesson, redraw and diagram harnesses on the shared engine
+- any recorded run or result

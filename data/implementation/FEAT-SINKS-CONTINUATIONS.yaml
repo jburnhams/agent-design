@@ -25,3 +25,7 @@ code:
   revision: 464186a4a72a5c37d0ab3be7fac305164645d953
   path: src/strataagent/spinoffs.py
   url: https://github.com/jburnhams/strata-agent/blob/464186a4a72a5c37d0ab3be7fac305164645d953/src/strataagent/spinoffs.py
+missing:
+- sinks
+- the approve-to-execute continuation as a declared edge
+- health queries

@@ -75,6 +75,10 @@ export function validate(data = load()) {
     for (const h of rec.hypotheses ?? []) ref(file, h, 'HYP-');
     if (rec.implementation !== 'not-started' && !(rec.code ?? []).length) err(file, 'implemented feature needs a pinned code pointer');
     for (const c of rec.code ?? []) if (!/^[0-9a-f]{40}$/.test(c.revision)) err(file, 'code revision must be a full commit sha');
+    const open = ['prototype', 'partial'].includes(rec.implementation);
+    if (open && !(rec.missing ?? []).length) err(file, `a ${rec.implementation} feature must list what is missing`);
+    if (['implemented', 'deployed'].includes(rec.implementation) && (rec.missing ?? []).length) err(file, 'an implemented feature cannot list missing parts');
+    if (['implemented', 'deployed'].includes(rec.implementation) && rec.design_status !== 'accepted') err(file, 'only an accepted design can be implemented; a proposal is at most a prototype');
     if (rec.implementation === 'not-started' && rec.evidence_level !== 'untested') err(file, 'a feature not started cannot have evidence');
   }
   for (const { rec, file } of eachRec('hypothesis')) {

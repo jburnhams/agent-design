@@ -2,7 +2,7 @@ id: FEAT-RETROSPECTIVE-ANALYSIS
 kind: feature
 title: After-run retrospective that files problem reports
 design_status: proposed
-implementation: implemented
+implementation: prototype
 evidence_level: untested
 decisions: []
 last_verified: '2026-12-18'
@@ -18,3 +18,6 @@ code:
   revision: 915ef116c0238f2d59b933c98320f6917ccb485c
   path: src/strataagent/retrospective.py
   url: https://github.com/jburnhams/strata-agent/blob/915ef116c0238f2d59b933c98320f6917ccb485c/src/strataagent/retrospective.py
+missing:
+- 'an accepted design: it extends a proposal only'
+- any evaluation of whether its reports are right or useful

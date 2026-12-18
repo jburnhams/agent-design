@@ -18,3 +18,6 @@ code:
   revision: 915ef116c0238f2d59b933c98320f6917ccb485c
   path: src/strataagent/review/tools.py
   url: https://github.com/jburnhams/strata-agent/blob/915ef116c0238f2d59b933c98320f6917ccb485c/src/strataagent/review/tools.py
+missing:
+- a workspace bound to an MCP server
+- sandboxing of the checks beyond a scratch copy and network isolation

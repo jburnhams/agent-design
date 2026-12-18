@@ -2,7 +2,7 @@ id: FEAT-CONTEXT-OVERFLOW
 kind: feature
 title: Context-overflow recovery by stubbing trailing results
 design_status: accepted
-implementation: implemented
+implementation: partial
 evidence_level: untested
 decisions:
 - DEC-KEEL-CONTEXT-OVERFLOW
@@ -22,3 +22,6 @@ code:
   revision: 915ef116c0238f2d59b933c98320f6917ccb485c
   path: src/strataagent/engine.py
   url: https://github.com/jburnhams/strata-agent/blob/915ef116c0238f2d59b933c98320f6917ccb485c/src/strataagent/engine.py
+missing:
+- the design ends the run as budget_exhausted after the final-turn steer; engine.py ends it failed with error context_overflow if the steered turn overflows again
+- no run that exercised the recovery is recorded

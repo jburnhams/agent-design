@@ -25,3 +25,9 @@ code:
   revision: e057f6f37742a4da76a8d6d04bc7b0ddaaf20a55
   path: src/strataagent/vectorise/agent_harness.py
   url: https://github.com/jburnhams/strata-agent/blob/e057f6f37742a4da76a8d6d04bc7b0ddaaf20a55/src/strataagent/vectorise/agent_harness.py
+missing:
+- template defaults
+- budget multipliers
+- API controls
+- general edge gates
+- settle waits

@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-18 (Stricter implementation status)
+
+**Judge implementation clause by clause; add `partial` and `missing`** (branch `claude/implementation-state`)
+
+Asked by Jonathan after the memory design turned out to be mostly unbuilt while the records said otherwise: be far stricter, partial is probably the honest status for most. `AGENTS.md` rule 5 now defines the five statuses (an `implemented` feature needs every clause of the accepted design present in code and named by a test; a feature with no design clause to check, or whose design is only proposed, cannot be `implemented`). `schemas/feature.schema.json` and `tools/validate.mjs`: new status `partial`, new `missing` list, required for `prototype` and `partial`, forbidden for `implemented`. The site shows the list on each feature page and treats `partial` like a prototype in its summaries.
+
+Audit: the 14 features marked `implemented` were each read against their decision and spec text in strata-agent `915ef11` (code and tests found by name, not run). None passed. Thirteen are now `partial` (run engine, unread sources, tool error streaks, frozen criteria, templates, context overflow, cache collapse, ending tools, batch parking, artifact store, sub-agents, tool groups; the code sandbox was already a prototype) and the two proposal-only memory features are `prototype`. Examples of what the clause check found: tool error streaks are counted per failing call by tool name, where the decision counts model responses and continues a streak only on the same failure; the unremovable "Not read" line on sink renders is not in the code; no pipeline carries a plan's acceptance criteria into the implement run; ending tools are not generated from a completion contract and no finisher code exists; a published template version is immutable only because the API never updates one. Every prototype now lists what is missing, from its own note. Zero features are `implemented`. Status here means code against design only; whether a feature works or helps is still the evidence axis. Two decisions that had no feature of their own (artifact store, batch parking) stay unlinked.
+
 ## 2026-12-18 (Implementation state)
 
 **Bring the implementation records up to strata-agent main** (branch `claude/implementation-state`)

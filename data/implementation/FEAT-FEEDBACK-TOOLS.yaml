@@ -2,7 +2,7 @@ id: FEAT-FEEDBACK-TOOLS
 kind: feature
 title: Retrospect and ReportProblem built-ins
 design_status: proposed
-implementation: implemented
+implementation: prototype
 evidence_level: exploratory
 decisions: []
 last_verified: '2026-12-18'
@@ -20,3 +20,6 @@ code:
   url: https://github.com/jburnhams/strata-agent/blob/915ef116c0238f2d59b933c98320f6917ccb485c/src/strataagent/builtins.py
 hypotheses:
 - HYP-LEARNINGS-REUSE
+missing:
+- "the adopted memory design of \xA716, which superseded this proposal (FEAT-MEMORY-STORES)"
+- its design status is proposed, so the code cannot be implemented against an accepted design

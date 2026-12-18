@@ -38,6 +38,7 @@
       "enum": [
         "not-started",
         "prototype",
+        "partial",
         "implemented",
         "deployed"
       ]
@@ -75,6 +76,13 @@
     },
     "note": {
       "type": "string"
+    },
+    "missing": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Parts of the accepted design that were checked for and not found in code, or found and not as designed. Required for prototype and partial; empty only for implemented and deployed."
     },
     "code": {
       "type": "array",

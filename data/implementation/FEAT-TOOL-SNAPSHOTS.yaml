@@ -16,3 +16,6 @@ code:
   revision: 50ffb4929d8f611a12389730729bfa1d4296989c
   path: src/strataagent/worker.py
   url: https://github.com/jburnhams/strata-agent/blob/50ffb4929d8f611a12389730729bfa1d4296989c/src/strataagent/worker.py
+missing:
+- template-version pins
+- deployment pins

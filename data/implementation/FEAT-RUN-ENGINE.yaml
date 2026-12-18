@@ -2,7 +2,7 @@ id: FEAT-RUN-ENGINE
 kind: feature
 title: Resumable run engine
 design_status: accepted
-implementation: implemented
+implementation: partial
 evidence_level: exploratory
 decisions: []
 last_verified: '2026-12-18'
@@ -19,3 +19,6 @@ code:
   revision: 915ef116c0238f2d59b933c98320f6917ccb485c
   path: src/strataagent/engine.py
   url: https://github.com/jburnhams/strata-agent/blob/915ef116c0238f2d59b933c98320f6917ccb485c/src/strataagent/engine.py
+missing:
+- "provisioning and finalizing states and the suspended state of the designed lifecycle (spec/keel/triggers-and-runs.md \xA710); the code ends in four terminal statuses, not one ended state"
+- a refusal code for a failure before the first model call, which provisioning was to give
