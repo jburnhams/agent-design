@@ -345,6 +345,7 @@ written by classification code, never parsed out of memory text"):
 | `origin` | `principal` (the principal's own words: the starting query from a live user, a chat message, an `AskUser` answer), `agent` (the agent's own conclusion with only `principal`, `config` and `harness` inputs in context), `untrusted` (anything after a ticket body, PR comment, fetched page, MCP result or other non-principal input entered the context), `system` (template text, trigger preambles, harness notes) | the trust of every input and tool result the writing agent had seen, at the moment of the write. Unknown is never `principal` |
 | `run_kind` | `interactive`, `event`, `schedule`, `continuation`, `consolidation`, `sub_agent` | the trigger and the agent |
 | `observed_at`, `supersedes` | a time; an entry id | the harness clock; the write |
+| `source` *(amendments H, I, 2026-12-18)* | the writing run's id and the turn range the entry was written from; for content taken from a tool result, also the tool, the result's turn and its resource URI or id | the harness's record of the run; a merged entry keeps the `source` of every entry it was built from |
 
 Taint clears the way OpenClaw's does: on the next `principal` message.
 In an interactive run that is the user's next chat message, so a Lens
@@ -513,6 +514,25 @@ normal outcome, and the completion contract has it as a status.
   transcripts. A grep tool over transcripts is grantable for the narrow
   "what was the error message" question, read-only, and the prompt says
   to search for what it already suspects matters, never to read whole.
+  Windowed reads of the runs that a changed document cites are allowed
+  too, for Verify (below).
+
+**Amendment F: a capped batch, and a disposition for every input**
+*(2026-12-18)*. The harness takes at most `consolidation.max_inputs`
+(default 50) pending proposals and source runs per consolidation run,
+oldest first; the rest stay pending and keep the store dirty, so the
+next trigger takes them. Each input in the batch must end with a
+disposition in the completion contract: `applied` (with the operations
+it produced), `merged` into another input, `rejected` (with a reason) or
+`deferred`. The harness checks the list against the batch, and a run
+that leaves any input without one does not land (below). Anthropic's
+cookbook "Dreaming with a dynamic workflow" checks that every transcript reached an analyzer
+("A missing transcript wasn't read, so check this count before you
+trust the memory"), and Letta Code marks unfinished transcript slices
+for another pass ([research §18](https://github.com/jburnhams/prompts/blob/main/agent-memory-learning.md#18-dreaming-revisited-read-2026-12-18)). The cap keeps
+cost proportional: Anthropic bills a dream "roughly linearly with the
+number and length of input sessions". Supersedes nothing: §16g gave no
+batch size and no completeness check.
 
 **What it may do.** Its grant is the built-in memory tools on **this one
 store**, plus the read-only transcript grep. Its access is not a working
@@ -520,13 +540,40 @@ run's attachment and is not bounded by §16d's level maximum: it is the
 store's **consolidator** access, held only by the template the store
 names in `consolidation.template` (rule M1's one exception). What that
 access does depends on the store's `moderation`: under `consolidation`
-its writes are versions; under `consolidation_then_human` they are one
+its staged result lands as versions (below); under `consolidation_then_human` it is one
 gated proposal batch; under `human` the store has no consolidator, and
 proposals wait in the moderation queue. No
 workspace, no network, no `Task`, no other store. Its effective
 authority is the store owner's, through a service principal the owners
 control; it never runs as a user, so it can't reach anything a
 user-scoped run could.
+
+**Amendment G: staged, then landed in one step** *(2026-12-18)*. A
+consolidation run never writes the live store. Keel gives it a staged
+copy of the store taken at run start (copy-on-write over the store's
+versions, as Managed Agents clones the input into a new output store
+and Letta Code reflects in a git worktree branch). Working runs keep
+reading and writing the live store meanwhile. When the run completes,
+the harness runs the existing checks (index cap, `max_source_ratio`,
+`max_prior_entry_loss`, citations) and amendment F's disposition check
+on the staged result, then lands it: every changed document becomes a
+new version in one transaction, each conditional on the live document
+still being the version the stage started from. If a working run
+changed one of those documents meanwhile, nothing lands, the run ends
+`failed` with reason `conflict` in its report (`CompleteStatus` has no
+separate value, and needs none), and its inputs stay pending for the next trigger (Letta's
+`merge_conflict`, retryable). A run that fails, times out or exceeds
+its budget lands nothing; its stage is kept, with the run record, for
+`versions_days` so a person can see what it was doing (Managed Agents
+keeps a failed dream's partial output store). The "last successful
+consolidation" mark, which the dirtiness gate and the diff input use,
+moves only when a stage lands. Under `consolidation_then_human` the
+staged diff is what the gate shows, so this is the same mechanism with
+a person before the landing step. Supersedes the per-write versions
+above: before this, a consolidation that failed halfway left half its
+edits live, and the one undo was per document. Claude Code and the
+Anthropic cookbook write in place and keep a copy to roll back to; Keel
+lands or doesn't, which needs no roll-back and nobody to notice.
 
 **What it is told to do**, in Claude Code's four phases, with the rules
 the field learned the hard way:
@@ -535,6 +582,25 @@ the field learned the hard way:
    them rather than adding near-duplicates.
 2. **Gather.** In order: documents that the diff or usage data show have
    drifted; proposals; then, only if needed, a narrow transcript grep.
+   **Verify** *(amendment H, 2026-12-18)*: before changing a document,
+   check each entry it is about to keep or merge against the source the
+   entry cites (its `source` provenance, §16f: the run and turn range),
+   with windowed reads of those runs only. Where that run's transcript is
+   not indexed (a `team` or `tool_group` store without
+   `transcripts.index`, or a run past retention) or not readable under
+   `runs:transcript`, the entry is left as it is and listed `unverified`
+   in the report; Verify never deletes on missing evidence. An entry the source contradicts is
+   superseded; one the source states with less certainty than the entry
+   is reworded to match ("probably", "seen once") and keeps its
+   citation; one the source does not address is left alone, since
+   another run may support it. Anthropic's consolidation pass "checks notes against
+   the original transcripts" and its cookbook's analyzers verify and
+   downgrade the same way (`../../agent-memory-learning.md` §16; [research §18](https://github.com/jburnhams/prompts/blob/main/agent-memory-learning.md#18-dreaming-revisited-read-2026-12-18)).
+   Windowed reads, not whole transcripts, keep cost and exposure to
+   untrusted text down: the cookbook's whole-transcript reads cost about
+   $8 per dream for fifty transcripts (its mean over 60 dreams), with
+   Haiku 5.5 analyzers and a Sonnet 5.5 lead. Supersedes
+   "digests, not transcripts" for cited windows only.
 3. **Consolidate.** Merge proposals and promotion candidates into
    existing documents rather than adding new ones. Convert relative
    dates to absolute. When a fact is contradicted by newer evidence,
@@ -574,6 +640,28 @@ source (`episodes/2026-10-30.md#L12-L18`), and it fits the index cap.
 The previous index is kept as a version, so every consolidation can be
 undone. This is the "writer that may place but may not author" of
 `../../agent-memory-learning.md` §6, made the default.
+
+**Amendment I: tool-result content enters memory as a pointer**
+*(2026-12-18)*. What an MCP tool returned (a ticket's text, a query's
+rows, a document's body) is written to a curated or episodic layer only
+as a pointer (the resource URI, the id) plus what the principal said or
+decided about it. The source has its own access control, and a copy in
+a store is read by everyone the store's level reaches, long after that
+access changes. Applies to working-run writes and to consolidation. The
+harness enforces it for consolidation inputs by `source`, not by `origin`
+(which records trust, §16f): an episodic passage or transcript window
+whose `source` names a tool result is offered to the model as that
+result's resource URI or id, not its text. A store may set `tool_content: copy` where the copy is
+the point (a Lens `tool_group` store of table definitions read from the
+warehouse catalog). Claude Code's dream says the same, "even where the
+user asked to save it", and refuses saves after a session read MCP
+events unless a person approves ([research §18](https://github.com/jburnhams/prompts/blob/main/agent-memory-learning.md#18-dreaming-revisited-read-2026-12-18)).
+Thin evidence: one product, unmeasured. Reverse if Lens or Forge evals
+show runs re-fetching what a copy would have answered, at a cost that
+matters. Supersedes nothing. Quarantine by origin (§16f step 3) is about
+trust and still lets an `untrusted` tool result reach the episodic layer
+or a `user` proposal verbatim; this rule is about the source's access
+control, and holds whatever the trust.
 
 And five rules that apply at shared levels:
 
@@ -636,7 +724,8 @@ Shapes only; field names are proposals. Nothing below is in
   "kinds": ["definition", "quirk", "preference", "workaround"],
   "limits": { "doc_bytes": 4096, "index_lines": 200, "max_docs": 2000, "max_source_ratio": 0.25 },
   "moderation": "consolidation_then_human",
-  "consolidation": { "template": "lens.consolidate.team", "min_pending": 5, "min_runs": 20 },
+  "consolidation": { "template": "lens.consolidate.team", "min_pending": 5, "min_runs": 20, "max_inputs": 50 },
+  "tool_content": "pointer",
   "retention": { "max_unused_days": 180, "versions_days": 90 },
   "delete_rate": { "per_cycle": 10 },
   "episodic": { "search": "hybrid", "recency_half_life_days": 30, "retention_days": 365 },

@@ -15,3 +15,6 @@ code:
   revision: 50ffb4929d8f611a12389730729bfa1d4296989c
   path: src/strataagent/engine.py
   url: https://github.com/jburnhams/strata-agent/blob/50ffb4929d8f611a12389730729bfa1d4296989c/src/strataagent/engine.py
+missing:
+- MCP keel/charge
+- transcript budget notes

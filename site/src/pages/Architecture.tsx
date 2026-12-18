@@ -77,12 +77,12 @@ export function Architecture() {
             <ol className="grid gap-3">
               {s.steps.map((st: any, i: number) => {
                 const impl = (st.features ?? []).map((f: string) => feature(f)?.implementation);
-                const best = impl.includes('implemented') ? 'implemented' : impl.includes('prototype') ? 'prototype' : 'not-started';
+                const best = impl.includes('implemented') ? 'implemented' : impl.includes('partial') ? 'partial' : impl.includes('prototype') ? 'prototype' : 'not-started';
                 return (
                   <li key={i} className="grid gap-1 rounded-surface border border-border p-3 md:grid-cols-[6rem_1fr_auto] md:items-start md:gap-4">
                     <span className="text-sm font-medium text-muted-foreground">{i + 1}. {st.actor}</span>
                     <span>{st.action}<span className="mt-1 block"><Chips ids={[...(st.decisions ?? []), ...(st.features ?? [])]} /></span></span>
-                    <Status tone={implTone(best) as any}>{best === 'not-started' ? 'not in code' : best === 'prototype' ? 'partly in code' : 'in code'}</Status>
+                    <Status tone={implTone(best) as any}>{best === 'not-started' ? 'not in code' : best === 'prototype' || best === 'partial' ? 'partly in code' : 'in code'}</Status>
                   </li>
                 );
               })}

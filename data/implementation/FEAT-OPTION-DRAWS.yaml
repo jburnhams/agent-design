@@ -1,0 +1,27 @@
+id: FEAT-OPTION-DRAWS
+kind: feature
+title: Review options as alternatives drawn once for each pull request
+design_status: accepted
+implementation: prototype
+evidence_level: untested
+decisions:
+- DEC-REVIEW-TOOL-SURFACE-AND-SHARES
+last_verified: '2026-12-18'
+verified_by: read the code on strata-agent main at 915ef11 on 2026-12-18; not executed, CI not re-checked
+note: >-
+  Any review option can be written as alternatives `a|b|c` (an empty alternative means the option's
+  default). Each pull request draws once, with equal chance, from a hash of repository, number and option, so
+  every pass, group and follow-up review of it agrees, a re-run decides the same way and different options draw
+  independently; the runs record the alternative used in their context (review/choice.py). It exists so
+  options are tried on real pull requests over time instead of in evaluation runs. No comparison of the
+  resulting splits is recorded in these records yet. The draw is a code mechanism; the decision that options
+  are compared this way is the owner's direction of 2026-12-16, not a decision record of its own.
+code:
+- repository: jburnhams/strata-agent
+  revision: 915ef116c0238f2d59b933c98320f6917ccb485c
+  path: src/strataagent/review/choice.py
+  url: https://github.com/jburnhams/strata-agent/blob/915ef116c0238f2d59b933c98320f6917ccb485c/src/strataagent/review/choice.py
+missing:
+- any recorded comparison of the splits it makes
+checked_design:
+  data/decisions/DEC-REVIEW-TOOL-SURFACE-AND-SHARES.yaml: 249075be074f

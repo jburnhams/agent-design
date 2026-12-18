@@ -14,3 +14,5 @@ basis: Owner decision, no external source or evaluation.
 origin:
   ref: SRC-STRATA-AGENT-PROGRESS-2026-12-16
   locator: strata-agent #137, docs/review.md "Benchmark: ReviewBench"
+features:
+- FEAT-DEPLOYMENT-TIERS

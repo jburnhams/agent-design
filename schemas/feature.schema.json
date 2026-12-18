@@ -38,6 +38,7 @@
       "enum": [
         "not-started",
         "prototype",
+        "partial",
         "implemented",
         "deployed"
       ]
@@ -75,6 +76,28 @@
     },
     "note": {
       "type": "string"
+    },
+    "spec": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Spec files (repository paths) the feature was judged against, besides its decisions. Used to detect design drift."
+    },
+    "checked_design": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{12}$"
+      },
+      "description": "Content hash of each design file (decisions and spec files) at the time the code was checked. Written by `npm run stamp`; compared by `npm run drift`."
+    },
+    "missing": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Parts of the accepted design that were checked for and not found in code, or found and not as designed. Required for prototype and partial; empty only for implemented and deployed."
     },
     "code": {
       "type": "array",
