@@ -1,0 +1,67 @@
+kind: eval
+id: EVAL-DIAGRAM-LAYOUT-START
+title: Giving the diagram author a plan first (a layout sketch, a specialist's drawing of the layout, an overview in the brief, or a layout taken from its own finished drawing) did not beat the author starting from a blank picture
+headline: 'On 30 briefs with one Haiku author, SubQ judge and Haiku scorer, the author alone met 22 of 30 at a mean strict fidelity of 0.814; started from a layout sketch it met 19 (0.804), from SVGThinker-7B''s drawing of the layout words 20 (0.822), with an overview written with the spec 20 (0.787), with a layout described backwards from its own finished drawings 21 (0.802), and from SVGThinker-7B''s drawing of the whole brief 22 (0.824). The differences are inside the noise of one run per brief.'
+status: executed
+maturity: exploratory
+run_date: '2026-12-17'
+hypothesis: HYP-DIAGRAM-SPECIALIST-SVG
+source: SRC-STRATA-AGENT-PROGRESS
+origin:
+  repository: jburnhams/strata-agent
+  revision: f1212aa30f09bec879957130ca33abfc54fa1694
+  path: src/strataagent/diagrams/layout.py
+  locator: 'diagram-arms --arms svg@layout:<planner>[+<specialist>] (experiment layout-start-2); diagram-overview (experiments layout-start-2-overview and layout-start-2-gold); src/strataagent/diagrams/overview.py'
+workload:
+  dataset: the 30 diagram and illustration briefs of strata-agent's corpus (docs/diagram-briefs/corpus, tiers 1 to 5)
+  n: 30
+  split: 'each brief drawn once per arm; arms compared on the same briefs; runs that were blocked or out of budget are counted as not met'
+model: 'author and layout planner: Claude Haiku 5.5 through the model service; judge: SubQ Savant 1.4; scorer: Claude Haiku 5.5 (the same for every arm); specialist for the layout-words arm and the SVGThinker start: SVGThinker-7B. GLM 5.3 was tried as the author and cannot be used: the model service rejects the picture messages the agent sends it.'
+arms:
+- agent alone (svg:monty_xml, blank start)
+- layout sketch (a planner model places one simple shape per element from the author-visible brief; the author starts from it)
+- layout words drawn by SVGThinker-7B (the sketch described in words, drawn by the specialist; the author starts from that)
+- SVGThinker-7B's drawing of the whole brief as the start
+- overview in the brief (a model that reads the whole brief including the judge's specification writes a plan of where things go; the author reads it as part of its task)
+- gold layout (a description of layout, shapes and colours written backwards from the agent's own finished drawings, with no labels or detail, given as the overview)
+intervention: 'A plan is added before the author''s first turn, as a drawing in the part `draft` or as text in the brief; the author, judge, scorer and budgets do not change. The gold arm is not a method: it takes the layout from the agent''s own earlier result, to show how much any layout could give.'
+results:
+- metric: briefs_met
+  unit: "runs out of 30 whose approved drawing passed the brief's checks"
+  direction: higher
+  values:
+    agent: 22
+    layout_sketch: 19
+    layout_words_svgthinker_7b: 20
+    svgthinker_7b_start: 22
+    overview_in_brief: 20
+    gold_layout: 21
+  derived: 'Runs recorded 30, 29, 29, 30, 30 and 30 in the order listed (one layout run in the sketch arm and one in the layout-words arm did not start).'
+- metric: mean_fidelity
+  unit: "strict vision score against the brief's own checks, 0 to 1 (scored runs only, 24, 24, 22, 25, 24 and 26 of the 30)"
+  direction: higher
+  values:
+    agent: 0.814
+    layout_sketch: 0.804
+    layout_words_svgthinker_7b: 0.822
+    svgthinker_7b_start: 0.824
+    overview_in_brief: 0.787
+    gold_layout: 0.802
+- metric: mean_wall_seconds
+  unit: seconds of the whole run tree (the layout calls are counted from the review fix of strata-agent 151 on; the runs in this table were made before that and do not include them)
+  direction: lower
+  values:
+    agent: 423
+    layout_sketch: 344
+    layout_words_svgthinker_7b: 522
+    svgthinker_7b_start: 353
+    overview_in_brief: 412
+    gold_layout: 493
+failures: 'Blocked and budget-exhausted runs and runs the scorer could not score (up to 8 of 30 per arm) are why the fidelity counts are below 30. The runs shared a rate-limited judge and other queued jobs, so wall times are not comparable between arms and are not attributed to the intervention.'
+limitations:
+- 'One run per brief per arm: a difference of a few briefs or of 0.03 in fidelity is within what a rerun changes, and none of the arms can be called better or worse than the agent alone from this table.'
+- 'The author, judge and scorer differ from the earlier specialist runs (Haiku, SubQ and Haiku against a free group), so the 0.814 of the agent alone here is not comparable with the 0.855 recorded in EVAL-DIAGRAM-SPECIALISTS.'
+- 'The overview was written from the full brief including the judge''s specification, so it is author-visible information the author normally does not have; it states a plan, no check or fact, but this was not audited.'
+- 'The gold layout is described from the agent''s own earlier drawing, so it carries what that run got right; it is an upper bound for what a layout can give, not a method.'
+- 'Fidelity is the strict score against the brief''s checks; no person has judged the pictures yet (`diagram-arms-blind` in strata-models holds all arms, their layout steps and the intermediate pictures).'
+reproducibility: 'Runs are in the strata-agent database under the experiment tags layout-start-2, layout-start-2-overview and layout-start-2-gold (the earlier layout-start and agent-glm tags hold the failed GLM author runs); `strata-agent diagram-report --experiment NAME` reads one back; `diagram-export --rename` writes the drawings, the starting pictures and the layout steps, and strata-models `scripts/evals/diagram_arms_blind.py` loads them into the eval `diagram-arms-blind`.'

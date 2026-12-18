@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-17 (Diagram layout starts)
+
+**Record the layout-first experiments** (branch `claude/layout-start-results`)
+
+Asked by Jonathan to write results up here. New `data/evaluations/EVAL-DIAGRAM-LAYOUT-START.yaml` (30 briefs, one run per arm, exploratory): a layout sketch, a specialist's drawing of the layout words, an overview in the brief and a layout taken from the agent's own finished drawings did not beat the agent alone (22 of 30 met, fidelity 0.814); SVGThinker-7B's drawing of the whole brief as the start tied it (22, 0.824). No decision changes: a blank start stays the default and the plan-first arms stay options.
 ## 2026-12-18 (Design drift)
 
 **Flag features whose design changed after they were checked** (branch `claude/implementation-state`)
