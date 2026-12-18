@@ -1,0 +1,25 @@
+id: DEC-KEEL-STAGED-CONSOLIDATION
+kind: decision
+title: A consolidation run works on a staged copy of the store and lands in one step, with every input accounted for
+status: accepted
+date: '2026-12-18'
+decided_by: weekly-pass
+owner: jburnhams
+chosen: 'A consolidation run writes a staged copy of the store; on completion the harness checks size, loss, citations and that every input in the capped batch (max_inputs, default 50) has a disposition, then lands every changed document as one transaction conditional on the versions the stage started from. A conflict (the run ends failed, reason conflict), failure, timeout or spent budget lands nothing and leaves the inputs pending; the last-successful mark moves only on landing.'
+rejected:
+- option: Per-write versions as the run goes (the 2026-12-03 design)
+- option: Writing in place with a saved copy to roll back to, as Claude Code and Anthropic's cookbook do
+- option: A whole new store that the caller swaps in, as Managed Agents dreams do
+- option: No batch size and no completeness check
+rationale: A consolidation that fails halfway should leave readers on the last good store, and a run that skipped an input should not look finished. Landing by document versions keeps per-document history and the shared store's identity.
+evidence:
+- ref: SRC-ANTHROPIC-DREAMS
+  relation: motivates
+  scope: the separate output store, partial output kept on failure, and the cookbook's check that every transcript was analyzed
+- ref: SRC-LETTA-CODE-REFLECTION
+  relation: motivates
+  scope: the worktree branch, fast-forward merge, and discard-and-retry on conflict
+origin:
+  ref: SRC-KEEL-DECISION-LOG
+  locator: §14a rows "Consolidation staged, landed in one step" and "Every consolidation input gets a disposition, in capped batches"
+supersedes_note: Amends the memory design of 2026-12-03 (§16g), where a consolidation run's writes became versions as it went.
