@@ -7,7 +7,7 @@ import { D, byId, decision, designTone, feature, implTone, label } from '../data
 const bestImpl = (d: any) => {
   const s = (d.features ?? []).map((f: string) => feature(f)?.implementation);
   if (!s.length) return 'no feature';
-  return ['deployed', 'implemented', 'prototype', 'not-started'].find((k) => s.includes(k)) ?? 'no feature';
+  return ['deployed', 'implemented', 'partial', 'prototype', 'not-started'].find((k) => s.includes(k)) ?? 'no feature';
 };
 const evKind = (d: any) => (d.evidence ?? []).some((e: any) => e.ref.startsWith('EVAL-')) ? 'evaluation' : (d.evidence ?? []).length ? 'source only' : 'author reasoning';
 

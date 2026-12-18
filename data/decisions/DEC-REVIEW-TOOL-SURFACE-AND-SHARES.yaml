@@ -22,3 +22,6 @@ origin:
 hypotheses:
 - HYP-REVIEW-CODE-SANDBOX
 supersedes_note: Adds to spec/review.md §6b a tool surface and the per-tool share (§6c). Supersedes nothing earlier; the no-shell rule of DEC-KEEL-GITHUB-REVIEW stands.
+features:
+- FEAT-TOOL-GROUPS
+- FEAT-OPTION-DRAWS

@@ -1,0 +1,27 @@
+id: FEAT-RETROSPECTIVE-ANALYSIS
+kind: feature
+title: After-run retrospective that files problem reports
+design_status: proposed
+implementation: prototype
+evidence_level: untested
+decisions: []
+last_verified: '2026-12-18'
+verified_by: read retrospective.py on strata-agent main at 915ef11 on 2026-12-18; not executed
+note: >-
+  After a run, code counts what happened from the event ledger (signals) and a second model reads the transcript
+  as data and files findings as problem reports for the maintainers of the tools (retrospective.py, template
+  run.retrospective; a run is analysed once and the analysis runs outside the analysed run's budget). The
+  reports are for people and are never fed back to a model. This extends the proposal in memory.md §3 and
+  is not the store design of §16. No evaluation of whether its reports are right or useful is recorded here.
+code:
+- repository: jburnhams/strata-agent
+  revision: 915ef116c0238f2d59b933c98320f6917ccb485c
+  path: src/strataagent/retrospective.py
+  url: https://github.com/jburnhams/strata-agent/blob/915ef116c0238f2d59b933c98320f6917ccb485c/src/strataagent/retrospective.py
+missing:
+- 'an accepted design: it extends a proposal only'
+- any evaluation of whether its reports are right or useful
+spec:
+- spec/keel/memory.md
+checked_design:
+  spec/keel/memory.md: cf1836220bd4

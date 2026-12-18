@@ -1,0 +1,27 @@
+id: FEAT-MEMORY-STORES
+kind: feature
+title: Memory stores (run, user, team, tool group, global) with notes, search and moderation
+design_status: accepted
+implementation: not-started
+evidence_level: untested
+decisions: []
+last_verified: '2026-12-18'
+verified_by: searched strata-agent main at 915ef11 on 2026-12-18 (models.py tables, builtins.py, engine.py, a grep of src for memory-store and consolidation names); not executed
+note: >-
+  The design (memory.md §16, adopted 2026-12-03: five store levels, a curated layer and an episodic layer,
+  note and search tools, validation, versions, a moderation queue, searchable transcripts) has no code. The
+  database has no memory store, note or version table (models.py), there is no MemoryNote or MemorySearch
+  tool, and nothing indexes transcripts. What exists is the older, smaller proposal in FEAT-FEEDBACK-TOOLS
+  (candidate learnings and problem reports) and the after-run analysis in FEAT-RETROSPECTIVE-ANALYSIS. Step 1 of
+  the build order (§16k, a run store with four built-in tools) was not started. No decision record cites it:
+  the adoption is a row in spec/keel/decisions.md §14a only. (Absence established by searching the source; an
+  unreferenced file would be missed.)
+code:
+- repository: jburnhams/strata-agent
+  revision: 915ef116c0238f2d59b933c98320f6917ccb485c
+  path: src/strataagent/models.py
+  url: https://github.com/jburnhams/strata-agent/blob/915ef116c0238f2d59b933c98320f6917ccb485c/src/strataagent/models.py
+spec:
+- spec/keel/memory.md
+checked_design:
+  spec/keel/memory.md: cf1836220bd4

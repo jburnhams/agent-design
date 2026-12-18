@@ -58,3 +58,6 @@ code:
   revision: 7cd4d6448824e95a891d693fb5c28b76da261c1c
   path: src/strataagent/pipelines.py
   url: https://github.com/jburnhams/strata-agent/blob/7cd4d6448824e95a891d693fb5c28b76da261c1c/src/strataagent/pipelines.py
+missing:
+- general edge gates beyond clarify, approve_action and the vectorisation edge approval (see the note)
+- 'the contract''s /v1 route prefix: served under /api'

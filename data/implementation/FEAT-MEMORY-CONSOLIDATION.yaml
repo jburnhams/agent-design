@@ -1,0 +1,25 @@
+id: FEAT-MEMORY-CONSOLIDATION
+kind: feature
+title: Staged consolidation of memory stores
+design_status: accepted
+implementation: not-started
+evidence_level: untested
+decisions:
+- DEC-KEEL-STAGED-CONSOLIDATION
+last_verified: '2026-12-18'
+verified_by: searched strata-agent main at 915ef11 on 2026-12-18 (models.py tables, builtins.py, engine.py, a grep of src for memory-store and consolidation names); not executed
+note: >-
+  No code: there is no keel.consolidate task, no staged copy of a store, no memory.store_changed trigger and no
+  store for it to work on (see FEAT-MEMORY-STORES). The only consolidation-like code found is the promotion of
+  candidate learnings by a person. (Absence established by searching the source; an unreferenced file would be
+  missed.)
+code:
+- repository: jburnhams/strata-agent
+  revision: 915ef116c0238f2d59b933c98320f6917ccb485c
+  path: src/strataagent/models.py
+  url: https://github.com/jburnhams/strata-agent/blob/915ef116c0238f2d59b933c98320f6917ccb485c/src/strataagent/models.py
+spec:
+- spec/keel/memory.md
+checked_design:
+  data/decisions/DEC-KEEL-STAGED-CONSOLIDATION.yaml: 0356b28b552a
+  spec/keel/memory.md: cf1836220bd4

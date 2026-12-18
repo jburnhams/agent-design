@@ -7,11 +7,17 @@ evidence_level: exploratory
 decisions:
 - DEC-KEEL-CODE-SANDBOX
 - DEC-DIAGRAM-SANDBOX-LENIENCY
-last_verified: '2026-12-16'
-verified_by: written with the code in strata-agent PR 116; measured on diagram batches 2026-12-16 (EVAL-DIAGRAM-SANDBOX-ENGINES), exploratory, one free author
-note: run_python and get_python_docs on a Monty runner with a subprocess fallback, host functions as the template's own tools capped at 500 per call, provenance and generator_source artifacts, ledger replay with output digests, and InspectXml with XSD validation. Used by the diagram svg arm; the evaluation ladder that would justify it is run but its result is not yet recorded here. On 2026-12-16 it was measured on 36-run diagram batches across Monty, a subprocess runner and Eryx (EVAL-DIAGRAM-SANDBOX-ENGINES), and the engine did not separate briefs met or fidelity, and optional await plus failure hints took failed calls from about a quarter to about a tenth (strata-agent pull request 144, not yet merged when this was written).
+last_verified: '2026-12-18'
+verified_by: read the file list and runner names on strata-agent main at 915ef11 on 2026-12-18 (not executed); engine comparison from EVAL-DIAGRAM-SANDBOX-ENGINES, exploratory, one free author
+note: run_python and get_python_docs on a Monty runner with a subprocess fallback, host functions as the template's own tools capped at 500 per call, provenance and generator_source artifacts, ledger replay with output digests, and InspectXml with XSD validation. Used by the diagram svg arm; the evaluation ladder that would justify it is run but its result is not yet recorded here. On 2026-12-16 it was measured on 36-run diagram batches across Monty, a subprocess runner and Eryx (EVAL-DIAGRAM-SANDBOX-ENGINES), and the engine did not separate briefs met or fidelity, and optional await plus failure hints took failed calls from about a quarter to about a tenth (strata-agent pull request 144, since merged). The code now lives in src/strataagent/sandbox.py, shared by diagrams and the review pipeline (the review's use, #135, is merged), with Eryx and QuickJS runners beside Monty; which engine runs is a setting, not a quality choice (DEC-DIAGRAM-SANDBOX-LENIENCY).
 code:
 - repository: jburnhams/strata-agent
-  revision: 47233bd9e5d43ec6a26753db05afc818580bb79a
-  path: src/strataagent/diagrams/sandbox.py
-  url: https://github.com/jburnhams/strata-agent/blob/47233bd9e5d43ec6a26753db05afc818580bb79a/src/strataagent/diagrams/sandbox.py
+  revision: 915ef116c0238f2d59b933c98320f6917ccb485c
+  path: src/strataagent/sandbox.py
+  url: https://github.com/jburnhams/strata-agent/blob/915ef116c0238f2d59b933c98320f6917ccb485c/src/strataagent/sandbox.py
+missing:
+- the evaluation ladder that would justify it is run but its result is not recorded here
+- no controlled comparison of the engines on more than one author
+checked_design:
+  data/decisions/DEC-DIAGRAM-SANDBOX-LENIENCY.yaml: db6f49cd1709
+  data/decisions/DEC-KEEL-CODE-SANDBOX.yaml: fd4fab30c155

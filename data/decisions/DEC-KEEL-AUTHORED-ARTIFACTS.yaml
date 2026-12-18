@@ -16,3 +16,5 @@ basis: Thin evidence. The decision follows the owner's direction and a reading o
 origin:
   ref: SRC-KEEL-DECISION-LOG
   locator: §14a row "Authored artifacts"
+features:
+- FEAT-AUTHORING-ENGINE

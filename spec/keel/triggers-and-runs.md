@@ -171,6 +171,11 @@ queued → provisioning → running ⇄ waiting_human
 - **`suspended`** holds a later-slice gate where the run itself has
   ended. The suspended record keeps envelope and transcript for a resume
   run or an execute continuation.
+- **Implemented run statuses (checked 2026-12-18 against strata-agent `915ef11`, `engine.py`)**: `queued`,
+  `running`, `waiting_llm`, `waiting_tool`, `waiting_human`, `done`, `failed`, `blocked` and `budget_exhausted`.
+  This differs from the lifecycle above: `waiting_tool` (a run parked on an MCP server's task) and `waiting_llm`
+  (parked on a provider batch) have no state here, the end is split into four terminal statuses, and no
+  `provisioning` or `finalizing` state exists. See `FEAT-RUN-ENGINE`.
 - **Stopping**: `:stop` is graceful by default. It injects the
   final-turn steer at the next turn boundary, so even a cancelled run
   ends through `Complete` with an honest report. `abort` exists, and

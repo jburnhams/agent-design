@@ -2,9 +2,14 @@ id: CMP-MEMORY
 kind: component
 title: Memory and feedback
 group: Finish
-summary: Candidate learnings and problem reports from runs, promoted by a person and injected into later
-  runs. Memory stores were adopted on 2026-12-03 (§16); staged consolidation on 2026-12-18.
+summary: >-
+  Built: candidate learnings and problem reports from runs, an after-run retrospective, and promotion by a person
+  into later runs. Designed but not built: the memory stores of §16 (adopted 2026-12-03) and staged consolidation
+  (adopted 2026-12-18).
 decisions:
 - DEC-KEEL-STAGED-CONSOLIDATION
 features:
 - FEAT-FEEDBACK-TOOLS
+- FEAT-MEMORY-STORES
+- FEAT-MEMORY-CONSOLIDATION
+- FEAT-RETROSPECTIVE-ANALYSIS

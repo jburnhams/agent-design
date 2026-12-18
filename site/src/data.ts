@@ -10,8 +10,8 @@ export const byId = <T extends Rec>(list: T[], id?: string) => list.find((r) => 
 export const feature = (id: string) => byId(D.features, id);
 export const decision = (id: string) => byId(D.decisions, id);
 
-export const IMPL = ['not-started', 'prototype', 'implemented', 'deployed'] as const;
-export const implTone = (s: string) => ({ 'not-started': 'neutral', prototype: 'warning', implemented: 'success', deployed: 'success' } as const)[s as 'deployed'] ?? 'neutral';
+export const IMPL = ['not-started', 'prototype', 'partial', 'implemented', 'deployed'] as const;
+export const implTone = (s: string) => ({ 'not-started': 'neutral', prototype: 'warning', partial: 'warning', implemented: 'success', deployed: 'success' } as const)[s as 'deployed'] ?? 'neutral';
 export const designTone = (s: string) => ({ proposed: 'info', accepted: 'success', superseded: 'neutral', rejected: 'danger' } as const)[s as 'proposed'] ?? 'neutral';
 export const evidenceTone = (s: string) => ({ untested: 'neutral', exploratory: 'info', controlled: 'success', 'independently-reproduced': 'success' } as const)[s as 'untested'] ?? 'neutral';
 export const label = (s: string) => s.replace(/-/g, ' ');
