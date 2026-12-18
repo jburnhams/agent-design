@@ -20,5 +20,9 @@ code:
   path: src/strataagent/engine.py
   url: https://github.com/jburnhams/strata-agent/blob/915ef116c0238f2d59b933c98320f6917ccb485c/src/strataagent/engine.py
 missing:
-- "provisioning and finalizing states and the suspended state of the designed lifecycle (spec/keel/triggers-and-runs.md \xA710); the code ends in four terminal statuses, not one ended state"
+- "provisioning and finalizing states and the suspended state of the designed lifecycle (spec/keel/triggers-and-runs.md §10); the code ends in four terminal statuses, not one ended state"
 - a refusal code for a failure before the first model call, which provisioning was to give
+spec:
+- spec/keel/triggers-and-runs.md
+checked_design:
+  spec/keel/triggers-and-runs.md: 3a429ced219b

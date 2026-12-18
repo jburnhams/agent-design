@@ -21,5 +21,9 @@ code:
 hypotheses:
 - HYP-LEARNINGS-REUSE
 missing:
-- "the adopted memory design of \xA716, which superseded this proposal (FEAT-MEMORY-STORES)"
+- "the adopted memory design of §16, which superseded this proposal (FEAT-MEMORY-STORES)"
 - its design status is proposed, so the code cannot be implemented against an accepted design
+spec:
+- spec/keel/memory.md
+checked_design:
+  spec/keel/memory.md: cf1836220bd4

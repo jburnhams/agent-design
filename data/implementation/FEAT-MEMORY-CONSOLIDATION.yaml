@@ -18,3 +18,8 @@ code:
   revision: 915ef116c0238f2d59b933c98320f6917ccb485c
   path: src/strataagent/models.py
   url: https://github.com/jburnhams/strata-agent/blob/915ef116c0238f2d59b933c98320f6917ccb485c/src/strataagent/models.py
+spec:
+- spec/keel/memory.md
+checked_design:
+  data/decisions/DEC-KEEL-STAGED-CONSOLIDATION.yaml: 0356b28b552a
+  spec/keel/memory.md: cf1836220bd4

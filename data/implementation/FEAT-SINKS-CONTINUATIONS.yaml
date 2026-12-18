@@ -29,3 +29,5 @@ missing:
 - sinks
 - the approve-to-execute continuation as a declared edge
 - health queries
+spec:
+- spec/keel/outputs.md

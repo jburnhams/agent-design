@@ -23,3 +23,5 @@ hypotheses:
 missing:
 - 'collapses classified as unexpected and unknown: only an `unexpected` reason was found'
 - 'the cache read ratio and collapses by reason as evaluation diagnostics: not found outside the run digest''s count'
+checked_design:
+  data/decisions/DEC-KEEL-CACHE-COLLAPSE.yaml: 666b7e66fa91

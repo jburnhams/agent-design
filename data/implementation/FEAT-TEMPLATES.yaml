@@ -21,3 +21,9 @@ missing:
 - 'an enforced rule that a published version cannot change: the API only creates new versions and the table is unique on (name, version), but no guard against an update and no test of one was found'
 - 'the shared non-runnable base template that plan and implement siblings extend (DEC-KEEL-NO-MODE): no inheritance found'
 - params binding to envelope inputs and config slots (DEC-KEEL-PARAMS)
+spec:
+- spec/keel/run-spec.md
+checked_design:
+  data/decisions/DEC-KEEL-LAYERING.yaml: 91b7216d7b0d
+  data/decisions/DEC-KEEL-NO-MODE.yaml: c2b5fe29fdd8
+  spec/keel/run-spec.md: ae6dae3e9f7c

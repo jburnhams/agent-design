@@ -18,3 +18,6 @@ code:
 missing:
 - the evaluation ladder that would justify it is run but its result is not recorded here
 - no controlled comparison of the engines on more than one author
+checked_design:
+  data/decisions/DEC-DIAGRAM-SANDBOX-LENIENCY.yaml: db6f49cd1709
+  data/decisions/DEC-KEEL-CODE-SANDBOX.yaml: fd4fab30c155

@@ -8,6 +8,8 @@
   },
   "scripts": {
     "validate": "node tools/validate.mjs",
+    "drift": "node tools/drift.mjs",
+    "stamp": "node tools/drift.mjs --stamp",
     "data": "node tools/build-data.mjs",
     "dev": "npm run data && vite --config site/vite.config.ts",
     "build": "npm run validate && npm run data && vite build --config site/vite.config.ts",

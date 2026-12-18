@@ -24,3 +24,4 @@ hypotheses:
 missing:
 - 'a design clause to check against: spec/keel has no section on parking a run on a provider batch, so only the mechanism could be read, not a contract'
 - cost and latency against synchronous runs, and recovery of a parked run after a worker restart, are not recorded
+checked_design: {}

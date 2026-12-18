@@ -24,3 +24,11 @@ code:
 missing:
 - saved, versioned tool groups and :preview
 - 'rule R4: grant-bearing fields take no params, and config params with a declared ceiling (DEC-KEEL-PARAMS): params binding not found'
+spec:
+- spec/keel/tools-and-agents.md
+- spec/keel/run-spec.md
+checked_design:
+  data/decisions/DEC-KEEL-PARAMS.yaml: 822c10047740
+  data/decisions/DEC-REVIEW-TOOL-SURFACE-AND-SHARES.yaml: 249075be074f
+  spec/keel/run-spec.md: ae6dae3e9f7c
+  spec/keel/tools-and-agents.md: c0f537d6a64d

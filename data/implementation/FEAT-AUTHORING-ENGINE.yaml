@@ -30,3 +30,8 @@ code:
 missing:
 - story, lesson, redraw and diagram harnesses on the shared engine
 - any recorded run or result
+spec:
+- spec/keel/tools-and-agents.md
+checked_design:
+  data/decisions/DEC-KEEL-AUTHORED-ARTIFACTS.yaml: b6af63a1b323
+  spec/keel/tools-and-agents.md: c0f537d6a64d

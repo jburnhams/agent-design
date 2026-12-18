@@ -6,6 +6,7 @@ import path from 'node:path';
 import Ajv2020 from 'ajv/dist/2020.js';
 import addFormats from 'ajv-formats';
 import { load, ROOT } from './lib.mjs';
+import { drift } from './drift.mjs';
 
 const SAFETY_RULES = [
   [/\bTODO\b|\bTBD\b|\bFIXME\b|<[a-z][a-z -]*to-complete>|lorem ipsum/i, 'placeholder text'],
@@ -173,6 +174,7 @@ export function validate(data = load()) {
     if (/\.(ts|tsx|mjs|css)$/.test(f)) continue;
     for (const label of safetyIssues(path.relative(ROOT, f), fs.readFileSync(f, 'utf8'))) err(path.relative(ROOT, f), label);
   }
+  for (const r of drift(data)) if (r.state === 'drifted') warn.push(`${r.file}: the design changed since this feature was checked (${r.changed.join(', ')}); re-check the code, then npm run stamp -- ${r.id}`);
   return { errors, warn, counts: Object.fromEntries([...byId.values()].reduce((m, { rec }) => (m.set(rec.kind, (m.get(rec.kind) ?? 0) + 1), m), new Map())) };
 }
 

@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-18 (Design drift)
+
+**Flag features whose design changed after they were checked** (branch `claude/implementation-state`)
+
+Asked by Jonathan: the design will change, and the code then has to follow. A status is only true of the design it was judged against, so `schemas/feature.schema.json` adds `spec` (the spec files a feature is judged against) and `checked_design` (a content hash of each decision and spec file at the check). `tools/drift.mjs`: `npm run drift` lists features whose design changed since their stamp (and unstamped ones with a decision dated after the last check), `npm run drift -- --strict` fails on drift, `npm run stamp -- FEAT-X` records a fresh check; `npm run validate` warns on drift. The 22 features re-read on 2026-12-18 are stamped; seven are not (batch parking has no design file to name), and three of the unstamped ones already have a decision dated after their last check (delegation on-behalf-of, MCP client, tool snapshots). Hashes are per file, so editing a spec file flags every feature that names it: a prompt to re-check, not proof the code is wrong. `AGENTS.md` rule 5 describes the loop. A test covers the check.
+
 ## 2026-12-18 (Stricter implementation status)
 
 **Judge implementation clause by clause; add `partial` and `missing`** (branch `claude/implementation-state`)

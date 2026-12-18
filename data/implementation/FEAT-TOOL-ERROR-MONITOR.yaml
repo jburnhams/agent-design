@@ -19,3 +19,5 @@ missing:
 - 'streaks count model responses, not calls: engine.py counts each failing call'
 - 'a streak continues only on the same failure (same validation pairs, or same error code and argument digest): engine.py keys the streak by tool name alone'
 - a smaller set of failing fields starting a new streak
+checked_design:
+  data/decisions/DEC-KEEL-TOOL-ERROR-STREAKS.yaml: 695ab66b9e33

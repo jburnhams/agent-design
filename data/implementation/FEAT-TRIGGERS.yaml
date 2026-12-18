@@ -37,3 +37,11 @@ missing:
 - providers other than GitHub pull requests
 - general event rules
 - any evaluation beyond exploratory back-tests
+spec:
+- spec/keel/triggers-and-runs.md
+- spec/review.md
+checked_design:
+  data/decisions/DEC-KEEL-GITHUB-REVIEW.yaml: 1df3b7bc721b
+  data/decisions/DEC-KEEL-REVIEW-RESUME.yaml: 11f46dd96e5c
+  spec/keel/triggers-and-runs.md: 3a429ced219b
+  spec/review.md: 0bc1b47e87aa

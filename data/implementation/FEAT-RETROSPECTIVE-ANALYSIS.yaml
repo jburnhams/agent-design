@@ -21,3 +21,7 @@ code:
 missing:
 - 'an accepted design: it extends a proposal only'
 - any evaluation of whether its reports are right or useful
+spec:
+- spec/keel/memory.md
+checked_design:
+  spec/keel/memory.md: cf1836220bd4

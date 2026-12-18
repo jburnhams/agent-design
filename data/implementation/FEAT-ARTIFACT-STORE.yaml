@@ -17,3 +17,5 @@ code:
 missing:
 - 'a design clause of its own: the only linked decision is the code sandbox''s, and the provenance and source-as-canonical-form it describes are in sandbox.py, not artifacts.py'
 - no check of how artifacts are cleaned up or bounded
+checked_design:
+  data/decisions/DEC-KEEL-CODE-SANDBOX.yaml: fd4fab30c155

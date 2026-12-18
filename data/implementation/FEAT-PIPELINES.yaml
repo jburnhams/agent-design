@@ -31,3 +31,5 @@ missing:
 - API controls
 - general edge gates
 - settle waits
+spec:
+- spec/keel/pipelines.md

@@ -14,3 +14,5 @@ note: >-
   a run pinned to the model that answered (#100) and the context ladder of FEAT-CONTEXT-OVERFLOW. The review
   model policy is a decision, DEC-REVIEW-MODEL-POLICY. (Absence of a Deployment resource established by
   searching the source on 2026-12-18; an unreferenced file would be missed.)
+checked_design:
+  data/decisions/DEC-REVIEW-MODEL-POLICY.yaml: d397fd9c1c7d

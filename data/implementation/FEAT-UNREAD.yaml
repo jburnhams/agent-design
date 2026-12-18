@@ -19,3 +19,5 @@ missing:
 - 'the unremovable "Not read: ..." line on every sink render (no such text found in src)'
 - 'a check that failed reads by `source: true` tools are recorded, not only read-only ones (not checked)'
 - the guarantee that a failed read reaches the model as a failure, never an empty result, has no test found by name
+checked_design:
+  data/decisions/DEC-KEEL-UNREAD.yaml: 3887b1f559f9

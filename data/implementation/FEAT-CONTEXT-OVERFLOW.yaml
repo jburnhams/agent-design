@@ -25,3 +25,5 @@ code:
 missing:
 - the design ends the run as budget_exhausted after the final-turn steer; engine.py ends it failed with error context_overflow if the steered turn overflows again
 - no run that exercised the recovery is recorded
+checked_design:
+  data/decisions/DEC-KEEL-CONTEXT-OVERFLOW.yaml: acb4ee904401

@@ -22,3 +22,9 @@ hypotheses:
 missing:
 - 'a plan''s acceptance_criteria carried into the implement run by a pipeline: criteria come from the run spec (the CLI''s --criteria or a harness brief), and no plan-to-implement hand-off was found in pipelines.py or engine.py'
 - the general-purpose Complete tool's gate has tests, but no controlled run of the gate is recorded
+spec:
+- spec/keel/endings.md
+checked_design:
+  data/decisions/DEC-KEEL-FROZEN-CRITERIA.yaml: 0162ce06473e
+  data/decisions/DEC-KEEL-GENERATED-ENDINGS.yaml: 205281aa1dd7
+  spec/keel/endings.md: c1b90f80e43b

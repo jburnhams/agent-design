@@ -21,3 +21,6 @@ code:
 missing:
 - a workspace bound to an MCP server
 - sandboxing of the checks beyond a scratch copy and network isolation
+checked_design:
+  data/decisions/DEC-KEEL-GITHUB-REVIEW.yaml: 1df3b7bc721b
+  data/decisions/DEC-KEEL-NO-PRS.yaml: d5b10043def0
