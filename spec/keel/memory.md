@@ -641,17 +641,20 @@ as a pointer (the resource URI, the id) plus what the principal said or
 decided about it. The source has its own access control, and a copy in
 a store is read by everyone the store's level reaches, long after that
 access changes. Applies to working-run writes and to consolidation. The
-harness enforces it for consolidation inputs by origin: a passage whose
-only origin is a `tool_result` is offered to the model as its pointer,
-not its text. A store may set `tool_content: copy` where the copy is
+harness enforces it for consolidation inputs by source, not by `origin`
+(which records trust, §16f): an episodic passage or transcript window
+that the index records as an MCP tool result is offered to the model as
+its pointer, not its text. A store may set `tool_content: copy` where the copy is
 the point (a Lens `tool_group` store of table definitions read from the
 warehouse catalog). Claude Code's dream says the same, "even where the
 user asked to save it", and refuses saves after a session read MCP
 events unless a person approves ([research §18](https://github.com/jburnhams/prompts/blob/main/agent-memory-learning.md#18-dreaming-revisited-read-2026-12-18)).
 Thin evidence: one product, unmeasured. Reverse if Lens or Forge evals
 show runs re-fetching what a copy would have answered, at a cost that
-matters. Supersedes nothing; provenance already kept `untrusted`
-passages out of promotion, and this also covers trusted tool results.
+matters. Supersedes nothing. Quarantine by origin (§16f step 3) is about
+trust and still lets an `untrusted` tool result reach the episodic layer
+or a `user` proposal verbatim; this rule is about the source's access
+control, and holds whatever the trust.
 
 And five rules that apply at shared levels:
 
