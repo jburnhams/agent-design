@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-18 (Authored artifacts: one model)
+
+**Drop the "different models" requirement from §4j** (branch `claude/authored-one-model`)
+
+Jonathan: the rule is too strict and impractical, with no evidence behind it; the roles have different prompts, so one model for all three is fine. §4j, the decision row and `DEC-KEEL-AUTHORED-ARTIFACTS` now say each role has its own prompt and one model may fill every role. §4h's rule 3 for a judge on its own is unchanged.
+
 ## 2026-12-17 (Authored artifacts)
 
 **Adopt one harness for artifacts an author agent writes and checks, with a kind for each (§4j)** (branch `claude/authored-artifacts`)
