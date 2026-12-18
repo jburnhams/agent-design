@@ -5,7 +5,7 @@ status: accepted
 date: '2026-12-18'
 decided_by: weekly-pass
 owner: jburnhams
-chosen: 'A consolidation run writes a staged copy of the store; on completion the harness checks size, loss, citations and that every input in the capped batch (max_inputs, default 50) has a disposition, then lands every changed document as one transaction conditional on the versions the stage started from. A conflict, failure, timeout or spent budget lands nothing and leaves the inputs pending; the last-successful mark moves only on landing.'
+chosen: 'A consolidation run writes a staged copy of the store; on completion the harness checks size, loss, citations and that every input in the capped batch (max_inputs, default 50) has a disposition, then lands every changed document as one transaction conditional on the versions the stage started from. A conflict (the run ends failed, reason conflict), failure, timeout or spent budget lands nothing and leaves the inputs pending; the last-successful mark moves only on landing.'
 rejected:
 - option: Per-write versions as the run goes (the 2026-12-03 design)
 - option: Writing in place with a saved copy to roll back to, as Claude Code and Anthropic's cookbook do

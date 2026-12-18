@@ -345,6 +345,7 @@ written by classification code, never parsed out of memory text"):
 | `origin` | `principal` (the principal's own words: the starting query from a live user, a chat message, an `AskUser` answer), `agent` (the agent's own conclusion with only `principal`, `config` and `harness` inputs in context), `untrusted` (anything after a ticket body, PR comment, fetched page, MCP result or other non-principal input entered the context), `system` (template text, trigger preambles, harness notes) | the trust of every input and tool result the writing agent had seen, at the moment of the write. Unknown is never `principal` |
 | `run_kind` | `interactive`, `event`, `schedule`, `continuation`, `consolidation`, `sub_agent` | the trigger and the agent |
 | `observed_at`, `supersedes` | a time; an entry id | the harness clock; the write |
+| `source` *(amendments H, I, 2026-12-18)* | the writing run's id and the turn range the entry was written from; for content taken from a tool result, also the tool, the result's turn and its resource URI or id | the harness's record of the run; a merged entry keeps the `source` of every entry it was built from |
 
 Taint clears the way OpenClaw's does: on the next `principal` message.
 In an interactive run that is the user's next chat message, so a Lens
@@ -559,7 +560,8 @@ on the staged result, then lands it: every changed document becomes a
 new version in one transaction, each conditional on the live document
 still being the version the stage started from. If a working run
 changed one of those documents meanwhile, nothing lands, the run ends
-`conflict` (a status in `keel.consolidate`'s contract, beside `skipped`), and its inputs stay pending for the next trigger (Letta's
+`failed` with reason `conflict` in its report (`CompleteStatus` has no
+separate value, and needs none), and its inputs stay pending for the next trigger (Letta's
 `merge_conflict`, retryable). A run that fails, times out or exceeds
 its budget lands nothing; its stage is kept, with the run record, for
 `versions_days` so a person can see what it was doing (Managed Agents
@@ -582,8 +584,12 @@ the field learned the hard way:
    drifted; proposals; then, only if needed, a narrow transcript grep.
    **Verify** *(amendment H, 2026-12-18)*: before changing a document,
    check each entry it is about to keep or merge against the source the
-   entry cites (provenance holds the run and the transcript window), with
-   windowed reads of those runs only. An entry the source contradicts is
+   entry cites (its `source` provenance, §16f: the run and turn range),
+   with windowed reads of those runs only. Where that run's transcript is
+   not indexed (a `team` or `tool_group` store without
+   `transcripts.index`, or a run past retention) or not readable under
+   `runs:transcript`, the entry is left as it is and listed `unverified`
+   in the report; Verify never deletes on missing evidence. An entry the source contradicts is
    superseded; one the source states with less certainty than the entry
    is reworded to match ("probably", "seen once") and keeps its
    citation; one the source does not address is left alone, since
@@ -592,7 +598,8 @@ the field learned the hard way:
    downgrade the same way (`../../agent-memory-learning.md` §16; [research §18](https://github.com/jburnhams/prompts/blob/main/agent-memory-learning.md#18-dreaming-revisited-read-2026-12-18)).
    Windowed reads, not whole transcripts, keep cost and exposure to
    untrusted text down: the cookbook's whole-transcript reads cost about
-   $8 a run for fifty transcripts, mostly on Haiku 5.5. Supersedes
+   $8 per dream for fifty transcripts (its mean over 60 dreams), with
+   Haiku 5.5 analyzers and a Sonnet 5.5 lead. Supersedes
    "digests, not transcripts" for cited windows only.
 3. **Consolidate.** Merge proposals and promotion candidates into
    existing documents rather than adding new ones. Convert relative
@@ -641,10 +648,10 @@ as a pointer (the resource URI, the id) plus what the principal said or
 decided about it. The source has its own access control, and a copy in
 a store is read by everyone the store's level reaches, long after that
 access changes. Applies to working-run writes and to consolidation. The
-harness enforces it for consolidation inputs by source, not by `origin`
+harness enforces it for consolidation inputs by `source`, not by `origin`
 (which records trust, §16f): an episodic passage or transcript window
-that the index records as an MCP tool result is offered to the model as
-its pointer, not its text. A store may set `tool_content: copy` where the copy is
+whose `source` names a tool result is offered to the model as that
+result's resource URI or id, not its text. A store may set `tool_content: copy` where the copy is
 the point (a Lens `tool_group` store of table definitions read from the
 warehouse catalog). Claude Code's dream says the same, "even where the
 user asked to save it", and refuses saves after a session read MCP
