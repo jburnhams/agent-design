@@ -196,16 +196,6 @@
         }
       },
       "additionalProperties": false
-    },
-    "sandbox_runner": {
-      "type": "string",
-      "enum": [
-        "monty",
-        "subprocess",
-        "eryx"
-      ],
-      "default": "monty",
-      "description": "Which Runner executes a template's run_python programs (../keel/tools-and-agents.md §4i). monty: an in-process capability-free interpreter; subprocess: bubblewrap (else unshare -rn) with no network; eryx: CPython compiled to WebAssembly, capability-free, whose host functions are awaited. With no runner that can run, the sandbox tools are not offered."
     }
   },
   "required": [
