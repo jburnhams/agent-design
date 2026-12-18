@@ -47,3 +47,18 @@ test('only the listed documentation strings are exempt from the safety scan', ()
   assert.ok(safetyIssues('content/x.md', 'TODO later').includes('placeholder text'));
   assert.deepEqual(safetyIssues('spec/x.md', 'a TODO tool'), []);
 });
+
+test('a partial or prototype feature must list what is missing', () => {
+  for (const status of ['partial', 'prototype']) {
+    const d = fresh(); const f = find(d, 'FEAT-RUN-ENGINE'); f.implementation = status; f.missing = [];
+    assert.ok(validate(d).errors.some((e) => e.includes('must list what is missing')), status);
+  }
+});
+test('an implemented feature cannot list missing parts', () => {
+  const d = fresh(); const f = find(d, 'FEAT-RUN-ENGINE'); f.implementation = 'implemented'; f.missing = ['something'];
+  assert.ok(validate(d).errors.some((e) => e.includes('cannot list missing')));
+});
+test('a proposed design cannot be implemented', () => {
+  const d = fresh(); const f = find(d, 'FEAT-FEEDBACK-TOOLS'); f.implementation = 'implemented'; f.missing = [];
+  assert.ok(validate(d).errors.some((e) => e.includes('only an accepted design')));
+});

@@ -1,0 +1,16 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { currentStamp, designFiles, drift } from '../drift.mjs';
+
+test('a feature stamped against the current design is current; a stale hash is drifted', () => {
+  const rec = { id: 'FEAT-X', decisions: ['DEC-KEEL-OBO'], spec: ['spec/keel/endings.md'] };
+  assert.deepEqual(designFiles(rec), ['data/decisions/DEC-KEEL-OBO.yaml', 'spec/keel/endings.md']);
+  const stamp = currentStamp(rec);
+  const mk = (checked_design) => ({ records: [{ schema: 'feature', file: 'x.yaml', rec: { ...rec, checked_design } }] });
+  assert.equal(drift(mk(stamp))[0].state, 'current');
+  const stale = { ...stamp, 'spec/keel/endings.md': '000000000000' };
+  const r = drift(mk(stale))[0];
+  assert.equal(r.state, 'drifted');
+  assert.deepEqual(r.changed, ['spec/keel/endings.md']);
+  assert.equal(drift(mk(undefined))[0].state, 'unstamped');
+});

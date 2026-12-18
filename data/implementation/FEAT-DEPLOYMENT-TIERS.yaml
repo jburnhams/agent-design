@@ -4,9 +4,15 @@ title: Deployment resource and tier→model map
 design_status: accepted
 implementation: not-started
 evidence_level: untested
-decisions: []
-last_verified: '2026-12-02'
-verified_by: searched the code at the pinned revision; not executed
-note: Model choice goes through strata-models roles; no Deployment resource or tier map found. (Absence
-  established by searching the source at the pinned revision on 2026-12-02; an unreferenced file would
-  be missed.)
+decisions:
+- DEC-REVIEW-MODEL-POLICY
+last_verified: '2026-12-18'
+verified_by: searched strata-agent main at 915ef11 on 2026-12-18 (llm.py, engine.py); not executed
+note: >-
+  Model choice goes through strata-models roles; no Deployment resource or tier map found. What exists
+  instead is a named fallback (a model name followed by a group to fall back to, llm.py with_fallback, #150),
+  a run pinned to the model that answered (#100) and the context ladder of FEAT-CONTEXT-OVERFLOW. The review
+  model policy is a decision, DEC-REVIEW-MODEL-POLICY. (Absence of a Deployment resource established by
+  searching the source on 2026-12-18; an unreferenced file would be missed.)
+checked_design:
+  data/decisions/DEC-REVIEW-MODEL-POLICY.yaml: d397fd9c1c7d
