@@ -3,7 +3,8 @@ kind: component
 title: Memory and feedback
 group: Finish
 summary: Candidate learnings and problem reports from runs, promoted by a person and injected into later
-  runs. Memory stores are a proposal (§16).
-decisions: []
+  runs. Memory stores, with consolidation as a staged run, were adopted on 2026-12-03 (§16).
+decisions:
+- DEC-KEEL-STAGED-CONSOLIDATION
 features:
 - FEAT-FEEDBACK-TOOLS

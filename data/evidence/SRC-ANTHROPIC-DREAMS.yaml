@@ -1,0 +1,14 @@
+id: SRC-ANTHROPIC-DREAMS
+kind: source
+title: 'Claude Managed Agents dreams documentation, and the "Dreaming with a dynamic workflow" cookbook'
+type: vendor-docs
+origin:
+  repository: platform.claude.com
+  path: docs/en/managed-agents/dreams
+  locator: 'How it works; Lifecycle; Use the output; Billing. Cookbook: the analyzer and organizer prompts, cost figures, "What this does and doesn''t do"'
+  url: https://platform.claude.com/docs/en/managed-agents/dreams
+uri: https://platform.claude.com/docs/en/managed-agents/dreams
+access: public
+review_status: read
+synthesis: false
+note: 'Read 2026-12-18 (the docs page as Markdown, the cookbook page in full). Research preview. A dream clones its input store into a new output store and never modifies its inputs; a failed dream keeps its partial output separately. The cookbook (https://platform.claude.com/cookbook/managed-agents-cma-dreaming-with-a-dynamic-workflow, 2026-11-02) verifies memory claims against transcripts and checks that every transcript was analyzed; about $8 for fifty transcripts over 60 dreams.'

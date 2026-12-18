@@ -1,0 +1,14 @@
+id: SRC-LETTA-CODE-REFLECTION
+kind: source
+title: 'Letta Code reflection and dream sub-agents (memory worktree, triggers, transcript slices)'
+type: implementation
+origin:
+  repository: letta-ai/letta-code
+  revision: 25351cbc27d9e5d416ad4faacb5ba49fd8da35e1
+  path: src/agent/memory-worktree.ts
+  locator: 'finalize (ff-only merge; merge_conflict, failed and no_changes outcomes, retryable); src/cli/helpers/memory-reminder.ts DEFAULT_REFLECTION_SETTINGS; src/agent/subagents/builtin/reflection-v2.md'
+uri: https://github.com/letta-ai/letta-code/blob/25351cbc27d9e5d416ad4faacb5ba49fd8da35e1/src/agent/memory-worktree.ts
+access: public
+review_status: read
+synthesis: false
+note: 'Read 2026-12-18. The reflection sub-agent works on a git worktree branch of the memory repository and must commit; finalising merges fast-forward only, and a conflict discards the branch and leaves the transcript for another pass. Default trigger is compaction-event.'
