@@ -1,0 +1,29 @@
+id: FEAT-AUTHORING-ENGINE
+kind: feature
+title: One authoring harness with a kind for each artifact
+design_status: accepted
+implementation: prototype
+evidence_level: untested
+decisions:
+- DEC-KEEL-AUTHORED-ARTIFACTS
+last_verified: '2026-12-18'
+verified_by: read the code on strata-agent main at 915ef11 on 2026-12-18; not executed, CI not re-checked
+note: >-
+  Engine v1 (strata-agent #159) and one kind, the Flashtap round spec (#160), are in src/strataagent/authoring/:
+  kind.py (what a kind supplies), session.py (artifact, latest reading of each reader, the gate; gate and
+  keep_revert judgement modes), tools.py (write, edit, check, one tool for each reader, Complete behind the
+  gate), runner.py (run to the end, rebuild after a restart, every candidate kept), candidates.py and kinds/round_spec.py.
+  Tables authoring_runs, candidates, readings, scores and choices were added by the migration of 2026-12-17.
+  The existing story, lesson, redraw and diagram harnesses are not ported (the decision says not to port them
+  until the shared one reproduces their results), so the design's claim that four tasks share one harness is
+  not yet true in the code. No run of the engine and no result of the round spec kind is recorded in these
+  records.
+code:
+- repository: jburnhams/strata-agent
+  revision: 915ef116c0238f2d59b933c98320f6917ccb485c
+  path: src/strataagent/authoring/runner.py
+  url: https://github.com/jburnhams/strata-agent/blob/915ef116c0238f2d59b933c98320f6917ccb485c/src/strataagent/authoring/runner.py
+- repository: jburnhams/strata-agent
+  revision: 915ef116c0238f2d59b933c98320f6917ccb485c
+  path: src/strataagent/authoring/kinds/round_spec.py
+  url: https://github.com/jburnhams/strata-agent/blob/915ef116c0238f2d59b933c98320f6917ccb485c/src/strataagent/authoring/kinds/round_spec.py

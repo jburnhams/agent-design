@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-18 (Implementation state)
+
+**Bring the implementation records up to strata-agent main** (branch `claude/implementation-state`)
+
+Asked by Jonathan to update the design to reflect the implementation. Read strata-agent `origin/main` at `915ef11` (83 commits after the revision `design.yaml` pins) and re-verified the records for the features that had moved, by reading code, not running it: `FEAT-RUN-ENGINE` (nine statuses including `waiting_tool`; `waiting_human` is used; still no provisioning or finalizing), `FEAT-TRIGGERS` (large-pull-request split, resume, queue, documentation-only pull requests reviewed, now in the live path), `FEAT-CONTEXT-OVERFLOW` (the compact and switch context policy), `FEAT-CODE-SANDBOX` (moved to `sandbox.py`, Eryx and QuickJS runners, #135 and #144 merged), `FEAT-TOOL-GROUPS` (reveal on condition, per-tool notes and shares), `FEAT-WORKSPACE-BINDING` (History and other revisions), `FEAT-DEPLOYMENT-TIERS` (named fallback, run pinned to the answering model; still no Deployment resource). New `FEAT-AUTHORING-ENGINE` (prototype: engine v1 and the round spec kind, no other harness ported) and `FEAT-OPTION-DRAWS` (prototype). Three decisions that cited no feature now do (`DEC-KEEL-AUTHORED-ARTIFACTS`, `DEC-REVIEW-TOOL-SURFACE-AND-SHARES`, `DEC-REVIEW-MODEL-POLICY`). `spec/keel/triggers-and-runs.md` §10 has a note on the implemented statuses.
+
+Not done: `design.yaml` still pins `464186a`, because the other 15 feature records were not re-read at the new revision (their own `last_verified` dates say when they were). Six decisions still cite no feature: `DEC-DIAGRAM-SPECIALIST-SVG` (arms.py has a specialist start prefix, unchecked), `DEC-KEEL-ELICITATION`, `DEC-KEEL-ONE-VOCABULARY`, `DEC-KEEL-RESULT-RENDERING`, `DEC-KEEL-ROLLING-CACHE` (a model gateway behaviour in strata-models, not read) and `DEC-KEEL-STAGED-CONSOLIDATION`. Evidence levels are unchanged: nothing here was run.
+
 ## 2026-12-17 (Authored artifacts)
 
 **Adopt one harness for artifacts an author agent writes and checks, with a kind for each (§4j)** (branch `claude/authored-artifacts`)

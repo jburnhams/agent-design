@@ -5,14 +5,17 @@ design_status: accepted
 implementation: implemented
 evidence_level: exploratory
 decisions: []
-last_verified: '2026-12-02'
-verified_by: read the code at the pinned revision; not executed
-note: 'Statuses are queued, running, waiting_llm, waiting_human, done, failed, blocked and budget_exhausted.
-  The designed lifecycle (queued → provisioning → running ⇄ finalizing → ended, plus suspended) is not
-  implemented as written: there is no provisioning or finalizing state, and no code was found that moves
-  a run into waiting_human.'
+last_verified: '2026-12-18'
+verified_by: read the code on strata-agent main at 915ef11 on 2026-12-18; not executed, CI not re-checked
+note: >-
+  Statuses are queued, running, waiting_llm, waiting_tool, waiting_human, done, failed, blocked and
+  budget_exhausted (engine.py RunStatus; waiting_tool was added for tasks parked on an MCP server).
+  waiting_human is now used: clarify.py (a question put to a person), gates and pipelines move a run into it
+  (found in engine.py, tools.py, worker.py, pipelines.py, clarify.py, builtins.py). The designed lifecycle
+  (queued → provisioning → running ⇄ finalizing → ended, plus suspended) is still not implemented as written:
+  a search of engine.py found no provisioning or finalizing state.
 code:
 - repository: jburnhams/strata-agent
-  revision: 73e5934f7eb28c06d3c777aaa63a11257f302045
+  revision: 915ef116c0238f2d59b933c98320f6917ccb485c
   path: src/strataagent/engine.py
-  url: https://github.com/jburnhams/strata-agent/blob/73e5934f7eb28c06d3c777aaa63a11257f302045/src/strataagent/engine.py
+  url: https://github.com/jburnhams/strata-agent/blob/915ef116c0238f2d59b933c98320f6917ccb485c/src/strataagent/engine.py

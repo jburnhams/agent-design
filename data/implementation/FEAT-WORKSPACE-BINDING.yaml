@@ -7,13 +7,14 @@ evidence_level: untested
 decisions:
 - DEC-KEEL-NO-PRS
 - DEC-KEEL-GITHUB-REVIEW
-last_verified: '2026-12-06'
-verified_by: read the code at the pinned revision; its unit tests pass in CI on that revision
+last_verified: '2026-12-18'
+verified_by: re-read review/tools.py on strata-agent main at 915ef11 on 2026-12-18 (not executed; CI not re-checked)
 note: The review pipeline checks out the exact head SHA of a pull request (strata-python gitrepo, blobless clone)
   and gives the run confined in-process read tools and named checks (review/tools.py). A workspace bound to an
-  MCP server, and sandboxing of the checks beyond a scratch copy and network isolation, were not found.
+  MCP server, and sandboxing of the checks beyond a scratch copy and network isolation, were not found. The read tools (ReadFile, Grep, ListFiles) can now read other revisions, and a History tool
+  answers questions about earlier commits (strata-agent #132, #134).
 code:
 - repository: jburnhams/strata-agent
-  revision: 6decf146221733f3539ca22def85344ba689f525
+  revision: 915ef116c0238f2d59b933c98320f6917ccb485c
   path: src/strataagent/review/tools.py
-  url: https://github.com/jburnhams/strata-agent/blob/6decf146221733f3539ca22def85344ba689f525/src/strataagent/review/tools.py
+  url: https://github.com/jburnhams/strata-agent/blob/915ef116c0238f2d59b933c98320f6917ccb485c/src/strataagent/review/tools.py

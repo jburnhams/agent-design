@@ -7,8 +7,8 @@ evidence_level: untested
 decisions:
 - DEC-KEEL-GITHUB-REVIEW
 - DEC-KEEL-REVIEW-RESUME
-last_verified: '2026-12-11'
-verified_by: read dispatcher.py, profiles.py and the strata-agent changelog at ed9eafc (CI not re-checked)
+last_verified: '2026-12-18'
+verified_by: re-read the review package on strata-agent main at 915ef11 on 2026-12-18 (dispatcher.py, pipeline.py, large.py, interrupt.py, choice.py by name and docstring, not run); CI not re-checked
 note: One trigger provider exists, GitHub pull requests, as a polling dispatcher keyed on (repo, number, head_sha)
   that skips drafts, bots and forks and supersedes a run when the head moves (review/dispatcher.py). Webhooks,
   other providers and general event rules were not found. No evaluation of review quality yet beyond the first
@@ -19,11 +19,16 @@ note: One trigger provider exists, GitHub pull requests, as a polling dispatcher
   on-demand review or read-only question; a follow-up review scopes to the interdiff and reconciles earlier threads; a status
   comment, an eyes reaction and a check run on the Checks tab show progress and outcome; a post that GitHub answers with a 500
   or rate limit is asked again. Review profiles are normal (one pass, 15 comments) and extended (two pooled passes, no comment
-  limit), the latter used only by the benchmark. Pull requests over a size limit are skipped in production; the partitioned
-  review of large pull requests exists only in the benchmark path.
-  For resume, strata-agent #105 (7e3b709, 2026-12-13) interrupts a review whose pull request was pushed to and carries its findings into the next review rather than superseding it; not re-read at ed9eafc; its evaluation is EVAL-REVIEWBENCH-RESUME (exploratory).
+  limit). As of 915ef11 the partitioned review of large pull requests is also in the live path (pipeline.py
+  MAX_REVIEW_LINES 1500 and MAX_REVIEW_FILES 40, large.py), a model can differ between the split and the
+  single pass (#141), documentation-only pull requests are reviewed and only dependency manifests and
+  lockfiles are skipped (#142, dispatcher.py), a review queue exists (#103), and the split can be chosen
+  per pull request as an option (#107). Resume (#105) interrupts a review whose pull request was pushed to
+  and carries its findings into the next review (review/interrupt.py, followup.py); its evaluation is
+  EVAL-REVIEWBENCH-RESUME (exploratory). Any option can be a list of alternatives `a|b` drawn once per pull
+  request from a hash (review/choice.py), see FEAT-OPTION-DRAWS.
 code:
 - repository: jburnhams/strata-agent
-  revision: ed9eafc94570f4b1568dbe84a34d0a3a858006ad
+  revision: 915ef116c0238f2d59b933c98320f6917ccb485c
   path: src/strataagent/review/dispatcher.py
-  url: https://github.com/jburnhams/strata-agent/blob/ed9eafc94570f4b1568dbe84a34d0a3a858006ad/src/strataagent/review/dispatcher.py
+  url: https://github.com/jburnhams/strata-agent/blob/915ef116c0238f2d59b933c98320f6917ccb485c/src/strataagent/review/dispatcher.py
