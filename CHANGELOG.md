@@ -6,6 +6,12 @@
 
 Asked by Jonathan: runs need a way to detect lack of progress; when the judge gives the same finding as last time it is reprompted, or the author may complete saying no further progress is possible. Adopted in `spec/keel/tools-and-agents.md` §4h item 8 and the decision log row "Judge no-progress" (`DEC-KEEL-JUDGE-NO-PROGRESS`): the same complaint twice in a row re-asks the judge once and tells the author to change approach; a third time marks the result `stalled` and lets the author end with `Complete(blocked)`, never as a pass. Thin evidence, stated as such: a hand reading of five runs, not an evaluation. New `FEAT-JUDGE-NO-PROGRESS` (prototype: strata-agent pull request 166, not merged).
 
+## 2026-12-18 (Authored artifacts: one model)
+
+**Drop the "different models" requirement from §4j** (branch `claude/authored-one-model`)
+
+Jonathan: the rule is too strict and impractical, with no evidence behind it; the roles have different prompts, so one model for all three is fine. §4j, the decision row and `DEC-KEEL-AUTHORED-ARTIFACTS` now say each role has its own prompt and one model may fill every role. §4h's rule 3 for a judge on its own is unchanged. §4j gains item 9 (sources: supporting material stored as artifacts, read with `Read`/`Grep`, given to the readers that name it) and item 8 (giving up is earned) and a paragraph separating generic harness improvements from one kind's, with the live evidence from Haiku runs of the round-spec kind.
+
 ## 2026-12-17 (Diagram layout starts)
 
 **Record the layout-first experiments** (branch `claude/layout-start-results`)
