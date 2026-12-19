@@ -1,0 +1,20 @@
+id: DEC-KEEL-JUDGE-NO-PROGRESS
+kind: decision
+title: A judge that repeats the same complaint is asked again, then the author may stop on it, never as a pass
+status: accepted
+date: '2026-12-18'
+decided_by: owner
+owner: jburnhams
+chosen: 'In a keep-or-revert loop, a verdict that is not good enough is compared with the last one: the same words in order, or at least 80% alike with no negation added or dropped, is the same complaint. The second time in a row the judge is asked once more about the same pictures, told its last complaint and asked to say it differently or call the work good enough if the complaint is met or not on the rubric; the extra verdict counts against the verdict cap; the author is told to change approach or check the complaint holds. The third time the result carries `stalled` and the author may end the run with `Complete(blocked)` saying what is left. `Complete(done)` is unchanged, so a stall is never a pass. The count is kept in the recorded verdict so a rebuild from the ledger restores it.'
+rejected:
+- option: A hard stop on the repeat
+- option: Letting Complete(done) through on a stall
+- option: Comparing the drawings instead of the complaints
+- option: No detection, leaving the run to spend its budget
+rationale: A hard stop would duplicate the turn budget with a different count. Letting `done` through on a stall would turn a judge that asks for more than the brief states, or an author that cannot meet a requirement, into a pass and hide it among real ones. Comparing the complaint, not the drawing, catches the case where the author changes the picture and the judge says the same thing. It follows the same-failure rule of the tool error streak (DEC-KEEL-TOOL-ERROR-STREAKS), on a verdict instead of a tool call. A negation check stops a judge that flips its complaint from counting as repeating it.
+basis: Thin evidence. The decision follows the owner's request and a hand reading of five runs of one author on seven diagram briefs it rarely got accepted (exploratory, not recorded as an evaluation), where runs ended blocked or out of turns while the judge repeated one complaint. No run has compared the feature with a baseline. It would be reversed by runs that stalled and would have been approved had they gone on, or by a re-ask that only adds cost.
+origin:
+  ref: SRC-KEEL-DECISION-LOG
+  locator: §14a row "Judge no-progress"
+features:
+- FEAT-JUDGE-NO-PROGRESS
