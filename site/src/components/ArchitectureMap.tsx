@@ -39,7 +39,7 @@ export function ArchitectureMap({ selected, onSelect }: { selected?: string; onS
     <div className="overflow-x-auto rounded-surface border border-border bg-card">
       <svg className="diagram min-w-[1100px]" viewBox={`0 0 ${width} ${height}`} role="group" aria-labelledby="map-title map-desc">
         <title id="map-title">Keel architecture map</title>
-        <desc id="map-desc">Twelve components in six columns. Select a component to see its decisions, implementation and contract. The edges are also listed in a table.</desc>
+        <desc id="map-desc">{D.components.length} components in six columns. Select a component to see its decisions, implementation and contract. The edges are also listed in a table.</desc>
         <defs>
           <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--color-muted-foreground)" /></marker>
         </defs>
