@@ -10,38 +10,51 @@ decisions:
 - DEC-KEEL-NO-MODE
 - DEC-PIPELINE-OBSERVATION
 last_verified: '2026-12-20'
-verified_by: Read advance_pipeline, pipeline models, review dispatcher/archive and tests at c2c04b2f23a67cd7b9f4ac216a59eb8a83f5fcb4
-  on 2026-12-20 via git show; did not run paid models or infer new runtime support.
-note: 'Existing generic deterministic/agent stages, persisted progress/results, retry/resume, ordinary agent turns
-  and specialised review posting are read at c2c04b2. The newly accepted neutral lifecycle/archive layer is not
-  present: uniform observed stage identity/timing/attempt/source/disposition across deterministic/agent/skipped/reused/failed/continued
-  work remains missing. Empty benchmark transcripts must be augmented, not rewritten with false LLM turns. Observation
-  write failure cannot be a claimed success. Legacy observability stays explicitly versioned/incomplete. Provider/profile
-  binding is required but not verified at this audit SHA.'
+verified_by: >-
+  Read neutral pipeline observation, durable state machine, archive/import and review terminal-settlement
+  code at the pinned implementation SHA. Observed the full 1672-test unit suite with 95.020212% combined
+  line/branch coverage, real-pipeline/archive/export regressions and strict type checks. No paid provider
+  or live allocation claim was made.
+note: >-
+  Generic deterministic/agent stages, persisted progress/results, retry/resume and specialised review posting
+  now write versioned `pipeline_observation` residue. Attempts carry durable identity, stage/index/ordinal,
+  kind/cause, actual start/finish timestamps, agent-run links, input/result references and error/toleration
+  state. Completed, tolerated, skipped, failed, interrupted and running dispositions are recorded; legacy
+  resumes remain explicitly observation-incomplete rather than gaining synthetic turns or timestamps.
+  Writes fail before unobserved work can claim success, and archive import/export validates and retains
+  the same observation with bounded payloads. Even posted usage is not complete until a terminal reservation;
+  a resumable failed post can retain and settle its measured result without repeating a model call. Actual
+  provider identity is AgentRun.resolved_model on a measured turn, not an inferred configured/default alias.
 code:
 - repository: jburnhams/strata-agent
-  revision: c2c04b2f23a67cd7b9f4ac216a59eb8a83f5fcb4
+  revision: 93ed511c2765285d7c1e0e4a5735d5cf955ef116
+  path: src/strataagent/pipeline_observation.py
+  url: https://github.com/jburnhams/strata-agent/blob/93ed511c2765285d7c1e0e4a5735d5cf955ef116/src/strataagent/pipeline_observation.py
+- repository: jburnhams/strata-agent
+  revision: 93ed511c2765285d7c1e0e4a5735d5cf955ef116
   path: src/strataagent/pipelines.py
-  url: https://github.com/jburnhams/strata-agent/blob/c2c04b2f23a67cd7b9f4ac216a59eb8a83f5fcb4/src/strataagent/pipelines.py
+  url: https://github.com/jburnhams/strata-agent/blob/93ed511c2765285d7c1e0e4a5735d5cf955ef116/src/strataagent/pipelines.py
 - repository: jburnhams/strata-agent
-  revision: c2c04b2f23a67cd7b9f4ac216a59eb8a83f5fcb4
-  path: src/strataagent/models.py
-  url: https://github.com/jburnhams/strata-agent/blob/c2c04b2f23a67cd7b9f4ac216a59eb8a83f5fcb4/src/strataagent/models.py
+  revision: 93ed511c2765285d7c1e0e4a5735d5cf955ef116
+  path: src/strataagent/node.py
+  url: https://github.com/jburnhams/strata-agent/blob/93ed511c2765285d7c1e0e4a5735d5cf955ef116/src/strataagent/node.py
 - repository: jburnhams/strata-agent
-  revision: c2c04b2f23a67cd7b9f4ac216a59eb8a83f5fcb4
+  revision: 93ed511c2765285d7c1e0e4a5735d5cf955ef116
   path: src/strataagent/review/dispatcher.py
-  url: https://github.com/jburnhams/strata-agent/blob/c2c04b2f23a67cd7b9f4ac216a59eb8a83f5fcb4/src/strataagent/review/dispatcher.py
+  url: https://github.com/jburnhams/strata-agent/blob/93ed511c2765285d7c1e0e4a5735d5cf955ef116/src/strataagent/review/dispatcher.py
 - repository: jburnhams/strata-agent
-  revision: c2c04b2f23a67cd7b9f4ac216a59eb8a83f5fcb4
+  revision: 93ed511c2765285d7c1e0e4a5735d5cf955ef116
+  path: src/strataagent/reviewdata/live.py
+  url: https://github.com/jburnhams/strata-agent/blob/93ed511c2765285d7c1e0e4a5735d5cf955ef116/src/strataagent/reviewdata/live.py
+- repository: jburnhams/strata-agent
+  revision: 93ed511c2765285d7c1e0e4a5735d5cf955ef116
   path: src/strataagent/reviewdata/archive.py
-  url: https://github.com/jburnhams/strata-agent/blob/c2c04b2f23a67cd7b9f4ac216a59eb8a83f5fcb4/src/strataagent/reviewdata/archive.py
+  url: https://github.com/jburnhams/strata-agent/blob/93ed511c2765285d7c1e0e4a5735d5cf955ef116/src/strataagent/reviewdata/archive.py
 missing:
-- uniform versioned generic stage/agent observations for deterministic, skipped, reused, failed and continued stages;
-  actual timestamps/duration, step/attempt/source identity, nested linkage, opaque-payload versioning and legacy
-  gaps at spec/keel/pipelines.md §7g
-- observation-failure/recovery cannot publish false execution success; contract failure guard is not verified
-- generic archival of every observation plus staged finding refs, actual provider and complete profile weights/assignment
-  context across all pipeline/participant families
+- accepted queued/reused/continued lifecycle dispositions and nested/opaque-payload versioning remain
+  incomplete or unverified; neutral records do not prove that arbitrary external integrations use them
+- generic archival covers observation-bearing review-data runs; other arbitrary historical pipeline runs cannot
+  invent phase observations; staged finding references cannot be restored after rows are cleared
 - template defaults, budget multipliers, API controls, general edge gates and settle waits as previously recorded;
   no authoring consolidation is part of this feature
 spec:

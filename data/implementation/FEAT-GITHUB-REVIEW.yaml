@@ -10,52 +10,65 @@ decisions:
 - DEC-REVIEW-LIVE-PROFILES
 last_verified: '2026-12-20'
 verified_by: >-
-  Read source and targeted tests through git show at strata-agent
-  c2c04b2f23a67cd7b9f4ac216a59eb8a83f5fcb4 on 2026-12-20; no runtime/evaluation/run reused.
+  Read the bounded observation, explicit profile rollout, settled usage, resumption and sampled reporting
+  code at the implementation SHA recorded below. The full unit suite passed 1672 tests with 95.020212% line
+  and branch coverage; integration, generated contracts, web tests and migration checks also passed.
+  No paid models, live allocation or synthetic benchmark were run.
 note: >-
   deterministic_pipeline builds context -> direct review -> optional pass2/pass3 -> optional large
   disjoint-file workers -> pool/merge/post. settings/runtime resolves live small, while the module
   fallback remains large. Normal is one pass and 15 ordinary slots; extended exactly two pooled
   passes with no normal cap. Large split_chars=0 with recursive chunk coverage, not 18000. Complete
   checks anchors, IDs, supported chars/evidence, not semantics. Trusted untrusted-envelope/read-only
-  safe tools/optional checks/partial-skipped-unread reporting remain. A read confirms current shape,
-  not better quality nor confirmation of HYP-REVIEW-SINGLE-STAGE. No automatic repo-guide/hints load.
+  safe tools/optional checks/partial-skipped-unread reporting remain. `review_profile`, with explicit
+  `review_profile_weights` for a two-profile scope, makes an off-by-default stable normal/extended
+  choice, freezes behavior for that PR, and resumes with the same admission. Recording gains do not
+  establish review quality, general gate coverage or confirmation of HYP-REVIEW-SINGLE-STAGE.
+  Retryable GitHub posting remains unsettled and usage-incomplete until terminal success, retaining
+  its measured result for exactly that pipeline retry. Sampled reports separate service-failure windows,
+  unresolved/legacy-incomplete results, PR inclusion weights and cluster standard errors from the
+  comparable ordinary first-pass slice. No automatic repo-guide/hints load.
 code:
 - repository: jburnhams/strata-agent
-  revision: c2c04b2f23a67cd7b9f4ac216a59eb8a83f5fcb4
+  revision: 93ed511c2765285d7c1e0e4a5735d5cf955ef116
   path: src/strataagent/review/pipeline.py
-  url: https://github.com/jburnhams/strata-agent/blob/c2c04b2f23a67cd7b9f4ac216a59eb8a83f5fcb4/src/strataagent/review/pipeline.py
+  url: https://github.com/jburnhams/strata-agent/blob/93ed511c2765285d7c1e0e4a5735d5cf955ef116/src/strataagent/review/pipeline.py
 - repository: jburnhams/strata-agent
-  revision: c2c04b2f23a67cd7b9f4ac216a59eb8a83f5fcb4
-  path: src/strataagent/review/tools.py
-  url: https://github.com/jburnhams/strata-agent/blob/c2c04b2f23a67cd7b9f4ac216a59eb8a83f5fcb4/src/strataagent/review/tools.py
-- repository: jburnhams/strata-agent
-  revision: c2c04b2f23a67cd7b9f4ac216a59eb8a83f5fcb4
-  path: src/strataagent/review/large.py
-  url: https://github.com/jburnhams/strata-agent/blob/c2c04b2f23a67cd7b9f4ac216a59eb8a83f5fcb4/src/strataagent/review/large.py
-- repository: jburnhams/strata-agent
-  revision: c2c04b2f23a67cd7b9f4ac216a59eb8a83f5fcb4
+  revision: 93ed511c2765285d7c1e0e4a5735d5cf955ef116
   path: src/strataagent/review/runtime.py
-  url: https://github.com/jburnhams/strata-agent/blob/c2c04b2f23a67cd7b9f4ac216a59eb8a83f5fcb4/src/strataagent/review/runtime.py
+  url: https://github.com/jburnhams/strata-agent/blob/93ed511c2765285d7c1e0e4a5735d5cf955ef116/src/strataagent/review/runtime.py
 - repository: jburnhams/strata-agent
-  revision: c2c04b2f23a67cd7b9f4ac216a59eb8a83f5fcb4
+  revision: 93ed511c2765285d7c1e0e4a5735d5cf955ef116
+  path: src/strataagent/review/policy.py
+  url: https://github.com/jburnhams/strata-agent/blob/93ed511c2765285d7c1e0e4a5735d5cf955ef116/src/strataagent/review/policy.py
+- repository: jburnhams/strata-agent
+  revision: 93ed511c2765285d7c1e0e4a5735d5cf955ef116
   path: src/strataagent/review/post.py
-  url: https://github.com/jburnhams/strata-agent/blob/c2c04b2f23a67cd7b9f4ac216a59eb8a83f5fcb4/src/strataagent/review/post.py
+  url: https://github.com/jburnhams/strata-agent/blob/93ed511c2765285d7c1e0e4a5735d5cf955ef116/src/strataagent/review/post.py
 - repository: jburnhams/strata-agent
-  revision: c2c04b2f23a67cd7b9f4ac216a59eb8a83f5fcb4
+  revision: 93ed511c2765285d7c1e0e4a5735d5cf955ef116
   path: src/strataagent/review/followup.py
-  url: https://github.com/jburnhams/strata-agent/blob/c2c04b2f23a67cd7b9f4ac216a59eb8a83f5fcb4/src/strataagent/review/followup.py
+  url: https://github.com/jburnhams/strata-agent/blob/93ed511c2765285d7c1e0e4a5735d5cf955ef116/src/strataagent/review/followup.py
 - repository: jburnhams/strata-agent
-  revision: c2c04b2f23a67cd7b9f4ac216a59eb8a83f5fcb4
-  path: tests/test_review_pipeline.py
-  url: https://github.com/jburnhams/strata-agent/blob/c2c04b2f23a67cd7b9f4ac216a59eb8a83f5fcb4/tests/test_review_pipeline.py
+  revision: 93ed511c2765285d7c1e0e4a5735d5cf955ef116
+  path: src/strataagent/reviewdata/evaluation.py
+  url: https://github.com/jburnhams/strata-agent/blob/93ed511c2765285d7c1e0e4a5735d5cf955ef116/src/strataagent/reviewdata/evaluation.py
+- repository: jburnhams/strata-agent
+  revision: 93ed511c2765285d7c1e0e4a5735d5cf955ef116
+  path: tests/unit/test_review_dispatcher.py
+  url: https://github.com/jburnhams/strata-agent/blob/93ed511c2765285d7c1e0e4a5735d5cf955ef116/tests/unit/test_review_dispatcher.py
 missing:
 - >-
-  DEC-REVIEW-LIVE-PROFILES: no checked weights/admission persistence and actual provider identity in
-  every RunSpec/run/archive stage across retry/pass/worker/follow-up; no mature weighted live cohort.
+  Live proportional review allocation is still inactive by default, with no mature weighted live cohort.
+  Explicit `profiles` now records weights/admission/provenance across the retained same-run retry/follow-up,
+  including actual serving model when supplied by a generic LLM-driven path, without inventing it later.
+  Unknown assignment names outside stable resolved profiles remain incompatible rather than silently shifted.
 - >-
-  No clause-by-clause verification that all generic review run/follow-up behavior completes every
-  accepted direct pipeline clause; this is a scoped code audit, not an implemented/deployed claim.
+  No clause-by-clause verification that this scoped framework completes every accepted direct pipeline
+  or all four-profile quality gates; this is not an implemented/deployed or winning-profile claim.
+  PR-cluster means/standard errors, per-metric Kish effective samples and service-failure windows
+  cannot synthesize missing outcome quality or claim ICE confidence from service failure. Sampled
+  `implementation_release` stays null because the evaluated rows do not persist a source release.
 spec:
 - spec/review.md
 - spec/system-prompts.md
