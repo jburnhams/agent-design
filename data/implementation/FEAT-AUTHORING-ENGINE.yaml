@@ -29,12 +29,8 @@ code:
   path: src/strataagent/vectorise/agent_harness.py
   url: https://github.com/jburnhams/strata-agent/blob/0eb9e233dd98072896a799c3ee4613fd22966e0d/src/strataagent/vectorise/agent_harness.py
 missing:
-- composable kind-selected tool groups and a recorded starter/profile configuration, with identical replay
-- one shared atomic revision commit for generic and kind-specific mutating tools
-- declared replay of tool auxiliary state, including vectorisation's regions and proposals
-- migration of the structured-shape diagram agent, redraw's reference/pixel tools and retrospective, and agentic vectorisation; deterministic fitters, corpora and metrics remain workload code
-- preservation of same-and-good-enough completion and no-progress detection in generic live execution and replay
-- additional legacy text-task and diagram-profile migration, and real-task comparisons before wider retirement or quality conclusions
+- additional legacy text-task and diagram-profile migration, including old/new candidate-decision, completion and replay parity
+- matched real-task comparisons of quality and utility before wider legacy retirement or quality conclusions
 spec:
 - spec/keel/tools-and-agents.md
 checked_design:
