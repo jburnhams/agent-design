@@ -2,6 +2,15 @@
 
 ## 2026-12-20 (Pragmatic artifact authoring)
 
+**Record the first paired legacy/shared SVG authoring smoke**
+
+Continuing the accepted authoring migration adds a real `author_svg` comparison arm in `strata-agent`, then runs the hen/barn brief once through both paths with the configured free author, reviewing judge and scorer. No paid evaluation was used, and no legacy path retires on this evidence.
+
+- `HYP-AUTHORING-PARITY`, `EVAL-DIAGRAM-AUTHORING-PARITY-SMOKE` and `SRC-STRATA-AGENT-AUTHORING-PARITY-SMOKE` are **new**. They record two runs total, one per path [@EVAL-DIAGRAM-AUTHORING-PARITY-SMOKE]: both finished done with no code problems in 3 author turns. Legacy/shared fidelity is 0.8700/0.8467, tokens 20,152/26,103, run-tree steps 4/5, tool calls 5/6 and list cost $0.002964/$0.003422. Both charged $0. A dated `strata-agent docs/progress.md` entry and the raw result/readback method are pinned in the source record.
+- `DEC-KEEL-AUTHORING-MECHANISMS` cites the smoke as a constraint on parity claims, not support for replacing the old path. `FEAT-AUTHORING-ENGINE` gains the comparison arm and `HYP-AUTHORING-PARITY`; status stays `partial`, evidence becomes `exploratory`, and the larger corpus/retirement gaps remain. `FEAT-JUDGE-NO-PROGRESS` stays `partial`/`untested`: this smoke did not exercise a live restart, repeated complaint or unapproved fallback.
+- **Correction to the previous entry:** its statement that both features stay `untested` is superseded only for `FEAT-AUTHORING-ENGINE`, by this explicitly limited experiment. It is not a general quality finding and gives no winner: free queued wall time is not causally attributed, and the two paths also have different real prompts/tool surfaces.
+- Validation: `npm run validate`, `npm test` (14 passed), `npm run typecheck`, `npm run build` (228 generated records) and `uv run --with jsonschema --with pyyaml python -I spec/keel/check.py` (25 examples, zero errors and warnings) pass. Both authoring features are freshly stamped; `npm run drift` reports 21 current, five unrelated drifted and four unstamped features. The site bundle-size warning remains unchanged.
+
 **Reflect shipped authoring and SVG implementation (#188)**
 
 [Strata-agent#188](https://github.com/jburnhams/strata-agent/pull/188) is merged. Its implementation tree is now pinned as `0eb9e233dd98072896a799c3ee4613fd22966e0d`, and the two related implementation records remove obsolete missing capabilities rather than claiming universal completion.

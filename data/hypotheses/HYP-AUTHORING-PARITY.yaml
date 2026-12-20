@@ -1,0 +1,19 @@
+id: HYP-AUTHORING-PARITY
+kind: hypothesis
+owner: jburnhams
+statement: The shared authoring lifecycle can replace the legacy SVG-source diagram loop without losing accepted outcomes or standing in the way of completion, while keeping quality and cost close enough to compare directly.
+status: exploratory-evidence
+comparison: The same diagram briefs through `svg:direct_xml` on the original loop and `author_svg` on the shared authoring kind, with the same author, reviewing judge, scorer, custom fonts and budgets, alternated or concurrent within each brief.
+measures:
+- briefs met and terminal status
+- strict fidelity against the brief's checks
+- code problems and universal-checks quality
+- author turns, run-tree steps and tool calls
+- run-tree tokens and list price
+- wall time, qualified by shared service load
+- readback without repeating author or judge calls
+evidence:
+- ref: EVAL-DIAGRAM-AUTHORING-PARITY-SMOKE
+  relation: constrains
+  scope: One brief went once through each path and both finished with no code problems. The shared path used more whole-tree tokens and list cost and had a slightly lower scorer value, but n=1 tests only that the mechanism can run and be read back, not general parity, utility or cost.
+validation: A repeated paired corpus comparison with the old and shared path on the same author/judge/scorer, including harder briefs, restarts and stalled runs. Inspect differences in prompts/tool surfaces separately from lifecycle effects before retiring a legacy path or claiming better outcomes.

@@ -30,6 +30,6 @@ missing:
 spec:
 - spec/keel/tools-and-agents.md
 checked_design:
-  data/decisions/DEC-KEEL-AUTHORING-MECHANISMS.yaml: 46e561cfb80f
+  data/decisions/DEC-KEEL-AUTHORING-MECHANISMS.yaml: 77ca61964bea
   data/decisions/DEC-KEEL-JUDGE-NO-PROGRESS.yaml: e109c2516241
   spec/keel/tools-and-agents.md: 7bd69309a997
