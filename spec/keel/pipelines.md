@@ -177,21 +177,26 @@ layer; design acceptance is not runtime proof [@DEC-PIPELINE-OBSERVATION]
 [@SRC-STRATA-AGENT-REVIEW-REALIGNMENT].
 
 The v1 `Observation` is `{version: 1, complete, active_attempt_id, attempts}`.
-It persists beside existing pipeline data, active-run and attempt list in
-`pipeline_runs.state_json`, through the same-pipeline checkpoints as the work.
-Generic inspection/export includes it without a second review state machine.
-Each `StageAttempt` has `attempt_id`, `stage`, `stage_index`, `ordinal`, `kind`,
+Its storage key is `PipelineRun.state_json["pipeline_observation"]`, beside
+existing pipeline data, active-run and attempt list, with the same-pipeline
+checkpoint as the work. Generic inspection/export includes it without a second
+review state machine. Checkpointing the observation before and after every real
+stage/retry binds its immutable identity and references; it never substitutes
+for a successful call. Each `StageAttempt` has `attempt_id`, `stage`, `stage_index`, `ordinal`, `kind`,
 `cause`, `disposition`, `started_at`, `finished_at`, `agent_run_ids`, `input`,
 `result`, bounded `error` and `tolerated`.
 
 - **Identity and dispositions.** Identity derives from persisted pipeline run,
   stage identity and per-stage ordinal, not transient call order. Kinds are
-  `deterministic` or `agent`; dispositions are `running`, `completed`, `skipped`,
-  `failed` or `interrupted`. `cause` records `initial`, `retry`, `resume`, `skip`,
-  `reuse` or another execution reason. Retries are new attempts preserving earlier
+  `deterministic` or `agent`; dispositions are `running`, `completed`, `tolerated`,
+  `skipped`, `failed` or `interrupted`. `cause` records `initial`, `retry`,
+  `resume`, `skip`, `reuse`, `continuation` or another execution reason. Retries are new attempts preserving earlier
   history; continuation/handover appends actual agent-run IDs to its same attempt.
   Reused/skipped execution records its cause and result with no fabricated call.
-  A skipped stage is not a reviewer reporting no findings.
+  A skipped stage is not a reviewer reporting no findings. A tolerated disposition
+  records the contained failure/result separately from the `tolerated: true`
+  marker; it never upgrades a missing observation or converts an actual failure
+  to a successful call.
 - **Strict reads.** Per-stage ordinals are contiguous from one; start times are
   ordered; non-running attempts have nondecreasing finishes. Readers reject
   malformed/unsupported versions, duplicate identities and agent links,

@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "complete": true,
+  "active_attempt_id": null,
+  "attempts": [
+    {
+      "attempt_id": "aaaaaaaaaaaaaaaaaaaaaaaa",
+      "stage": "review",
+      "stage_index": 1,
+      "ordinal": 1,
+      "kind": "agent",
+      "cause": "continuation",
+      "disposition": "tolerated",
+      "started_at": "2026-12-20T12:01:00Z",
+      "finished_at": "2026-12-20T12:01:42Z",
+      "agent_run_ids": [
+        42,
+        43
+      ],
+      "input": {
+        "pointer": "pipeline_runs.state_json#/data",
+        "sha256": "5ec46df0adcbd102f26336e46dedd7f0b306bae3c8a731dab17cbcd68dfd5b63",
+        "value": {
+          "task": "inspect exact checkout",
+          "profile": "normal"
+        },
+        "truncated": false
+      },
+      "result": {
+        "pointer": "agent_runs[43].outcome_json",
+        "sha256": "7d4a9fbd4b69c821b66b0162637df4bee2c99b72709c1751191c69a7b39c7f40",
+        "value": {
+          "tools": [
+            "ReadFile"
+          ],
+          "model": "small",
+          "resolved_model": "actual-provider-model",
+          "provider": "actual-provider"
+        },
+        "truncated": false
+      },
+      "error": "prior model wait was tolerated; continuation linked agent 43",
+      "tolerated": true
+    }
+  ]
+}

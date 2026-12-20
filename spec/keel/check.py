@@ -651,6 +651,7 @@ def _pipeline_observation_invariants(filename, doc):
     if not isinstance(attempts, list) or doc.get("version") != 1:
         return
     ids, ordinals, running, previous = set(), {}, [], None
+    row_tolerated_dispositions = {"failed", "tolerated", "skipped"}
     for row in attempts:
         if not isinstance(row, dict):
             continue
@@ -680,8 +681,8 @@ def _pipeline_observation_invariants(filename, doc):
             err(filename, f"invalid attempt timestamps: {exc}")
         if row.get("kind") == "deterministic" and row.get("agent_run_ids"):
             err(filename, "deterministic stage cannot have an agent run")
-        if row.get("disposition") != "failed" and row.get("error"):
-            err(filename, "non-failure must not claim an error")
+        if row.get("disposition") not in row_tolerated_dispositions and row.get("error"):
+            err(filename, "non-failure/tolerated/skip must not claim an error")
         for name in ("input", "result"):
             ref = row.get(name)
             if not isinstance(ref, dict):

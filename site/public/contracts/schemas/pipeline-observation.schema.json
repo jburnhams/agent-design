@@ -2,8 +2,8 @@
   "$id": "https://keel.example/schemas/pipeline-observation.schema.json",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$ref": "#/components/schemas/Observation",
-  "title": "Versioned durable pipeline observation",
-  "description": "Neutral stage lifecycle in a pipeline checkpoint, resolving to PipelineRun, AgentRun and result/artifact pointers. Legacy absence is explicitly incomplete; deterministic work has no synthetic LLM turn.",
+  "title": "PipelineRun state pipeline_observation",
+  "description": "Serialized PipelineRun.state_json['pipeline_observation']. Neutral stage lifecycle in a pipeline checkpoint, resolving to PipelineRun, AgentRun and result/artifact pointers. Legacy absence is explicitly incomplete; deterministic work has no synthetic LLM turn.",
   "components": {
     "schemas": {
       "Observation": {
@@ -28,7 +28,7 @@
           "ordinal": {"type": "integer", "minimum": 1},
           "kind": {"enum": ["deterministic", "agent"]},
           "cause": {"type": "string", "minLength": 1},
-          "disposition": {"enum": ["running", "completed", "skipped", "failed", "interrupted"]},
+          "disposition": {"enum": ["running", "completed", "tolerated", "skipped", "failed", "interrupted"]},
           "started_at": {"type": "string", "format": "date-time"},
           "finished_at": {"type": ["string", "null"], "format": "date-time"},
           "agent_run_ids": {"type": "array", "items": {"type": "integer", "minimum": 0}, "uniqueItems": true},

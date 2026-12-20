@@ -16,7 +16,7 @@ evidence:
   relation: supports
   scope: 'Historical sandbox comparison only; not evidence of normal/extended live profile outcomes.'
 - ref: SRC-STRATA-AGENT-REVIEW-REALIGNMENT
-  relation: supports
+  relation: motivates
   scope: 'Pinned direct-tool construction, Complete, optional configured checks/sandbox and failure to publish.'
 origin:
   ref: SRC-STRATA-AGENT-PROGRESS-2026-12-16
