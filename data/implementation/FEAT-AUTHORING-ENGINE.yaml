@@ -10,22 +10,23 @@ decisions:
 hypotheses:
 - HYP-AUTHORING-PARITY
 last_verified: '2026-12-20'
-verified_by: re-read the relevant merged authoring and vector implementations and tests at strata-agent merge commit 0eb9e233dd98072896a799c3ee4613fd22966e0d (#188), whose tree is the reviewed f570e591 tree. `scripts/check` passed 1,699 unit tests and met the unchanged 95.00% coverage floor, with 14 integration and 117 focused PostgreSQL tests. Current-head review found nothing new to post. The comparison adapter, font and result paths were checked again at 3ea7ec2836cdc9cc0ac83c200b1769753f4b34b1, whose `scripts/check` passed 1,707 unit tests and 95.02% total coverage, plus 14 integration tests and public tree/wheel checks. One subsequent free paired smoke ran on this exact comparison revision. Repository and recovery tests are not a matched engine-quality evaluation; the live smoke is exploratory n=1 only.
+verified_by: >-
+  re-read the relevant merged authoring and vector implementations and tests at strata-agent merge commit 0eb9e233dd98072896a799c3ee4613fd22966e0d (#188), whose tree is the reviewed f570e591 tree. `scripts/check` passed 1,699 unit tests and met the unchanged 95.00% coverage floor, with 14 integration and 117 focused PostgreSQL tests. Current-head review found nothing new to post. The comparison adapter, font and result paths were checked again at 3ea7ec2836cdc9cc0ac83c200b1769753f4b34b1, whose `scripts/check` passed 1,707 unit tests and 95.02% total coverage, plus 14 integration tests and public tree/wheel checks. One subsequent free paired smoke ran on this exact comparison revision. A follow-up read-only diff review then found and helped reproduce four reporting faults: generic authoring runs selected as comparisons, local reversions counted as model judgements, re-ask counts lost to truncation, and a stale complaint surviving a newer verdict. `7c264a389cf46a13d206cea5a1cf03f289d692e2` fixes these and the last truncated-local-revert edge found during re-review; its final focused re-review left no blocker, should-fix or nit findings. That correction's full `scripts/check` passed 1,709 unit tests with 95.02% total coverage, a fresh 109 related authoring/comparison tests, 14 integration tests and public tree/wheel checks. The smoke and evaluation intentionally remain pinned to execution revision 3ea7ec2836cdc9cc0ac83c200b1769753f4b34b1. Repository and recovery tests are not a matched engine-quality evaluation; the live smoke is exploratory n=1 only.
 note: >-
   The earlier round-spec, lesson, story, SVG-source diagram and redraw kinds are joined by structured-shape diagrams and direct/scene vectorisation. The shared lifecycle has kind-selected tool groups, recorded starter and configuration choices, common revision of generic and kind-specific mutations, and declared replay of auxiliary state including vector regions and proposals. Recorded SVG sections retain their structured effects with tool and originating-run identity; reader and delegated child-model answers are restored rather than asked again. Equivalent-approved completion and repeated-complaint handling are present and covered with real SVG, state and worker-replay tests. Historical vector rebuild and approval are idempotent for the originating run and pipeline; the duplicate synchronous vector driver is removed. Original text-task and diagram entry points remain live, so this proven implementation work does not establish universal parity or better quality. One free smoke run per SVG path completed with no code problems, with different fidelity and run-tree cost; that establishes a working paired comparison, not a winner or general parity [@EVAL-DIAGRAM-AUTHORING-PARITY-SMOKE].
 code:
 - repository: jburnhams/strata-agent
-  revision: 3ea7ec2836cdc9cc0ac83c200b1769753f4b34b1
+  revision: 7c264a389cf46a13d206cea5a1cf03f289d692e2
   path: src/strataagent/authoring/
-  url: https://github.com/jburnhams/strata-agent/tree/3ea7ec2836cdc9cc0ac83c200b1769753f4b34b1/src/strataagent/authoring
+  url: https://github.com/jburnhams/strata-agent/tree/7c264a389cf46a13d206cea5a1cf03f289d692e2/src/strataagent/authoring
 - repository: jburnhams/strata-agent
-  revision: 3ea7ec2836cdc9cc0ac83c200b1769753f4b34b1
+  revision: 7c264a389cf46a13d206cea5a1cf03f289d692e2
   path: src/strataagent/diagrams/
-  url: https://github.com/jburnhams/strata-agent/tree/3ea7ec2836cdc9cc0ac83c200b1769753f4b34b1/src/strataagent/diagrams
+  url: https://github.com/jburnhams/strata-agent/tree/7c264a389cf46a13d206cea5a1cf03f289d692e2/src/strataagent/diagrams
 - repository: jburnhams/strata-agent
-  revision: 3ea7ec2836cdc9cc0ac83c200b1769753f4b34b1
+  revision: 7c264a389cf46a13d206cea5a1cf03f289d692e2
   path: src/strataagent/diagrams/authoring_arm.py
-  url: https://github.com/jburnhams/strata-agent/blob/3ea7ec2836cdc9cc0ac83c200b1769753f4b34b1/src/strataagent/diagrams/authoring_arm.py
+  url: https://github.com/jburnhams/strata-agent/blob/7c264a389cf46a13d206cea5a1cf03f289d692e2/src/strataagent/diagrams/authoring_arm.py
 - repository: jburnhams/strata-agent
   revision: 0eb9e233dd98072896a799c3ee4613fd22966e0d
   path: src/strataagent/redraw/
