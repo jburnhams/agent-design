@@ -1,0 +1,13 @@
+id: CMP-AUTHORING
+kind: component
+title: Artifact authoring
+group: Execute
+summary: One authoring lifecycle for drafts, revisions, checks and candidates. An artifact kind selects its starter, tool groups, artifact representation and acceptance policy; the engine retains parentage and replay.
+decisions:
+- DEC-KEEL-AUTHORED-ARTIFACTS
+- DEC-KEEL-AUTHORING-MECHANISMS
+- DEC-KEEL-JUDGE-NO-PROGRESS
+features:
+- FEAT-AUTHORING-ENGINE
+- FEAT-JUDGE-NO-PROGRESS
+trust: draft output has no write authority of its own; adopting it belongs to an application continuation or content-bound approval

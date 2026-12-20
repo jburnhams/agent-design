@@ -1,0 +1,14 @@
+id: SRC-STRATA-AGENT-AUTHORING
+kind: source
+title: strata-agent authoring loops and generic authoring engine, 2026-12-20
+type: source-code-observation
+origin:
+  repository: jburnhams/strata-agent
+  revision: ee49a131a7c043344ce4af260a0398620bdd83ea
+  path: src/strataagent/
+  locator: authoring/{kind,session,tools,runner}.py, authoring/kinds/, diagrams/{harness,svg_harness}.py, redraw/{harness,judge}.py, vectorise/agent_harness.py
+uri: https://github.com/jburnhams/strata-agent/tree/ee49a131a7c043344ce4af260a0398620bdd83ea/src/strataagent
+access: public
+review_status: read
+synthesis: false
+note: Read on 2026-12-20 for the §4j amendment, including the generic engine's five existing kinds and the remaining shape, redraw and vectorisation loops. A small in-process reproduction found that the generic keep-or-revert path loses completion on a `same` verdict that says the approved candidate is good enough. This is a structural code observation, not a measurement of quality or an evaluation of the proposed engine.

@@ -101,6 +101,20 @@ authority, monitors.
 **Ad-hoc run.** A run of an unsaved spec. The harness publishes it as
 `adhoc.<digest>` and applies every rule before it runs.
 
+### 1a. Authoring artifacts
+
+These working terms were checked against the `agents` glossary on 2026-12-20. The four missing concepts have term requests ([#195](https://github.com/jburnhams/taxonomies/issues/195)-[#198](https://github.com/jburnhams/taxonomies/issues/198)); they do not change existing schema identifiers.
+
+**Artifact.** Durable content produced by, or handed to, a run, with identity, media type and provenance; a ref names it, rather than making the transient tool-result message the artifact itself. Drafts and derived renders count. *Not:* the human gate that may decide what happens to it, or an MCP App supplying an interactive view.
+
+**Artifact revision.** An atomic operation producing a candidate artifact from a known parent (or producing the first one), recording that parent and operation and enough state for replay. Whole replacement is one form; structured edits and fitted candidates are others. A revert is another revision. *Not:* replay, which is a later reconstruction of state; a second-model verdict or human approval, which does not itself produce a new revision.
+
+**Starter.** The mechanism supplying a run's initial artifact: blank, a draft, a specialist part, a deterministic baseline or an existing document. It then follows ordinary revision. *Not:* a trigger (decides to start work), starting query (instruction text) or a separate authoring loop.
+
+**Acceptance policy.** A kind's rule selecting which candidate may be exposed as outcome, and with what evidence: all required readers passed this hash, keep-or-revert comparison approved it, or it is a labelled direct or metric-best candidate. *Not:* the eventual completion gate deciding whether the run may end, a person's approval authorising a side effect, or the frozen acceptance criteria against which a candidate is judged.
+
+Where: `tools-and-agents.md` §4j. A kind's artifact representation and acceptance policy are not a new `kind_scope` on a sub-agent.
+
 ---
 
 ## 2. What the model is given

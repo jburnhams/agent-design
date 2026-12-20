@@ -2,35 +2,35 @@ id: FEAT-JUDGE-NO-PROGRESS
 kind: feature
 title: Judge no-progress detection with a re-ask and a stalled exit
 design_status: accepted
-implementation: prototype
+implementation: partial
 evidence_level: untested
 decisions:
 - DEC-KEEL-JUDGE-NO-PROGRESS
-last_verified: '2026-12-18'
-verified_by: read the code and tests of strata-agent pull request 166 (head ec7ad4b), not merged to main and not run against a baseline on 2026-12-18
+- DEC-KEEL-AUTHORING-MECHANISMS
+last_verified: '2026-12-20'
+verified_by: re-read the merged implementation, generic authoring state and tests in strata-agent main at ee49a131 on 2026-12-20; not run against a baseline
 note: >-
-  Built for the diagram svg arm only, in strata-agent pull request 166 (not yet merged). diagrams/judge.py has
-  finding_key and same_finding (words in order, 80% alike, negation-safe) and the re-ask text; svg_harness.py
-  keeps last_finding and repeats, re-asks the judge once on the second repeat, counts the extra verdict, adds
-  finding, finding_repeats, verdicts and stalled to the recorded verdict and a progress note to the author;
-  harness.py restores the count on replay and sets DiagramResult.stalled for a run that ended Complete(blocked) on a
-  stalled verdict. tests/unit/test_diagram_stall.py covers the comparison, a run that stalls and its replay, and
-  a changing complaint. No run against a baseline is recorded.
+  Merged in strata-agent #166 (main commit c4542e7), for the legacy diagram SVG arm. diagrams/judge.py has finding_key and same_finding (words in order, 80% alike, negation-safe) and the re-ask text; svg_harness.py keeps last_finding and repeats, re-asks a second model once on the second repeat, counts the extra verdict, adds finding, finding_repeats, verdicts and stalled to the recorded verdict and a progress note to the author; harness.py restores the count on replay and sets DiagramResult.stalled when the author ends blocked on that verdict. tests/unit/test_diagram_stall.py covers the comparison, a run that stalls and its replay, and a changing complaint. The shared authoring Session and replayed verdict detail have no equivalent last-finding or repeat state, so diagram and redraw kinds cannot yet rely on this safeguard there. No run against a baseline is recorded.
 code:
 - repository: jburnhams/strata-agent
-  revision: ec7ad4b3d8fb382d16802f10d677f02f949bff64
+  revision: ee49a131a7c043344ce4af260a0398620bdd83ea
   path: src/strataagent/diagrams/judge.py
-  url: https://github.com/jburnhams/strata-agent/blob/ec7ad4b3d8fb382d16802f10d677f02f949bff64/src/strataagent/diagrams/judge.py
+  url: https://github.com/jburnhams/strata-agent/blob/ee49a131a7c043344ce4af260a0398620bdd83ea/src/strataagent/diagrams/judge.py
 - repository: jburnhams/strata-agent
-  revision: ec7ad4b3d8fb382d16802f10d677f02f949bff64
+  revision: ee49a131a7c043344ce4af260a0398620bdd83ea
   path: src/strataagent/diagrams/svg_harness.py
-  url: https://github.com/jburnhams/strata-agent/blob/ec7ad4b3d8fb382d16802f10d677f02f949bff64/src/strataagent/diagrams/svg_harness.py
+  url: https://github.com/jburnhams/strata-agent/blob/ee49a131a7c043344ce4af260a0398620bdd83ea/src/strataagent/diagrams/svg_harness.py
+- repository: jburnhams/strata-agent
+  revision: ee49a131a7c043344ce4af260a0398620bdd83ea
+  path: src/strataagent/authoring/
+  url: https://github.com/jburnhams/strata-agent/tree/ee49a131a7c043344ce4af260a0398620bdd83ea/src/strataagent/authoring
 missing:
-- merged to strata-agent main (open pull request)
-- the shapes arm, redraw, story and lesson judges (only the diagram svg arm has it)
+- the shapes arm, redraw and story/lesson second-model readers
+- no-progress detection in the generic authoring keep-or-revert mode and replay, for the diagram and redraw kinds (DEC-KEEL-AUTHORING-MECHANISMS makes this a required migration safeguard)
 - any run comparing it with a baseline
 spec:
 - spec/keel/tools-and-agents.md
 checked_design:
+  data/decisions/DEC-KEEL-AUTHORING-MECHANISMS.yaml: 46e561cfb80f
   data/decisions/DEC-KEEL-JUDGE-NO-PROGRESS.yaml: e109c2516241
-  spec/keel/tools-and-agents.md: 6e15cda48899
+  spec/keel/tools-and-agents.md: 7bd69309a997
