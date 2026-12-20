@@ -2,6 +2,14 @@
 
 ## 2026-12-20 (Pragmatic artifact authoring)
 
+**Reflect shipped authoring and SVG implementation (#188)**
+
+[Strata-agent#188](https://github.com/jburnhams/strata-agent/pull/188) is merged. Its implementation tree is now pinned as `0eb9e233dd98072896a799c3ee4613fd22966e0d`, and the two related implementation records remove obsolete missing capabilities rather than claiming universal completion.
+
+- `FEAT-AUTHORING-ENGINE` now records the selected structured-shape, redraw-pixel and direct/scene vector mechanisms on the shared lifecycle, including replayed tool state, model-output section recovery and exact-run result recording. Original text-task and diagram entry points remain live; a measured universal parity claim is still absent, so implementation remains partial. The old statement that there was no whole-suite run is replaced by the recorded `scripts/check` result: 1,699 unit tests passing the unchanged 95.00% floor, plus 14 integration and 117 focused PostgreSQL tests.
+- `FEAT-JUDGE-NO-PROGRESS` now includes the shared diagram/redraw complaint history, bounded re-ask, equivalent-approved completion and replayed progress handling. Other workload migrations and quality/utility comparisons remain outstanding. Both features stay `untested` at the comparison/evidence axis; repository and recovery tests are not being presented as a matched engine-quality evaluation.
+- Validation: `npm run validate`, `npm test` (**14 validator tests passed, zero skipped**), `npm run build`, and `npm run typecheck` pass. `npm run stamp -- FEAT-AUTHORING-ENGINE` and `npm run stamp -- FEAT-JUDGE-NO-PROGRESS` confirm the clauses were checked. `uv run --with jsonschema --with pyyaml python -I spec/keel/check.py` passes **25 contract examples with zero errors and zero warnings**. The previously recorded unrelated feature drift and site bundle-size warnings remain.
+
 **Amend §4j for shared guarantees and kind-selected mechanisms** (branch `claude/authoring-pragmatism`)
 
 Asked by Jonathan to run the taxonomy process, update the design and its site, then implement. Following a comparison of the five existing authoring kinds and the remaining diagram, redraw and vectorisation loops, the design now separates atomic artifact revisions, budget/authority and replay from optional artifact representations, starters, tool groups, readers and acceptance policies. The change was reviewed against `prompts/agent-generative-output.md`, `prompts/code-mode/README.md` and `prompts/agent-run-recovery.md`.
