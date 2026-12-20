@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026-12-20 (Pragmatic artifact authoring)
+
+**Amend §4j for shared guarantees and kind-selected mechanisms** (branch `claude/authoring-pragmatism`)
+
+Asked by Jonathan to run the taxonomy process, update the design and its site, then implement. Following a comparison of the five existing authoring kinds and the remaining diagram, redraw and vectorisation loops, the design now separates atomic artifact revisions, budget/authority and replay from optional artifact representations, starters, tool groups, readers and acceptance policies. The change was reviewed against `prompts/agent-generative-output.md`, `prompts/code-mode/README.md` and `prompts/agent-run-recovery.md`.
+
+- Taxonomy ran before naming: term lookups and changes checked against current `agents` vocabulary; new requests are [artifact](https://github.com/jburnhams/taxonomies/issues/195), [starter](https://github.com/jburnhams/taxonomies/issues/196), [artifact revision](https://github.com/jburnhams/taxonomies/issues/197) and [acceptance policy](https://github.com/jburnhams/taxonomies/issues/198). Existing `tool surface`, `second model`, `completion gate` and `replay` are retained.
+- `spec/keel/tools-and-agents.md` §4j now accepts atomic revision rather than only exact replacement, kind-selected starters and tool groups, direct/deterministic and metric-best outcomes with honest labels, and replay of auxiliary state. It makes the previously missed same-and-good-enough and repeated-complaint safeguards migration requirements. `spec/keel/decisions.md` records the accepted amendment; `DEC-KEEL-AUTHORED-ARTIFACTS` links it.
+- `data/decisions/DEC-KEEL-AUTHORING-MECHANISMS.yaml`, `data/evidence/SRC-STRATA-AGENT-AUTHORING.yaml` and `data/components/CMP-AUTHORING.yaml` are new. `DEC-KEEL-AUTHORED-ARTIFACTS.yaml` records the amendment, and `CMP-EDGES.yaml` connects templates, authoring, draft artifacts and authorised adoption. `content/architecture.md` adds the corresponding public summary.
+- `data/implementation/FEAT-AUTHORING-ENGINE.yaml` is updated to strata-agent `ee49a131a7c043344ce4af260a0398620bdd83ea`: the five kinds are recorded, status becomes partial and the tool/replay/parity gaps replace its outdated claim that only the round-spec kind exists. A minimal reproduction found the generic path loses same-and-good-enough completion. `FEAT-JUDGE-NO-PROGRESS.yaml` records #166 merged and still absent from the generic path; both remain `untested` because no matched engine comparison exists.
+- Validation: `npm run validate`, `npm test` (14 passed), `npm run build`, `npm run typecheck` and `uv run --with jsonschema --with pyyaml python -I spec/keel/check.py` (25 examples, no errors) pass. `spec/keel/taxonomy.md` records the working terms and requests. `glossary/agents.json` is synced to taxonomy `f87209e`. Five unrelated features remain drifted under the full-file drift checker; only the two re-read authoring features were stamped.
+
 ## 2026-12-18 (Judge no-progress)
 
 **Design a judge that notices it is repeating itself** (branch `claude/stall-detection`)

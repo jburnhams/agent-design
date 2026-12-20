@@ -24,3 +24,7 @@ The designed lifecycle is `queued → provisioning → running ⇄ finalizing �
 
 1. **Model output is data.** A model can propose a tool call; the executor decides, checking grants, argument pins, budgets and the completion contract. No tool flag lets a server end a run ([@DEC-KEEL-GENERATED-ENDINGS]).
 2. **Configuration narrows.** A param binds to a slot with a declared ceiling; a grant-bearing field takes no param at all ([@DEC-KEEL-PARAMS]).
+
+## Authoring artifacts
+
+Some runs produce artifact drafts. One durable lifecycle (`starter -> artifact revision -> checks -> acceptance policy -> draft`) can replace duplicate sessions, while allowing the starter, patch form, tool groups and checking policy to vary. Auxiliary state such as vectorisation's region catalogue belongs to the same replay contract as candidate lineage ([@DEC-KEEL-AUTHORING-MECHANISMS], [@FEAT-AUTHORING-ENGINE]). A result is clearly marked as judged, deterministic, metric-best or unapproved. Adoption is an authorised continuation, never something the author gets by declaring the work done.

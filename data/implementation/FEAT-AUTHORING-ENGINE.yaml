@@ -2,36 +2,42 @@ id: FEAT-AUTHORING-ENGINE
 kind: feature
 title: One authoring harness with a kind for each artifact
 design_status: accepted
-implementation: prototype
+implementation: partial
 evidence_level: untested
 decisions:
 - DEC-KEEL-AUTHORED-ARTIFACTS
-last_verified: '2026-12-18'
-verified_by: read the code on strata-agent main at 915ef11 on 2026-12-18; not executed, CI not re-checked
+- DEC-KEEL-AUTHORING-MECHANISMS
+last_verified: '2026-12-20'
+verified_by: read the authoring engine, its five kinds and the legacy drawing, redraw and vectorisation loops in strata-agent main at ee49a131 on 2026-12-20; separately reproduced the same-and-good-enough completion failure in the generic keep-or-revert path. No whole-suite rerun, matched workload or consolidated-engine comparison has established parity.
 note: >-
-  Engine v1 (strata-agent #159) and one kind, the Flashtap round spec (#160), are in src/strataagent/authoring/:
-  kind.py (what a kind supplies), session.py (artifact, latest reading of each reader, the gate; gate and
-  keep_revert judgement modes), tools.py (write, edit, check, one tool for each reader, Complete behind the
-  gate), runner.py (run to the end, rebuild after a restart, every candidate kept), candidates.py and kinds/round_spec.py.
-  Tables authoring_runs, candidates, readings, scores and choices were added by the migration of 2026-12-17.
-  The existing story, lesson, redraw and diagram harnesses are not ported (the decision says not to port them
-  until the shared one reproduces their results), so the design's claim that four tasks share one harness is
-  not yet true in the code. No run of the engine and no result of the round spec kind is recorded in these
-  records.
+  Five kinds now sit on the shared engine: round spec (#160), lesson (#175), story (#176), SVG-source diagram (#179 and #182), and redraw (#184 and #185). Common code supplies Kind/Reader definitions, per-hash readings, gate and keep/revert acceptance, write/edit/check tools, a model-budgeted runner, durable authoring/candidate records and replay. Kinds may supply acceptance criteria, sources, reference images and renders. The legacy task harnesses remain the live paths for these workloads, so moving a kind is not yet evidence that it can replace them. The structured-shape diagram loop is still separate; redraw's pixel tools and retrospective have not been ported; the two agentic vectorisation paths and their region/proposal state are still separate. Generic replay covers only write, edit and run_python, plus recorded reader verdicts, not arbitrary mutating tools. A minimum in-process reproduction showed that a same verdict with good_enough=yes cannot settle the approved drawing because the tool passes done and ok and Session does not preserve approval as the old loops do. Judge no-progress support is also still in the legacy SVG loop rather than this generic path. No matched run of old versus new paths is recorded here; code status does not itself imply improved outcomes.
 code:
 - repository: jburnhams/strata-agent
-  revision: 915ef116c0238f2d59b933c98320f6917ccb485c
-  path: src/strataagent/authoring/runner.py
-  url: https://github.com/jburnhams/strata-agent/blob/915ef116c0238f2d59b933c98320f6917ccb485c/src/strataagent/authoring/runner.py
+  revision: ee49a131a7c043344ce4af260a0398620bdd83ea
+  path: src/strataagent/authoring/
+  url: https://github.com/jburnhams/strata-agent/tree/ee49a131a7c043344ce4af260a0398620bdd83ea/src/strataagent/authoring
 - repository: jburnhams/strata-agent
-  revision: 915ef116c0238f2d59b933c98320f6917ccb485c
-  path: src/strataagent/authoring/kinds/round_spec.py
-  url: https://github.com/jburnhams/strata-agent/blob/915ef116c0238f2d59b933c98320f6917ccb485c/src/strataagent/authoring/kinds/round_spec.py
+  revision: ee49a131a7c043344ce4af260a0398620bdd83ea
+  path: src/strataagent/diagrams/
+  url: https://github.com/jburnhams/strata-agent/tree/ee49a131a7c043344ce4af260a0398620bdd83ea/src/strataagent/diagrams
+- repository: jburnhams/strata-agent
+  revision: ee49a131a7c043344ce4af260a0398620bdd83ea
+  path: src/strataagent/redraw/
+  url: https://github.com/jburnhams/strata-agent/tree/ee49a131a7c043344ce4af260a0398620bdd83ea/src/strataagent/redraw
+- repository: jburnhams/strata-agent
+  revision: ee49a131a7c043344ce4af260a0398620bdd83ea
+  path: src/strataagent/vectorise/agent_harness.py
+  url: https://github.com/jburnhams/strata-agent/blob/ee49a131a7c043344ce4af260a0398620bdd83ea/src/strataagent/vectorise/agent_harness.py
 missing:
-- story, lesson, redraw and diagram harnesses on the shared engine
-- any recorded run or result
+- composable kind-selected tool groups and a recorded starter/profile configuration, with identical replay
+- one shared atomic revision commit for generic and kind-specific mutating tools
+- declared replay of tool auxiliary state, including vectorisation's regions and proposals
+- migration of the structured-shape diagram agent, redraw's reference/pixel tools and retrospective, and agentic vectorisation; deterministic fitters, corpora and metrics remain workload code
+- preservation of same-and-good-enough completion and no-progress detection in generic live execution and replay
+- matched workload parity and measured comparisons before legacy paths can retire
 spec:
 - spec/keel/tools-and-agents.md
 checked_design:
-  data/decisions/DEC-KEEL-AUTHORED-ARTIFACTS.yaml: b6af63a1b323
-  spec/keel/tools-and-agents.md: c0f537d6a64d
+  data/decisions/DEC-KEEL-AUTHORED-ARTIFACTS.yaml: b9f4b4f3e568
+  data/decisions/DEC-KEEL-AUTHORING-MECHANISMS.yaml: ec260d458a41
+  spec/keel/tools-and-agents.md: 7bd69309a997

@@ -57,3 +57,15 @@ edges:
   target: CMP-STRATA-MODELS
   type: requests turns from
   note: sync or parked batch
+- source: CMP-TEMPLATE
+  target: CMP-AUTHORING
+  type: configures
+  note: starter, tool groups and acceptance policy
+- source: CMP-AUTHORING
+  target: CMP-ARTIFACTS
+  type: records drafts in
+  note: candidates and their derived renders
+- source: CMP-AUTHORING
+  target: CMP-OUTPUTS
+  type: offers draft to
+  note: adoption is a separate authorised step

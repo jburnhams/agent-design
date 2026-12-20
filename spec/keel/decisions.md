@@ -188,6 +188,8 @@ when each was decided.
 
 ---
 
+| Authoring mechanisms (2026-12-20, Jonathan; adopted) | **One authoring lifecycle serves text, SVG and vectorisation; kinds choose artifact revision operations, starters, tool groups, readers and acceptance policies. Atomic revision, full replay including auxiliary state, budget/authority, honest result labels and human adoption are common. Direct and metric-best results are not called approved. `same` plus good-enough completion and repeated-complaint handling must survive migration; adaptations are recorded, profiles remain evidence-led, and the old path retires only after parity** (`tools-and-agents.md` §4j) | A separate harness for each representation; exact replacement for every artifact; a second model for every task; all optional mechanisms on by default; a big-bang rewrite | Practical review of the five authoring kinds and remaining SVG, redraw and vectorisation loops, plus a reproduced completion defect in the generic keep-or-revert path. Supersedes §4j's exact-replacement, fixed-reader and kind-owned-adoption clauses. Evidence for current profiles comes from existing SVG evaluations, not a measurement that the consolidated engine matches them [@SRC-STRATA-AGENT-AUTHORING] [@EVAL-DIAGRAM-SPECIALISTS] [@EVAL-DIAGRAM-SANDBOX-ENGINES]. Taxonomy requests: artifact (#195), starter (#196), artifact revision (#197), acceptance policy (#198) |
+
 ## 15. Open
 
 ### Platform decisions still to make
