@@ -6,6 +6,7 @@ implementation: partial
 evidence_level: untested
 decisions:
 - DEC-KEEL-JUDGE-NO-PROGRESS
+- DEC-KEEL-AUTHORING-MECHANISMS
 last_verified: '2026-12-20'
 verified_by: re-read the merged implementation, generic authoring state and tests in strata-agent main at ee49a131 on 2026-12-20; not run against a baseline
 note: >-
@@ -25,10 +26,11 @@ code:
   url: https://github.com/jburnhams/strata-agent/tree/ee49a131a7c043344ce4af260a0398620bdd83ea/src/strataagent/authoring
 missing:
 - the shapes arm, redraw and story/lesson second-model readers
-- the generic authoring keep-or-revert mode and replay used by its diagram and redraw kinds (DEC-KEEL-AUTHORING-MECHANISMS makes this a required migration safeguard)
+- no-progress detection in the generic authoring keep-or-revert mode and replay, for the diagram and redraw kinds (DEC-KEEL-AUTHORING-MECHANISMS makes this a required migration safeguard)
 - any run comparing it with a baseline
 spec:
 - spec/keel/tools-and-agents.md
 checked_design:
+  data/decisions/DEC-KEEL-AUTHORING-MECHANISMS.yaml: 46e561cfb80f
   data/decisions/DEC-KEEL-JUDGE-NO-PROGRESS.yaml: e109c2516241
   spec/keel/tools-and-agents.md: 7bd69309a997
