@@ -155,7 +155,28 @@ The fields, with the reason each is shaped the way it is:
   it runs as a stage, alone or in a pipeline that leaves them unset
   (§7f).
 
-### 3e. Deployment
+**Execution assignment belongs in the frozen run context** *(2026-12-20)*.
+`RunSpec` remains generic and `spec` remains the job declaration; these fields
+are not a review-only model configuration. When a job has an optional
+versioned choice assignment, the resolver chooses it once before model/tools
+or sink effects and stores in the immutable execution context: draw namespace
+and subject digest, alternatives, exact proportions, selected behavior and
+configuration identity. The selected behavior's complete effective settings
+and requested alias are also frozen. `dataclasses.replace()` cannot fill an
+assignment after execution begins; `*spec` replacement replaces the entire
+frozen value. No pipeline/type-dependent key is required.
+
+A `RunSpec` for a pass, file worker, retry or continuation repeats the
+assignment and original resolved model/provider, and links it to the immutable
+`RunSpec` digest in its observation. A follow-up adopts the original
+cohort/profile, even when it uses its explicitly separate responder model
+selection; it cannot prescribe the reviewer that produced the original run.
+Missing actual provider identity or an unbound profile is a provenance or
+execution defect to report, not permission to infer success. Archives include
+the assignment digest and the resolved identities for successful model
+executions. The profile remains a proportions draw, never size/difficulty
+routing [@DEC-REVIEW-LIVE-PROFILES] [@DEC-PIPELINE-OBSERVATION].
+
 
 [`deployment.schema.json`](../../contracts/schemas/deployment.schema.json).
 The tier map, provider capabilities (`deferred_tools: native | client |

@@ -6,23 +6,24 @@ implementation: partial
 evidence_level: exploratory
 decisions: []
 last_verified: '2026-12-18'
-verified_by: read the code on strata-agent main at 915ef11 on 2026-12-18; not executed, CI not re-checked
+verified_by: read the code on strata-agent main at 915ef11 on 2026-12-18; not executed, CI not re-checked; 2026-12-20
+  scoped observation design change not re-stamped as runtime status
 note: >-
   Statuses are queued, running, waiting_llm, waiting_tool, waiting_human, done, failed, blocked and
   budget_exhausted (engine.py RunStatus; waiting_tool was added for tasks parked on an MCP server).
   waiting_human is now used: clarify.py (a question put to a person), gates and pipelines move a run into it
   (found in engine.py, tools.py, worker.py, pipelines.py, clarify.py, builtins.py). The designed lifecycle
-  (queued → provisioning → running ⇄ finalizing → ended, plus suspended) is still not implemented as written:
-  a search of engine.py found no provisioning or finalizing state.
+  (queued -> provisioning -> running <-> finalizing -> ended, plus suspended) is still not implemented as
+  written: a search of engine.py found no provisioning or finalizing state.
 code:
 - repository: jburnhams/strata-agent
   revision: 915ef116c0238f2d59b933c98320f6917ccb485c
   path: src/strataagent/engine.py
   url: https://github.com/jburnhams/strata-agent/blob/915ef116c0238f2d59b933c98320f6917ccb485c/src/strataagent/engine.py
 missing:
-- "provisioning and finalizing states and the suspended state of the designed lifecycle (spec/keel/triggers-and-runs.md §10); the code ends in four terminal statuses, not one ended state"
+- provisioning and finalizing states and the suspended state of spec/keel/triggers-and-runs.md §10; the code ends in four terminal statuses, not one ended state
 - a refusal code for a failure before the first model call, which provisioning was to give
+- "complete versioned lifecycle observation linkage under spec/keel/pipelines.md \xA77g and immutable profile/provider\
+  \ context under spec/keel/triggers-and-runs.md \xA710"
 spec:
 - spec/keel/triggers-and-runs.md
-checked_design:
-  spec/keel/triggers-and-runs.md: 3a429ced219b

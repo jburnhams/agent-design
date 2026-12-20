@@ -22,4 +22,15 @@ evidence:
 - ref: EVAL-REVIEW-ONESHOT-CHEAP
   relation: constrains
   scope: 'One-shot calls with no tools on 43 hand-checked bugs (not the ReviewBench protocol): the best cheap, free or local reviewer found 10 (23 %), a different benchmark, so not comparable with the ReviewBench arms'
-validation: 'Repeat each arm at least four times; change scope and turn wording separately; add a posting-quality check (how many minor comments reviewers would keep), because the benchmark rewards low-severity findings.'
+validation: 'Repeat each arm at least four times; change scope and turn wording separately; add a posting-quality
+  check (how many minor comments reviewers would keep), because the benchmark rewards low-severity findings. 2026-12-20:
+  the architecturally broader direct review is accepted as the current implemented graph under DEC-KEEL-GITHUB-REVIEW,
+  so the old suspension no longer governs new runs. The three-run normal/extended controlled-instrument exploratory
+  comparison was not a trial of specialist versus direct review and gives no new one-pass quality proof. Keep this
+  hypothesis distinct from later live normal/extended policy and any controlled specialist alternative; do not relabel
+  the original historical evidence. An actual accepted direct reviewer can still have unproven quality relative
+  to a future new alternative.'
+
+# 2026-12-20: architecture suspension is superseded by DEC-KEEL-GITHUB-REVIEW;
+# this historical experimental status and reported recalls are not a controlled
+# trial of c2c04b2 and have not been relabelled confirmed.

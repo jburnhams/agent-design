@@ -1,0 +1,62 @@
+id: FEAT-GITHUB-REVIEW
+kind: feature
+title: Direct GitHub review, large file workers and deterministic posting
+design_status: accepted
+implementation: partial
+evidence_level: exploratory
+decisions:
+- DEC-KEEL-GITHUB-REVIEW
+- DEC-REVIEW-MODEL-POLICY
+- DEC-REVIEW-LIVE-PROFILES
+last_verified: '2026-12-20'
+verified_by: >-
+  Read source and targeted tests through git show at strata-agent
+  c2c04b2f23a67cd7b9f4ac216a59eb8a83f5fcb4 on 2026-12-20; no runtime/evaluation/run reused.
+note: >-
+  deterministic_pipeline builds context -> direct review -> optional pass2/pass3 -> optional large
+  disjoint-file workers -> pool/merge/post. settings/runtime resolves live small, while the module
+  fallback remains large. Normal is one pass and 15 ordinary slots; extended exactly two pooled
+  passes with no normal cap. Large split_chars=0 with recursive chunk coverage, not 18000. Complete
+  checks anchors, IDs, supported chars/evidence, not semantics. Trusted untrusted-envelope/read-only
+  safe tools/optional checks/partial-skipped-unread reporting remain. A read confirms current shape,
+  not better quality nor confirmation of HYP-REVIEW-SINGLE-STAGE. No automatic repo-guide/hints load.
+code:
+- repository: jburnhams/strata-agent
+  revision: c2c04b2f23a67cd7b9f4ac216a59eb8a83f5fcb4
+  path: src/strataagent/review/pipeline.py
+  url: https://github.com/jburnhams/strata-agent/blob/c2c04b2f23a67cd7b9f4ac216a59eb8a83f5fcb4/src/strataagent/review/pipeline.py
+- repository: jburnhams/strata-agent
+  revision: c2c04b2f23a67cd7b9f4ac216a59eb8a83f5fcb4
+  path: src/strataagent/review/tools.py
+  url: https://github.com/jburnhams/strata-agent/blob/c2c04b2f23a67cd7b9f4ac216a59eb8a83f5fcb4/src/strataagent/review/tools.py
+- repository: jburnhams/strata-agent
+  revision: c2c04b2f23a67cd7b9f4ac216a59eb8a83f5fcb4
+  path: src/strataagent/review/large.py
+  url: https://github.com/jburnhams/strata-agent/blob/c2c04b2f23a67cd7b9f4ac216a59eb8a83f5fcb4/src/strataagent/review/large.py
+- repository: jburnhams/strata-agent
+  revision: c2c04b2f23a67cd7b9f4ac216a59eb8a83f5fcb4
+  path: src/strataagent/review/runtime.py
+  url: https://github.com/jburnhams/strata-agent/blob/c2c04b2f23a67cd7b9f4ac216a59eb8a83f5fcb4/src/strataagent/review/runtime.py
+- repository: jburnhams/strata-agent
+  revision: c2c04b2f23a67cd7b9f4ac216a59eb8a83f5fcb4
+  path: src/strataagent/review/post.py
+  url: https://github.com/jburnhams/strata-agent/blob/c2c04b2f23a67cd7b9f4ac216a59eb8a83f5fcb4/src/strataagent/review/post.py
+- repository: jburnhams/strata-agent
+  revision: c2c04b2f23a67cd7b9f4ac216a59eb8a83f5fcb4
+  path: src/strataagent/review/followup.py
+  url: https://github.com/jburnhams/strata-agent/blob/c2c04b2f23a67cd7b9f4ac216a59eb8a83f5fcb4/src/strataagent/review/followup.py
+- repository: jburnhams/strata-agent
+  revision: c2c04b2f23a67cd7b9f4ac216a59eb8a83f5fcb4
+  path: tests/test_review_pipeline.py
+  url: https://github.com/jburnhams/strata-agent/blob/c2c04b2f23a67cd7b9f4ac216a59eb8a83f5fcb4/tests/test_review_pipeline.py
+missing:
+- >-
+  DEC-REVIEW-LIVE-PROFILES: no checked weights/admission persistence and actual provider identity in
+  every RunSpec/run/archive stage across retry/pass/worker/follow-up; no mature weighted live cohort.
+- >-
+  No clause-by-clause verification that all generic review run/follow-up behavior completes every
+  accepted direct pipeline clause; this is a scoped code audit, not an implemented/deployed claim.
+spec:
+- spec/review.md
+- spec/system-prompts.md
+- spec/tools.md

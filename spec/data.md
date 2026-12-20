@@ -470,9 +470,10 @@ branch whose tests pass. An analysis run ends with a claim and its
 provenance, and §2f's gate is what checks it. Different gate, different
 entrypoint — the same reason review is separate.
 
-**Why not a fixed team, like review.** Review fans out to specialists
+**Why not a fixed team, like review.** Review repeats a direct reviewer and uses disjoint-file workers for large PRs
 because `code-review-approaches.md` §5–6 establishes that a single pass
-misses findings and a second independent pass catches them. The analogous
+misses findings and a second independent pass catches them; specialist
+fan-out is not the current graph. The analogous
 result for analysis does not exist in the sources. LIDA's
 generate→evaluate→repair is the nearest thing, and its evaluator scores
 *chart code* on six dimensions — which is a review of the artifact, not
@@ -941,7 +942,7 @@ a programmatic consumer.
 - **Orchestration.** No new sub-agent types, no new fan-out. §2g.
 - **The review entrypoint.** LIDA's rubric is a review of a chart, and
   it belongs to whoever adds chart review; it does not change
-  `review.md`'s finding schema or its specialist/validator split.
+  `review.md`'s direct finding schema, passes or large-PR worker merge.
 
 ---
 

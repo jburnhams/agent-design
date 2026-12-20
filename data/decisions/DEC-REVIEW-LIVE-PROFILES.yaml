@@ -1,0 +1,47 @@
+id: DEC-REVIEW-LIVE-PROFILES
+kind: decision
+title: Live review profiles are PR-stable, immutable and off by default
+status: accepted
+date: '2026-12-20'
+decided_by: owner
+owner: jburnhams
+chosen: Ship normal one-pass/15-ordinary-comment-cap and extended exactly-two-pooled-passes with uncapped ordinary
+  comments; leave huge splitting unchanged with split_chars=0 and no 18000 cutoff. Profiling is off at weight 1
+  normal; enabled normal/extended assignment uses existing unbiased PR-stable weights. Bind profile/weights/assignment,
+  bucket/admission, requested small alias and actual resolved model/provider identity through immutable RunSpec/context/archive,
+  retry, passes, workers and follow-ups. Record real incoming review cohorts and mature eventual finding actions
+  and PR-over-time outcomes. Do not infer poor finding quality from run errors or approval from emoji reactions;
+  individual PRs are insufficient independent winner classifications. No new artificial benchmark/replay matrix,
+  paid evaluation, learned router or automatic guide/hints load.
+rejected:
+- option: Size/feature routing from historical per-PR replays or instability.
+- option: Synthetic cohort, learned router, paid evaluation or thumbs reaction as finding approval.
+- option: Two or more arms by default, silently different profile/actual model, or reduced large splitting.
+rationale: Repeat measurements motivate measuring extended on real incoming reviews rather than inventing a router;
+  ordinary cohorts require faithful ordinary entry and mature outcomes. Live small and evaluation free are explicitly
+  different scopes. This is a mechanism/instrumentation decision, not a proven improvement to finding quality or
+  execution lifecycle.
+evidence:
+- ref: EVAL-REVIEW-HINTS-AND-REPEATS
+  relation: motivates
+  scope: 57 PRs, three reruns per arm; extended measured recall +0.048 high-gold, exploratory and not live cohort
+    proof.
+- ref: EVAL-REVIEW-ROUTER-REPLAYS
+  relation: constrains
+  scope: No reliable replay-correlated size or finding-count routing signal; keep PR-stable live strata.
+- ref: SRC-STRATA-AGENT-REVIEW-REALIGNMENT
+  relation: constrains
+  scope: ActualChoice supports unbiased assignment; live small/large fallback distinction and config fields audited
+    at c2c04b2.
+origin:
+  ref: SRC-STRATA-AGENT-REVIEW-REALIGNMENT
+  locator: review/choice.py; review/large.py; settings.py and review/runtime.py at c2c04b2f23a67cd7b9f4ac216a59eb8a83f5fcb4
+supersedes_note: Retires the suspended implication of HYP-REVIEW-SINGLE-STAGE for the current direct architecture,
+  not its original evidence. Adds real cohort/policy semantics to the existing choice mechanism and DEC-REVIEW-MODEL-POLICY;
+  it does not confirm the direct reviewer's quality or new lifecycle code.
+features:
+- FEAT-OPTION-DRAWS
+- FEAT-GITHUB-REVIEW
+hypotheses:
+- HYP-REVIEW-SINGLE-STAGE
+- HYP-REVIEW-REPO-GUIDE

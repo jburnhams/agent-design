@@ -6,22 +6,35 @@ implementation: prototype
 evidence_level: untested
 decisions:
 - DEC-REVIEW-TOOL-SURFACE-AND-SHARES
-last_verified: '2026-12-18'
-verified_by: read the code on strata-agent main at 915ef11 on 2026-12-18; not executed, CI not re-checked
-note: >-
-  Any review option can be written as alternatives `a|b|c` (an empty alternative means the option's
-  default). Each pull request draws once, with equal chance, from a hash of repository, number and option, so
-  every pass, group and follow-up review of it agrees, a re-run decides the same way and different options draw
-  independently; the runs record the alternative used in their context (review/choice.py). It exists so
-  options are tried on real pull requests over time instead of in evaluation runs. No comparison of the
-  resulting splits is recorded in these records yet. The draw is a code mechanism; the decision that options
-  are compared this way is the owner's direction of 2026-12-16, not a decision record of its own.
+- DEC-REVIEW-LIVE-PROFILES
+last_verified: '2026-12-20'
+verified_by: Read review/choice.py, review/large.py, models.py AgentRun and archive caller at pinned c2c04b2
+  using git show; no runtime/output claims. Parent will verify the live-profile extension when committed.
+note: 'Any review option can be written as alternatives `a|b|c` (an empty alternative means the option''s
+  default). Each pull request draws once, with equal chance, from a hash of repository, number and option,
+  so every pass, group and follow-up review of it agrees, a re-run decides the same way and different
+  options draw independently; the runs record the alternative used in their context (review/choice.py).
+  It exists so options are tried on real pull requests over time instead of in evaluation runs. No comparison
+  of the resulting splits is recorded in these records yet. The draw is a code mechanism; the decision
+  that options are compared this way is the owner''s direction of 2026-12-16, not a decision record of
+  its own. Audit correction: ActualChoice records chosen index and uniform probabilities, not merely equally
+  chosen alternatives; the existing mechanism supports the two-alternative unbiased weighted profile.
+  Default profiling is off (weight 1 normal). Extended uses exactly two pooled passes, normal remains
+  1/15; large splitting remains uncapped and is not profile router input. This old resolved/assign draw
+  is not yet the required complete live-profile observation. These decisions prohibit a learned size router,
+  paid or synthetic benchmark cohort, reaction-as-approval and retrospective run-error-as-quality; those
+  are design exclusions, not missing runtime features.'
 code:
 - repository: jburnhams/strata-agent
-  revision: 915ef116c0238f2d59b933c98320f6917ccb485c
+  revision: c2c04b2f23a67cd7b9f4ac216a59eb8a83f5fcb4
   path: src/strataagent/review/choice.py
-  url: https://github.com/jburnhams/strata-agent/blob/915ef116c0238f2d59b933c98320f6917ccb485c/src/strataagent/review/choice.py
+  url: https://github.com/jburnhams/strata-agent/blob/c2c04b2f23a67cd7b9f4ac216a59eb8a83f5fcb4/src/strataagent/review/choice.py
 missing:
-- any recorded comparison of the splits it makes
-checked_design:
-  data/decisions/DEC-REVIEW-TOOL-SURFACE-AND-SHARES.yaml: 249075be074f
+- off-by-default normal/two-profile weighted assignment persisted in immutable RunSpec/run context/archive,
+  including selected weights, bucket/admission and actual provider identity across retry/pass/worker/follow-up
+- 'mature ordinary review cohort: no live profile outcome comparison exists; old experimental free-model
+  records keep their own scope'
+spec:
+- spec/review.md
+- spec/keel/triggers-and-runs.md
+- spec/forge-on-keel/README.md

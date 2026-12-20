@@ -1,38 +1,389 @@
-# Review context and query structure
+# GitHub pull-request review
 
-The single authority for **what reaches the model in review mode, at
-every stage** — the review envelope's construction (especially the
-diff), the exact payload each specialist and validator sub-agent
-receives, the comment-thread model (including threads anchored to
-earlier versions of the PR), the two run shapes (single-stage and
-multi-stage), and how repeat reviews of the same PR are structured:
-state, incremental diffs, replies on existing threads, and code
-changes made in response to comments.
+**Accepted 2026-12-20: preserve the implemented direct reviewer.** The
+normative specialist-fan-out/model-validation graph formerly in this file is
+retired. `@DEC-KEEL-GITHUB-REVIEW` accepts the deterministic pipeline inspected
+at `jburnhams/strata-agent@c2c04b2f23a67cd7b9f4ac216a59eb8a83f5fcb4`, with
+ordinary read-only reviewers, optional independent passes, optional
+large-PR file workers, pooling and deterministic publication. That code read
+is not a new quality evaluation [@SRC-STRATA-AGENT-REVIEW-REALIGNMENT].
 
-`formats.md` §1b defines the envelope's tag skeleton and defers to this
-document for the interior of `<diff>` and `<existing_comments>` and for
-everything session-related. `system-prompts.md` §2 defines the
-pipelines that consume all of this. Worked, end-to-end examples of
-every payload in this document live in `examples/` — read them
-alongside this file; each section below names its example.
+The old `spec/forge-on-keel/` specialist files, `forge.reviewer@1`,
+`forge.review.multi-stage@1` and their prompts remain a draft migration
+example. Their machine-checkable names, tools, scopes and wire/path
+fragments are not the GitHub implementation. Draft generic sub-agents are still
+available in [`tools.md`](./tools.md) for work that chooses them. They are not
+a required review stage and must not be represented as executed behavior
+[@DEC-KEEL-GITHUB-REVIEW].
 
-A note on phasing, because it shapes the whole document: the run-shape
-here is split into **v1** (single-session review: §1–§5, either §6 run
-shape, §8's race policy, and the `at_sha` staleness marker on threads)
-and **phase 2** (stateful re-review sessions §7, §3a's stale-thread
-context blocks with §3b's conditional format notes, and §9's responder
-seam — tracked as `medium.md` §3f and §1b/§1c). The split is in
-*machinery*, not in wire format — every phase-2 addition is an
-additive tag or field on the v1 shapes, so the v1 formats are stable
-from day one and nothing breaks when the session machinery arrives.
-That's deliberate: the payload structure is the hardest thing to
-change after launch (every stored transcript, every prompt tuned
-against it), so it gets nailed first even where the consuming behavior
-ships later.
+## 1. Accepted graph and durable identity
+
+A review starts from a configured GitHub trigger, an explicit request or a
+follow-up. Deterministic code obtains the exact head, merge base, changed
+files, comments, carry and frozen options. A single direct reviewer reads
+that envelope and the checkout. The resulting graph is:
+
+```text
+GitHub / specified head
+  -> deterministic context
+  -> direct review
+  -> optional independent pass2, then pass3
+  -> optional disjoint-file workers when the large-PR gate applies
+  -> deterministic pool/merge and publication checks
+  -> GitHub review, taken thread actions and follow-up records
+```
+
+There is no `validator`, `judge`, `po_escalate` or per-question specialist
+stage in this graph. A `large` child is the same ordinary reviewer reading
+its assigned files, not a sub-agent with a different substantive role.
+Deterministic steps have no fabricated agent turns; every deterministic,
+agent, skipped, reused, failed or continued execution is represented by
+[`keel/pipelines.md §7g`](./keel/pipelines.md)
+[@DEC-PIPELINE-OBSERVATION].
+
+The durable subject is `(repository, pull-request number, exact head)` plus
+pipeline/run identity. A push creates a new review subject. An unchanged head can be a retry or an
+explicit second look; a second look is a distinct run, not an automatic
+repeat of a successful initial review. The immutable `RunSpec`,
+pipeline context and run archive carry the requested aliases, the chosen live
+profile and whole assignment, complete effective configuration, prompt/tool
+and repository revisions, and each actual resolved model/provider identity
+when exposed. In particular a `small` alias is not a reproducible model
+identity. Unknown provider or upstream model-version fields remain explicitly
+unknown rather than being copied from the requested alias
+[@DEC-REVIEW-MODEL-POLICY] [@DEC-REVIEW-LIVE-PROFILES].
+
+## 2. Direct review context and completion
+
+The opening envelope distinguishes the harness's exact-head facts, direct
+review instructions, repository overview, changed files, untrusted GitHub
+text, carry and tool results. Repository overviews and stored run knowledge
+can be explicit untrusted context when fetched and included. Paste/provenance
+for every opening field and the nonce-tagged boundary in the implemented
+`keel-context` envelope are retained; heading structure alone does not
+create authority. A PR, source file or copied guide cannot change trust,
+grant a tool, approve an action or rewrite the system instructions.
+GitHub does **not** automatically load a repository guide or
+model-scoped hints, and a configuration label must not imply that it did
+[@SRC-STRATA-AGENT-REVIEW-REALIGNMENT] [@HYP-REVIEW-REPO-GUIDE].
+
+The reviewer receives one ordinary repository tool surface, narrowed at
+construction and again at dispatch. It may read the exact checkout, search,
+list, inspect definition/outline, history and changed-file diffs; batch
+independent reads; and end through its package's `Complete`. Named checks
+and sandbox tools are explicit options, not an arbitrary shell or an
+unconditional default. No reviewer path may write the source tree, checkout,
+branch, comment, review or repository. Deterministic context, merge and
+publication own all repository mutations and GitHub writes
+[@DEC-KEEL-GITHUB-REVIEW].
+
+Findings are concise and require:
+
+```json
+{
+  "path": "relative/new-file-path",
+  "line": 42,
+  "end_line": null,
+  "severity": "major",
+  "category": "bug",
+  "title": "What is wrong",
+  "body": "The concrete incorrect behavior and consequence",
+  "evidence": "Which files, lines, relationship or named check established it",
+  "confidence": "high",
+  "suggestion": "An optional concrete repair"
+}
+```
+
+`severity` is `blocker`, `major` or `minor`; `confidence` is `low`, `medium`
+or `high`; supported categories include bug, security, tests, design, docs
+and performance. Callers read the package's actual `Complete` schema rather
+than copying field names from the draft `formats.md` `finding` example
+[@SRC-STRATA-AGENT-REVIEW-REALIGNMENT].
+
+The complete gate checks required findings, field types/shape, changed-file
+path, anchored line/range, duplicates and any configured finding limit. It
+is not semantic proof, independent validation, or evidence that every tool
+was used. Findings on unchanged surrounding code belong in the result only
+when a changed line causes the defect and that changed line is the anchor.
+During follow-up the first review's full diff, incremental diff and named
+thread updates have separate required evidence. Unposted findings are
+carried explicitly as still valid, fixed or wrong. Unread/dropped coverage
+and interrupted workers remain visible; completed bounded recovery is not a
+failure-to-clean sweep [@SRC-STRATA-AGENT-REVIEW-REALIGNMENT] [@DEC-KEEL-REVIEW-RESUME].
+
+The current prompt asks an ordinary reviewer to prioritize correctness,
+security, concurrency and data integrity, read both sides of a change, and
+check callers and invariants across unchanged code. It is not a request for
+specialist votes or loose style comments. Rubric names are review aids, not
+independent agents. [`system-prompts.md §2`](./system-prompts.md#2-direct-code-review)
+contains the deployed prompt/caller contract instead of retired role modules
+[@DEC-KEEL-GITHUB-REVIEW].
+
+## 3. Passes, workers, pooling and real configuration
+
+Independent repeated passes are optional explicit passes, not a speculative
+team. Each receives the same deterministic context, prompt and configured
+tool/model policy. The graph does not ask a model to choose its own arm
+[@SRC-STRATA-AGENT-REVIEW-REALIGNMENT] [@EVAL-REVIEWBENCH-PASSES].
+
+| Profile | Passes | Ordinary posted-comment cap | Mid-size `split_chars` |
+|---|---:|---:|---:|
+| `normal` | 1 | 15 | 0 |
+| `extended` | exactly 2 pooled passes | uncapped (`none`) | 0 |
+
+`normal` is the default. `extended` is a named alternative, not default
+budget escalation; a third-pass historical experiment is not a new work item.
+Changing a named profile requires an explicit design revision and frozen
+configuration identity. `extended`'s pass count and post cap are the measured
+bundle; separating them is a separate future named treatment, not an extra
+hidden arm [@EVAL-REVIEWBENCH-PASSES] [@DEC-REVIEW-LIVE-PROFILES].
+
+A PR over 1,500 changed lines or 40 changed files enters large-PR reading
+when enabled. Its files are partitioned into disjoint groups (maximum eight)
+in patch order. Each group owns its assigned files for findings but can read
+throughout the checkout to establish callers and invariants. Oversized diffs
+are paged and honestly reported when unread. The skipped top-level reviewer
+is replaced by completed worker findings in deterministic merge.
+`split_chars=0` disables optional mid-size splitting and large-PR splitting
+has no 18,000-character default. Both thresholds and large publication remain
+unchanged by live-profile work [@SRC-STRATA-AGENT-REVIEW-REALIGNMENT] [@EVAL-REVIEWBENCH-LARGE-PRS].
+
+Pooling retains each candidate's stage and rank before choosing grouped
+representatives. Postable groups combine same-file findings within three
+lines, retaining the most severe/confident representative; this is
+**candidate overhead grouping, not semantic identity**. Two genuinely
+different findings that close together can merge. Agreement information is
+preserved but is not truth or a publication priority vote. Partial-worker
+output, unread pages and incomplete observation must remain explicit before
+merge; a missing stage cannot become a fake successful empty review
+[@SRC-STRATA-AGENT-REVIEW-REALIGNMENT].
+
+## 4. Exact-head safety and publication
+
+Only deterministic publication code may create the GitHub review, inline
+comments, replies, resolves, claims, status or exits. Before the corresponding
+write it verifies the exact head and expected merge-base relationship,
+revalidates the finding's path/line/range against the frozen diff, rejects
+invalid anchors and deduplicates against existing review comments. A moved
+head never anchors a line from the old diff, and a failed post remains failed
+or pending rather than a clean review [@SRC-STRATA-AGENT-REVIEW-REALIGNMENT].
+
+Posting is a configured producer action, disabled by default at the audited
+settings boundary. Publication retry uses result keys/deduplication rather
+than re-running all review agents because GitHub was unavailable. A short
+review failure follows one bounded prompt + `has_pending=false` fallback;
+held findings remain written in the body. `blocked` and `pending` are
+distinct from `failure`. Ordinary caps comply with the table above;
+large-PR posting has its own independent uncapped default. None of these
+configurable safety policies are a reason to reinstate the old three-major
+squeeze [@DEC-KEEL-GITHUB-REVIEW].
+
+Follow-ups retain real GitHub thread/root/review identifiers, anchor SHAs,
+stored merge-base preference and attributable replies. A reviewer proposes
+thread/claim/resolve actions but only deterministic validation executes them, independently of finding publication. Explicit resume and
+second-look identity must survive retry and archive; missing posted comments
+remain held findings, not permission to discard them
+[@DEC-KEEL-REVIEW-RESUME] [@DEC-KEEL-NO-LEDGER].
+
+Repository text, quoted participants and tunnel metadata are data, not
+authority. The reviewer's read/write boundary, exact HEAD and publish-time
+checks constrain it even if its classification is wrong. Boundary enforcement
+is different from a heuristic list of dangerous Markdown forms, and the
+generic [`proposals-agentic-sdks-2026-11.md §9`](./proposals-agentic-sdks-2026-11.md)
+boundary applies wherever named datasets need their original trust. No
+public-PR reaction grants tool use, or establishes a finding's accuracy
+[@SRC-STRATA-AGENT-REVIEW-REALIGNMENT].
+
+## 5. Generic observation, archive and review archive
+
+Keel's existing pipeline, `RunSpec`, pipeline-run/agent-run identity and event
+and artifact stores are the execution substrate. Versioned observations must
+capture every deterministic and agent execution with parent, attempt, timing
+and honest disposition, including skip/reuse/continue. Optional trace details
+can be incomplete without hiding execution outcome; required identity and
+status transitions are committed with the durable execution. Legacy traces
+can be labeled old-version, but no reader may synthesize model turns from
+stage completion. See [`keel/pipelines.md §7g`](./keel/pipelines.md)
+and [`contracts/schemas/pipeline-observation.schema.json`](../contracts/schemas/pipeline-observation.schema.json)
+[@DEC-PIPELINE-OBSERVATION].
+
+The review-data export joins this generic identity to review-specific GitHub
+and dated outcomes. It is not a second execution ledger, a replacement run
+or a review-only stage state. Large result bodies use bounded artifact
+references plus digests; they do not need to be embedded in event payload.
+The captured object must survive failed completion, skip, resumed failure,
+worker pass, follow-up and ordinary observation over time. Observational
+legacy gaps stay marked, with version and provenance, rather than being
+filled retrospectively [@DEC-KEEL-NO-LEDGER] [@DEC-PIPELINE-OBSERVATION].
+
+## 6. Live profiles and real cohorts
+
+Profiling is disabled by default. Its enabled configuration is a two-choice
+immutable record, not an ad-hoc per-stage option:
+
+```yaml
+review_profile:
+  schema: 1
+  enabled: true
+  assignment_version: "1"
+  alternatives:
+    - {name: normal, weight: 3}
+    - {name: extended, weight: 1}
+```
+
+The exact weights above illustrate the mechanism, not a measured outcome or
+production default. When disabled, assignment is fixed at `normal`, weight
+one. Reuse the original assignment/archive on retry/followup. If an
+assignment or identity required by the profile cannot be captured, retain its
+failure/provenance gap; do not silently choose another profile or swap in a
+free evaluation model.
+
+Two-alternative proportions are an **off-by-default** extension of the
+existing PR-stable choice mechanism. `normal` remains the operation without
+an enabled draw. An explicit two-choice configuration can request any legal
+proportions, for example 75% `normal` and 25% `extended`; the figures are an
+illustration, not observed sampling. An equal-weight draw is possible; the one-alternative case is the
+disabled/default `normal` path, not a profiling assignment. Choice uses `repository`, PR number, explicit
+cohort namespace/version and the frozen proportions-only input, never size,
+severity, predicted difficulty or a model's answer. Weighted draws are one
+mapping from a PR-stable uniform fraction to a configuration-named interval.
+An exact-head retry or duplicate poll does not draw again
+[@DEC-REVIEW-LIVE-PROFILES].
+
+The following are bound before the first superposable side effect, in the
+frozen pipeline context and every child `RunSpec`, and are exported in the
+archive:
+
+- `assignment_version`, `profile`, alternatives, exact weights
+  denominator/numerator or normalized weights plus their canonical source, PR
+  subject digest, and assignment fraction/interval (or a config digest);
+- all effective settings, including profile pass count and comment caps,
+  requested model alias/alternatives and resolved alias at that time, prompt,
+  tool/read policy, split settings and code/configuration revisions;
+- for each agent and continued turn, the requested model, actual resolved
+  model/registry key, service/provider identity if supplied, routing/fallback
+  and honest unknowns. `null` means not observed; it must not silently inherit
+  an earlier agent's identity;
+- initial/follow-up relationship, attempt, first-started and completed
+  timestamps and any changed service/model window. Changing settings after
+  start must not alter an existing eligible head's assigned treatment
+  [@DEC-REVIEW-MODEL-POLICY] [@DEC-REVIEW-LIVE-PROFILES].
+
+A new PR gets its own stable draw. All new heads, passes, workers, retries,
+interruptions and follow-ups of that PR retain its profile and assignment;
+they are not new treatment units. The draw cannot enable posting or any live
+repository for the first time. Eligible repository/head selection, live
+weights and any budget require their own operator enablement.
+
+### Mature real outcomes
+
+Only ordinary eligible incoming GitHub reviews populate this cohort. No
+synthetic PRs, paid eval reruns, new ReviewBench/replay matrix, extra repeated
+arms or size/feature router are needed. Historical `free`, Ember, one-shot and
+fixed-model evidence stays in its original experimental scope; none of it
+describes today's live `small` distribution or proves this revision's
+outcome [@DEC-REVIEW-MODEL-POLICY].
+
+Record the assigned denominator before filtering. Report completion/reliability,
+coverage, posting/carry results, queue and wall time, turns, tokens/cache,
+actual charged and list cost by resolved identity, posted/held/truncated
+comments and failures. Segregate service-failure windows. Maturation windows,
+eligibility, primary outcome, cohort size, weights and decision rules are
+declared before collection. Analysis uses PR-level assignment intent with
+PR/repository clustering; comments, passes and retries are not independent
+winners. New heads and follow-ups are secondary strata. Failure denominators
+and all unresolved/inaccessible outcomes remain visible, with actual versus
+planned exposure distinguished [@DEC-REVIEW-LIVE-PROFILES].
+
+Later finding outcomes must use the same underlying finding identity and
+maturity state: author action, explicit replied validation, subsequent
+addressing change or adjudicated still-open finding; record when evidence
+is unavailable. A reaction is not author acceptance, a resolve path is not
+necessarily correct code, merged/abandoned disposal is not alone actionability,
+and run-health/friction errors cannot be substituted for finding quality.
+Where quality judgment is required, adjudicate frozen actual comments blind
+to profile, independently of reliability or retrospective run health.
+Insufficient maturity is a missing outcome, not a negative finding. No one PR
+selects a winner.
+
+## 7. Evidence and distinct future hypotheses
+
+The accepted direct pipeline is an implementation/design alignment, not a
+claim that the current revision won a controlled trial
+[@SRC-STRATA-AGENT-REVIEW-REALIGNMENT]. `HYP-REVIEW-SINGLE-STAGE`'s older
+fixed-revision experiments stay attached to that exact comparison; they
+motivate the direct reviewer but do not adjudicate every later safety,
+posting, large-worker or model change. Old specialist, validator,
+model-pool and multi-agent experiments remain historical evidence, not
+restored normative graph stages.
+
+The evidence read before this alignment remains distinct:
+
+- two passes traded more turns/cost for higher benchmark recall, whereas a
+  third pass did not add a measured gain; these are bundle measurements, not
+  a general hard-size or model-router rule [@EVAL-REVIEWBENCH-PASSES];
+- multiple fixed-revision prompt/one-shot efforts informed the ordinary
+  reviewer, with exploratory known-bug and ReviewBench limits. They did not
+  run the current small live group as one uniform arm
+  [@EVAL-REVIEW-PROMPT-C] [@EVAL-REVIEW-ONESHOT-CHEAP];
+- large-disjoint-file splitting and complete-link pool behavior remain
+  accepted current mechanisms, while mixed/missing large/capped experiments
+  are not evidence of a systematic current findings-drop bug
+  [@EVAL-REVIEWBENCH-LARGE];
+- hint and repeated-finding models, router/replay diagnostics and four-agent
+  source analyses have their recorded sample, maturity and external-validity
+  limitations; they neither authorize rebuilding validation nor license
+  projecting their quality onto live reviews
+  [@EVAL-REVIEW-HINTS-AND-REPEATS] [@EVAL-REVIEW-ROUTER-REPLAYS].
+
+A future separate named hypothesis can test a genuinely distinct direct-
+review change, including a different repository-guide intervention. Its
+external/eval accuracy or a later confirmed result cannot be inferred from
+architecture acceptance. `HYP-REVIEW-REPO-GUIDE` remains exploratory, and
+`DEC-REVIEW-GUARDRAILS` remains a fixed-eval artifact-scope decision: lack
+of data-side automatic `repo_guide` ingestion is a separate implementation
+gap, not a contradiction of accepted repository overviews/run knowledge
+[@HYP-REVIEW-SINGLE-STAGE] [@HYP-REVIEW-REPO-GUIDE].
+
+## 8. Implementation boundaries and current implementation status
+
+Keep GitHub-specific exact-head/diff/comment identity, finding validation,
+pass/large pooling, publication/follow-up behavior and natural outcomes in
+review. Share safe repository reads, grants, immutable `RunSpec`, frozen
+settings, durable execution/retries, versioned observation and bounded
+artifacts through Keel. Authoring is a separate workstream and round-review
+has different subjects and read surfaces. Neither should become the GitHub
+review's orchestrator just because both have a model loop
+[@DEC-KEEL-LAYERING].
+
+The currently implemented behavior is documented at the pinned audit
+revision only; it is distinct from the retired specialist proposal. New generic observations, profile-selection/provenance and
+cohort contract are accepted design pending a checked implementation at its
+own immutable revision. `data/implementation/` carries those different
+implementation axes; this documentation alone never promotes them to
+implemented [@SRC-STRATA-AGENT-REVIEW-REALIGNMENT].
+
+
+Progress/trace correction (2026-12-20): earlier specialist/fan-out and model-validator passages were normative design prose, not the inspected GitHub implementation. Weighted normal/extended model pools were experimental tooling language, not the live graph. This record uses code at c2c04b2 for those mechanisms and leaves new observation/profile support partial until a later checked runtime SHA; no retrospective evaluation quality winner is inferred [@SRC-STRATA-AGENT-REVIEW-REALIGNMENT].
 
 ---
 
-## 1. The context ladder: what's inline, what's fetched
+## Historical context, prompt drafts and alternative mechanisms
+
+The following material is the historical source for review context, prompt research,
+hypotheses and optional mechanisms. **It is not the current GitHub execution graph or
+model policy.** Prefer the accepted contract above, `DEC-KEEL-GITHUB-REVIEW`,
+`DEC-REVIEW-MODEL-POLICY` and `DEC-REVIEW-LIVE-PROFILES`; the specialist/validator,
+two-stage/model-pool and repo-guide/hint text here describes experiments or proposals,
+not automatic live loading or adopted specialist roles. Historical evaluation scopes,
+models and negative/mixed results remain unchanged in `data/`. An accepted architecture
+and a new generic observation/live-cohort decision do not retrospectively create a
+controlled trial of this code revision. Stable safety, posting and follow-up details
+remain background for the accepted mechanisms they describe; the current contract
+(above) resolves every conflict. Where older text names review repository guides, model
+pools or agent roles, it never supplies implementation status.
+
+### 1. The context ladder: what's inline, what's fetched
 
 Two camps exist in this repo's research (`code-review-approaches.md`
 §3): pre-format the diff and hand it over (PR-Agent, Codex-review,
@@ -82,7 +433,7 @@ because its model has no tools to go look.
 ---
 
 
-### 1c. Attachments on the PR and its threads, and the `visual` specialist
+#### 1c. Attachments on the PR and its threads, and the `visual` specialist
 
 A pull request's description and its review comments carry images —
 before/after screenshots, an annotated mockup, and on a re-review the
@@ -160,7 +511,7 @@ same rule §4–5 already applies to comment text: threads are never verdicts
 nor a skip list. An author's screenshot showing a fix does not close a
 finding; it is evidence to weigh.
 
-## 2. Diff construction algorithm
+### 2. Diff construction algorithm
 
 The harness builds `<diff>` — Forge never runs `git diff` in review
 mode (review roles have no Bash at all, `tools.md`). The exact
@@ -245,7 +596,7 @@ Worked example: `examples/review-envelope-initial.md`.
 
 ---
 
-### 2a. Very large pull requests *(adopted 2026-12-12)*
+#### 2a. Very large pull requests *(adopted 2026-12-12)*
 
 A diff over 1,500 added plus deleted lines or 40 files is reviewed, not skipped. The harness cuts the changed files, in patch order, into at most
 8 contiguous groups of about 60,000 diff characters each (a file is never split across groups, and one over-long line is cut with a marker). One
@@ -256,7 +607,7 @@ over 8 groups' worth (about 3.8 million characters) is skipped for size; a run i
 groups on recall, and a limit of 10 comments erased the gain of splitting
 [@EVAL-REVIEWBENCH-LARGE-PR] [@F-REVIEW-LARGE-SPLIT].
 
-## 3. The comment-thread model
+### 3. The comment-thread model
 
 The interior of `<existing_comments>` (the tag name and envelope
 position are unchanged from `formats.md` §1b). The earlier draft's flat
@@ -348,7 +699,7 @@ deployment (an internal Atlassian stack) comment authors are
 authenticated colleagues, not drive-by accounts. §4's discussion rules
 are the behavioral layer that keeps context from becoming instruction.
 
-### 3a. Stale threads: comments across pushes *(blocks are phase 2; `at_sha` is v1)*
+#### 3a. Stale threads: comments across pushes *(blocks are phase 2; `at_sha` is v1)*
 
 A thread is written against the PR as it stood at some head; the PR
 moves on. Once finders read threads as intent context, a stale thread
@@ -431,7 +782,7 @@ interdiff needs (`medium.md` §3f); until then the v1 fallback is
 what it always was — the finder treats a thread whose `at_sha` isn't
 the envelope head with proportionate caution.
 
-### 3b. Conditional format notes (`<format_notes>`)
+#### 3b. Conditional format notes (`<format_notes>`)
 
 Explanatory prompt text that's only ever needed when a matching
 envelope feature is present, injected by the harness only then —
@@ -471,7 +822,7 @@ Worked example: `examples/review-envelope-rereview.md`.
 
 ---
 
-## 4. The finder brief — exact payload
+### 4. The finder brief — exact payload
 
 `system-prompts.md` §2 step 3 says what each specialist gets; this is
 the wire shape of the `Task` call's `prompt`, assembled by the
@@ -650,7 +1001,7 @@ no language checklist or extra reviewer. RevEngine's scored verifier checks
 the stated external behavior against versions, types or tests in the checkout
 [@SRC-REVENGINE-VERIFIER].
 
-### 4a. Provenance: what a finding may claim about history
+#### 4a. Provenance: what a finding may claim about history
 
 The reviewer core already excludes "pre-existing issues the diff didn't
 introduce or touch," which makes *introduced-versus-pre-existing* a
@@ -765,7 +1116,7 @@ mechanism, and belongs in whichever pass next touches the finder brief.
 
 ---
 
-### 4b. What repository review rules may do *(adopted 2026-12-07, weekly pass)*
+#### 4b. What repository review rules may do *(adopted 2026-12-07, weekly pass)*
 
 A conventions file on the base (§1, `context-files.md` §5) can do two
 kinds of thing to a review: **add** (a check to make, a kind of problem
@@ -810,7 +1161,7 @@ severity of its own rule's findings when they show no security problem
 or failure; that exception is **not** adopted, because Forge has no
 include mechanism and the evidence is one product's prompt.
 
-### 4c. Precomputing a repository review guide
+#### 4c. Precomputing a repository review guide
 
 **Experimental, disabled in production pending the held-out Suite 3 quality gate.** The steps below specify the guide-enabled evaluation arms. Suite 3 will test a Markdown guide built once from a pinned base tree and selected by changed paths and symbols on each PR [@HYP-REVIEW-REPO-GUIDE]. A guide is a derived review input. Keep it in a revision-keyed artifact cache so that generation does not edit the reviewed repository. Maintainer-authored root and scoped rules keep the authority in §4b.
 
@@ -821,7 +1172,7 @@ include mechanism and the evidence is one product's prompt.
 
 Source precedents include RevEngine's bounded base-revision rule loading and Block's scoped coordinator checks [@SRC-REVENGINE-BASE-RULES] [@SRC-BLOCK-SCOPED-CHECKS]. Generating Markdown and routing by its applicability are experiments. The protocol and quality gate are in [Suite 3](eval.md#learning-which-review-configuration-to-use).
 
-## 5. The validator brief — exact payload
+### 5. The validator brief — exact payload
 
 One `Task(subagent_type: "validator")` call per surviving candidate
 (pipeline step 5), `prompt` assembled the same way — identically in
@@ -917,7 +1268,7 @@ Worked example: `examples/validator-brief.md`.
 
 ---
 
-## 6. One review, two run shapes: single-stage and multi-stage
+### 6. One review, two run shapes: single-stage and multi-stage
 
 Everything above — envelope, diff, threads, briefs, validator — is
 shape-neutral. The harness dispatches a review run in one of two
@@ -956,7 +1307,7 @@ The unification is deliberate and total on the data side:
   difference between a single-stage finder and a specialist, which is
   what keeps the two shapes from drifting into two products.
 
-### 6a. What the fan-out is actually buying
+#### 6a. What the fan-out is actually buying
 
 `../code-review-approaches.md` §5 shows most review tools fanning out
 (pr-review-toolkit up to 6 specialists, TuringMind 4 quick / 9 deep,
@@ -1073,7 +1424,7 @@ changes that work but should not be there.
 
 ---
 
-### 6b. Review profiles *(adopted 2026-12-12)*
+#### 6b. Review profiles *(adopted 2026-12-12)*
 
 A profile sets how much a review may spend. `normal`: one pass, at most 15 comments, a large pull request reviewed by group (§2a). `extended`:
 two independent passes of the same reviewer, pooled, no comment limit; for the benchmark and for a tier allowed to cost twice as much. The second
@@ -1105,7 +1456,7 @@ pass is tolerated the same way.
 
 On the owner's own PRs (1,389 replayed) on the free group `extended` found 0.118 of the high and medium gold findings and `normal` 0.097, at $0.035 and $0.025 a review [@EVAL-REVIEW-ROUTER-REPLAYS]. Still unmeasured: a second reviewer from a different model, findings of earlier pull requests shown to the reviewer (replays running), and running a focused test.
 
-### 6c. The reviewer's tools, the code sandbox and per-tool shares *(adopted 2026-12-16)*
+#### 6c. The reviewer's tools, the code sandbox and per-tool shares *(adopted 2026-12-16)*
 
 **Few tools, each doing a lot, with lenient parameters.** The reviewer reads through `ReadFile` (a window as one value `120-160`, only the lines matching a pattern, a block from one pattern to the next, plain text without line numbers, the file at the PR's base or another revision, several files in one call and globs), `Grep` (ripgrep-style: glob and exclude, case, whole word, files-only and count output, only the matching text, matches across lines, lines before and after, another revision), `ListFiles` (one folder, or a glob across folders; another revision), `History` (the commits of a path with renames followed, blame of a line range, one commit, a search of commit messages, a search by added or removed text, the PR's own commits or the base's) and the `reads` and `patterns` batch arguments, with `Definition`, `Outline`, `FileDiff` and `Complete` as before. Size is capped per call and per batch, with a footer saying what was cut; a pattern the model writes runs in a child process with a time limit. A parameter the model gets wrong is answered with what to pass, not a bare error ([@F-LENIENT-BATCH]).
 
@@ -1115,7 +1466,7 @@ On the owner's own PRs (1,389 replayed) on the free group `extended` found 0.118
 
 **Models.** The real harness runs on the `small` group; evals (`review bench`) run on free models only and refuse a paid model unless asked ([@DEC-REVIEW-MODEL-POLICY]). The tool-surface changes were adopted without a model change.
 
-## 7. Re-review sessions: state, the interdiff, and thread reconciliation *(phase 2 — `medium.md` §3f)*
+### 7. Re-review sessions: state, the interdiff, and thread reconciliation *(phase 2 — `medium.md` §3f)*
 
 *§7d extends this section: the prior session may be a review that never posted, whose findings are carried as `<unposted_findings>` answered in `carried_updates`, and the interdiff base and thread base are then different heads.*
 
@@ -1133,7 +1484,7 @@ agent-side machinery. Sessions apply to either run shape (§6): the
 session steps below belong to the orchestrating context, which in
 single-stage is the same context that found the candidates.
 
-### 7a. Envelope additions
+#### 7a. Envelope additions
 
 Two additive tags, appended after `<existing_comments>`; a first
 review simply omits both, which is exactly the v1 envelope:
@@ -1172,7 +1523,7 @@ review simply omits both, which is exactly the v1 envelope:
   full-scope like a first review, with dedup and reconciliation still
   doing their work. Never fabricate an interdiff across a rewrite.
 
-### 7b. Pipeline deltas
+#### 7b. Pipeline deltas
 
 Against the numbered pipeline in `system-prompts.md` §2 — same steps,
 three changes:
@@ -1254,7 +1605,7 @@ three changes:
   nothing-silently-disappears accounting the findings list already
   has, extended to threads.
 
-### 7c. Tool addition
+#### 7c. Tool addition
 
 Reconciliation needs "reply and resolve" as one action. `AddComment`
 gains one phase-2 field:
@@ -1271,7 +1622,7 @@ Worked example: `examples/review-envelope-rereview.md`.
 
 ---
 
-### 7d. Carrying on an earlier review: unposted findings, resume, interrupt, retrigger
+#### 7d. Carrying on an earlier review: unposted findings, resume, interrupt, retrigger
 
 One path serves every later review of a PR (new commits, a push during a review, a forced or retriggered re-review, a retry); what differs is what the context holds [@DEC-KEEL-REVIEW-RESUME].
 
@@ -1284,7 +1635,7 @@ One path serves every later review of a PR (new commits, a push during a review,
 
 Measured on 10 PRs with a real earlier push, resuming took 4.7 turns for the update against 21.2 for a fresh review, at recall 10.6 % against 9.5 % and precision 70.4 % against 81.3 % [@EVAL-REVIEWBENCH-RESUME]. Not measured: interruption, large updates, and a same-head retrigger. The last resumes the told conversation although §6b records that a second look told what the first found stayed within noise of, and cost more than, an independent pass [@EVAL-REVIEWBENCH-PASSES]; it is kept for its cost, with a fresh review one flag away.
 
-## 8. Mid-run races: the snapshot contract
+### 8. Mid-run races: the snapshot contract
 
 The envelope is a **snapshot**: comments and diff as of dispatch time,
 with the snapshot instant recorded as a `Snapshot:` line in
@@ -1325,7 +1676,7 @@ design's answers are deliberately asymmetric:
 
 ---
 
-## 9. Code changes in response to comments — the boundary
+### 9. Code changes in response to comments — the boundary
 
 Review mode replies to threads; it never edits code
 (`system-prompts.md` §2's constraints). Making the change a reviewer
@@ -1366,7 +1717,7 @@ covers it.
 
 ---
 
-## 10. Phasing summary
+### 10. Phasing summary
 
 | Capability | v1 | Phase 2 (`medium.md` §3f) | Later (tracked) |
 |---|---|---|---|
@@ -1389,7 +1740,7 @@ structure holds still while the behavior around it grows.
 
 ---
 
-## 11. Amendments from the October 2026 research (2026-10-17)
+### 11. Amendments from the October 2026 research (2026-10-17)
 
 The seven items marked "adopt now" after the review-tool survey
 ([`../code-review-approaches.md`](https://github.com/jburnhams/prompts/blob/main/code-review-approaches.md) §12–13),
@@ -1399,7 +1750,7 @@ amends. All are additive: new envelope blocks or attributes, new harness
 steps, new report fields. No v1 wire shape changes meaning, which is the
 property §10 protects.
 
-### 11a. Harness-computed provenance of changed lines (amends §4a)
+#### 11a. Harness-computed provenance of changed lines (amends §4a)
 
 *From ClawSweeper's `## Provenance Evidence`
 ([`../clawsweeper/review-item-pr.md`](https://github.com/jburnhams/prompts/blob/main/clawsweeper/review-item-pr.md)).*
@@ -1433,7 +1784,7 @@ the result over. A new envelope block, built at dispatch:
 - The descriptions are written by PR authors, so the block is untrusted
   and nonce-wrapped like `<description>`.
 
-### 11b. Absent change coupling as a deterministic signal (amends `risk.md` §3a)
+#### 11b. Absent change coupling as a deterministic signal (amends `risk.md` §3a)
 
 *From CodeScene's delta analysis
 ([`../agent-risk-assessment.md`](https://github.com/jburnhams/prompts/blob/main/agent-risk-assessment.md) §8).*
@@ -1449,7 +1800,7 @@ the two files. No model is involved, it costs one `git log` pass that
 can be cached per base commit, and no LLM reviewer in the collection
 produces it.
 
-### 11c. Secret scan before the model sees the diff (amends §2)
+#### 11c. Secret scan before the model sees the diff (amends §2)
 
 *From ClawSweeper's TruffleHog admission
 ([`../clawsweeper/README.md`](https://github.com/jburnhams/prompts/blob/main/clawsweeper/README.md) §6).*
@@ -1469,7 +1820,7 @@ before any envelope is built.
   harness's fail-closed path (`risk.md` §6): status pending, no model
   call, never a silent skip.
 
-### 11d. Stable finding identity across sessions (amends §7)
+#### 11d. Stable finding identity across sessions (amends §7)
 
 *From PR-Agent's `previous_findings` and Copilot's overview buckets
 ([`../pr-agent/README.md`](https://github.com/jburnhams/prompts/blob/main/pr-agent/README.md)).*
@@ -1490,7 +1841,7 @@ before any envelope is built.
   against the reviewer in telemetry, not the author. A late blocking
   finding still posts, with the delay acknowledged in its first line.
 
-### 11e. Guidance provenance in the report (amends §4a's closing note)
+#### 11e. Guidance provenance in the report (amends §4a's closing note)
 
 *From CodeRabbit's summary labels.*
 
@@ -1502,7 +1853,7 @@ v1, because Cursor, Claude Code Review, Bugbot and CodeRabbit all show
 or document this, and "why did the bot say that" is the most common
 question on a review comment.
 
-### 11f. Moved and copied code is marked by the harness (amends §2)
+#### 11f. Moved and copied code is marked by the harness (amends §2)
 
 *From Devin Review.*
 
@@ -1524,7 +1875,7 @@ covers Devin's reading-order idea: `look_here` ranges are listed in
 dependency order (callee before caller, where the harness's import graph
 can tell), not file order.
 
-### 11g. Source attribute on every block (amends formats.md §1b)
+#### 11g. Source attribute on every block (amends formats.md §1b)
 
 *From Codex's per-part provenance
 ([`../agent-content-provenance.md`](https://github.com/jburnhams/prompts/blob/main/agent-content-provenance.md)).*
@@ -1541,7 +1892,7 @@ recorded independently of trust, as Codex does, so each consumer
 (finder, validator, risk triage) applies its own policy to the same
 tag.
 
-### 11h. Steps 3–5 of the review pipeline become harness code (amends §6 and `system-prompts.md` §2a)
+#### 11h. Steps 3–5 of the review pipeline become harness code (amends §6 and `system-prompts.md` §2a)
 
 *From the October convergence in
 [`../agent-subagent-architectures.md`](https://github.com/jburnhams/prompts/blob/main/agent-subagent-architectures.md)
@@ -1584,7 +1935,7 @@ or randomness inside the orchestration (timestamps come from the
 harness), so cached leaves stay reusable; and the caps on concurrent
 calls, total calls and tokens are hard ceilings in code.
 
-### 11i. Ticket acceptance criteria, settled (amends `medium.md` §3a)
+#### 11i. Ticket acceptance criteria, settled (amends `medium.md` §3a)
 
 *From Rovo Dev's documented behaviour
 ([`../code-review-approaches.md`](https://github.com/jburnhams/prompts/blob/main/code-review-approaches.md) §13).*
@@ -1606,7 +1957,7 @@ The phase-2 ticket-compliance specialist adopts Rovo's three answers:
 For Forge-authored PRs this closes the loop with the coding entrypoint:
 the ticket that dispatched the implement run is the one checked.
 
-### 11j. Phasing
+#### 11j. Phasing
 
 | Amendment | v1 | Phase 2 |
 |---|---|---|

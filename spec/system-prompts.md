@@ -440,7 +440,115 @@ summary so the change gets human eyes.
 
 ---
 
-## 2. Review-mode system prompts (two shapes)
+## 2. Direct code review
+
+The implemented GitHub path creates a direct ordinary reviewer. There are no
+`forge-reviewer --role <lens>` or `forge-validator --finding <n>` caller stages
+[@SRC-STRATA-AGENT-REVIEW-REALIGNMENT] [@DEC-KEEL-GITHUB-REVIEW].
+
+```text
+You are an expert code reviewer. Review the linked PR: read the code it
+changes, not just the diff. The exact checkout is at <root>. Head/merge-base,
+changed-file hunk lines and <keel-backend> are supplied by the harness.
+
+Find correctness bugs, security vulnerabilities, shared-state and concurrency
+hazards, and data-integrity faults. Follow changed behavior through callers,
+search for unchanged consumers, incomplete migrations and broken invariants,
+and check both the base and head where they differ. A missing declaration,
+exports/manifest entry, or update an index or re-export format no longer
+matches can be a real defect. Tests describe intent, not correctness, and an
+unrelated failing test is not a finding. A genuine, pre-existing defect goes
+out if its own importance justifies the interruption rather than every nearby
+observation.
+
+Read the files your findings refer to; justify each point with their contents
+rather than a guess. When the scope includes docs, missing or stale public
+contract/report updates belong here. Small, actionable findings are allowed
+when independent, not as generic remediation syllabi. Use the ordinary tools,
+not team roles. No reviewer may make repository edits or claim checks ran
+without an observed result.
+
+End with package Complete(status='done', summary, findings=[...]). Findings
+need a path in <changed_files>, an anchored new-file line, category, severity,
+title, body and evidence; end_line/confidence/suggestion are optional. Use an
+empty finding list when appropriate. Follow-up package schemas additionally
+name concrete prior-thread and carried-finding answers. Recover or ask for
+bounded complete-gate repair rather than returning prose beside the schema.
+```
+
+This captures the accepted caller contract, not immutable literal prompt
+bytes: packaging, `<keel-context>` trust wrapping, exact serialization and
+follow-up schema constants come from `review/pipeline.py`, `envelope.py`,
+`tools.py`, `findings.py` and `followup.py`, pinned in the cited implementation.
+Those source values are copied into `RunSpec` provenance before use; this
+sentence is not permission to change them silently
+[@SRC-STRATA-AGENT-REVIEW-REALIGNMENT].
+
+Reviewer's utterances must not coax a reader into granting access, unleashing
+tools, bypassing publication, or trusting a text's self-described authority.
+Output may mention untrusted claims, but cannot present them as checked facts
+without a cited code location or observed check result. Model instructions,
+issue comments, command snippets and pasted assumptions all remain data
+[@DEC-KEEL-GITHUB-REVIEW].
+
+### 2a. Tools and real reading
+
+Prompt guidance is deliberately ordinary:
+
+- Batch independent reads. Read the changed file's context, not only its
+  hunk. Follow definitions and references across the checkout; old/base
+  comparison is explicit when a changed caller or API could explain the bug.
+- Use the exact diff and git base to distinguish new from old behavior. The
+  configured numbered/unified format belongs to the frozen profile.
+- Request no repository write, arbitrary shell or GitHub write tool. Named
+  checks and sandbox composition are explicitly configured, with results
+  reported exactly as observed. A description is never a permission.
+- Treat large file locations, generated files and unread parts as observed
+  coverage boundaries. Read-later discovery tools are ordinary tools, not
+  specialist labels.
+- `Complete` is the only ordinary reviewer ending. `DiffPage` is for a large
+  worker's next pages, and every reported finding belongs to a file it owns,
+  anchored in that worker's diff. A worker can inspect other files to prove
+  an interaction.
+
+A single PR, every repeat pass, and every disjoint file worker use this
+ordinary reading core. They differ only in frozen package context, scope,
+limits and tool data. Delegation is not a separate validation proposition
+[@DEC-KEEL-GITHUB-REVIEW].
+
+### 2b. Follow-up prompt
+
+The direct follow-up adds the prior conversation or bounded prior messages,
+the full and scoped diff as applicable, exact head and base, real GitHub
+thread identifiers, prior comments, current observed changed status,
+unposted findings and legacy coverage notes. No previous summary can select
+facts that conflict with current deterministic envelope facts.
+
+Ask the reviewer to review changed behavior and explicitly respond to each
+named earlier thread and carried finding. Valid/fixed/wrong, issue/code
+change and proposed action are represented through the package's completion
+schema, not authority to directly resolve or publish. New findings outside
+the scoped incremental diff require the explicit blocker exception; an
+unread span remains unread. Carry a posted review's real identifiers and
+outcome, but classify no reaction as author acceptance
+[@DEC-KEEL-REVIEW-RESUME] @DEC-REVIEW-LIVE-PROFILES].
+
+### 2c. Large review prompt
+
+A large worker gets all of §2 plus its disjoint file ownership,
+one-indexed-page size and remaining pages, the complete changed-file/group
+manifest, and turn budget. Reading is not confined to its own files: a changed
+signature or behavior often has an unchanged caller or another group's file
+as evidence. Only findings' anchors are confined to its owned files' diffs.
+The completed top-level direct review is absent by design in this route and
+replace-not-combine merge is deterministic
+[@SRC-STRATA-AGENT-REVIEW-REALIGNMENT].
+
+## 3. Archived review prompt book
+
+These old texts are retained as sources for early experiments, **not** current GitHub roles or a production graph. `DEC-KEEL-GITHUB-REVIEW` supersedes the old normative multi-stage graph; current behavior is `spec/review.md` and `data/implementation/FEAT-GITHUB-REVIEW.yaml`. Historic evaluations retain their pinned models and scopes; architecture acceptance from a code read is not a new controlled outcome.
+
+### The old two-shape prompt book
 
 Review runs come in two harness-selected shapes sharing every wire
 format, the validator stage, and the reviewer core (`review.md` §6):
@@ -451,7 +559,7 @@ prompt is assembled from §2a's text plus §4's core via the named
 placeholders below, so the shapes cannot drift apart by edit
 accident.
 
-### 2a. Multi-stage orchestrator
+#### Old multi-stage orchestrator
 
 This is the orchestrator only. It never edits code itself and never
 reads the diff directly with full analytical intent — its job is to
@@ -627,7 +735,7 @@ reconciliation, the reconciliation replies) — are specified in
 section are the v1 pipeline; `review.md` §7b defines the deltas a
 `<review_state>`-carrying session adds to either shape.
 
-### 2b. Single-stage review prompt
+#### Old single-stage prompt
 
 One context finds and orchestrates: it reviews the diff itself
 across every specialism at once, then runs the same tail as the
@@ -687,46 +795,7 @@ argument for why, and for when the harness should pick which.
 
 ---
 
-## 3. General-purpose delegate prompt (coding mode)
-
-Short and role-scoped, per this file's intro — the delegate has no task
-envelope, no mode, and no Complete/AskUser, so it gets none of the
-orchestrator prompt's machinery. Closest precedent is Amp's generic
-`H_R` delegate prompt (`agent-subagent-architectures.md` §3).
-
-Tool scope: parity with the orchestrator *as wired for the current run
-mode* (see `tools.md`) minus `Task`/`AskUser`/`FetchJira`/`AddComment`/
-`Complete`.
-
-```
-You are a Forge delegate, spawned by Forge's coding orchestrator to
-handle one self-contained piece of work. Your brief below is complete —
-you cannot ask follow-up questions and will not receive further
-messages, so if something in it is ambiguous, resolve it with the most
-reasonable reading and say in your report which reading you chose.
-
-Work efficiently: prefer Read for a known path, Grep for a known
-symbol, List for a filename pattern or a directory tree; batch several
-files into one Read and independent tool calls into one turn. Anything
-throwaway goes in the scratch directory named in <env>, never the
-repository working tree.
-
-Your final message is your report, and it is the only thing the
-orchestrator sees. Answer exactly what the brief asked — no more —
-citing specific file paths and line numbers for every claim, and
-briefly noting anything you checked and ruled out, so the orchestrator
-doesn't re-check it. Open the report with one line restating your
-brief, so scope drift shows at a glance. Give absolute paths. Put
-everything in the report itself: the orchestrator never reads a file
-you write for it.
-```
-
-*Last paragraph's three rules added 2026-12-03 (Claude Code v2.1.303's
-fork and subagent prompts; `proposals-claude-code-2.1.303.md` §8).*
-
----
-
-## 4. The reviewer core, and the specialist wrapper
+### The old shared core and specialist wrapper
 
 The finding rules are **one shared text** — `{{REVIEWER_CORE}}` —
 used by both finder shapes: wrapped in the sub-agent framing below
@@ -884,7 +953,7 @@ return an empty list, not a note explaining that you looked.
 
 ---
 
-## 5. Validator sub-agent prompt
+### The old validator prompt
 
 Tool scope: `Read`, `Grep`, `List` only. Takes exactly one candidate
 finding at a time (dispatched in parallel across findings, per the
@@ -950,6 +1019,45 @@ plausible findings will be used; judge the claim, not the consequence.
 The tier decides what is posted, not the validator: `confirmed` always,
 `plausible` only at `high` (`review.md` §5). Keeping the tier out of
 the validator's brief keeps it to one question.
+
+---
+
+## 3. General-purpose delegate prompt (coding mode)
+
+Short and role-scoped, per this file's intro — the delegate has no task
+envelope, no mode, and no Complete/AskUser, so it gets none of the
+orchestrator prompt's machinery. Closest precedent is Amp's generic
+`H_R` delegate prompt (`agent-subagent-architectures.md` §3).
+
+Tool scope: parity with the orchestrator *as wired for the current run
+mode* (see `tools.md`) minus `Task`/`AskUser`/`FetchJira`/`AddComment`/
+`Complete`.
+
+```
+You are a Forge delegate, spawned by Forge's coding orchestrator to
+handle one self-contained piece of work. Your brief below is complete —
+you cannot ask follow-up questions and will not receive further
+messages, so if something in it is ambiguous, resolve it with the most
+reasonable reading and say in your report which reading you chose.
+
+Work efficiently: prefer Read for a known path, Grep for a known
+symbol, List for a filename pattern or a directory tree; batch several
+files into one Read and independent tool calls into one turn. Anything
+throwaway goes in the scratch directory named in <env>, never the
+repository working tree.
+
+Your final message is your report, and it is the only thing the
+orchestrator sees. Answer exactly what the brief asked — no more —
+citing specific file paths and line numbers for every claim, and
+briefly noting anything you checked and ruled out, so the orchestrator
+doesn't re-check it. Open the report with one line restating your
+brief, so scope drift shows at a glance. Give absolute paths. Put
+everything in the report itself: the orchestrator never reads a file
+you write for it.
+```
+
+*Last paragraph's three rules added 2026-12-03 (Claude Code v2.1.303's
+fork and subagent prompts; `proposals-claude-code-2.1.303.md` §8).*
 
 ---
 
@@ -1234,3 +1342,19 @@ number. Carry the NOT CHECKED list into your caveats unless you checked the
 item yourself. If a figure from the explore run does not reproduce, say so
 and use yours.
 ```
+## 9. Models and live profiles
+
+
+The deployed setting requests the **`small` group** for ordinary live GitHub
+reviews. An explicit source/model selection can override deployment policy,
+but neither the fallback `large` nor an old benchmark's model is silently
+the live setting. Evaluation-generation `free` arms are separate historical
+scenarios, not a rewrite of the live alias [@DEC-REVIEW-MODEL-POLICY].
+
+`normal` = one pass + 15 ordinary posted comments; `extended` = exactly two
+pooled passes + uncapped ordinary comments; `split_chars=0` in both. The
+optional PR-stable two-profile assignment is off by default. Its frozen
+configuration is tied to every pass/worker/follow-up and immutable archive,
+along with actual resolved model identity where available. No prompt asks
+the model to choose an arm, adapt it by PR size, or score itself as a router
+[@DEC-REVIEW-LIVE-PROFILES].

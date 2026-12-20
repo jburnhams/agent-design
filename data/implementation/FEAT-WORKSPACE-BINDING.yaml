@@ -7,20 +7,20 @@ evidence_level: untested
 decisions:
 - DEC-KEEL-NO-PRS
 - DEC-KEEL-GITHUB-REVIEW
-last_verified: '2026-12-18'
-verified_by: re-read review/tools.py on strata-agent main at 915ef11 on 2026-12-18 (not executed; CI not re-checked)
-note: The review pipeline checks out the exact head SHA of a pull request (strata-python gitrepo, blobless clone)
-  and gives the run confined in-process read tools and named checks (review/tools.py). A workspace bound to an
-  MCP server, and sandboxing of the checks beyond a scratch copy and network isolation, were not found. The read tools (ReadFile, Grep, ListFiles) can now read other revisions, and a History tool
-  answers questions about earlier commits (strata-agent #132, #134).
+last_verified: '2026-12-20'
+verified_by: Re-read review/tools.py, review/pipeline.py and tests/test_review_tools.py at c2c04b2 via
+  git show on 2026-12-20; static audit, not a new runtime evaluation.
+note: Exact-head checkout and in-process Grep/Glob/Read and InspectImage read tools were re-read at c2c04b2
+  on 2026-12-20 (review/tools.py, review/pipeline.py and tests). None grants arbitrary shell or GitHub
+  publication. Named checks are explicitly configured service-side, not ordinary review defaults. A workspace
+  bound to an MCP server was not found. The check/sandbox remains limited by its configured composition;
+  the authoring container is not the review permission boundary. The old ReadFile/History wording is historical
+  and no longer describes this revision.
 code:
 - repository: jburnhams/strata-agent
-  revision: 915ef116c0238f2d59b933c98320f6917ccb485c
+  revision: c2c04b2f23a67cd7b9f4ac216a59eb8a83f5fcb4
   path: src/strataagent/review/tools.py
-  url: https://github.com/jburnhams/strata-agent/blob/915ef116c0238f2d59b933c98320f6917ccb485c/src/strataagent/review/tools.py
+  url: https://github.com/jburnhams/strata-agent/blob/c2c04b2f23a67cd7b9f4ac216a59eb8a83f5fcb4/src/strataagent/review/tools.py
 missing:
 - a workspace bound to an MCP server
 - sandboxing of the checks beyond a scratch copy and network isolation
-checked_design:
-  data/decisions/DEC-KEEL-GITHUB-REVIEW.yaml: 1df3b7bc721b
-  data/decisions/DEC-KEEL-NO-PRS.yaml: d5b10043def0

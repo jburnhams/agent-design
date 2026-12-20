@@ -2,7 +2,7 @@
   "name": "forge.review",
   "version": 1,
   "title": "Forge: review a pull request",
-  "description": "Multi-stage review (review.md §6): specialists by kind, then an independent validator per candidate. Runs as the service identity; posts through AddComment in-run and publishes the attention tier as a commit status.",
+  "description": "HISTORICAL DRAFT, RETIRED for service GitHub reviews (2026-12-20). This unproven specialist/validator configuration is not the current direct review graph or production model policy. Kept as a versioned non-release example only; spec/review.md is authoritative for the direct service reviewer. Housekeeping/inbound Forge review remains the only accepted Forge review use.",
   "owner": {
     "type": "team",
     "id": "platform-agents"
@@ -342,7 +342,7 @@
             "version": 1
           }
         },
-        "scope": "Logic errors, incorrect conditionals, off-by-one mistakes, and defects that make the changed code behave incorrectly — introduced by this diff, in the diff's own lines. Two checks to run every time: for each line the diff deletes or replaces, name what it guaranteed (a guard, an error path, a validation, a test case) and find where the new code guarantees it again — if nowhere, that is a candidate; and where the diff adds or changes a wrapper (a cache, proxy, decorator or adapter), check that every method calls the wrapped object rather than going back through a registry, session or global, which re-enters the wrapper or recurses, and that it forwards every method its callers use. When a changed return value, accepted input or error can break an unchanged consumer, use the diff first. If the consumer is missing, search for uses and batch narrow reads of relevant callers. Trace one reachable input to the wrong outcome. Stop reading that path when a guard rules it out or the failure is established. Anchor the finding on the changed line."
+        "scope": "Logic errors, incorrect conditionals, off-by-one mistakes, and defects that make the changed code behave incorrectly \u2014 introduced by this diff, in the diff's own lines. Two checks to run every time: for each line the diff deletes or replaces, name what it guaranteed (a guard, an error path, a validation, a test case) and find where the new code guarantees it again \u2014 if nowhere, that is a candidate; and where the diff adds or changes a wrapper (a cache, proxy, decorator or adapter), check that every method calls the wrapped object rather than going back through a registry, session or global, which re-enters the wrapper or recurses, and that it forwards every method its callers use. When a changed return value, accepted input or error can break an unchanged consumer, use the diff first. If the consumer is missing, search for uses and batch narrow reads of relevant callers. Trace one reachable input to the wrong outcome. Stop reading that path when a guard rules it out or the failure is established. Anchor the finding on the changed line."
       },
       "security_reviewer": {
         "description": "Specialist: vulnerabilities introduced by the diff.",
@@ -372,7 +372,7 @@
             "version": 1
           }
         },
-        "scope": "Vulnerabilities introduced by this diff: injection, auth/authz gaps, secret handling, unsafe deserialization, and similar — introduced by this diff, in the diff's own lines.",
+        "scope": "Vulnerabilities introduced by this diff: injection, auth/authz gaps, secret handling, unsafe deserialization, and similar \u2014 introduced by this diff, in the diff's own lines.",
         "conventions": {
           "tags": [
             "security"
@@ -407,7 +407,7 @@
             "version": 1
           }
         },
-        "scope": "Violations of the project's own documented conventions (your <conventions> block) — only where you can quote the specific rule being broken and point to exactly where the diff breaks it.",
+        "scope": "Violations of the project's own documented conventions (your <conventions> block) \u2014 only where you can quote the specific rule being broken and point to exactly where the diff breaks it.",
         "conventions": {}
       },
       "visual_reviewer": {

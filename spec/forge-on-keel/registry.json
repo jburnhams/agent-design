@@ -2,31 +2,31 @@
   "prompts": {
     "forge.plan@1": {
       "file": "prompts/forge.plan.v1.md",
-      "derived_from": "../system-prompts.md §1 (Plan mode, with the mode switch removed)"
+      "derived_from": "../system-prompts.md \u00a71 (Plan mode, with the mode switch removed)"
     },
     "forge.implement@1": {
       "file": "prompts/forge.implement.v1.md",
-      "derived_from": "../system-prompts.md §1 (Workflow and the implement-only sections, with the mode switch removed)"
+      "derived_from": "../system-prompts.md \u00a71 (Workflow and the implement-only sections, with the mode switch removed)"
     },
     "forge.implement@2": {
       "file": "prompts/forge.implement.v2.md",
-      "derived_from": "../system-prompts.md §1 as amended 2026-12-14 (the workflow names what a finished task has; order fixed only for reproduce-first and Complete-last)"
+      "derived_from": "../system-prompts.md \u00a71 as amended 2026-12-14 (the workflow names what a finished task has; order fixed only for reproduce-first and Complete-last)"
     },
     "forge.general-purpose@1": {
       "file": "prompts/forge.general-purpose.v1.md",
-      "derived_from": "../system-prompts.md §3"
+      "derived_from": "../system-prompts.md \u00a73"
     },
     "forge.review.multi-stage@1": {
       "file": "prompts/forge.review.multi-stage.v1.md",
-      "derived_from": "../system-prompts.md §2a, per-run placeholders removed, Task's role argument called kind"
+      "derived_from": "../system-prompts.md \u00a72 (historical; retired for service GitHub review, see spec/review.md) \u2014 RETIRED historical example, not service GitHub review."
     },
     "forge.reviewer@1": {
       "file": "prompts/forge.reviewer.v1.md",
-      "derived_from": "../system-prompts.md §4: the specialist wrapper with the reviewer core folded in; the lens comes from kind_scope"
+      "derived_from": "../retired historical specialist role, not the direct service reviewer in system-prompts.md \u00a72a \u2014 RETIRED historical example, not service GitHub review."
     },
     "forge.validator@1": {
       "file": "prompts/forge.validator.v1.md",
-      "derived_from": "../system-prompts.md §5"
+      "derived_from": "../retired historical validator role, not the direct service reviewer in system-prompts.md \u00a72a \u2014 RETIRED historical example, not service GitHub review."
     }
   },
   "report_schemas": {

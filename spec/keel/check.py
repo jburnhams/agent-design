@@ -7,6 +7,9 @@ publish-time rules from rules.md §11 that a JSON Schema cannot express.
 Needs jsonschema>=4.18 and PyYAML. Exits 1 on any error.
 """
 
+import copy
+import datetime
+import hashlib
 import json
 import pathlib
 import re
@@ -642,6 +645,96 @@ def check_refs(where, spec, registry):
         need("report_schemas", rs["ref"], "/completion/report_schema")
 
 
+def _pipeline_observation_invariants(filename, doc):
+    """Strict v1 checks JSON Schema cannot express."""
+    attempts = doc.get("attempts")
+    if not isinstance(attempts, list) or doc.get("version") != 1:
+        return
+    ids, ordinals, running, previous = set(), {}, [], None
+    for row in attempts:
+        if not isinstance(row, dict):
+            continue
+        aid = row.get("attempt_id")
+        if aid in ids:
+            err(filename, f"duplicate attempt ID {aid!r}")
+        ids.add(aid)
+        key = (row.get("stage_index"), row.get("stage"))
+        if row.get("ordinal") != ordinals.get(key, 0) + 1:
+            err(filename, f"nonsequential ordinal for stage {key!r}")
+        ordinals[key] = row.get("ordinal")
+        try:
+            start = datetime.datetime.fromisoformat(row["started_at"].replace("Z", "+00:00"))
+            end = datetime.datetime.fromisoformat(row["finished_at"].replace("Z", "+00:00")) if row.get("finished_at") is not None else None
+            if start.tzinfo is None or (end is not None and end.tzinfo is None):
+                err(filename, "attempt timestamps require a timezone")
+            if previous is not None and start < previous:
+                err(filename, "attempts are not in start-time order")
+            previous = start
+            if row.get("disposition") == "running":
+                if end is not None:
+                    err(filename, "running attempt cannot be finished")
+                running.append(aid)
+            elif end is None or end < start:
+                err(filename, "finished attempt requires a nondecreasing finish")
+        except (KeyError, TypeError, ValueError) as exc:
+            err(filename, f"invalid attempt timestamps: {exc}")
+        if row.get("kind") == "deterministic" and row.get("agent_run_ids"):
+            err(filename, "deterministic stage cannot have an agent run")
+        if row.get("disposition") != "failed" and row.get("error"):
+            err(filename, "non-failure must not claim an error")
+        for name in ("input", "result"):
+            ref = row.get(name)
+            if not isinstance(ref, dict):
+                continue
+            if ref.get("truncated") and ref.get("value") is not None:
+                err(filename, "oversized snapshot was not elided")
+            if ref.get("value") is not None:
+                canonical = json.dumps(ref["value"], sort_keys=True, separators=(",", ":"), default=str).encode()
+                if hashlib.sha256(canonical).hexdigest() != ref.get("sha256"):
+                    err(filename, "snapshot digest does not match canonical value")
+                if len(canonical) > 8192:
+                    err(filename, "bundled observation snapshot exceeds 8192 bytes")
+    active = doc.get("active_attempt_id")
+    if len(running) > 1 or running != ([active] if active else []):
+        err(filename, "active identity must be the sole running attempt")
+
+
+def pipeline_observation_self_test(docs):
+    deterministic = copy.deepcopy(docs["pipeline-observation.deterministic.v1.json"])
+    agent = copy.deepcopy(docs["pipeline-observation.agent.v1.json"])
+    bad = []
+    mutations = [
+        ("deterministic cannot invent an agent turn", deterministic, {("attempts", 0, "agent_run_ids"): [1]}),
+        ("unsupported or invented legacy version", agent, {("version",): 0}),
+        ("unsupported legacy reconstruction fields", agent, {("legacy",): True}),
+        ("no fabricated success/incomplete enum", agent, {("attempts", 0, "disposition"): "observation_incomplete"}),
+        ("active must match the sole running attempt", agent, {("active_attempt_id",): "a" * 24}),
+        ("digest of referenced snapshot", agent, {("attempts", 0, "result", "sha256"): "0" * 64}),
+        ("finish before start", deterministic, {("attempts", 0, "started_at"): "2026-12-20T12:00:02Z"}),
+    ]
+    for label, original, changes in mutations:
+        item = copy.deepcopy(original)
+        for path, value in changes.items():
+            target = item
+            for key in path[:-1]:
+                target = target[key]
+            target[path[-1]] = value
+        bad.append((label, item))
+    item = copy.deepcopy(agent)
+    item["attempts"].append(copy.deepcopy(item["attempts"][0]))
+    bad.append(("duplicate/ordinal history", item))
+    for filename, doc in docs.items():
+        if filename.startswith("pipeline-observation."):
+            _pipeline_observation_invariants(filename, doc)
+    for label, item in bad:
+        before = len(errors)
+        validate("pipeline-observation self-test", "pipeline-observation.schema.json", item)
+        _pipeline_observation_invariants("pipeline-observation self-test", item)
+        if len(errors) == before:
+            err("pipeline-observation self-test", f"failed to reject {label}")
+        del errors[before:]
+
+
 def main():
     for path in sorted(SCHEMAS.glob("*.schema.json")):
         Draft202012Validator.check_schema(json.loads(path.read_text()))
@@ -650,6 +743,7 @@ def main():
 
     docs = {p.name: json.loads(p.read_text()) for d in EXAMPLES for p in sorted(d.glob("*.json")) if p.name != "registry.json"}
     registry = load_registries()
+    pipeline_observation_self_test(docs)
     templates, servers, saved, pipelines = {}, {}, {}, {}
     kinds = [
         (".template.json", "template.schema.json"),
@@ -664,7 +758,7 @@ def main():
         if fname.startswith("run-request"):
             validate(fname, "run.schema.json#/$defs/RunRequest", doc)
             continue
-        ref = next((r for suffix, r in kinds if fname.endswith(suffix)), None)
+        ref = ("pipeline-observation.schema.json" if fname.startswith("pipeline-observation.") else next((r for suffix, r in kinds if fname.endswith(suffix)), None))
         if ref is None:
             err(fname, "no rule says what this example is")
             continue

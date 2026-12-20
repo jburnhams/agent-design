@@ -1,7 +1,7 @@
 {
   "name": "pr.review-fix",
   "version": 1,
-  "title": "Review a PR, and fix what the author asks for",
+  "title": "HISTORICAL DRAFT (retired): specialist PR review and fix",
   "owner": {
     "type": "team",
     "id": "platform-agents"

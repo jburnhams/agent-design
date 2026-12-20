@@ -1,0 +1,38 @@
+id: DEC-PIPELINE-OBSERVATION
+kind: decision
+title: Generic versioned stage and agent lifecycle observations
+status: accepted
+date: '2026-12-20'
+decided_by: owner
+owner: jburnhams
+chosen: >-
+  One versioned observation in the existing pipeline/run/archive engine covers deterministic and
+  agent stages: durable identity, attempt links, timing, context/result/errors and queued, started,
+  succeeded, failed, skipped, reused, continued or observation_incomplete disposition. Observe nested
+  attempts without fabricated LLM turns. Version independently of opaque payload; tolerate explicitly
+  incomplete legacy traces. An observation failure fails/recoverably marks execution, never records
+  or publishes success. Archive observations and findings without importing a review-only state
+  machine or consolidating authoring orchestration.
+rejected:
+- option: Dispatcher fields and ordinary run events without complete generic lifecycle observation.
+- option: Fabricate zero-turn chats or silently promote incomplete legacy observations to success.
+- option: A review-only trace, inspection backdoor or authoring-derived orchestration dependency.
+rationale: >-
+  Uniform durable observation closes the gap between working results and the actual lifecycle of
+  deterministic stages, skips and failures; neutral envelopes preserve this for every pipeline.
+  The mechanism remains partial at the audited implementation revision, not a claim of execution.
+evidence:
+- ref: SRC-STRATA-AGENT-REVIEW-REALIGNMENT
+  relation: motivates
+  scope: >-
+    Pinned code and tests: generic stages/results and resumed pipelines exist; no uniform
+    deterministic/agent lifecycle or complete durable observation archive at c2c04b2.
+origin:
+  ref: SRC-STRATA-AGENT-REVIEW-REALIGNMENT
+  locator: src/strataagent/pipelines.py advance_pipeline; review/dispatcher.py posting and archive
+supersedes_note: >-
+  Augments DEC-KEEL-GITHUB-REVIEW with a generic lifecycle contract and replaces the implicit
+  review-only interpretation of partial stage observation. Supersedes no recorded engine decision;
+  existing run, retry, interrupted-attempt, safety and publication behavior remains.
+features:
+- FEAT-PIPELINES

@@ -2,34 +2,47 @@ id: FEAT-PIPELINES
 kind: feature
 title: Pipelines of deterministic and agent stages
 design_status: accepted
-implementation: prototype
+implementation: partial
 evidence_level: untested
 decisions:
 - DEC-KEEL-NO-LEDGER
 - DEC-KEEL-NO-RETRY-FAILED
 - DEC-KEEL-NO-MODE
-last_verified: '2026-12-05'
-verified_by: read pinned code and exercised pipeline approval and interrupted-task recovery in backend tests
-note: >-
-  The generic runner supports linear chains of deterministic and agent stages. Python agent stages
-  can opt into automatic retries with a total attempt cap. A classified interruption follows its
-  inherited MCP handle before the model runs, and repeated interruptions at the same call block.
-  Template defaults, budget multipliers, API controls, general edge gates and settle waits
-  remain open; spinoffs are built (FEAT-SINKS-CONTINUATIONS). Vectorisation has a dedicated approval edge.
+- DEC-PIPELINE-OBSERVATION
+last_verified: '2026-12-20'
+verified_by: Read advance_pipeline, pipeline models, review dispatcher/archive and tests at c2c04b2f23a67cd7b9f4ac216a59eb8a83f5fcb4
+  on 2026-12-20 via git show; did not run paid models or infer new runtime support.
+note: 'Existing generic deterministic/agent stages, persisted progress/results, retry/resume, ordinary agent turns
+  and specialised review posting are read at c2c04b2. The newly accepted neutral lifecycle/archive layer is not
+  present: uniform observed stage identity/timing/attempt/source/disposition across deterministic/agent/skipped/reused/failed/continued
+  work remains missing. Empty benchmark transcripts must be augmented, not rewritten with false LLM turns. Observation
+  write failure cannot be a claimed success. Legacy observability stays explicitly versioned/incomplete. Provider/profile
+  binding is required but not verified at this audit SHA.'
 code:
 - repository: jburnhams/strata-agent
-  revision: e057f6f37742a4da76a8d6d04bc7b0ddaaf20a55
+  revision: c2c04b2f23a67cd7b9f4ac216a59eb8a83f5fcb4
   path: src/strataagent/pipelines.py
-  url: https://github.com/jburnhams/strata-agent/blob/e057f6f37742a4da76a8d6d04bc7b0ddaaf20a55/src/strataagent/pipelines.py
+  url: https://github.com/jburnhams/strata-agent/blob/c2c04b2f23a67cd7b9f4ac216a59eb8a83f5fcb4/src/strataagent/pipelines.py
 - repository: jburnhams/strata-agent
-  revision: e057f6f37742a4da76a8d6d04bc7b0ddaaf20a55
-  path: src/strataagent/vectorise/agent_harness.py
-  url: https://github.com/jburnhams/strata-agent/blob/e057f6f37742a4da76a8d6d04bc7b0ddaaf20a55/src/strataagent/vectorise/agent_harness.py
+  revision: c2c04b2f23a67cd7b9f4ac216a59eb8a83f5fcb4
+  path: src/strataagent/models.py
+  url: https://github.com/jburnhams/strata-agent/blob/c2c04b2f23a67cd7b9f4ac216a59eb8a83f5fcb4/src/strataagent/models.py
+- repository: jburnhams/strata-agent
+  revision: c2c04b2f23a67cd7b9f4ac216a59eb8a83f5fcb4
+  path: src/strataagent/review/dispatcher.py
+  url: https://github.com/jburnhams/strata-agent/blob/c2c04b2f23a67cd7b9f4ac216a59eb8a83f5fcb4/src/strataagent/review/dispatcher.py
+- repository: jburnhams/strata-agent
+  revision: c2c04b2f23a67cd7b9f4ac216a59eb8a83f5fcb4
+  path: src/strataagent/reviewdata/archive.py
+  url: https://github.com/jburnhams/strata-agent/blob/c2c04b2f23a67cd7b9f4ac216a59eb8a83f5fcb4/src/strataagent/reviewdata/archive.py
 missing:
-- template defaults
-- budget multipliers
-- API controls
-- general edge gates
-- settle waits
+- uniform versioned generic stage/agent observations for deterministic, skipped, reused, failed and continued stages;
+  actual timestamps/duration, step/attempt/source identity, nested linkage, opaque-payload versioning and legacy
+  gaps at spec/keel/pipelines.md §7g
+- observation-failure/recovery cannot publish false execution success; contract failure guard is not verified
+- generic archival of every observation plus staged finding refs, actual provider and complete profile weights/assignment
+  context across all pipeline/participant families
+- template defaults, budget multipliers, API controls, general edge gates and settle waits as previously recorded;
+  no authoring consolidation is part of this feature
 spec:
 - spec/keel/pipelines.md

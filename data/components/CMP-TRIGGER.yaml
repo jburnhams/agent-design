@@ -3,7 +3,9 @@ kind: component
 title: Trigger
 group: Start
 summary: Schedule, event, run outcome or manual start. Decides who the run acts as.
-decisions: []
+decisions:
+- DEC-KEEL-GITHUB-REVIEW
+- DEC-REVIEW-LIVE-PROFILES
 features:
 - FEAT-TRIGGERS
 contract: contracts/schemas/trigger.schema.json
