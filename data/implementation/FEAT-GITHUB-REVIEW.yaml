@@ -12,10 +12,10 @@ last_verified: '2026-12-21'
 verified_by: >-
   Read the bounded observation, explicit profile rollout, settled usage, resumption and sampled reporting
   code at the implementation SHA recorded below, including the configured-runtime resolution and production
-  extended-execution regressions. The full check passed 1673 unit tests with 95.02% combined line/branch
-  coverage, strict type checks, 14 integration tests, generated contracts and migrations. All 100 web tests
-  passed in one file to avoid measured host contention; all 144 visual tests passed separately. No paid
-  models, live allocation or synthetic benchmark were run.
+  extended-execution regressions. The full check passed 1772 unit tests with 95.23% combined line/branch
+  coverage, strict type checks, 14 integration tests, generated contracts and migrations. The complete
+  web coverage gate passed 97 tests with one worker and unchanged test timeouts; all 144 visual tests
+  passed separately. No paid models, live allocation or synthetic benchmark were run.
 note: >-
   deterministic_pipeline builds context -> direct review -> optional pass2/pass3 -> optional large
   disjoint-file workers -> pool/merge/post. settings/runtime resolves live small, while the module

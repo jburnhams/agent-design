@@ -12,7 +12,7 @@ decisions:
 last_verified: '2026-12-21'
 verified_by: >-
   Read neutral pipeline observation, durable state machine, archive/import and review terminal-settlement
-  code at the pinned implementation SHA. Observed the full 1673-test unit suite with 95.02% combined
+  code at the pinned implementation SHA. Observed the full 1772-test unit suite with 95.23% combined
   line/branch coverage, real-pipeline/archive/export regressions and strict type checks. No paid provider
   or live allocation claim was made.
 note: >-

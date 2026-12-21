@@ -11,7 +11,7 @@ last_verified: '2026-12-21'
 verified_by: >-
   Read choice_protocol, review policy/runtime/pipeline and sampled decomposition/evaluation at the pinned
   implementation SHA, including explicit/normal-only compatibility and fresh-extended execution tests.
-  Observed the full checker pass with 1673 unit tests and 95.02% combined line/branch coverage, strict
+  Observed the full checker pass with 1772 unit tests and 95.23% combined line/branch coverage, strict
   type checks, 14 integration tests, migration and generated-contract checks. No paid models, live
   allocation or comparison-quality measurements were made.
 note: >-
@@ -23,8 +23,7 @@ note: >-
   configured normal-only runtime keeps explicitly supplied models and customized legacy settings without
   being relabelled as canonical profile evidence; a fresh weighted extended choice still supplies the
   sealed extended profile. Frozen pipeline input retains the choice, exact probability, complete
-  behavior configuration and admission
-  exclusions on the same run. Actual serving models come from AgentRun.resolved_model when observed,
+  behavior configuration and admission exclusions on the same run. Actual serving models come from AgentRun.resolved_model when observed,
   never an inferred configured alias. Sampled JSON is report_version 1 with source, sampling_frame, cohorts,
   evaluated, sampled_attempts, unresolved/legacy-incomplete/excluded attempts and an excluded_note. Cohorts
   use inverse-probability PR means, approximate design-based PR-cluster standard errors and independent
