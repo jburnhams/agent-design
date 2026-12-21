@@ -419,7 +419,8 @@ Record tier, model ID and the price at the time on every result.
 - Thinking and effort are separate from model choice. ~~A tier may need an
   effort setting; not decided.~~ *Decided 2026-12-21:* each deployment
   tier carries an `effort`, set by an effort sweep whenever the tier's
-  model changes: the lowest level within the suite's noise floor of the
-  best (`eval.md` measurement rule 7).
+  model changes: each suite picks the lowest level within its own noise
+  floor of its best, and the tier's effort is the highest of those picks
+  (`eval.md` measurement rule 7).
 - The general rule for tool availability (loaded, deferred, revealed) belongs
   in `tools.md`; this file only uses it.
