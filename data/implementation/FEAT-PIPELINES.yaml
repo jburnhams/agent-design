@@ -9,10 +9,10 @@ decisions:
 - DEC-KEEL-NO-RETRY-FAILED
 - DEC-KEEL-NO-MODE
 - DEC-PIPELINE-OBSERVATION
-last_verified: '2026-12-20'
+last_verified: '2026-12-21'
 verified_by: >-
   Read neutral pipeline observation, durable state machine, archive/import and review terminal-settlement
-  code at the pinned implementation SHA. Observed the full 1672-test unit suite with 95.020212% combined
+  code at the pinned implementation SHA. Observed the full 1673-test unit suite with 95.02% combined
   line/branch coverage, real-pipeline/archive/export regressions and strict type checks. No paid provider
   or live allocation claim was made.
 note: >-
@@ -27,25 +27,25 @@ note: >-
   provider identity is AgentRun.resolved_model on a measured turn, not an inferred configured/default alias.
 code:
 - repository: jburnhams/strata-agent
-  revision: 93ed511c2765285d7c1e0e4a5735d5cf955ef116
+  revision: ccda9b9d0c7837dc86f75e7e6bef80b18aa4fbfc
   path: src/strataagent/pipeline_observation.py
-  url: https://github.com/jburnhams/strata-agent/blob/93ed511c2765285d7c1e0e4a5735d5cf955ef116/src/strataagent/pipeline_observation.py
+  url: https://github.com/jburnhams/strata-agent/blob/ccda9b9d0c7837dc86f75e7e6bef80b18aa4fbfc/src/strataagent/pipeline_observation.py
 - repository: jburnhams/strata-agent
-  revision: 93ed511c2765285d7c1e0e4a5735d5cf955ef116
+  revision: ccda9b9d0c7837dc86f75e7e6bef80b18aa4fbfc
   path: src/strataagent/pipelines.py
-  url: https://github.com/jburnhams/strata-agent/blob/93ed511c2765285d7c1e0e4a5735d5cf955ef116/src/strataagent/pipelines.py
+  url: https://github.com/jburnhams/strata-agent/blob/ccda9b9d0c7837dc86f75e7e6bef80b18aa4fbfc/src/strataagent/pipelines.py
 - repository: jburnhams/strata-agent
-  revision: 93ed511c2765285d7c1e0e4a5735d5cf955ef116
+  revision: ccda9b9d0c7837dc86f75e7e6bef80b18aa4fbfc
   path: src/strataagent/review/dispatcher.py
-  url: https://github.com/jburnhams/strata-agent/blob/93ed511c2765285d7c1e0e4a5735d5cf955ef116/src/strataagent/review/dispatcher.py
+  url: https://github.com/jburnhams/strata-agent/blob/ccda9b9d0c7837dc86f75e7e6bef80b18aa4fbfc/src/strataagent/review/dispatcher.py
 - repository: jburnhams/strata-agent
-  revision: 93ed511c2765285d7c1e0e4a5735d5cf955ef116
+  revision: ccda9b9d0c7837dc86f75e7e6bef80b18aa4fbfc
   path: src/strataagent/reviewdata/live.py
-  url: https://github.com/jburnhams/strata-agent/blob/93ed511c2765285d7c1e0e4a5735d5cf955ef116/src/strataagent/reviewdata/live.py
+  url: https://github.com/jburnhams/strata-agent/blob/ccda9b9d0c7837dc86f75e7e6bef80b18aa4fbfc/src/strataagent/reviewdata/live.py
 - repository: jburnhams/strata-agent
-  revision: 93ed511c2765285d7c1e0e4a5735d5cf955ef116
+  revision: ccda9b9d0c7837dc86f75e7e6bef80b18aa4fbfc
   path: src/strataagent/reviewdata/archive.py
-  url: https://github.com/jburnhams/strata-agent/blob/93ed511c2765285d7c1e0e4a5735d5cf955ef116/src/strataagent/reviewdata/archive.py
+  url: https://github.com/jburnhams/strata-agent/blob/ccda9b9d0c7837dc86f75e7e6bef80b18aa4fbfc/src/strataagent/reviewdata/archive.py
 missing:
 - accepted queued/reused/continued lifecycle dispositions and nested/opaque-payload versioning remain
   incomplete or unverified; neutral records do not prove that arbitrary external integrations use them

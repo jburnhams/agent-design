@@ -8,12 +8,14 @@ decisions:
 - DEC-KEEL-GITHUB-REVIEW
 - DEC-REVIEW-MODEL-POLICY
 - DEC-REVIEW-LIVE-PROFILES
-last_verified: '2026-12-20'
+last_verified: '2026-12-21'
 verified_by: >-
   Read the bounded observation, explicit profile rollout, settled usage, resumption and sampled reporting
-  code at the implementation SHA recorded below. The full unit suite passed 1672 tests with 95.020212% line
-  and branch coverage; integration, generated contracts, web tests and migration checks also passed.
-  No paid models, live allocation or synthetic benchmark were run.
+  code at the implementation SHA recorded below, including the configured-runtime resolution and production
+  extended-execution regressions. The full check passed 1673 unit tests with 95.02% combined line/branch
+  coverage, strict type checks, 14 integration tests, generated contracts and migrations. All 100 web tests
+  passed in one file to avoid measured host contention; all 144 visual tests passed separately. No paid
+  models, live allocation or synthetic benchmark were run.
 note: >-
   deterministic_pipeline builds context -> direct review -> optional pass2/pass3 -> optional large
   disjoint-file workers -> pool/merge/post. settings/runtime resolves live small, while the module
@@ -22,7 +24,10 @@ note: >-
   checks anchors, IDs, supported chars/evidence, not semantics. Trusted untrusted-envelope/read-only
   safe tools/optional checks/partial-skipped-unread reporting remain. `review_profile`, with explicit
   `review_profile_weights` for a two-profile scope, makes an off-by-default stable normal/extended
-  choice, freezes behavior for that PR, and resumes with the same admission. Recording gains do not
+  choice, freezes behavior for that PR, applies a fresh non-routed profile before its first execution,
+  and resumes with the same admission. Ordinary normal-only configured runs preserve explicit models
+  and customized legacy review settings; a selected extended profile supplies its sealed values.
+  Recording gains do not
   establish review quality, general gate coverage or confirmation of HYP-REVIEW-SINGLE-STAGE.
   Retryable GitHub posting remains unsettled and usage-incomplete until terminal success, retaining
   its measured result for exactly that pipeline retry. Sampled reports separate service-failure windows,
@@ -30,33 +35,37 @@ note: >-
   comparable ordinary first-pass slice. No automatic repo-guide/hints load.
 code:
 - repository: jburnhams/strata-agent
-  revision: 93ed511c2765285d7c1e0e4a5735d5cf955ef116
+  revision: ccda9b9d0c7837dc86f75e7e6bef80b18aa4fbfc
   path: src/strataagent/review/pipeline.py
-  url: https://github.com/jburnhams/strata-agent/blob/93ed511c2765285d7c1e0e4a5735d5cf955ef116/src/strataagent/review/pipeline.py
+  url: https://github.com/jburnhams/strata-agent/blob/ccda9b9d0c7837dc86f75e7e6bef80b18aa4fbfc/src/strataagent/review/pipeline.py
 - repository: jburnhams/strata-agent
-  revision: 93ed511c2765285d7c1e0e4a5735d5cf955ef116
+  revision: ccda9b9d0c7837dc86f75e7e6bef80b18aa4fbfc
   path: src/strataagent/review/runtime.py
-  url: https://github.com/jburnhams/strata-agent/blob/93ed511c2765285d7c1e0e4a5735d5cf955ef116/src/strataagent/review/runtime.py
+  url: https://github.com/jburnhams/strata-agent/blob/ccda9b9d0c7837dc86f75e7e6bef80b18aa4fbfc/src/strataagent/review/runtime.py
 - repository: jburnhams/strata-agent
-  revision: 93ed511c2765285d7c1e0e4a5735d5cf955ef116
+  revision: ccda9b9d0c7837dc86f75e7e6bef80b18aa4fbfc
   path: src/strataagent/review/policy.py
-  url: https://github.com/jburnhams/strata-agent/blob/93ed511c2765285d7c1e0e4a5735d5cf955ef116/src/strataagent/review/policy.py
+  url: https://github.com/jburnhams/strata-agent/blob/ccda9b9d0c7837dc86f75e7e6bef80b18aa4fbfc/src/strataagent/review/policy.py
 - repository: jburnhams/strata-agent
-  revision: 93ed511c2765285d7c1e0e4a5735d5cf955ef116
+  revision: ccda9b9d0c7837dc86f75e7e6bef80b18aa4fbfc
   path: src/strataagent/review/post.py
-  url: https://github.com/jburnhams/strata-agent/blob/93ed511c2765285d7c1e0e4a5735d5cf955ef116/src/strataagent/review/post.py
+  url: https://github.com/jburnhams/strata-agent/blob/ccda9b9d0c7837dc86f75e7e6bef80b18aa4fbfc/src/strataagent/review/post.py
 - repository: jburnhams/strata-agent
-  revision: 93ed511c2765285d7c1e0e4a5735d5cf955ef116
+  revision: ccda9b9d0c7837dc86f75e7e6bef80b18aa4fbfc
   path: src/strataagent/review/followup.py
-  url: https://github.com/jburnhams/strata-agent/blob/93ed511c2765285d7c1e0e4a5735d5cf955ef116/src/strataagent/review/followup.py
+  url: https://github.com/jburnhams/strata-agent/blob/ccda9b9d0c7837dc86f75e7e6bef80b18aa4fbfc/src/strataagent/review/followup.py
 - repository: jburnhams/strata-agent
-  revision: 93ed511c2765285d7c1e0e4a5735d5cf955ef116
+  revision: ccda9b9d0c7837dc86f75e7e6bef80b18aa4fbfc
   path: src/strataagent/reviewdata/evaluation.py
-  url: https://github.com/jburnhams/strata-agent/blob/93ed511c2765285d7c1e0e4a5735d5cf955ef116/src/strataagent/reviewdata/evaluation.py
+  url: https://github.com/jburnhams/strata-agent/blob/ccda9b9d0c7837dc86f75e7e6bef80b18aa4fbfc/src/strataagent/reviewdata/evaluation.py
 - repository: jburnhams/strata-agent
-  revision: 93ed511c2765285d7c1e0e4a5735d5cf955ef116
+  revision: ccda9b9d0c7837dc86f75e7e6bef80b18aa4fbfc
   path: tests/unit/test_review_dispatcher.py
-  url: https://github.com/jburnhams/strata-agent/blob/93ed511c2765285d7c1e0e4a5735d5cf955ef116/tests/unit/test_review_dispatcher.py
+  url: https://github.com/jburnhams/strata-agent/blob/ccda9b9d0c7837dc86f75e7e6bef80b18aa4fbfc/tests/unit/test_review_dispatcher.py
+- repository: jburnhams/strata-agent
+  revision: ccda9b9d0c7837dc86f75e7e6bef80b18aa4fbfc
+  path: tests/unit/test_review_policy.py
+  url: https://github.com/jburnhams/strata-agent/blob/ccda9b9d0c7837dc86f75e7e6bef80b18aa4fbfc/tests/unit/test_review_policy.py
 missing:
 - >-
   Live proportional review allocation is still inactive by default, with no mature weighted live cohort.

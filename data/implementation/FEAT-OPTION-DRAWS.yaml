@@ -7,19 +7,23 @@ evidence_level: untested
 decisions:
 - DEC-REVIEW-TOOL-SURFACE-AND-SHARES
 - DEC-REVIEW-LIVE-PROFILES
-last_verified: '2026-12-20'
+last_verified: '2026-12-21'
 verified_by: >-
   Read choice_protocol, review policy/runtime/pipeline and sampled decomposition/evaluation at the pinned
-  implementation SHA. Observed strict Pyright, Ty and the full 1672-test unit suite with 95.020212% combined
-  line/branch coverage, plus migration and generated-contract checks. No paid models, live allocation
-  or comparison-quality measurements were made.
+  implementation SHA, including explicit/normal-only compatibility and fresh-extended execution tests.
+  Observed the full checker pass with 1673 unit tests and 95.02% combined line/branch coverage, strict
+  type checks, 14 integration tests, migration and generated-contract checks. No paid models, live
+  allocation or comparison-quality measurements were made.
 note: >-
   Any review option can be written as alternatives `a|b|c` (an empty alternative means the option's default).
   Existing review/choice.py is unchanged as legacy behavior. Review profiles use the immutable Choice
   namespace `review-profile`, subject (repository, PR number), ordered options with integer weights, and
   exact 64-bit sha256 block intervals. Invalid options, weights, namespace draws and unknown assignments fail
-  before admission; the binding result is independent evidence, not a different selected option. Frozen
-  pipeline input retains the choice, exact probability, complete behavior configuration and admission
+  before admission; the binding result is independent evidence, not a different selected option. A
+  configured normal-only runtime keeps explicitly supplied models and customized legacy settings without
+  being relabelled as canonical profile evidence; a fresh weighted extended choice still supplies the
+  sealed extended profile. Frozen pipeline input retains the choice, exact probability, complete
+  behavior configuration and admission
   exclusions on the same run. Actual serving models come from AgentRun.resolved_model when observed,
   never an inferred configured alias. Sampled JSON is report_version 1 with source, sampling_frame, cohorts,
   evaluated, sampled_attempts, unresolved/legacy-incomplete/excluded attempts and an excluded_note. Cohorts
@@ -33,33 +37,33 @@ note: >-
   implements the mechanism, not a real matured outcome claim.
 code:
 - repository: jburnhams/strata-agent
-  revision: 93ed511c2765285d7c1e0e4a5735d5cf955ef116
+  revision: ccda9b9d0c7837dc86f75e7e6bef80b18aa4fbfc
   path: src/strataagent/choice_protocol.py
-  url: https://github.com/jburnhams/strata-agent/blob/93ed511c2765285d7c1e0e4a5735d5cf955ef116/src/strataagent/choice_protocol.py
+  url: https://github.com/jburnhams/strata-agent/blob/ccda9b9d0c7837dc86f75e7e6bef80b18aa4fbfc/src/strataagent/choice_protocol.py
 - repository: jburnhams/strata-agent
-  revision: 93ed511c2765285d7c1e0e4a5735d5cf955ef116
+  revision: ccda9b9d0c7837dc86f75e7e6bef80b18aa4fbfc
   path: src/strataagent/review/policy.py
-  url: https://github.com/jburnhams/strata-agent/blob/93ed511c2765285d7c1e0e4a5735d5cf955ef116/src/strataagent/review/policy.py
+  url: https://github.com/jburnhams/strata-agent/blob/ccda9b9d0c7837dc86f75e7e6bef80b18aa4fbfc/src/strataagent/review/policy.py
 - repository: jburnhams/strata-agent
-  revision: 93ed511c2765285d7c1e0e4a5735d5cf955ef116
+  revision: ccda9b9d0c7837dc86f75e7e6bef80b18aa4fbfc
   path: src/strataagent/reviewdata/decomposition.py
-  url: https://github.com/jburnhams/strata-agent/blob/93ed511c2765285d7c1e0e4a5735d5cf955ef116/src/strataagent/reviewdata/decomposition.py
+  url: https://github.com/jburnhams/strata-agent/blob/ccda9b9d0c7837dc86f75e7e6bef80b18aa4fbfc/src/strataagent/reviewdata/decomposition.py
 - repository: jburnhams/strata-agent
-  revision: 93ed511c2765285d7c1e0e4a5735d5cf955ef116
+  revision: ccda9b9d0c7837dc86f75e7e6bef80b18aa4fbfc
   path: src/strataagent/reviewdata/evaluation.py
-  url: https://github.com/jburnhams/strata-agent/blob/93ed511c2765285d7c1e0e4a5735d5cf955ef116/src/strataagent/reviewdata/evaluation.py
+  url: https://github.com/jburnhams/strata-agent/blob/ccda9b9d0c7837dc86f75e7e6bef80b18aa4fbfc/src/strataagent/reviewdata/evaluation.py
 - repository: jburnhams/strata-agent
-  revision: 93ed511c2765285d7c1e0e4a5735d5cf955ef116
+  revision: ccda9b9d0c7837dc86f75e7e6bef80b18aa4fbfc
   path: src/strataagent/review/choice.py
-  url: https://github.com/jburnhams/strata-agent/blob/93ed511c2765285d7c1e0e4a5735d5cf955ef116/src/strataagent/review/choice.py
+  url: https://github.com/jburnhams/strata-agent/blob/ccda9b9d0c7837dc86f75e7e6bef80b18aa4fbfc/src/strataagent/review/choice.py
 - repository: jburnhams/strata-agent
-  revision: 93ed511c2765285d7c1e0e4a5735d5cf955ef116
+  revision: ccda9b9d0c7837dc86f75e7e6bef80b18aa4fbfc
   path: tests/unit/test_review_policy.py
-  url: https://github.com/jburnhams/strata-agent/blob/93ed511c2765285d7c1e0e4a5735d5cf955ef116/tests/unit/test_review_policy.py
+  url: https://github.com/jburnhams/strata-agent/blob/ccda9b9d0c7837dc86f75e7e6bef80b18aa4fbfc/tests/unit/test_review_policy.py
 - repository: jburnhams/strata-agent
-  revision: 93ed511c2765285d7c1e0e4a5735d5cf955ef116
+  revision: ccda9b9d0c7837dc86f75e7e6bef80b18aa4fbfc
   path: tests/unit/test_review_compare.py
-  url: https://github.com/jburnhams/strata-agent/blob/93ed511c2765285d7c1e0e4a5735d5cf955ef116/tests/unit/test_review_compare.py
+  url: https://github.com/jburnhams/strata-agent/blob/ccda9b9d0c7837dc86f75e7e6bef80b18aa4fbfc/tests/unit/test_review_compare.py
 missing:
 - provider and cost identity are observed only when actually resolved and consumed; source implementation
   release remains unknown because no source revision is persisted, and optional assignment provenance is
