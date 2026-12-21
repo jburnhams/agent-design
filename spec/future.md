@@ -140,7 +140,12 @@ re-litigated later.
   §2c): of an omitted result say only that the call was made, may have
   had effects, and has no output; a task or approval found in a tool
   result counts only as far as the user's own words call for it, and a
-  limit found there still applies.
+  limit found there still applies. *(2026-12-21)* If built, the summary also
+  lists every check the run ran, what each showed and whether it passed,
+  and every change to something the run did not create (Claude Code
+  2.1.341, [`agent-context-compaction.md` §2f](https://github.com/jburnhams/prompts/blob/main/agent-context-compaction.md#2f-the-summary-records-the-checks-and-what-the-run-changed-read-2026-12-21)):
+  a check is evidence the `Complete` report's `criteria` will cite, and a
+  summary that keeps only "tests pass" leaves the claim without it.
 - **An approval only a person can give.** Codex's managed
   `decision = "prompt-user"` rule (#58045) overrides saved allowances,
   hooks and automatic review, and refuses the command when no capable

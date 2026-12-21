@@ -1,0 +1,14 @@
+id: SRC-ANTHROPIC-MODEL-EVALS
+kind: source
+title: How to evaluate new models, four best practices from six teams (claude.com, 2026-12-17)
+type: vendor-engineering-post
+origin:
+  repository: claude.com
+  path: resources/articles/how-teams-evaluate-new-models
+  locator: practice 2, re-test every effort level when a new model lands
+  url: https://claude.com/resources/articles/how-teams-evaluate-new-models
+uri: https://claude.com/resources/articles/how-teams-evaluate-new-models
+access: public
+review_status: read
+synthesis: false
+note: Read 2026-12-21 through a fetch agent. Customer self-reports (Optiver, Deloitte, Factory, Box) in a vendor article; all on one vendor's models.

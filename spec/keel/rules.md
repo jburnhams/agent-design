@@ -34,6 +34,7 @@ publish against the real snapshot.
 | R19 | *(adopted 2026-12-03, `tools-and-agents.md` §4g; not yet in `check.py`)* a sub-agent with write tools has `workspace: branch`, or `workspace: share`; two `share` writers that can be in flight at once are refused |
 | R20 | *(adopted 2026-12-03, `views.md` §18a; not yet in `check.py`)* no `ToolRef` names a tool recorded `app_only` |
 | R21 | *(adopted 2026-12-14, `authority.md` §8)* a server whose snapshot's `auth_profiles` lists the WAG profile is not registered with `service` auth unless `workload_declined_reason` has text; a server registered with `workload` auth has the WAG profile in `auth_profiles` (`spec_invalid`) |
+| R22 | *(adopted 2026-12-21, `../tools.md` "Tool footprint"; not yet in `check.py`)* an agent's loaded tools, rendered (descriptions plus input schemas), fit the deployment's `defaults.policy.tool_footprint_budget` (default 24 KiB; over it is a warning listing each tool's size); a built-in description or prompt naming a tool the agent is not granted is an error (`tool_named_absent`); a harness-written tool schema has no required field switching it between unrelated jobs |
 | P1 | a pipeline's entry and edges name real stages; every `pipeline.params.x` it reads is declared |
 | P2 | every exit an edge waits on (status, ending tool, HandOff reason) exists in that stage's template; every HandOff reason of every stage is wired |
 | P3 | each edge's carry is accepted by the next stage's template |

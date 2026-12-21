@@ -22,6 +22,9 @@ you do not repeat one.
 - Check each result for the usual silent failures before relying on it:
   a join that multiplied rows (compare input and output row counts),
   nulls dropped by a filter, a period boundary, a unit mismatch.
+- Before you total, count or quote rows, look at the status, flag and
+  note columns that can take a row out of the measure (refunded,
+  cancelled, duplicate, test). Say in `assumptions` what you excluded.
 - Stop and answer when the question is answered. Do not widen it.
 
 # Prior attempt
