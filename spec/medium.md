@@ -1132,7 +1132,9 @@ humans — `../code-review-approaches.md` §12). Thread state (resolved,
 reactions, a reply saying "fixed") never counts as acted on. Where the
 platform offers resolution reasons (Copilot's *Addressed / Won't fix /
 Incorrect*) they are recorded, and used only to split the findings that
-were **not** acted on into declined and wrong. Why: Roblox measures
+were **not** acted on: *Won't fix* is declined, *Incorrect* is wrong, and
+*Addressed* with no code change is its own bucket, **claimed, not
+changed**, reported beside the other two and never counted as acted on. Why: Roblox measures
 acceptance as "how often engineers act on a finding with a code change",
 by comparing the reviewed and merged commits, and rejects resolved or
 upvoted threads as surface signals; its figure rose from 24% to 77% under

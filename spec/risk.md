@@ -514,9 +514,10 @@ telemetry) from findings to PRs:
   time to the first one; linked incidents; review rounds; human comments;
   time from first review to merge.
 - **Whether each finding was acted on**: the code changed at its anchored
-  lines between the reviewed and the merged commit (`medium.md` §3e,
+  lines, or the symbol it names, between the reviewed and the merged commit (`medium.md` §3e,
   amended 2026-12-21). Platform resolution reasons (Copilot's *Addressed /
-  Won't fix / Incorrect*, §12) only split the findings not acted on;
+  Won't fix / Incorrect*, §12) only split the findings not acted on
+  (declined, wrong, or claimed but not changed);
   thread state never counts as acted on. This is Atlassian's **code
   resolution rate**, the one production metric in the field with a
   published human baseline (§12, pattern 7).

@@ -740,8 +740,8 @@ grounding the query; the exclusion chosen goes in `assumptions` (§2i, the
 choices a report names), and a figure that ignored such a column on
 purpose says so. The same holds for documents: a page whose extracted
 text is empty or short, or that is flagged for marks, is looked at before
-a figure is taken from it. It is a line in the `investigate` prompt
-(`system-prompts.md` §8b) and in `lens.investigate`, `lens.quick` and
+a figure is taken from it. It is a line in the `investigate` landing
+prompt (`system-prompts.md` §8d) and in `lens.investigate`, `lens.quick` and
 `lens.report.collect`, beside the existing silent-failure list (joins that multiply rows, nulls dropped by a filter, period
 boundaries, units).
 

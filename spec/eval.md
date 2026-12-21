@@ -568,9 +568,10 @@ research pass found, and adopted wholesale rather than reinvented:
 
 ### Measurement rules from Anthropic's 2026 eval posts *(adopted 2026-12-03; proposed 2026-11-30)*
 
-Five rules (six to eight added later, each marked), each from a post that measured the failure it prevents
-(`../anthropic-posts-2026.md` §2–§3). They tighten the rules above and
-supersede one of them.
+Rules 1 to 5 each come from a post that measured the failure it prevents
+(`../anthropic-posts-2026.md` §2–§3). Rules 6 to 8 were added later, each
+marked with its date, source and how thin its evidence is. They tighten
+the rules above and rule 2 supersedes one of them.
 
 1. **Resource limits are part of the system under test.** Every task
    records its guaranteed CPU and memory and its separate hard kill
@@ -619,10 +620,11 @@ supersede one of them.
    interval from −58.7% to +77.2%.
 7. **Effort is swept, not assumed** *(adopted 2026-12-21, weekly pass)*.
    When a model enters a deployment tier, or a tier's model changes, each
-   suite that tier serves runs at every effort level the model offers, and
-   the tier's `effort` (`deployment.schema.json`) is set to the **lowest
-   level whose score is within the suite's noise floor (rule 2) of the
-   best level**. The log records score, output tokens, turns and cost per
+   suite that tier serves runs at every effort level the model offers.
+   Each suite picks the **lowest level whose score is within that suite's
+   noise floor (rule 2) of its best level**, and the tier's `effort`
+   (`deployment.schema.json`) is the **highest of those picks**, so no
+   suite the tier serves loses quality to save tokens on another. The log records score, output tokens, turns and cost per
    level, so a cheaper level that matches is visible. Why: four teams
    independently found a newer model at a lower effort matching the older
    one at a higher effort for 20 to 53% fewer output tokens (Optiver,

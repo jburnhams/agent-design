@@ -696,7 +696,10 @@ so the surface has a budget and three rules, checked at publish
    document already applies to numbers: descriptions are rendered from
    the effective configuration). A named tool missing from the surface is
    a publish error. Tools are named as tools to call ("call Read"), never
-   used as a verb in code formatting.
+   used as a verb in code formatting. What the harness does on the
+   agent's behalf is described as the harness's action, not by naming a
+   tool the agent may lack (`AskUser` says the harness posts the
+   question, since `AddComment` is not registered in `implement` runs).
 3. **No required mode switch.** A tool's schema has no required field that
    switches it between unrelated jobs (`action: send|status|stop`). A
    variant of a tool's main job is an optional parameter with a default
@@ -1442,9 +1445,8 @@ change the schema dialect used elsewhere in this document.)
 > reviewable even though it didn't block you.
 >
 > Calling this tool is the last action in a run — do not call any other
-> tool afterward, and do not call Complete in the same turn. It posts
-> your question through AddComment automatically; you do not need to
-> call AddComment yourself first.
+> tool afterward, and do not call Complete in the same turn. The harness
+> posts your question to the ticket for you; post nothing yourself first.
 >
 > Before calling it, finish every part of the task that does not depend
 > on the answer, and try any alternative that avoids the question (a

@@ -71,6 +71,7 @@ templates and pipelines override where they have a field:
 | `stranded` | a ready stage not started within 1 hour |
 | `waiting_stale` | a stage waiting more than 3 days |
 | retry on `failed` | off: a genuine failure blocks the stage for a human; a template or stage can opt in |
+| `tool_footprint_budget` *(2026-12-21)* | 24 KiB of rendered tool descriptions plus input schemas per agent; over it, publish warns (`../tools.md` "Tool footprint", `rules.md` R22) |
 
 A pipeline run holds one **stage record** per stage it entered. Each
 record has:
