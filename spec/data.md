@@ -730,6 +730,31 @@ report schema described in §2g.
   request proposes one change, and its evidence links are visible only to
   roles that can read those runs.
 
+### 2l. Fields that say a row does not count *(adopted 2026-12-21, weekly pass)*
+
+Before Lens sums, counts or quotes rows, it reads the columns that can
+take a row out of the measure: status, type, flags and free-text notes
+(`refunded`, `cancelled`, `duplicate`, `test`, `void`, a note saying "sent
+twice"). `ProfileTable` on such a column, or a `GROUP BY` on it, is part of
+grounding the query; the exclusion chosen goes in `assumptions` (§2i, the
+choices a report names), and a figure that ignored such a column on
+purpose says so. The same holds for documents: a page whose extracted
+text is empty or short, or that is flagged for marks, is looked at before
+a figure is taken from it. It is a line in the `investigate` prompt
+(`system-prompts.md` §8b) and in `lens.investigate`, `lens.quick` and
+`lens.report.collect`, beside the existing silent-failure list (joins that multiply rows, nulls dropped by a filter, period
+boundaries, units).
+
+Why: Claude Code 2.1.348 added the rule for tool results ("A note may say
+an item was refunded, cancelled or sent twice") and 2.1.348 to 2.1.349 the
+PDF version, for scanned pages and annotations
+([research](https://github.com/jburnhams/prompts/blob/main/agent-data-analysis.md#12b-free-text-fields-that-change-what-a-row-counts-as-read-2026-12-21)).
+Lens's prompts named the silent failures that change row counts but not
+the one that changes which rows belong, which a numeric profile does not
+show. Thin evidence: a prompt rule in a general assistant, known from
+Piebald's summary, with no measurement. Reverse if Suite 4 shows the line
+adds queries without changing answers. Supersedes nothing.
+
 ## 3. One rule to state once, not four times
 
 §1's probe/commit rule lands in `tools.md`'s implementation contract,

@@ -172,6 +172,7 @@ Default kinds, applied before any repository rule:
 | CI / build / deploy configuration | high | `.github/workflows/`, `bitbucket-pipelines.yml`, `Jenkinsfile`, IaC directories |
 | Auth, permission and secret handling | high | repository rule (no reliable default glob, so this is the first rule a team should write) |
 | The agent's own instructions | high | conventions files, review policy, prompt/skill directories, `CODEOWNERS` |
+| Existing tests changed or removed *(added 2026-12-21)* | medium | a test file present on the base is modified, deleted or renamed, or a skip or disable marker (`@skip`, `xit`, `t.Skip`, `@Disabled`, `pytest.mark.skip`, a commented-out test) is added in one; new test files alone do not match |
 | Dependency manifest with a version change | medium | manifests and lockfiles where a version string changed, not just a hash |
 | Public API / wire format | medium | repository rule (OpenAPI/proto directories by default) |
 | Docs, comments and copy only | low | every changed file matches docs globs **and** the diff is comment- or string-only |
@@ -228,6 +229,23 @@ floor idea and hit the problems Forge's text left open:
    still a touch match: it names the line, and it does not become a
    finding. This is wider than PR-Agent, whose `extra_risky_shapes` is
    host-only.
+
+**Why changed tests are a floor** *(added 2026-12-21, weekly pass)*. The
+checks that decide whether a change passes are themselves code the change
+can edit, and an agent that edits a test to match its change passes
+every check it weakened. "Rethinking Claude Code best practices"
+(claude.dev, 2026-12-16) denies edits to acceptance tests, the check
+script and hook files "so Claude can't just edit the tests to make them
+pass"
+([research](https://github.com/jburnhams/prompts/blob/main/anthropic-posts-2026.md#10a-rethinking-claude-code-best-practices-lydia-hallie-claudedev-12-16)).
+Forge cannot deny the edit, since a legitimate behaviour change updates
+its tests, so it makes the edit visible instead: the kind puts the PR at
+`medium` at least (one person), the driver names each test file and
+marker, and `look_here` lists them first. The check script and CI files
+are already `high` (the CI row). Thin evidence: a vendor's advice with no
+measured rate of test edits by agents. Reverse if the follow-up-fix rate
+(§8a) for PRs this kind raised is no higher than for comparable PRs it did
+not.
 
 What this supersedes: nothing in the kinds table. It makes explicit
 that the floor is harness-owned (the invariant `tier >= floor` was
@@ -390,6 +408,24 @@ it applies:
   approval. Reverse if, once §8a's outcome labels exist, follow-up fixes
   or reverts land more often after carried approvals than after fresh
   ones. Supersedes "approvals on the old head go stale" on every push.
+- **A kill switch for the relaxed column** *(added 2026-12-21, weekly
+  pass)*. Any tier whose requirement is relaxed below the v1 column (today
+  only `low` at 0, §8) can be put back to v1 at once by a switch the
+  harness reads on every status evaluation, not at the next review: one
+  per deployment and one per repository, thrown by an administrator, or by
+  a repository maintainer for their repository only. It also **trips by
+  itself** when the calibration test (§8, §12b) fails on its rolling
+  window, and stays thrown until an administrator resets it. Throwing it
+  re-evaluates open PRs, so a PR waiting on zero approvals needs one; a
+  merged PR is not touched. Each change of state is an audit event with
+  who or what threw it. Why: Roblox, which autonomously approves more than
+  15% of merged PRs, enforces eligibility in deterministic code with
+  "instant kill switches that narrow scope or disable autonomy
+  immediately"
+  ([research](https://github.com/jburnhams/prompts/blob/main/code-review-approaches.md#25-autonomous-approval-at-scale-robloxs-review-agent-read-2026-12-21)).
+  Forge's text said how `low` earns relaxation and nothing about losing
+  it, so a bad model or prompt release would keep approving until someone
+  edited a policy. Supersedes nothing.
 - **Agents never count.** Forge's identity, and any other configured agent
   identity, is excluded from the count.
 - **The prompter counts once.** For a Forge-authored PR, the person who
@@ -477,13 +513,13 @@ telemetry) from findings to PRs:
 - **PR outcomes:** follow-up fixes (§8a), with their severity and the
   time to the first one; linked incidents; review rounds; human comments;
   time from first review to merge.
-- **Resolution reasons on findings** (Copilot's *Addressed / Won't fix /
-  Incorrect*, §12) where the platform has them. Otherwise inferred, as
-  §3e already plans: anchored lines changed in a later commit means
-  addressed, resolved without a change means won't-fix-or-incorrect. The
-  inferred version is Atlassian's **code resolution rate**, the one
-  production metric in the field with a published human baseline (§12,
-  pattern 7).
+- **Whether each finding was acted on**: the code changed at its anchored
+  lines between the reviewed and the merged commit (`medium.md` §3e,
+  amended 2026-12-21). Platform resolution reasons (Copilot's *Addressed /
+  Won't fix / Incorrect*, §12) only split the findings not acted on;
+  thread state never counts as acted on. This is Atlassian's **code
+  resolution rate**, the one production metric in the field with a
+  published human baseline (§12, pattern 7).
 - **The calibration test:** the follow-up-fix rate by tier, weighted by
   severity (§8a). The low tier earns its relaxed column only when its
   rate over a sustained window is no worse than the v1 baseline for

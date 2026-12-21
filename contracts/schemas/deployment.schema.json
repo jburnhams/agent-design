@@ -137,6 +137,12 @@
               "minimum": 60,
               "default": 259200,
               "description": "3 days. A stage waiting longer than this is waiting_stale."
+            },
+            "tool_footprint_budget": {
+              "type": "integer",
+              "minimum": 1024,
+              "default": 24576,
+              "description": "Bytes of rendered descriptions plus input schemas an agent's loaded tools may take before publish warns (../tools.md 'Tool footprint', keel/rules.md R22). Default 24 KiB, Crush's number."
             }
           },
           "additionalProperties": false

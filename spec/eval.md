@@ -102,7 +102,9 @@ sets: a *known-clean* set scored for over-tiering as well as for spurious
 findings, and a *needed-a-fix* set (PRs that later needed a follow-up
 fix, `risk.md` §8a), scored for whether the attention tier would have
 been `medium` or above and whether `look_here` covered the lines the fix
-changed. The
+changed. Both
+admit only cases a pre-merge review could have found (measurement rule
+8). The
 second is the one that decides whether `low` may ever relax a human
 requirement; it is re-run on every change to the triage prompt, the
 default review policy, or the model.
@@ -566,7 +568,7 @@ research pass found, and adopted wholesale rather than reinvented:
 
 ### Measurement rules from Anthropic's 2026 eval posts *(adopted 2026-12-03; proposed 2026-11-30)*
 
-Five rules, each from a post that measured the failure it prevents
+Five rules (six to eight added later, each marked), each from a post that measured the failure it prevents
 (`../anthropic-posts-2026.md` §2–§3). They tighten the rules above and
 supersede one of them.
 
@@ -615,6 +617,45 @@ supersede one of them.
    listed, and the log records critical-path time and cost beside
    quality. The scaling study's mean multi-agent change was −0.3%, with an
    interval from −58.7% to +77.2%.
+7. **Effort is swept, not assumed** *(adopted 2026-12-21, weekly pass)*.
+   When a model enters a deployment tier, or a tier's model changes, each
+   suite that tier serves runs at every effort level the model offers, and
+   the tier's `effort` (`deployment.schema.json`) is set to the **lowest
+   level whose score is within the suite's noise floor (rule 2) of the
+   best level**. The log records score, output tokens, turns and cost per
+   level, so a cheaper level that matches is visible. Why: four teams
+   independently found a newer model at a lower effort matching the older
+   one at a higher effort for 20 to 53% fewer output tokens (Optiver,
+   Deloitte, Factory, Box in "How to evaluate new models", 2026-12-17;
+   Deloitte's code review: lowest effort caught 72% of known bugs against
+   56% for the older model at high)
+   ([research](https://github.com/jburnhams/prompts/blob/main/anthropic-posts-2026.md#10b-how-to-evaluate-new-models-sara-mote-claudecom-12-17)).
+   Carrying the old effort to a new model pays for reasoning that no
+   longer buys quality, and the reverse can lose quality nobody measured.
+   Thin evidence: customer self-reports in a vendor article, all on one
+   vendor's models. Reverse if a sweep shows the lowest matching level
+   failing more often in production than in the suite. Closes
+   `models.md` §10's open point on effort.
+8. **A labelled case must be findable from what the agent was given**
+   *(adopted 2026-12-21, weekly pass)*. A case in a review set (Suite 3's
+   golden and needed-a-fix sets) counts only if the defect could be found
+   from the pre-merge diff and the context the review had; a later fix
+   that repaired something no pre-merge review could see (a new caller, a
+   changed dependency, a production-only input) is recorded but scored
+   out. A person confirms every label before it counts. The sets grow from
+   three inputs: follow-up fixes (`risk.md` §8a), incidents, and findings
+   people rejected (kept as cases where the right answer is no finding).
+   An item every arm passes for three consecutive releases moves to the
+   regression list (rule 4). Why: Roblox builds its 600-PR set this way
+   ("a pipeline confirms each case was discoverable from premerge code,
+   and engineers validate every label") and grows it from "production
+   incidents, missed bugs, and rejected findings"; Rogo retires tasks
+   every model passes
+   ([research](https://github.com/jburnhams/prompts/blob/main/code-review-approaches.md#25-autonomous-approval-at-scale-robloxs-review-agent-read-2026-12-21)).
+   An undiscoverable case penalises a reviewer for not seeing the future
+   and teaches the tuning to chase noise. Supersedes nothing; it narrows
+   what Suite 3's sets admit. Thin: one vendor's description, no measure
+   of how many cases the filter removes.
 
 ## Output: a ship/no-ship log
 

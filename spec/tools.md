@@ -678,6 +678,45 @@ model family; the descriptions below are the artifact a per-model variant
 would fork, and `medium.md` tracks the edit-format fork as the first likely
 one.
 
+**Tool footprint** *(adopted 2026-12-21, weekly pass)*. Every description
+and input schema an agent is given is sent on every request of the run,
+so the surface has a budget and three rules, checked at publish
+(`keel/rules.md` R22):
+
+1. **A byte budget per agent.** The rendered descriptions plus input
+   schemas of every tool an agent starts with (loaded tools, not deferred
+   ones; built-ins, MCP tools and generated ending tools alike) must fit the
+   deployment's `defaults.policy.tool_footprint_budget`, default **24 KiB**. Over it, publish warns with each
+   tool's size, largest first; a template that needs more says why in its
+   changelog. Deferred tools are not counted at publish, since the
+   run may never reveal them.
+2. **A description names only tools the agent has.** A rendered
+   description or prompt that names another tool is rendered with that
+   name only when the tool is in the agent's surface (the same rule this
+   document already applies to numbers: descriptions are rendered from
+   the effective configuration). A named tool missing from the surface is
+   a publish error. Tools are named as tools to call ("call Read"), never
+   used as a verb in code formatting.
+3. **No required mode switch.** A tool's schema has no required field that
+   switches it between unrelated jobs (`action: send|status|stop`). A
+   variant of a tool's main job is an optional parameter with a default
+   (`AskUser`'s optional `kind` is the model); unrelated jobs are separate
+   tools.
+
+Why: Crush wrote the same budget as a test
+(`toolFootprintBudget = 24 * 1024`, failing above it: "raise it only for
+a tool that measurably earns its cost") after a week of folding and
+trimming tools, and measured the other two rules on one open model: a
+required `action` field took sub-agent checks from 10/15 to 3/15, and a
+backticked tool name used as a verb took a task from 11/19 to 1/20
+([research](https://github.com/jburnhams/prompts/blob/main/agent-tool-surfaces.md#11-a-byte-budget-for-the-tool-surface-and-how-crush-retires-tools-read-2026-12-21)).
+Anthropic's measured case against narrow tools (2026-12-08) is the same
+cost seen from the prompt side. Keel takes the budget as a warning, not
+Crush's hard failure, because Keel's surfaces include MCP servers whose
+descriptions it does not write; the 24 KiB number is Crush's, not
+derived. Thin evidence on the two rules (small runs, one model); they
+cost nothing to follow. Supersedes nothing.
+
 ---
 
 ## Configuration and defaults

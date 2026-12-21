@@ -1,0 +1,21 @@
+id: DEC-KEEL-EFFORT-SWEEP
+kind: decision
+title: A tier's effort is set by sweeping every level when its model changes
+status: accepted
+date: '2026-12-21'
+decided_by: weekly-pass
+owner: jburnhams
+chosen: 'When a deployment tier''s model changes, each suite it serves runs at every effort level and the tier''s effort is the lowest level within the suite''s noise floor of the best; tokens, turns and cost are logged per level.'
+rejected:
+- option: Keep the previous model's effort
+- option: Always the highest effort
+- option: Each template picks its own effort
+rationale: A newer model at a lower effort often matches the older at a higher one for fewer tokens; carrying the old setting pays for reasoning that no longer buys quality. Closes the open point in spec/models.md §10.
+evidence:
+- ref: SRC-ANTHROPIC-MODEL-EVALS
+  relation: motivates
+  scope: four teams finding a newer model at lower effort matching the older at higher for 20 to 53% fewer output tokens
+origin:
+  ref: SRC-KEEL-DECISION-LOG
+  locator: §14a row "Effort swept on every model change"
+supersedes_note: Supersedes the open point "a tier may need an effort setting; not decided" in spec/models.md §10.

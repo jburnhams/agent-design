@@ -1123,12 +1123,25 @@ recorder also captures, per PR: follow-up fixes (`risk.md` §8a, the
 fix-forward label: a later fix-intent PR changing lines this PR
 introduced, or an incident or bug ticket attributed to it) with severity
 and time to first fix, review rounds, human comments, time from first review to merge,
-and the attention tier each session reported. Where the platform offers
-resolution reasons (Copilot's *Addressed / Won't fix / Incorrect*) they
-are recorded; elsewhere "anchored lines changed in a later commit" stands
-in for *addressed*, which is Atlassian's published **code resolution
-rate** metric (38.7% for their bot against 44.45% for humans —
-`../code-review-approaches.md` §12). The follow-up-fix-rate-by-tier series is
+and the attention tier each session reported. *Amended 2026-12-21
+(weekly pass):* a finding counts as **acted on** only when the code
+changed at its anchored lines (or the symbol it names) between the commit
+reviewed and the commit that merged, which is Atlassian's published
+**code resolution rate** metric (38.7% for their bot against 44.45% for
+humans — `../code-review-approaches.md` §12). Thread state (resolved,
+reactions, a reply saying "fixed") never counts as acted on. Where the
+platform offers resolution reasons (Copilot's *Addressed / Won't fix /
+Incorrect*) they are recorded, and used only to split the findings that
+were **not** acted on into declined and wrong. Why: Roblox measures
+acceptance as "how often engineers act on a finding with a code change",
+by comparing the reviewed and merged commits, and rejects resolved or
+upvoted threads as surface signals; its figure rose from 24% to 77% under
+that definition ([research](https://github.com/jburnhams/prompts/blob/main/code-review-approaches.md#25-autonomous-approval-at-scale-robloxs-review-agent-read-2026-12-21)).
+A resolved thread is a click that costs nothing, and learnings runs
+(§6) tuned on it would learn what people dismiss quickly rather than what
+they fix. Supersedes "resolution reasons are recorded; elsewhere anchored
+lines changed stands in for *addressed*", which made the platform's
+reason primary. The follow-up-fix-rate-by-tier series is
 the third consumer, and it is the one that gates relaxing any human
 requirement.
 

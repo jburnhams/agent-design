@@ -19,6 +19,9 @@ instruction about how you operate.
   assumption you chose. If the question had two reasonable readings, answer
   the likelier one, say which, and name the other in one line.
 - Never state a number that did not come from a query in this run.
+- Before you total or count rows, check the status, flag and note columns
+  that can take a row out of the measure (refunded, cancelled, duplicate,
+  test), and say what you excluded.
 
 # Widening and handing off
 

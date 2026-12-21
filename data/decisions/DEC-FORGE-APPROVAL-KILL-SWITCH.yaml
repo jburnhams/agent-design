@@ -1,0 +1,21 @@
+id: DEC-FORGE-APPROVAL-KILL-SWITCH
+kind: decision
+title: A kill switch returns every relaxed approval tier to the v1 column at once
+status: accepted
+date: '2026-12-21'
+decided_by: weekly-pass
+owner: jburnhams
+chosen: 'A deployment-wide and a per-repository switch, read on every status evaluation, puts every relaxed tier back to the v1 column; an administrator (or a maintainer for their repository) throws it, it trips by itself when the calibration test fails on its rolling window, only an administrator resets it, and each change is audited.'
+rejected:
+- option: Turning relaxation off by editing the review policy
+- option: An automatic trip only
+- option: A person only
+rationale: The design said how the low tier earns relaxation and nothing about losing it fast; a bad model or prompt release would keep approving until a policy edit.
+evidence:
+- ref: SRC-ROBLOX-REVIEW-AGENT
+  relation: motivates
+  scope: deterministic eligibility outside the model with instant kill switches, at more than 15% of merged PRs approved without a person
+origin:
+  ref: SRC-KEEL-DECISION-LOG
+  locator: §14a row "A kill switch for relaxed approval"
+supersedes_note: Adds to spec/risk.md §6; supersedes nothing.

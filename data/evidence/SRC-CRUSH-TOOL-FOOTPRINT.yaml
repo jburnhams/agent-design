@@ -1,0 +1,14 @@
+id: SRC-CRUSH-TOOL-FOOTPRINT
+kind: source
+title: Crush's tool footprint budget test and tool-building skill
+type: implementation
+origin:
+  repository: charmbracelet/crush
+  revision: de8b998dcc08fce90370cd5486ac00b55196ea53
+  path: internal/agent/tool_footprint_test.go
+  locator: toolFootprintBudget; .agents/skills/new-tools/SKILL.md (the required action-switch and backticked-verb measurements)
+uri: https://github.com/charmbracelet/crush/blob/de8b998dcc08fce90370cd5486ac00b55196ea53/internal/agent/tool_footprint_test.go
+access: public
+review_status: read
+synthesis: false
+note: The test fails when built-in tool descriptions plus schemas exceed 24 KiB. The skill reports 10/15 to 3/15 for a required action field and 11/19 to 1/20 for a tool name used as a verb, both on one open model.
