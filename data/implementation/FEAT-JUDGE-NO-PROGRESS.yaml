@@ -25,11 +25,11 @@ code:
   path: src/strataagent/authoring/
   url: https://github.com/jburnhams/strata-agent/tree/0eb9e233dd98072896a799c3ee4613fd22966e0d/src/strataagent/authoring
 missing:
-- further adoption in other workloads and matched or real-task comparisons of utility or quality
-- any matched baseline or real-task utility evaluation
+- further adoption in other applicable keep-or-revert workloads
+- any matched baseline or real-task evaluation of utility or quality
 spec:
 - spec/keel/tools-and-agents.md
 checked_design:
-  data/decisions/DEC-KEEL-AUTHORING-MECHANISMS.yaml: 46e561cfb80f
+  data/decisions/DEC-KEEL-AUTHORING-MECHANISMS.yaml: 77ca61964bea
   data/decisions/DEC-KEEL-JUDGE-NO-PROGRESS.yaml: e109c2516241
   spec/keel/tools-and-agents.md: 7bd69309a997

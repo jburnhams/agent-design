@@ -1,0 +1,14 @@
+id: SRC-STRATA-AGENT-AUTHORING-PARITY-SMOKE
+kind: source
+title: strata-agent progress log — one-brief legacy/shared SVG authoring smoke
+type: project-log
+origin:
+  repository: jburnhams/strata-agent
+  revision: 3ea7ec2836cdc9cc0ac83c200b1769753f4b34b1
+  path: docs/progress.md
+  locator: '2026-12-20: Legacy and shared SVG authoring both meet one smoke brief'
+uri: https://github.com/jburnhams/strata-agent/blob/3ea7ec2836cdc9cc0ac83c200b1769753f4b34b1/docs/progress.md
+access: public
+review_status: read
+synthesis: false
+note: The dated entry records the exact free-model configuration and per-arm status, fidelity, code problems, turns, judgements, tokens, steps, tool calls, list price and wall time. Raw result JSON and the isolated run store are kept with the owner's private evaluation artifacts rather than published.
