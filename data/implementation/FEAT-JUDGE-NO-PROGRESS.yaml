@@ -8,29 +8,28 @@ decisions:
 - DEC-KEEL-JUDGE-NO-PROGRESS
 - DEC-KEEL-AUTHORING-MECHANISMS
 last_verified: '2026-12-20'
-verified_by: re-read the merged implementation, generic authoring state and tests in strata-agent main at ee49a131 on 2026-12-20; not run against a baseline
+verified_by: re-read the shared progress state, legacy SVG judgement machinery and replay tests at strata-agent merge commit 0eb9e233dd98072896a799c3ee4613fd22966e0d (#188). The same suite of 1,699 unit tests and the focused replay cases described in that record passed; direct worker reconstruction preserves complaint history and does not re-ask reader or delegated child models. No matched baseline or real-task utility comparison was run.
 note: >-
-  Merged in strata-agent #166 (main commit c4542e7), for the legacy diagram SVG arm. diagrams/judge.py has finding_key and same_finding (words in order, 80% alike, negation-safe) and the re-ask text; svg_harness.py keeps last_finding and repeats, re-asks a second model once on the second repeat, counts the extra verdict, adds finding, finding_repeats, verdicts and stalled to the recorded verdict and a progress note to the author; harness.py restores the count on replay and sets DiagramResult.stalled when the author ends blocked on that verdict. tests/unit/test_diagram_stall.py covers the comparison, a run that stalls and its replay, and a changing complaint. The shared authoring Session and replayed verdict detail have no equivalent last-finding or repeat state, so diagram and redraw kinds cannot yet rely on this safeguard there. No run against a baseline is recorded.
+  Legacy SVG-judgement safeguards introduced in strata-agent #166 remain in their existing diagram path. Following #188, the shared authoring path also carries complaint text and repeat counts, one considered re-ask within the reader budget, a stalled outcome after repeated matching complaints, and preservation of good-enough approval when an equivalent candidate is reverted. Its reader and judgement records are reconstructed by replay without another model call. Tests exercise those lifecycle transitions for diagram and redraw. Migration to other workloads and real-task comparisons of utility or quality remain outstanding; implementation evidence alone is not a baseline comparison.
 code:
 - repository: jburnhams/strata-agent
-  revision: ee49a131a7c043344ce4af260a0398620bdd83ea
+  revision: 0eb9e233dd98072896a799c3ee4613fd22966e0d
   path: src/strataagent/diagrams/judge.py
-  url: https://github.com/jburnhams/strata-agent/blob/ee49a131a7c043344ce4af260a0398620bdd83ea/src/strataagent/diagrams/judge.py
+  url: https://github.com/jburnhams/strata-agent/blob/0eb9e233dd98072896a799c3ee4613fd22966e0d/src/strataagent/diagrams/judge.py
 - repository: jburnhams/strata-agent
-  revision: ee49a131a7c043344ce4af260a0398620bdd83ea
+  revision: 0eb9e233dd98072896a799c3ee4613fd22966e0d
   path: src/strataagent/diagrams/svg_harness.py
-  url: https://github.com/jburnhams/strata-agent/blob/ee49a131a7c043344ce4af260a0398620bdd83ea/src/strataagent/diagrams/svg_harness.py
+  url: https://github.com/jburnhams/strata-agent/blob/0eb9e233dd98072896a799c3ee4613fd22966e0d/src/strataagent/diagrams/svg_harness.py
 - repository: jburnhams/strata-agent
-  revision: ee49a131a7c043344ce4af260a0398620bdd83ea
+  revision: 0eb9e233dd98072896a799c3ee4613fd22966e0d
   path: src/strataagent/authoring/
-  url: https://github.com/jburnhams/strata-agent/tree/ee49a131a7c043344ce4af260a0398620bdd83ea/src/strataagent/authoring
+  url: https://github.com/jburnhams/strata-agent/tree/0eb9e233dd98072896a799c3ee4613fd22966e0d/src/strataagent/authoring
 missing:
-- the shapes arm, redraw and story/lesson second-model readers
-- no-progress detection in the generic authoring keep-or-revert mode and replay, for the diagram and redraw kinds (DEC-KEEL-AUTHORING-MECHANISMS makes this a required migration safeguard)
-- any run comparing it with a baseline
+- further adoption in other applicable keep-or-revert workloads
+- any matched baseline or real-task evaluation of utility or quality
 spec:
 - spec/keel/tools-and-agents.md
 checked_design:
-  data/decisions/DEC-KEEL-AUTHORING-MECHANISMS.yaml: 46e561cfb80f
+  data/decisions/DEC-KEEL-AUTHORING-MECHANISMS.yaml: 77ca61964bea
   data/decisions/DEC-KEEL-JUDGE-NO-PROGRESS.yaml: e109c2516241
   spec/keel/tools-and-agents.md: 7bd69309a997

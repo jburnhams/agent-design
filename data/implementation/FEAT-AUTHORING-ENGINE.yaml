@@ -3,41 +3,44 @@ kind: feature
 title: One authoring harness with a kind for each artifact
 design_status: accepted
 implementation: partial
-evidence_level: untested
+evidence_level: exploratory
 decisions:
 - DEC-KEEL-AUTHORED-ARTIFACTS
 - DEC-KEEL-AUTHORING-MECHANISMS
+hypotheses:
+- HYP-AUTHORING-PARITY
 last_verified: '2026-12-20'
-verified_by: read the authoring engine, its five kinds and the legacy drawing, redraw and vectorisation loops in strata-agent main at ee49a131 on 2026-12-20; separately reproduced the same-and-good-enough completion failure in the generic keep-or-revert path. No whole-suite rerun, matched workload or consolidated-engine comparison has established parity.
+verified_by: >-
+  re-read the relevant merged authoring and vector implementations and tests at strata-agent merge commit 0eb9e233dd98072896a799c3ee4613fd22966e0d (#188), whose tree is the reviewed f570e591 tree. `scripts/check` passed 1,699 unit tests and met the unchanged 95.00% coverage floor, with 14 integration and 117 focused PostgreSQL tests. Current-head review found nothing new to post. The comparison adapter, font and result paths were checked again at 3ea7ec2836cdc9cc0ac83c200b1769753f4b34b1, whose `scripts/check` passed 1,707 unit tests and 95.02% total coverage, plus 14 integration tests and public tree/wheel checks. One subsequent free paired smoke ran on this exact comparison revision. A follow-up read-only diff review then found and helped reproduce four reporting faults: generic authoring runs selected as comparisons, local reversions counted as model judgements, re-ask counts lost to truncation, and a stale complaint surviving a newer verdict. `7c264a389cf46a13d206cea5a1cf03f289d692e2` fixes these and the last truncated-local-revert edge found during re-review; its final focused re-review left no blocker, should-fix or nit findings. That correction's full `scripts/check` passed 1,709 unit tests with 95.02% total coverage, a fresh 109 related authoring/comparison tests, 14 integration tests and public tree/wheel checks. The smoke and evaluation intentionally remain pinned to execution revision 3ea7ec2836cdc9cc0ac83c200b1769753f4b34b1. The final small consistency guard at 7d825486b07f0a635d28cb90d6242728450d918f rejects identical resolved author/judge model IDs on the shared and legacy comparison paths, resolving the remaining automated-review finding. Its `scripts/check` passed 1,710 unit tests with 95.02% total coverage. Repository and recovery tests are not a matched engine-quality evaluation; the live smoke is exploratory n=1 only.
 note: >-
-  Five kinds now sit on the shared engine: round spec (#160), lesson (#175), story (#176), SVG-source diagram (#179 and #182), and redraw (#184 and #185). Common code supplies Kind/Reader definitions, per-hash readings, gate and keep/revert acceptance, write/edit/check tools, a model-budgeted runner, durable authoring/candidate records and replay. Kinds may supply acceptance criteria, sources, reference images and renders. The legacy task harnesses remain the live paths for these workloads, so moving a kind is not yet evidence that it can replace them. The structured-shape diagram loop is still separate; redraw's pixel tools and retrospective have not been ported; the two agentic vectorisation paths and their region/proposal state are still separate. Generic replay covers only write, edit and run_python, plus recorded reader verdicts, not arbitrary mutating tools. A minimum in-process reproduction showed that a same verdict with good_enough=yes cannot settle the approved drawing because the tool passes done and ok and Session does not preserve approval as the old loops do. Judge no-progress support is also still in the legacy SVG loop rather than this generic path. No matched run of old versus new paths is recorded here; code status does not itself imply improved outcomes.
+  The earlier round-spec, lesson, story, SVG-source diagram and redraw kinds are joined by structured-shape diagrams and direct/scene vectorisation. The shared lifecycle has kind-selected tool groups, recorded starter and configuration choices, common revision of generic and kind-specific mutations, and declared replay of auxiliary state including vector regions and proposals. Recorded SVG sections retain their structured effects with tool and originating-run identity; reader and delegated child-model answers are restored rather than asked again. Equivalent-approved completion and repeated-complaint handling are present and covered with real SVG, state and worker-replay tests. Historical vector rebuild and approval are idempotent for the originating run and pipeline; the duplicate synchronous vector driver is removed. Original text-task and diagram entry points remain live, so this proven implementation work does not establish universal parity or better quality. One free smoke run per SVG path completed with no code problems, with different fidelity and run-tree cost; that establishes a working paired comparison, not a winner or general parity [@EVAL-DIAGRAM-AUTHORING-PARITY-SMOKE].
 code:
 - repository: jburnhams/strata-agent
-  revision: ee49a131a7c043344ce4af260a0398620bdd83ea
+  revision: 7d825486b07f0a635d28cb90d6242728450d918f
   path: src/strataagent/authoring/
-  url: https://github.com/jburnhams/strata-agent/tree/ee49a131a7c043344ce4af260a0398620bdd83ea/src/strataagent/authoring
+  url: https://github.com/jburnhams/strata-agent/tree/7d825486b07f0a635d28cb90d6242728450d918f/src/strataagent/authoring
 - repository: jburnhams/strata-agent
-  revision: ee49a131a7c043344ce4af260a0398620bdd83ea
+  revision: 7d825486b07f0a635d28cb90d6242728450d918f
   path: src/strataagent/diagrams/
-  url: https://github.com/jburnhams/strata-agent/tree/ee49a131a7c043344ce4af260a0398620bdd83ea/src/strataagent/diagrams
+  url: https://github.com/jburnhams/strata-agent/tree/7d825486b07f0a635d28cb90d6242728450d918f/src/strataagent/diagrams
 - repository: jburnhams/strata-agent
-  revision: ee49a131a7c043344ce4af260a0398620bdd83ea
+  revision: 7d825486b07f0a635d28cb90d6242728450d918f
+  path: src/strataagent/diagrams/authoring_arm.py
+  url: https://github.com/jburnhams/strata-agent/blob/7d825486b07f0a635d28cb90d6242728450d918f/src/strataagent/diagrams/authoring_arm.py
+- repository: jburnhams/strata-agent
+  revision: 0eb9e233dd98072896a799c3ee4613fd22966e0d
   path: src/strataagent/redraw/
-  url: https://github.com/jburnhams/strata-agent/tree/ee49a131a7c043344ce4af260a0398620bdd83ea/src/strataagent/redraw
+  url: https://github.com/jburnhams/strata-agent/tree/0eb9e233dd98072896a799c3ee4613fd22966e0d/src/strataagent/redraw
 - repository: jburnhams/strata-agent
-  revision: ee49a131a7c043344ce4af260a0398620bdd83ea
+  revision: 0eb9e233dd98072896a799c3ee4613fd22966e0d
   path: src/strataagent/vectorise/agent_harness.py
-  url: https://github.com/jburnhams/strata-agent/blob/ee49a131a7c043344ce4af260a0398620bdd83ea/src/strataagent/vectorise/agent_harness.py
+  url: https://github.com/jburnhams/strata-agent/blob/0eb9e233dd98072896a799c3ee4613fd22966e0d/src/strataagent/vectorise/agent_harness.py
 missing:
-- composable kind-selected tool groups and a recorded starter/profile configuration, with identical replay
-- one shared atomic revision commit for generic and kind-specific mutating tools
-- declared replay of tool auxiliary state, including vectorisation's regions and proposals
-- migration of the structured-shape diagram agent, redraw's reference/pixel tools and retrospective, and agentic vectorisation; deterministic fitters, corpora and metrics remain workload code
-- preservation of same-and-good-enough completion and no-progress detection in generic live execution and replay
-- matched workload parity and measured comparisons before legacy paths can retire
+- additional legacy text-task and diagram-profile migration, including old/new candidate-decision, completion and replay parity
+- matched real-task comparisons of quality and utility before wider legacy retirement or quality conclusions
 spec:
 - spec/keel/tools-and-agents.md
 checked_design:
   data/decisions/DEC-KEEL-AUTHORED-ARTIFACTS.yaml: b9f4b4f3e568
-  data/decisions/DEC-KEEL-AUTHORING-MECHANISMS.yaml: 46e561cfb80f
+  data/decisions/DEC-KEEL-AUTHORING-MECHANISMS.yaml: 77ca61964bea
   spec/keel/tools-and-agents.md: 7bd69309a997

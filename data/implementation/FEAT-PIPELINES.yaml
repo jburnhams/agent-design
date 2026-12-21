@@ -36,10 +36,6 @@ code:
   url: https://github.com/jburnhams/strata-agent/blob/93ed511c2765285d7c1e0e4a5735d5cf955ef116/src/strataagent/pipelines.py
 - repository: jburnhams/strata-agent
   revision: 93ed511c2765285d7c1e0e4a5735d5cf955ef116
-  path: src/strataagent/node.py
-  url: https://github.com/jburnhams/strata-agent/blob/93ed511c2765285d7c1e0e4a5735d5cf955ef116/src/strataagent/node.py
-- repository: jburnhams/strata-agent
-  revision: 93ed511c2765285d7c1e0e4a5735d5cf955ef116
   path: src/strataagent/review/dispatcher.py
   url: https://github.com/jburnhams/strata-agent/blob/93ed511c2765285d7c1e0e4a5735d5cf955ef116/src/strataagent/review/dispatcher.py
 - repository: jburnhams/strata-agent

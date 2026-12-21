@@ -12,8 +12,8 @@ note: Model choice goes through strata-models roles; no Deployment resource or t
 code:
 - repository: jburnhams/strata-agent
   revision: c2c04b2f23a67cd7b9f4ac216a59eb8a83f5fcb4
-  path: src/strataagent/review/model.py
-  url: https://github.com/jburnhams/strata-agent/blob/c2c04b2f23a67cd7b9f4ac216a59eb8a83f5fcb4/src/strataagent/review/model.py
+  path: src/strataagent/llm.py
+  url: https://github.com/jburnhams/strata-agent/blob/c2c04b2f23a67cd7b9f4ac216a59eb8a83f5fcb4/src/strataagent/llm.py
 - repository: jburnhams/strata-agent
   revision: c2c04b2f23a67cd7b9f4ac216a59eb8a83f5fcb4
   path: src/strataagent/reviewdata/archive.py
