@@ -37,33 +37,33 @@ note: >-
   implements the mechanism, not a real matured outcome claim.
 code:
 - repository: jburnhams/strata-agent
-  revision: ccda9b9d0c7837dc86f75e7e6bef80b18aa4fbfc
+  revision: 4048ff7a4c2ceee0b77fee8caacb21b2367ca739
   path: src/strataagent/choice_protocol.py
-  url: https://github.com/jburnhams/strata-agent/blob/ccda9b9d0c7837dc86f75e7e6bef80b18aa4fbfc/src/strataagent/choice_protocol.py
+  url: https://github.com/jburnhams/strata-agent/blob/4048ff7a4c2ceee0b77fee8caacb21b2367ca739/src/strataagent/choice_protocol.py
 - repository: jburnhams/strata-agent
-  revision: ccda9b9d0c7837dc86f75e7e6bef80b18aa4fbfc
+  revision: 4048ff7a4c2ceee0b77fee8caacb21b2367ca739
   path: src/strataagent/review/policy.py
-  url: https://github.com/jburnhams/strata-agent/blob/ccda9b9d0c7837dc86f75e7e6bef80b18aa4fbfc/src/strataagent/review/policy.py
+  url: https://github.com/jburnhams/strata-agent/blob/4048ff7a4c2ceee0b77fee8caacb21b2367ca739/src/strataagent/review/policy.py
 - repository: jburnhams/strata-agent
-  revision: ccda9b9d0c7837dc86f75e7e6bef80b18aa4fbfc
+  revision: 4048ff7a4c2ceee0b77fee8caacb21b2367ca739
   path: src/strataagent/reviewdata/decomposition.py
-  url: https://github.com/jburnhams/strata-agent/blob/ccda9b9d0c7837dc86f75e7e6bef80b18aa4fbfc/src/strataagent/reviewdata/decomposition.py
+  url: https://github.com/jburnhams/strata-agent/blob/4048ff7a4c2ceee0b77fee8caacb21b2367ca739/src/strataagent/reviewdata/decomposition.py
 - repository: jburnhams/strata-agent
-  revision: ccda9b9d0c7837dc86f75e7e6bef80b18aa4fbfc
+  revision: 4048ff7a4c2ceee0b77fee8caacb21b2367ca739
   path: src/strataagent/reviewdata/evaluation.py
-  url: https://github.com/jburnhams/strata-agent/blob/ccda9b9d0c7837dc86f75e7e6bef80b18aa4fbfc/src/strataagent/reviewdata/evaluation.py
+  url: https://github.com/jburnhams/strata-agent/blob/4048ff7a4c2ceee0b77fee8caacb21b2367ca739/src/strataagent/reviewdata/evaluation.py
 - repository: jburnhams/strata-agent
-  revision: ccda9b9d0c7837dc86f75e7e6bef80b18aa4fbfc
+  revision: 4048ff7a4c2ceee0b77fee8caacb21b2367ca739
   path: src/strataagent/review/choice.py
-  url: https://github.com/jburnhams/strata-agent/blob/ccda9b9d0c7837dc86f75e7e6bef80b18aa4fbfc/src/strataagent/review/choice.py
+  url: https://github.com/jburnhams/strata-agent/blob/4048ff7a4c2ceee0b77fee8caacb21b2367ca739/src/strataagent/review/choice.py
 - repository: jburnhams/strata-agent
-  revision: ccda9b9d0c7837dc86f75e7e6bef80b18aa4fbfc
+  revision: 4048ff7a4c2ceee0b77fee8caacb21b2367ca739
   path: tests/unit/test_review_policy.py
-  url: https://github.com/jburnhams/strata-agent/blob/ccda9b9d0c7837dc86f75e7e6bef80b18aa4fbfc/tests/unit/test_review_policy.py
+  url: https://github.com/jburnhams/strata-agent/blob/4048ff7a4c2ceee0b77fee8caacb21b2367ca739/tests/unit/test_review_policy.py
 - repository: jburnhams/strata-agent
-  revision: ccda9b9d0c7837dc86f75e7e6bef80b18aa4fbfc
+  revision: 4048ff7a4c2ceee0b77fee8caacb21b2367ca739
   path: tests/unit/test_review_compare.py
-  url: https://github.com/jburnhams/strata-agent/blob/ccda9b9d0c7837dc86f75e7e6bef80b18aa4fbfc/tests/unit/test_review_compare.py
+  url: https://github.com/jburnhams/strata-agent/blob/4048ff7a4c2ceee0b77fee8caacb21b2367ca739/tests/unit/test_review_compare.py
 missing:
 - provider and cost identity are observed only when actually resolved and consumed; source implementation
   release remains unknown because no source revision is persisted, and optional assignment provenance is

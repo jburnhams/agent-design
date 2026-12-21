@@ -27,25 +27,25 @@ note: >-
   provider identity is AgentRun.resolved_model on a measured turn, not an inferred configured/default alias.
 code:
 - repository: jburnhams/strata-agent
-  revision: ccda9b9d0c7837dc86f75e7e6bef80b18aa4fbfc
+  revision: 4048ff7a4c2ceee0b77fee8caacb21b2367ca739
   path: src/strataagent/pipeline_observation.py
-  url: https://github.com/jburnhams/strata-agent/blob/ccda9b9d0c7837dc86f75e7e6bef80b18aa4fbfc/src/strataagent/pipeline_observation.py
+  url: https://github.com/jburnhams/strata-agent/blob/4048ff7a4c2ceee0b77fee8caacb21b2367ca739/src/strataagent/pipeline_observation.py
 - repository: jburnhams/strata-agent
-  revision: ccda9b9d0c7837dc86f75e7e6bef80b18aa4fbfc
+  revision: 4048ff7a4c2ceee0b77fee8caacb21b2367ca739
   path: src/strataagent/pipelines.py
-  url: https://github.com/jburnhams/strata-agent/blob/ccda9b9d0c7837dc86f75e7e6bef80b18aa4fbfc/src/strataagent/pipelines.py
+  url: https://github.com/jburnhams/strata-agent/blob/4048ff7a4c2ceee0b77fee8caacb21b2367ca739/src/strataagent/pipelines.py
 - repository: jburnhams/strata-agent
-  revision: ccda9b9d0c7837dc86f75e7e6bef80b18aa4fbfc
+  revision: 4048ff7a4c2ceee0b77fee8caacb21b2367ca739
   path: src/strataagent/review/dispatcher.py
-  url: https://github.com/jburnhams/strata-agent/blob/ccda9b9d0c7837dc86f75e7e6bef80b18aa4fbfc/src/strataagent/review/dispatcher.py
+  url: https://github.com/jburnhams/strata-agent/blob/4048ff7a4c2ceee0b77fee8caacb21b2367ca739/src/strataagent/review/dispatcher.py
 - repository: jburnhams/strata-agent
-  revision: ccda9b9d0c7837dc86f75e7e6bef80b18aa4fbfc
+  revision: 4048ff7a4c2ceee0b77fee8caacb21b2367ca739
   path: src/strataagent/reviewdata/live.py
-  url: https://github.com/jburnhams/strata-agent/blob/ccda9b9d0c7837dc86f75e7e6bef80b18aa4fbfc/src/strataagent/reviewdata/live.py
+  url: https://github.com/jburnhams/strata-agent/blob/4048ff7a4c2ceee0b77fee8caacb21b2367ca739/src/strataagent/reviewdata/live.py
 - repository: jburnhams/strata-agent
-  revision: ccda9b9d0c7837dc86f75e7e6bef80b18aa4fbfc
+  revision: 4048ff7a4c2ceee0b77fee8caacb21b2367ca739
   path: src/strataagent/reviewdata/archive.py
-  url: https://github.com/jburnhams/strata-agent/blob/ccda9b9d0c7837dc86f75e7e6bef80b18aa4fbfc/src/strataagent/reviewdata/archive.py
+  url: https://github.com/jburnhams/strata-agent/blob/4048ff7a4c2ceee0b77fee8caacb21b2367ca739/src/strataagent/reviewdata/archive.py
 missing:
 - accepted queued/reused/continued lifecycle dispositions and nested/opaque-payload versioning remain
   incomplete or unverified; neutral records do not prove that arbitrary external integrations use them
