@@ -242,14 +242,6 @@ queued → provisioning → running ⇄ waiting_human
   immutable run context and archive. Reuse it for stage attempts, passes,
   workers and follow-ups. A missing identity is a provenance gap, never
   an invented model. See `DEC-REVIEW-LIVE-PROFILES`. *(2026-12-20)*
-- **Frozen live model and profile context**: resolve and persist both
-  requested alias/tier and actual stable provider/model identity before
-  execution. An alias such as `small` alone is not reproducibility.
-  When live profiling is enabled, record its selected profile, weights,
-  stable PR assignment and any bucket/admission outcomes in the same
-  immutable run context and archive. Reuse it for stage attempts, passes,
-  workers and follow-ups. A missing identity is a provenance gap, never
-  an invented model. See `DEC-REVIEW-LIVE-PROFILES`. *(2026-12-20)*
 - **Lineage**: `root_run_id` and `depth` across continuations, and
   `resumes` for a resume. `GET /v1/runs?root_run_id=` is everything one
   request led to. A stage run also carries `pipeline_run_id` and

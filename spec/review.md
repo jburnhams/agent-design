@@ -2,7 +2,8 @@
 
 **Accepted 2026-12-20: preserve the implemented direct reviewer.** The
 normative specialist-fan-out/model-validation graph formerly in this file is
-retired. `@DEC-KEEL-GITHUB-REVIEW` accepts the deterministic pipeline inspected
+retired. [`DEC-KEEL-GITHUB-REVIEW`](../data/decisions/DEC-KEEL-GITHUB-REVIEW.yaml)
+accepts the deterministic pipeline inspected
 at `jburnhams/strata-agent@c2c04b2f23a67cd7b9f4ac216a59eb8a83f5fcb4`, with
 ordinary read-only reviewers, optional independent passes, optional
 large-PR file workers, pooling and deterministic publication. That code read
@@ -37,8 +38,9 @@ There is no `validator`, `judge`, `po_escalate` or per-question specialist
 stage in this graph. A `large` child is the same ordinary reviewer reading
 its assigned files, not a sub-agent with a different substantive role.
 Deterministic steps have no fabricated agent turns; every deterministic,
-agent, skipped, reused, failed or continued execution is represented by
-[`keel/pipelines.md §7g`](./keel/pipelines.md)
+agent, skipped, reused, failed or continued execution has the explicit lifecycle
+mapping in [`keel/pipelines.md §7g`](./keel/pipelines.md#7g-stage-and-agent-lifecycle-observation-adopted-2026-12-20)
+without adding queued, reused, continued or incomplete attempt-state enums
 [@DEC-PIPELINE-OBSERVATION].
 
 The durable subject is `(repository, pull-request number, exact head)` plus
@@ -199,11 +201,14 @@ public-PR reaction grants tool use, or establishes a finding's accuracy
 Keel's existing pipeline, `RunSpec`, pipeline-run/agent-run identity and event
 and artifact stores are the execution substrate. Versioned observations must
 capture every deterministic and agent execution with parent, attempt, timing
-and honest disposition, including skip/reuse/continue. Optional trace details
+and honest disposition. Queueing uses the outer pipeline/stage state; reuse
+maps to `disposition: skipped` plus `cause: reuse`; continuation appends actual
+agent-run IDs to the same attempt; `complete: false` marks incomplete history.
+These mappings preserve the closed attempt-state schema. Optional trace details
 can be incomplete without hiding execution outcome; required identity and
-status transitions are committed with the durable execution. Legacy traces
-can be labeled old-version, but no reader may synthesize model turns from
-stage completion. See [`keel/pipelines.md §7g`](./keel/pipelines.md)
+status transitions are committed with the durable execution. No reader may
+synthesize model turns from stage completion. See
+[`keel/pipelines.md §7g`](./keel/pipelines.md#7g-stage-and-agent-lifecycle-observation-adopted-2026-12-20)
 and [`contracts/schemas/pipeline-observation.schema.json`](../contracts/schemas/pipeline-observation.schema.json)
 [@DEC-PIPELINE-OBSERVATION].
 
@@ -212,9 +217,9 @@ and dated outcomes. It is not a second execution ledger, a replacement run
 or a review-only stage state. Large result bodies use bounded artifact
 references plus digests; they do not need to be embedded in event payload.
 The captured object must survive failed completion, skip, resumed failure,
-worker pass, follow-up and ordinary observation over time. Observational
-legacy gaps stay marked, with version and provenance, rather than being
-filled retrospectively [@DEC-KEEL-NO-LEDGER] [@DEC-PIPELINE-OBSERVATION].
+worker pass, follow-up and ordinary observation over time. Legacy traces can
+be labeled old-version; observational gaps stay marked with version and
+provenance, rather than being filled retrospectively [@DEC-KEEL-NO-LEDGER] [@DEC-PIPELINE-OBSERVATION].
 
 ## 6. Live profiles and real cohorts
 
@@ -310,12 +315,15 @@ selects a winner.
 
 The accepted direct pipeline is an implementation/design alignment, not a
 claim that the current revision won a controlled trial
-[@SRC-STRATA-AGENT-REVIEW-REALIGNMENT]. `HYP-REVIEW-SINGLE-STAGE`'s older
-fixed-revision experiments stay attached to that exact comparison; they
+[@SRC-STRATA-AGENT-REVIEW-REALIGNMENT]. `HYP-REVIEW-SINGLE-STAGE` groups
+older fixed-revision experiments attached to their exact comparisons; they
 motivate the direct reviewer but do not adjudicate every later safety,
-posting, large-worker or model change. Old specialist, validator,
-model-pool and multi-agent experiments remain historical evidence, not
-restored normative graph stages.
+posting, large-worker or model change. Their prompt/scope and free-group
+results remain exploratory, not confirmation of this later architecture. Old
+specialist, validator, model-pool and multi-agent experiments remain
+historical evidence, not restored normative graph stages
+[@HYP-REVIEW-SINGLE-STAGE] [@EVAL-REVIEWBENCH-PROMPT-V3]
+[@EVAL-REVIEWBENCH-READ-LESS] [@EVAL-REVIEWBENCH-FREE-GROUP].
 
 The evidence read before this alignment remains distinct:
 
@@ -339,11 +347,13 @@ The evidence read before this alignment remains distinct:
 A future separate named hypothesis can test a genuinely distinct direct-
 review change, including a different repository-guide intervention. Its
 external/eval accuracy or a later confirmed result cannot be inferred from
-architecture acceptance. `HYP-REVIEW-REPO-GUIDE` remains exploratory, and
-`DEC-REVIEW-GUARDRAILS` remains a fixed-eval artifact-scope decision: lack
-of data-side automatic `repo_guide` ingestion is a separate implementation
-gap, not a contradiction of accepted repository overviews/run knowledge
-[@HYP-REVIEW-SINGLE-STAGE] [@HYP-REVIEW-REPO-GUIDE].
+architecture acceptance. `HYP-REVIEW-REPO-GUIDE` remains exploratory under
+its original prompt V3 and separate repository-guide evaluations. Lack of
+data-side automatic `repo_guide` ingestion is a separate implementation gap,
+not a contradiction of accepted repository overviews/run knowledge
+[@HYP-REVIEW-SINGLE-STAGE] [@HYP-REVIEW-REPO-GUIDE]
+[@EVAL-REVIEWBENCH-PROMPT-V3] [@EVAL-REVIEWBENCH-REPO-GUIDE]
+[@SRC-STRATA-AGENT-REVIEW-REALIGNMENT].
 
 ## 8. Implementation boundaries and current implementation status
 
@@ -356,15 +366,19 @@ has different subjects and read surfaces. Neither should become the GitHub
 review's orchestrator just because both have a model loop
 [@DEC-KEEL-LAYERING].
 
-The currently implemented behavior is documented at the pinned audit
-revision only; it is distinct from the retired specialist proposal. New generic observations, profile-selection/provenance and
-cohort contract are accepted design pending a checked implementation at its
-own immutable revision. `data/implementation/` carries those different
-implementation axes; this documentation alone never promotes them to
-implemented [@SRC-STRATA-AGENT-REVIEW-REALIGNMENT].
+The original direct-pipeline audit is pinned at c2c04b2; the later checked
+implementation at `4048ff7a4c2ceee0b77fee8caacb21b2367ca739` has
+clause-by-clause records for its bounded support. Generic observations and
+cohort sampling are `partial`; profile selection/provenance is `prototype`.
+Specific integration/runtime/deployment duties remain incomplete. These
+records do not establish complete implementation, deployment, live cohorts
+or quality winners, and this documentation alone never promotes them.
+See [`FEAT-GITHUB-REVIEW`](../data/implementation/FEAT-GITHUB-REVIEW.yaml),
+[`FEAT-PIPELINES`](../data/implementation/FEAT-PIPELINES.yaml) and
+[`FEAT-OPTION-DRAWS`](../data/implementation/FEAT-OPTION-DRAWS.yaml)
+[@SRC-STRATA-AGENT-REVIEW-REALIGNMENT].
 
-
-Progress/trace correction (2026-12-20): earlier specialist/fan-out and model-validator passages were normative design prose, not the inspected GitHub implementation. Weighted normal/extended model pools were experimental tooling language, not the live graph. This record uses code at c2c04b2 for those mechanisms and leaves new observation/profile support partial until a later checked runtime SHA; no retrospective evaluation quality winner is inferred [@SRC-STRATA-AGENT-REVIEW-REALIGNMENT].
+Progress/trace correction (2026-12-20): earlier specialist/fan-out and model-validator passages were normative design prose, not the inspected GitHub implementation. Weighted normal/extended model pools were experimental tooling language, not the live graph. The original c2c04b2 audit established those mechanisms; the separate later static check adds bounded observation/profile support without making a retrospective evaluation quality winner.
 
 ---
 
@@ -419,7 +433,7 @@ with different jobs**:
   context window.
 
 The rule that connects them, carried in the shared reviewer core
-(`system-prompts.md` §4) and load-bearing enough to restate as the
+([archived shared reviewer core](./system-prompts.md#the-shared-reviewer-core-reviewer_core)) and load-bearing enough to restate as the
 principle: **a finding may not rest on assumed code outside the hunk.**
 Either the finder read the surrounding code and the finding cites
 what it read, or the finding isn't raised. BMAD is the precedent for
@@ -446,7 +460,7 @@ if something looks (`artifacts.md` §5.1).
 **Sight is granted to exactly one specialist.** `visual` is a fourth `role` on the
 existing `reviewer` sub-agent type — not a new type, and not a tool of its
 own. It runs the same reviewer core as every other specialist
-(`system-prompts.md` §4), differing in its scope paragraph and in one
+([archived shared reviewer core](./system-prompts.md#the-shared-reviewer-core-reviewer_core)), differing in its scope paragraph and in one
 thing no other specialist changes: **it is wired with `InspectImage`**, where
 `bugs`, `security`, `conventions`, the single-stage `all` finder, the
 orchestrator and the validator are not.
@@ -476,7 +490,7 @@ This is the *second* conditional specialist, not the first: `conventions` is
 already skipped when step 2 finds no project-conventions file scoped to the
 changed paths, on identical reasoning — "its whole job is quoting
 documented rules, so with nothing to quote it can only return an empty list
-at the cost of a full sub-agent run" (`system-prompts.md` §2a). `visual`
+at the cost of a full sub-agent run" ([archived multi-stage orchestrator](./system-prompts.md#the-old-multi-stage-orchestrator)). `visual`
 inherits an established pattern rather than introducing one, which is the
 better argument for it.
 
@@ -886,7 +900,7 @@ that identity is the point.)
 
 The finder's *instructions* (what to flag, what not to flag, the
 discussion rules, output schema) live in the shared reviewer core
-(`system-prompts.md` §4) and are not repeated per brief. Two of those
+([archived shared reviewer core](./system-prompts.md#the-shared-reviewer-core-reviewer_core)) and are not repeated per brief. Two of those
 core rules are named here because they are about blocks this brief
 transcludes:
 
@@ -940,7 +954,7 @@ Four rules with teeth:
    is direction, not data.
 2. **Discussion is context — never verdicts, never a skip list.**
    Three sub-rules, carried in the reviewer core
-   (`system-prompts.md` §4):
+   ([archived shared reviewer core](./system-prompts.md#the-shared-reviewer-core-reviewer_core)):
    - A thread never suppresses a candidate. Raise it even where the
      discussion already covers that code — dedup is a later pipeline
      step (step 4), and the report's nothing-silently-disappears
@@ -1278,11 +1292,11 @@ attention tier, `risk.md` §5, because a three-line change to a
 permission check deserves the deep pass more than a two-thousand-line
 rename); nothing in the wire formats differs between them:
 
-- **Multi-stage** (`system-prompts.md` §2a — the reference shape): a
+- **Multi-stage** ([archived multi-stage orchestrator](./system-prompts.md#the-old-multi-stage-orchestrator) — the reference shape): a
   pure orchestrator fans out to parallel role specialists, then
   dedups, validates, delivers, reports. The pipeline as originally
   designed.
-- **Single-stage** (`system-prompts.md` §2b): one context does the
+- **Single-stage** ([archived single-stage prompt](./system-prompts.md#old-single-stage-prompt)): one context does the
   finding itself — the same reviewer core the specialists run, with
   the broad `all` scope covering every role at once — then runs the
   identical tail in the same context: dedup, validate (the same
@@ -1300,7 +1314,7 @@ The unification is deliberate and total on the data side:
   Switching a deployment between shapes is a harness flag, not a
   migration.
 - On the prompt side, both finders run the same **reviewer core**
-  (`system-prompts.md` §4) — the flag/don't-flag rules, the
+  ([archived shared reviewer core](./system-prompts.md#the-shared-reviewer-core-reviewer_core)) — the flag/don't-flag rules, the
   discussion rules, the line-number ground-truth discipline —
   parameterized only by specialism: one role's scope for a specialist, the
   `all` scope for single-stage. Broad versus focused is the *entire*

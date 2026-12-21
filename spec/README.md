@@ -22,6 +22,12 @@ load-bearing. See [`review.md`](./review.md) and
 [`DEC-KEEL-GITHUB-REVIEW`](../data/decisions/DEC-KEEL-GITHUB-REVIEW.yaml)
 [@SRC-STRATA-AGENT-REVIEW-REALIGNMENT].
 
+The later checked `4048ff7a4c2ceee0b77fee8caacb21b2367ca739` implementation has
+bounded `partial` observation/cohort support and `prototype` option-draw support,
+with remaining integration and runtime/deployment gaps. It does not establish
+live cohorts, complete implementation or quality improvement. See
+[`review.md §8`](./review.md#8-implementation-boundaries-and-current-implementation-status).
+
 **Historical notice:** this README was extracted from the earlier Forge
 proposal. Its descriptions of specialist prompts, validators, risk tiers and
 single-versus-multi-stage choices below are historical decisions and research

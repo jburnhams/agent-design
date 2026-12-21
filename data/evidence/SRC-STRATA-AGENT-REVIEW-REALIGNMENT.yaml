@@ -10,4 +10,4 @@ origin:
 access: public
 review_status: read
 synthesis: false
-note: 'Static code read against immutable git objects, not a new paid evaluation or an execution of this revision. It separates implemented direct-review behavior from historical ReviewBench models and hypotheses.'
+note: 'Static code read against immutable git objects, not a new paid evaluation or an execution of this revision. It separates implemented direct-review behavior from historical ReviewBench models and hypotheses. This remains the original c2c04b2 source pin; later bounded support at 4048ff7a4c2ceee0b77fee8caacb21b2367ca739 is separately recorded in FEAT-GITHUB-REVIEW, FEAT-PIPELINES and FEAT-OPTION-DRAWS and is not a deployment or quality proof.'

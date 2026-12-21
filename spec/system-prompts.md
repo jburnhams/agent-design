@@ -1,11 +1,10 @@
 # System prompts
 
-The orchestrator prompts — coding mode, and review mode's two shapes
-(multi-stage orchestrator and single-stage) — followed by the
-sub-agent prompts: the coding-mode `general-purpose` delegate, review
-mode's shared reviewer core with its specialist wrapper, and the
-validator. Every sub-agent runs under
-its own short, role-scoped prompt rather than inheriting the
+The coding prompt is §1 and the accepted direct review caller contract is §2.
+The archived review prompt book in §3 preserves the retired multi-stage and
+single-stage shapes and their reviewer/validator sub-agents as research, not
+current review execution [@DEC-KEEL-GITHUB-REVIEW]. Each archived sub-agent runs
+under its own short, role-scoped prompt rather than inheriting the
 orchestrator's (`agent-subagent-architectures.md` §3 catalogues this as
 the near-universal pattern — Copilot Chat, Crush, Goose, OpenHands, and
 Amp's generic `H_R` delegate all swap in a dedicated prompt). An earlier
@@ -531,7 +530,7 @@ schema, not authority to directly resolve or publish. New findings outside
 the scoped incremental diff require the explicit blocker exception; an
 unread span remains unread. Carry a posted review's real identifiers and
 outcome, but classify no reaction as author acceptance
-[@DEC-KEEL-REVIEW-RESUME] @DEC-REVIEW-LIVE-PROFILES].
+[@DEC-KEEL-REVIEW-RESUME] [@DEC-REVIEW-LIVE-PROFILES].
 
 ### 2c. Large review prompt
 
@@ -551,7 +550,7 @@ These old texts are retained as sources for early experiments, **not** current G
 ### The old two-shape prompt book
 
 Review runs come in two harness-selected shapes sharing every wire
-format, the validator stage, and the reviewer core (`review.md` §6):
+format, the validator stage, and the reviewer core ([historical review shapes](./review.md#6-one-review-two-run-shapes-single-stage-and-multi-stage)):
 **multi-stage** (§2a — a pure orchestrator fanning out to role
 specialists; the reference shape) and **single-stage** (§2b — one
 context finds with the broad scope, then runs the same tail). The §2b

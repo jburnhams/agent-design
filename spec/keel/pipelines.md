@@ -166,7 +166,9 @@ by idempotency keys (`../adk.md` §4); the paragraph asks the model to
 check, which does not replace them.
 
 
----## 7g. Stage and agent lifecycle observation *(adopted 2026-12-20)*
+---
+
+## 7g. Stage and agent lifecycle observation *(adopted 2026-12-20)*
 
 Every generic pipeline/run stage is observed under the versioned
 [pipeline-observation contract](../../contracts/schemas/pipeline-observation.schema.json).
@@ -189,14 +191,18 @@ for a successful call. Each `StageAttempt` has `attempt_id`, `stage`, `stage_ind
 - **Identity and dispositions.** Identity derives from persisted pipeline run,
   stage identity and per-stage ordinal, not transient call order. Kinds are
   `deterministic` or `agent`; dispositions are `running`, `completed`, `tolerated`,
-  `skipped`, `failed` or `interrupted`. `cause` records `initial`, `retry`,
-  `resume`, `skip`, `reuse`, `continuation` or another execution reason. Retries are new attempts preserving earlier
-  history; continuation/handover appends actual agent-run IDs to its same attempt.
-  Reused/skipped execution records its cause and result with no fabricated call.
-  A skipped stage is not a reviewer reporting no findings. A tolerated disposition
-  records the contained failure/result separately from the `tolerated: true`
-  marker; it never upgrades a missing observation or converts an actual failure
-  to a successful call.
+  `skipped`, `failed` or `interrupted`. **Queueing is not an extra attempt state:** a waiting
+  execution stays queued in its outer pipeline/stage record; a stage attempt has
+  `disposition: running` when execution starts. **Reuse is not an extra disposition:** use
+  `disposition: skipped` and `cause: reuse`, retaining the actual reused result with no fabricated
+  call. **Continuation is not a new attempt disposition:** append actual agent-run IDs to the same
+  attempt for continuation/handover. Retries are new attempts preserving earlier history. `cause`
+  records `initial`, `retry`, `resume`, `skip`, `reuse`, `continuation` or another execution reason.
+  **Incomplete history is not success:** aggregate `complete: false` marks observation-incomplete
+  or legacy history rather than synthesizing another disposition. A skipped stage is not a reviewer
+  reporting no findings. A tolerated disposition records the contained failure/result separately
+  from the `tolerated: true` marker; it never upgrades a missing observation or converts an actual
+  failure to a successful call.
 - **Strict reads.** Per-stage ordinals are contiguous from one; start times are
   ordered; non-running attempts have nondecreasing finishes. Readers reject
   malformed/unsupported versions, duplicate identities and agent links,

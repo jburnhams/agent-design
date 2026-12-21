@@ -25,6 +25,8 @@ note: >-
   the same observation with bounded payloads. Even posted usage is not complete until a terminal reservation;
   a resumable failed post can retain and settle its measured result without repeating a model call. Actual
   provider identity is AgentRun.resolved_model on a measured turn, not an inferred configured/default alias.
+  Queueing remains outer pipeline/stage state; reuse is skipped with cause reuse, continuation appends
+  actual agent-run IDs to the same attempt, and aggregate complete: false marks incomplete history.
 code:
 - repository: jburnhams/strata-agent
   revision: 4048ff7a4c2ceee0b77fee8caacb21b2367ca739
@@ -47,8 +49,8 @@ code:
   path: src/strataagent/reviewdata/archive.py
   url: https://github.com/jburnhams/strata-agent/blob/4048ff7a4c2ceee0b77fee8caacb21b2367ca739/src/strataagent/reviewdata/archive.py
 missing:
-- accepted queued/reused/continued lifecycle dispositions and nested/opaque-payload versioning remain
-  incomplete or unverified; neutral records do not prove that arbitrary external integrations use them
+- nested/opaque-payload observation versioning and every outer queue, reuse and continuation path remain
+  incomplete or unverified; the explicit mapping does not imply arbitrary external integrations use it
 - generic archival covers observation-bearing review-data runs; other arbitrary historical pipeline runs cannot
   invent phase observations; staged finding references cannot be restored after rows are cleared
 - template defaults, budget multipliers, API controls, general edge gates and settle waits as previously recorded;
