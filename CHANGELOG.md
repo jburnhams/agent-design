@@ -2,7 +2,7 @@
 
 ## 2026-12-21 (Weekly research pass)
 
-**Seven changes adopted and three rejected from the week's research** (branch `claude/project-thread-8go41l`)
+**Eight changes adopted and three rejected from the week's research** (branch `claude/project-thread-8go41l`)
 
 Scheduled weekly pass. The research is in [jburnhams/prompts](https://github.com/jburnhams/prompts) on the same branch: Roblox's review agent (`code-review-approaches.md` §25), two Anthropic posts of 2026-12-16 and 17 (`anthropic-posts-2026.md` §10), Crush's tool budget (`agent-tool-surfaces.md` §11) and Claude Code 2.1.338 to 2.1.350 from Piebald's summaries. Each change has a row in `spec/keel/decisions.md` §14a.
 
