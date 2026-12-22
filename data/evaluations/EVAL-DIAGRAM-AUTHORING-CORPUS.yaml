@@ -9,9 +9,9 @@ hypothesis: HYP-AUTHORING-PARITY
 source: SRC-STRATA-AGENT-AUTHORING-CORPUS
 origin:
   repository: jburnhams/strata-agent
-  revision: 10b1766456727aeeff1a225a70a65851db842716
-  path: docs/progress.md
-  locator: 'experiment authoring-corpus-parity-20261221, run at strata-agent revision e2a4f16; progress log entry of 2026-12-21'
+  revision: e2a4f16edd0d5168c62a1da92b31a90e1dd3a04c
+  path: src/strataagent/diagrams/
+  locator: 'the revision the 120 runs used, experiment authoring-corpus-parity-20261221; the write-up is pinned in the source record'
 workload:
   dataset: the 30 public diagram briefs of strata-agent, five tiers of difficulty
   n: 60

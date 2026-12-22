@@ -68,6 +68,7 @@ code:
   path: tests/unit/test_review_policy.py
   url: https://github.com/jburnhams/strata-agent/blob/4048ff7a4c2ceee0b77fee8caacb21b2367ca739/tests/unit/test_review_policy.py
 missing:
+- "at the pinned revision, a later pass does not yet prefer a model that has not answered, nor record the models it served and avoided (strata-agent#214)"
 - >-
   Live proportional review allocation is still inactive by default, with no mature weighted live cohort.
   Explicit `profiles` now records weights/admission/provenance across the retained same-run retry/follow-up,

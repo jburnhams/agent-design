@@ -31,6 +31,10 @@ test('an unresolved citation in prose is rejected', () => {
   const d = fresh(); d.pages.overview.body += ' See [@EVAL-MADE-UP].';
   assert.ok(validate(d).errors.some((e) => e.includes('EVAL-MADE-UP')));
 });
+test('an unresolved citation in the design text is rejected, and named by its file', () => {
+  const d = fresh(); d.spec.find((s) => s.file === 'spec/review.md').body += ' See [@EVAL-MADE-UP].';
+  assert.ok(validate(d).errors.some((e) => e.includes('spec/review.md') && e.includes('EVAL-MADE-UP')));
+});
 test('a private source cannot carry a uri', () => {
   const d = fresh(); find(d, 'SRC-KEEL-SPEC').uri = 'https://example.com/x';
   assert.ok(validate(d).errors.some((e) => e.includes('private source')));

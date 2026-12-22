@@ -37,6 +37,7 @@ code:
   path: src/strataagent/vectorise/agent_harness.py
   url: https://github.com/jburnhams/strata-agent/blob/0eb9e233dd98072896a799c3ee4613fd22966e0d/src/strataagent/vectorise/agent_harness.py
 missing:
+- "at the pinned revision, a person's approved, edited or rejected verdict with a quick reason is not recorded"
 - additional legacy text-task and diagram-profile migration, including old/new candidate-decision, completion and replay parity
 - "a person's comparison of the two SVG paths, and an explanation of the shared path's lower universal quality, before the legacy path retires (the 30-brief comparison is EVAL-DIAGRAM-AUTHORING-CORPUS)"
 spec:

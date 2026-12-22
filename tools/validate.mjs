@@ -143,8 +143,7 @@ export function validate(data = load()) {
   ];
   const cited = new Set();
   // spec/ cites records too, so a citation there must resolve; it does not make an evaluation "used" (the site shows content/).
-  const spec = fs.readdirSync(path.join(ROOT, 'spec'), { recursive: true }).filter((f) => f.endsWith('.md'))
-    .map((f) => ({ text: fs.readFileSync(path.join(ROOT, 'spec', f), 'utf8'), file: `spec/${f}`, spec: true }));
+  const spec = data.spec.map((s) => ({ text: s.body, file: s.file, spec: true }));
   for (const { text, file, spec: inSpec } of [...prose, ...spec]) for (const m of text.matchAll(/\[@([A-Z]+-[A-Z0-9-]+)(?::[^\]]*)?\]/g)) {
     if (!inSpec) cited.add(m[1]);
     if (!has(m[1])) err(file, `citation [@${m[1]}] does not resolve`);

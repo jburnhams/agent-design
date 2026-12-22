@@ -10,14 +10,14 @@ rejected:
 - option: "Restore the validator for every review"
 - option: "Drop it for good"
 - option: "Run it as a benchmark arm first"
-rationale: "Benchmark precision is already about 91 to 94 percent, and the nearest mechanism measured (a version check) gained 2.5 points within noise, so a check on every review is not justified. Whether authors act on more of what is posted can only be read from live reviews, and Jonathan's rule since 2026-12-16 is to try review options on a share of real pull requests rather than run more trials."
+rationale: "The baseline arms already scored about 91 to 93 percent precision on the benchmark, and the nearest mechanism measured (a version check) gained 2.5 points within noise, so a check on every review is not justified. Whether authors act on more of what is posted can only be read from live reviews, and Jonathan's rule since 2026-12-16 is to try review options on a share of real pull requests rather than run more trials."
 evidence:
 - ref: EVAL-REVIEWBENCH-SMALL-OPTIONS
   relation: constrains
   scope: "57 PRs, one run per arm; appeal and version checks +2.5 precision points, t 1.2 and 1.4."
 - ref: EVAL-REVIEWBENCH-READ-LESS
   relation: constrains
-  scope: "Benchmark precision 90.0 to 94.0 percent without a validator, exploratory."
+  scope: "Baseline arms 91.9 and 90.8 percent precision on two prompts; no validator arm was run, exploratory."
 origin:
   ref: SRC-STRATA-AGENT-REVIEW-REALIGNMENT
   locator: "spec/review.md section 3a"

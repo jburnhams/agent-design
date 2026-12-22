@@ -204,8 +204,8 @@ to learn from and not as a stage every review pays for
   posted findings per review and cost. A person reads a sample of the held
   ones, because a wrongly held finding leaves no trace on the pull request.
 
-Why a share and not a default: posted precision on the benchmark is already
-about 91 to 94 percent [@EVAL-REVIEWBENCH-READ-LESS]
+Why a share and not a default: the baseline arms already score about 91 to 93
+percent precision on the benchmark [@EVAL-REVIEWBENCH-READ-LESS]
 [@EVAL-REVIEWBENCH-FREE-GROUP], and the nearest thing measured, a version
 check that drops findings, raised it 2.5 points within noise
 [@EVAL-REVIEWBENCH-SMALL-OPTIONS]. Benchmark precision counts matches with

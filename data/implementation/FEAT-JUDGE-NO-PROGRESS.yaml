@@ -26,6 +26,7 @@ code:
   path: src/strataagent/authoring/
   url: https://github.com/jburnhams/strata-agent/tree/0eb9e233dd98072896a799c3ee4613fd22966e0d/src/strataagent/authoring
 missing:
+- "at the pinned revision, a repeated complaint is not followed in gate kinds (rounds, stories and lessons)"
 - further adoption in other applicable keep-or-revert workloads
 - any matched baseline or real-task evaluation of utility or quality
 spec:
