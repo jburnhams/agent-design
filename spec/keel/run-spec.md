@@ -177,6 +177,7 @@ the assignment digest and the resolved identities for successful model
 executions. The profile remains a proportions draw, never size/difficulty
 routing [@DEC-REVIEW-LIVE-PROFILES] [@DEC-PIPELINE-OBSERVATION].
 
+### 3e. Deployment
 
 [`deployment.schema.json`](../../contracts/schemas/deployment.schema.json).
 The tier map, provider capabilities (`deferred_tools: native | client |

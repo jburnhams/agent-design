@@ -2,8 +2,8 @@
   "$id": "https://keel.example/schemas/pipeline-observation.schema.json",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$ref": "#/components/schemas/Observation",
-  "title": "PipelineRun state pipeline_observation",
-  "description": "Serialized PipelineRun.state_json['pipeline_observation']. Neutral stage lifecycle in a pipeline checkpoint, resolving to PipelineRun, AgentRun and result/artifact pointers. Legacy absence is explicitly incomplete; deterministic work has no synthetic LLM turn.",
+  "title": "PipelineRun pipeline_observation",
+  "description": "The PipelineRun.pipeline_observation field (pipeline.schema.json). strata-agent stores it under that key of its state_json column; pointers name the implementation's own durable records. Neutral stage lifecycle in a pipeline checkpoint, resolving to PipelineRun, AgentRun and result/artifact pointers. Legacy absence is explicitly incomplete; deterministic work has no synthetic LLM turn.",
   "components": {
     "schemas": {
       "Observation": {
@@ -34,7 +34,7 @@
           "agent_run_ids": {"type": "array", "items": {"type": "integer", "minimum": 0}, "uniqueItems": true},
           "input": {"anyOf": [{"$ref": "#/components/schemas/Reference"}, {"type": "null"}]},
           "result": {"anyOf": [{"$ref": "#/components/schemas/Reference"}, {"type": "null"}]},
-          "error": {"type": "string"},
+          "error": {"type": "string", "maxLength": 8000, "description": "The start of the failure, cut to 8000 characters. A summary for a reader, never a tool result or transcript."},
           "tolerated": {"type": "boolean"}
         }
       },

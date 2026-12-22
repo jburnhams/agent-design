@@ -368,6 +368,10 @@
     "PipelineRun": {
       "type": "object",
       "properties": {
+        "pipeline_observation": {
+          "$ref": "pipeline-observation.schema.json",
+          "description": "The versioned lifecycle of every stage attempt (../pipelines.md \u00a77g). Absent on a run made before it was captured."
+        },
         "id": {
           "$ref": "common.schema.json#/$defs/Id"
         },

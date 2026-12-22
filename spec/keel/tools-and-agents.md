@@ -285,9 +285,10 @@ is enforced:
 - **Children never run above their parent unless the template says
   so.** `clamp_to_parent` defaults to true. The retired review validator set it
   false on purpose: it ran `strong` under a `standard` orchestrator
-  (`../models.md` §7). The direct GitHub reviewers and large workers inherit
-  the selected live profile and resolved model without overriding their spawner [2026-12-20]. That is a template author's decision, visible in the
-  file, never a runtime one.
+  (`../models.md` §7). That is a template author's decision, visible in the
+  file, never a runtime one. (The direct GitHub reviewers are pipeline stages, not
+  sub-agents: each takes the profile and requested model frozen for the pull
+  request, `run-spec.md` §3.)
 - **A sub-agent's report reaches its spawner as data** *(added
   2026-10-26)*. The `Task` result is wrapped in a nonce-tagged
   `<subagent_report>` block carrying the lowest trust of anything that

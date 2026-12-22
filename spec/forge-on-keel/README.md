@@ -14,7 +14,7 @@ case shares. Each choice below is Forge's, made with what Keel provides.
 | [`forge.plan.template.json`](./forge.plan.template.json), [`forge.implement.template.json`](./forge.implement.template.json) | sibling templates; neither is a mode of the other |
 | [`forge.review.template.json`](./forge.review.template.json) | multi-stage review |
 | [`jira-plan-implement.pipeline.json`](./jira-plan-implement.pipeline.json), [`jira-assigned.trigger.json`](./jira-assigned.trigger.json) | plan → approved → implement, started by a Jira assignment |
-| [`pr-review-fix.pipeline.json`](./pr-review-fix.pipeline.json), [`pr-review.trigger.json`](./pr-review.trigger.json) | review a PR, then fix what its author approves |
+| [`pr-review-fix.pipeline.json`](./pr-review-fix.pipeline.json), [`pr-review.trigger.json`](./pr-review.trigger.json) | retired draft (its review stage uses the retired specialist template; the trigger is disabled): review a PR, then fix what its author approves |
 | [`prompts/`](./prompts) | Forge's prompts as registered text, derived from `../system-prompts.md`: plan, implement, the delegate, the review orchestrator, the reviewer (core and wrapper together), the validator |
 | [`reports/`](./reports) | Forge's report schemas, from `../formats.md` §3–§4 and `../risk.md` §2 |
 | [`registry.json`](./registry.json) | which file each prompt and report-schema ref resolves to |
@@ -31,8 +31,8 @@ case shares. Each choice below is Forge's, made with what Keel provides.
   whole-PR passes and, above the configured large threshold, disjoint-file
   workers. There is no specialist lens or model-validator fan-out. Review
   data read from Forge/Keel is untrusted; a stage's read-only tool catalogue
-  is independent of the agent named as a run target. The detailed dispatch
-  example above is illustrative, not deployed strata-agent code.
+  is independent of the agent named as a run target. The review
+  templates in this folder are retired drafts, not deployed strata-agent code.
 - **Plan approval** is gated and bound to the plan's hash, rather than
   auto-chained.
 - **Review runs as the service identity**; plan and implement run as the
@@ -54,7 +54,7 @@ The files are the mapping, and [`../keel/check.py`](../keel/check.py) passes on 
 | what Forge calls the coding modes | three templates: the base [`forge.coding`](./forge.coding.template.json) (`runnable: false`) and its siblings [`forge.plan`](./forge.plan.template.json) (read-only, `jira.comment` granted, `require_tool_called: AddComment`, strong tier) and `forge.implement` |
 | plan → implement handoff | pipeline [`jira.plan-implement`](./jira-plan-implement.pipeline.json), edge gated on `plan_hash` |
 | review, multi-stage | retired, non-authoritative migration draft; the accepted direct GitHub pipeline is in [`../review.md`](../review.md) |
-| review → fix | pipeline [`pr.review-fix`](./pr-review-fix.pipeline.json), approval by the PR author |
+| review → fix | retired draft: pipeline [`pr.review-fix`](./pr-review-fix.pipeline.json), approval by the PR author |
 | the `analyse` entrypoint (`../data.md` §2g) | no longer Forge's: it is [Lens](../lens-on-keel/README.md), a separate set of use cases |
 | "the job declares the tools; each sub-agent gets a subset" | `tools.groups` + `agents.*.grant`, R1 |
 | `AddComment` absent in `implement` | declared in `tools.groups`, not granted to the orchestrator |
@@ -85,9 +85,10 @@ retry, publication and follow-up. Failure retains provenance and cannot
 silently fall back into the other profile. No automatic repository-guide or
 retrospective-hint loader is implied by repository overviews or run knowledge.
 
-Large splitting remains uncapped: `.github/review.toml`
-`large.split_chars=0`, not `18000`. Workers own disjoint files, recursively
-cover each file under the existing `chunk_chars` guard, and are merged by
+A pull request over the size limits is split between workers and its ordinary
+comments are not capped. The optional split of a mid-size one is off
+(`review_split_chars` is 0, not 18,000). Workers own disjoint files, read an
+oversized file in pages, and are merged by
 ordinary finding rules. There is no specialist/model validator, artificial
 winner matrix or per-PR size router. See `DEC-REVIEW-LIVE-PROFILES` and
 `DEC-PIPELINE-OBSERVATION` for the pending runtime extensions.

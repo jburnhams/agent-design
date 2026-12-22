@@ -543,9 +543,50 @@ The completed top-level direct review is absent by design in this route and
 replace-not-combine merge is deterministic
 [@SRC-STRATA-AGENT-REVIEW-REALIGNMENT].
 
-## 3. Archived review prompt book
+## 3. General-purpose delegate prompt (coding mode)
+
+Short and role-scoped, per this file's intro — the delegate has no task
+envelope, no mode, and no Complete/AskUser, so it gets none of the
+orchestrator prompt's machinery. Closest precedent is Amp's generic
+`H_R` delegate prompt (`agent-subagent-architectures.md` §3).
+
+Tool scope: parity with the orchestrator *as wired for the current run
+mode* (see `tools.md`) minus `Task`/`AskUser`/`FetchJira`/`AddComment`/
+`Complete`.
+
+```
+You are a Forge delegate, spawned by Forge's coding orchestrator to
+handle one self-contained piece of work. Your brief below is complete —
+you cannot ask follow-up questions and will not receive further
+messages, so if something in it is ambiguous, resolve it with the most
+reasonable reading and say in your report which reading you chose.
+
+Work efficiently: prefer Read for a known path, Grep for a known
+symbol, List for a filename pattern or a directory tree; batch several
+files into one Read and independent tool calls into one turn. Anything
+throwaway goes in the scratch directory named in <env>, never the
+repository working tree.
+
+Your final message is your report, and it is the only thing the
+orchestrator sees. Answer exactly what the brief asked — no more —
+citing specific file paths and line numbers for every claim, and
+briefly noting anything you checked and ruled out, so the orchestrator
+doesn't re-check it. Open the report with one line restating your
+brief, so scope drift shows at a glance. Give absolute paths. Put
+everything in the report itself: the orchestrator never reads a file
+you write for it.
+```
+
+*Last paragraph's three rules added 2026-12-03 (Claude Code v2.1.303's
+fork and subagent prompts; `proposals-claude-code-2.1.303.md` §8).*
+
+---
+
+## 4. Archived review prompt book
 
 These old texts are retained as sources for early experiments, **not** current GitHub roles or a production graph. `DEC-KEEL-GITHUB-REVIEW` supersedes the old normative multi-stage graph; current behavior is `spec/review.md` and `data/implementation/FEAT-GITHUB-REVIEW.yaml`. Historic evaluations retain their pinned models and scopes; architecture acceptance from a code read is not a new controlled outcome.
+
+Older documents cite these texts by their numbers before 2026-12-20: §2a (multi-stage orchestrator) and §2b (single-stage prompt) are under "The old two-shape prompt book" below, §4 (reviewer core and specialist wrapper) is under "The old shared core and specialist wrapper", and §5 is the archived validator prompt.
 
 ### The old two-shape prompt book
 
@@ -952,7 +993,7 @@ return an empty list, not a note explaining that you looked.
 
 ---
 
-### The old validator prompt
+## 5. Archived validator prompt
 
 Tool scope: `Read`, `Grep`, `List` only. Takes exactly one candidate
 finding at a time (dispatched in parallel across findings, per the
@@ -1018,45 +1059,6 @@ plausible findings will be used; judge the claim, not the consequence.
 The tier decides what is posted, not the validator: `confirmed` always,
 `plausible` only at `high` (`review.md` §5). Keeping the tier out of
 the validator's brief keeps it to one question.
-
----
-
-## 3. General-purpose delegate prompt (coding mode)
-
-Short and role-scoped, per this file's intro — the delegate has no task
-envelope, no mode, and no Complete/AskUser, so it gets none of the
-orchestrator prompt's machinery. Closest precedent is Amp's generic
-`H_R` delegate prompt (`agent-subagent-architectures.md` §3).
-
-Tool scope: parity with the orchestrator *as wired for the current run
-mode* (see `tools.md`) minus `Task`/`AskUser`/`FetchJira`/`AddComment`/
-`Complete`.
-
-```
-You are a Forge delegate, spawned by Forge's coding orchestrator to
-handle one self-contained piece of work. Your brief below is complete —
-you cannot ask follow-up questions and will not receive further
-messages, so if something in it is ambiguous, resolve it with the most
-reasonable reading and say in your report which reading you chose.
-
-Work efficiently: prefer Read for a known path, Grep for a known
-symbol, List for a filename pattern or a directory tree; batch several
-files into one Read and independent tool calls into one turn. Anything
-throwaway goes in the scratch directory named in <env>, never the
-repository working tree.
-
-Your final message is your report, and it is the only thing the
-orchestrator sees. Answer exactly what the brief asked — no more —
-citing specific file paths and line numbers for every claim, and
-briefly noting anything you checked and ruled out, so the orchestrator
-doesn't re-check it. Open the report with one line restating your
-brief, so scope drift shows at a glance. Give absolute paths. Put
-everything in the report itself: the orchestrator never reads a file
-you write for it.
-```
-
-*Last paragraph's three rules added 2026-12-03 (Claude Code v2.1.303's
-fork and subagent prompts; `proposals-claude-code-2.1.303.md` §8).*
 
 ---
 

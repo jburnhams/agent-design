@@ -99,7 +99,7 @@ their own, and wiring is a separate, versioned thing.
 | plan → implement (`../formats.md` §6) | pipeline [`jira.plan-implement`](../forge-on-keel/jira-plan-implement.pipeline.json) | `complete`, `planned` | `implement` | `plan` | `approval`, `bind: plan_hash` (gated), or `auto` (auto-chained) |
 | HandOff `too_complex` (`../models.md` §4b) | pipeline [`lens`](../lens-on-keel/lens.pipeline.json) | `handoff`, reason | `investigate` | `prior_attempt` | `auto` |
 | HandOff `report_requested` | pipeline `lens` | `handoff`, reason | `report` | `prior_attempt`, `artifacts` | `auto` |
-| review → fix (`../medium.md` §1b) | pipeline [`pr.review-fix`](../forge-on-keel/pr-review-fix.pipeline.json) | `complete`, `done`, an expression on findings | `fix` | `findings` | `approval` by the PR author |
+| review → fix (`../medium.md` §1b; a retired draft, kept to show the edge) | pipeline [`pr.review-fix`](../forge-on-keel/pr-review-fix.pipeline.json) | `complete`, `done`, an expression on findings | `fix` | `findings` | `approval` by the PR author |
 
 The rules that keep this safe, for both kinds:
 

@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "complete": false,
+  "active_attempt_id": "999999999999999999999999",
+  "attempts": [
+    {
+      "attempt_id": "999999999999999999999999",
+      "stage": "review",
+      "stage_index": 1,
+      "ordinal": 1,
+      "kind": "agent",
+      "cause": "legacy_resume",
+      "disposition": "running",
+      "started_at": "2026-12-20T12:01:00Z",
+      "finished_at": null,
+      "agent_run_ids": [
+        42
+      ],
+      "input": null,
+      "result": null,
+      "error": "",
+      "tolerated": false
+    }
+  ]
+}

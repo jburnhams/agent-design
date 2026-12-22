@@ -2,7 +2,7 @@ id: DEC-KEEL-GITHUB-REVIEW
 kind: decision
 title: Review GitHub pull requests from the exact head SHA, with confined tools and a line-anchor gate
 status: accepted
-date: '2026-12-20'
+date: '2026-12-06'
 decided_by: owner
 owner: jburnhams
 chosen: The accepted GitHub pipeline is deterministic exact-head context -> ordinary direct read-only review ->
@@ -35,7 +35,7 @@ evidence:
 - ref: SRC-STRATA-AGENT-REVIEW-REALIGNMENT
   relation: supports
   scope: Source/tests read at pinned c2c04b2; mechanism checked, no new outcome trial.
-supersedes_note: Retires the specialist/model-validator graph from spec/review.md and spec/system-prompts.md. The
+supersedes_note: Amended 2026-12-20. Retires the specialist/model-validator graph from spec/review.md and spec/system-prompts.md. The
   checked-in Forge specialist files are non-authoritative retained migration sketches; generic sub-agents remain
   for unrelated work. Adds pipeline observation and immutable live-profile requirements without lowering the original
   trusted boundary, exact-head, anchor, publication or follow-up requirements. Older replay evidence is not a model

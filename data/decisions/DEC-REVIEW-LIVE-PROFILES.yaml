@@ -24,8 +24,8 @@ rationale: Repeat measurements motivate measuring extended on real incoming revi
 evidence:
 - ref: EVAL-REVIEW-HINTS-AND-REPEATS
   relation: motivates
-  scope: 57 PRs, three reruns per arm; extended measured recall +0.048 high-gold, exploratory and not live cohort
-    proof.
+  scope: 204 PRs with a high gold finding, three runs per arm; extended measured recall +0.048 high-gold, exploratory
+    and not live cohort proof.
 - ref: EVAL-REVIEW-ROUTER-REPLAYS
   relation: constrains
   scope: No reliable replay-correlated size or finding-count routing signal; keep PR-stable live strata.

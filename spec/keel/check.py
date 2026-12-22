@@ -651,7 +651,7 @@ def _pipeline_observation_invariants(filename, doc):
     if not isinstance(attempts, list) or doc.get("version") != 1:
         return
     ids, ordinals, running, previous = set(), {}, [], None
-    row_tolerated_dispositions = {"failed", "tolerated", "skipped"}
+    row_tolerated_dispositions = {"failed", "tolerated", "skipped", "interrupted"}
     for row in attempts:
         if not isinstance(row, dict):
             continue
@@ -703,6 +703,8 @@ def _pipeline_observation_invariants(filename, doc):
 def pipeline_observation_self_test(docs):
     deterministic = copy.deepcopy(docs["pipeline-observation.deterministic.v1.json"])
     agent = copy.deepcopy(docs["pipeline-observation.agent.v1.json"])
+    running = copy.deepcopy(docs["pipeline-observation.running.v1.json"])
+    live = len(running["attempts"]) - 1
     bad = []
     mutations = [
         ("deterministic cannot invent an agent turn", deterministic, {("attempts", 0, "agent_run_ids"): [1]}),
@@ -711,6 +713,10 @@ def pipeline_observation_self_test(docs):
         ("no fabricated success/incomplete enum", agent, {("attempts", 0, "disposition"): "observation_incomplete"}),
         ("active must match the sole running attempt", agent, {("active_attempt_id",): "a" * 24}),
         ("digest of referenced snapshot", agent, {("attempts", 0, "result", "sha256"): "0" * 64}),
+        ("a running attempt with a finish", running, {("attempts", live, "finished_at"): "2026-12-20T13:00:00Z"}),
+        ("a running attempt that is not the active one", running, {("active_attempt_id",): None}),
+        ("two running attempts", running, {("attempts", 0, "disposition"): "running", ("attempts", 0, "finished_at"): None}),
+        ("an error over the bound", docs["pipeline-observation.failed-observation.v1.json"], {("attempts", 0, "error"): "x" * 8001}),
         ("finish before start", deterministic, {("attempts", 0, "started_at"): "2026-12-20T12:00:02Z"}),
     ]
     for label, original, changes in mutations:
@@ -731,9 +737,10 @@ def pipeline_observation_self_test(docs):
         before = len(errors)
         validate("pipeline-observation self-test", "pipeline-observation.schema.json", item)
         _pipeline_observation_invariants("pipeline-observation self-test", item)
-        if len(errors) == before:
+        rejected = len(errors) > before
+        del errors[before:]  # the expected rejections; the verdict is added after, so it is not deleted with them
+        if not rejected:
             err("pipeline-observation self-test", f"failed to reject {label}")
-        del errors[before:]
 
 
 def main():

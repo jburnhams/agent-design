@@ -18,15 +18,15 @@
     },
     "forge.review.multi-stage@1": {
       "file": "prompts/forge.review.multi-stage.v1.md",
-      "derived_from": "../system-prompts.md \u00a72 (historical; retired for service GitHub review, see spec/review.md) \u2014 RETIRED historical example, not service GitHub review."
+      "derived_from": "../system-prompts.md \u00a74 (archived multi-stage prompt; retired, not the GitHub reviewer of \u00a72)"
     },
     "forge.reviewer@1": {
       "file": "prompts/forge.reviewer.v1.md",
-      "derived_from": "../retired historical specialist role, not the direct service reviewer in system-prompts.md \u00a72a \u2014 RETIRED historical example, not service GitHub review."
+      "derived_from": "../system-prompts.md \u00a74 (archived reviewer core and specialist wrapper; retired, not the GitHub reviewer of \u00a72)"
     },
     "forge.validator@1": {
       "file": "prompts/forge.validator.v1.md",
-      "derived_from": "../retired historical validator role, not the direct service reviewer in system-prompts.md \u00a72a \u2014 RETIRED historical example, not service GitHub review."
+      "derived_from": "../system-prompts.md \u00a75 (archived validator prompt; retired, not the GitHub reviewer of \u00a72)"
     }
   },
   "report_schemas": {

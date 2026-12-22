@@ -5,7 +5,7 @@ design_status: accepted
 implementation: partial
 evidence_level: exploratory
 decisions: []
-last_verified: '2026-12-18'
+last_verified: '2026-12-22'
 verified_by: read the code on strata-agent main at 915ef11 on 2026-12-18; not executed, CI not re-checked; 2026-12-20
   scoped observation design change not re-stamped as runtime status
 note: >-
@@ -26,4 +26,8 @@ missing:
 - "complete versioned lifecycle observation linkage under spec/keel/pipelines.md \xA77g and immutable profile/provider\
   \ context under spec/keel/triggers-and-runs.md \xA710"
 spec:
+- spec/keel/pipelines.md
 - spec/keel/triggers-and-runs.md
+checked_design:
+  spec/keel/pipelines.md: c52b1ecd0cd0
+  spec/keel/triggers-and-runs.md: 8ef051401b4f

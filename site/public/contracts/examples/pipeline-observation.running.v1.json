@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "complete": true,
+  "active_attempt_id": "dddddddddddddddddddddddd",
+  "attempts": [
+    {
+      "attempt_id": "cccccccccccccccccccccccc",
+      "stage": "context",
+      "stage_index": 0,
+      "ordinal": 1,
+      "kind": "deterministic",
+      "cause": "initial",
+      "disposition": "completed",
+      "started_at": "2026-12-20T12:00:00Z",
+      "finished_at": "2026-12-20T12:00:02Z",
+      "agent_run_ids": [],
+      "input": {
+        "pointer": "pipeline_runs.state_json#/data",
+        "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "value": {},
+        "truncated": false
+      },
+      "result": {
+        "pointer": "pipeline_runs.state_json#/data/context",
+        "sha256": "48d95dd1f1bd8d75b9a162143a73d57c2b9cc66de18efa76f27dfb61b37df9a1",
+        "value": {
+          "head_sha": "exact-head-digest"
+        },
+        "truncated": false
+      },
+      "error": "",
+      "tolerated": false
+    },
+    {
+      "attempt_id": "dddddddddddddddddddddddd",
+      "stage": "review",
+      "stage_index": 1,
+      "ordinal": 1,
+      "kind": "agent",
+      "cause": "initial",
+      "disposition": "running",
+      "started_at": "2026-12-20T12:01:00Z",
+      "finished_at": null,
+      "agent_run_ids": [
+        42,
+        43
+      ],
+      "input": {
+        "pointer": "pipeline_runs.state_json#/data",
+        "sha256": "5ec46df0adcbd102f26336e46dedd7f0b306bae3c8a731dab17cbcd68dfd5b63",
+        "value": {
+          "task": "inspect exact checkout",
+          "profile": "normal"
+        },
+        "truncated": false
+      },
+      "result": null,
+      "error": "",
+      "tolerated": false
+    }
+  ]
+}
