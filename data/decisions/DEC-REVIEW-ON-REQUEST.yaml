@@ -1,0 +1,20 @@
+id: DEC-REVIEW-ON-REQUEST
+kind: decision
+title: "Large and follow-up reviews run only when asked"
+status: accepted
+date: '2026-12-22'
+decided_by: owner
+owner: jburnhams
+chosen: "Only the first review of a pull request within the size limits starts by itself. A later push to a reviewed pull request, and one that would be split between reviewers, are recorded as skipped with a comment that says how to ask, and are reviewed when someone allowed to does. Two settings turn the automatic starts back on; they are not part of a review's frozen configuration."
+rejected:
+- option: "Review every push and every large pull request automatically, as before"
+- option: "Remove follow-up or large reviews"
+- option: "Skip them without saying so on the pull request"
+rationale: "Jonathan (2026-12-22): they are most of the review spend, so they should need an explicit comment. The cost is that a fault introduced by a later push is not read unless someone asks, which has not been measured."
+basis: "Owner's choice on spend. The share of spend is stated in strata-agent#215's changelog entry, not in an evaluation record."
+origin:
+  ref: SRC-STRATA-AGENT-REVIEW-REALIGNMENT
+  locator: "spec/review.md section 1; strata-agent#215"
+supersedes_note: "Supersedes the automatic start of large reviews (spec/review.md section 2a) and of follow-ups (section 7d). How either one runs is unchanged."
+features:
+- FEAT-GITHUB-REVIEW

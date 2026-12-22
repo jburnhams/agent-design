@@ -4,9 +4,10 @@
 
 **Bring the design into line with strata-agent for code review, rounds and SVG authoring** (branch `claude/project-thread-aftx63`)
 
-Jonathan asked for the differences between `strata-agent` and this design to be settled, code review, rounds and SVG authoring first. The code is in [strata-models#401](https://github.com/jburnhams/strata-models/pull/401) and [strata-agent#214](https://github.com/jburnhams/strata-agent/pull/214) and the pull request that follows it. Each change has a row in `spec/keel/decisions.md` §14a.
+Jonathan asked for the differences between `strata-agent` and this design to be settled, code review, rounds and SVG authoring first. The code is in [strata-models#401](https://github.com/jburnhams/strata-models/pull/401) and [strata-agent#214](https://github.com/jburnhams/strata-agent/pull/214) and [strata-agent#216](https://github.com/jburnhams/strata-agent/pull/216). Each change has a row in `spec/keel/decisions.md` §14a.
 
 - `spec/review.md`: a later pass prefers a model that has not answered yet (§3). A second-model check of the findings returns as an off-by-default share of live reviews (§3a, **new**, not built); this amends the 2026-12-20 text that said there is no validator.
+- `spec/review.md` §1: large and follow-up reviews wait to be asked, as built in [strata-agent#215](https://github.com/jburnhams/strata-agent/pull/215); **new** `DEC-REVIEW-ON-REQUEST`.
 - `spec/medium.md` §3e: how acted-on is read from the two commits, and when it is `unknown`.
 - `spec/keel/tools-and-agents.md` §4j: an author may not hide a fault, a repeated complaint is followed in gate kinds, and a person's approve, edit or reject is recorded with a quick reason.
 - `spec/round-review.md` (**new**): round review, batch triage and Etch's drawing requests, which were built without design text.

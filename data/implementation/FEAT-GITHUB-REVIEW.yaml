@@ -9,6 +9,7 @@ decisions:
 - DEC-REVIEW-MODEL-POLICY
 - DEC-REVIEW-LIVE-PROFILES
 - DEC-REVIEW-SECOND-PASS-MODEL
+- DEC-REVIEW-ON-REQUEST
 last_verified: '2026-12-21'
 verified_by: >-
   Read the bounded observation, explicit profile rollout, settled usage, resumption and sampled reporting

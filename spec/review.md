@@ -22,7 +22,22 @@ a required review stage and must not be represented as executed behavior
 A review starts from a configured GitHub trigger, an explicit request or a
 follow-up. Deterministic code obtains the exact head, merge base, changed
 files, comments, carry and frozen options. A single direct reviewer reads
-that envelope and the checkout. The resulting graph is:
+that envelope and the checkout.
+
+**What starts without being asked** *(2026-12-22, Jonathan)*. Only the first
+review of a pull request within the size limits. A later push to a reviewed
+pull request, and one that would be split between reviewers (§2a), wait for a
+request: a mention of the bot by someone allowed to ask, or the command line.
+They were most of the review spend. The head is recorded as skipped, and one
+comment on the pull request says so and how to ask, so silence is never read
+as a clean review. A request is for the head as it is when taken up; the next
+push waits again, and a requested review that fails is retried without asking
+twice. Two settings turn the automatic starts back on. They decide whether a
+review starts, not how it runs, so they are no part of its frozen
+configuration; live comparisons must read follow-ups and large reviews as
+asked for, not as every one that occurred [@DEC-REVIEW-ON-REQUEST].
+
+The resulting graph is:
 
 ```text
 GitHub / specified head
@@ -664,7 +679,7 @@ Worked example: `examples/review-envelope-initial.md`.
 
 #### 2a. Very large pull requests *(adopted 2026-12-12)*
 
-A diff over 1,500 added plus deleted lines or 40 files is reviewed, not skipped. The harness cuts the changed files, in patch order, into at most
+A diff over 1,500 added plus deleted lines or 40 files is reviewed when someone asks for it (§1, since 2026-12-22; it was automatic before). The harness cuts the changed files, in patch order, into at most
 8 contiguous groups of about 60,000 diff characters each (a file is never split across groups, and one over-long line is cut with a marker). One
 reviewer per group reads its group's diff in pages (the first page in its opening message, a `DiffPage` tool for the rest), may read any file, and
 may report only on its own files (the completion gate refuses a finding outside them). The harness pools the groups' findings by the same
