@@ -650,7 +650,7 @@ def _pipeline_observation_invariants(filename, doc):
     attempts = doc.get("attempts")
     if not isinstance(attempts, list) or doc.get("version") != 1:
         return
-    ids, ordinals, running, previous = set(), {}, [], None
+    ids, ordinals, running, previous, linked = set(), {}, [], None, set()
     row_tolerated_dispositions = {"failed", "tolerated", "skipped", "interrupted"}
     for row in attempts:
         if not isinstance(row, dict):
@@ -681,6 +681,12 @@ def _pipeline_observation_invariants(filename, doc):
             err(filename, f"invalid attempt timestamps: {exc}")
         if row.get("kind") == "deterministic" and row.get("agent_run_ids"):
             err(filename, "deterministic stage cannot have an agent run")
+        runs = row.get("agent_run_ids") or []
+        if linked & set(runs):  # a run belongs to the attempt that made it; a reused result names none
+            err(filename, "an agent run is linked by more than one attempt")
+        linked |= set(runs)
+        if (row.get("disposition") == "tolerated") != (row.get("tolerated") is True) and row.get("disposition") != "failed":
+            err(filename, "the tolerated marker and disposition disagree")
         if row.get("disposition") not in row_tolerated_dispositions and row.get("error"):
             err(filename, "non-failure/tolerated/skip must not claim an error")
         for name in ("input", "result"):
@@ -689,8 +695,8 @@ def _pipeline_observation_invariants(filename, doc):
                 continue
             if ref.get("truncated") and ref.get("value") is not None:
                 err(filename, "oversized snapshot was not elided")
-            if ref.get("value") is not None:
-                canonical = json.dumps(ref["value"], sort_keys=True, separators=(",", ":"), default=str).encode()
+            if not ref.get("truncated") or ref.get("value") is not None:  # a JSON null has a digest too; only an elided one is unread
+                canonical = json.dumps(ref.get("value"), sort_keys=True, separators=(",", ":"), default=str).encode()
                 if hashlib.sha256(canonical).hexdigest() != ref.get("sha256"):
                     err(filename, "snapshot digest does not match canonical value")
                 if len(canonical) > 8192:
@@ -717,6 +723,10 @@ def pipeline_observation_self_test(docs):
         ("a running attempt that is not the active one", running, {("active_attempt_id",): None}),
         ("two running attempts", running, {("attempts", 0, "disposition"): "running", ("attempts", 0, "finished_at"): None}),
         ("an error over the bound", docs["pipeline-observation.failed-observation.v1.json"], {("attempts", 0, "error"): "x" * 8001}),
+        ("a tolerated failure without its marker", docs["pipeline-observation.tolerated.v1.json"], {("attempts", 0, "tolerated"): False}),
+        ("a completed attempt marked tolerated", agent, {("attempts", 0, "tolerated"): True}),
+        ("a null snapshot with another value's digest", agent, {("attempts", 0, "result", "value"): None}),
+        ("one agent run in two attempts", docs["pipeline-observation.interrupted-reuse.v1.json"], {("attempts", 1, "agent_run_ids"): [42]}),
         ("finish before start", deterministic, {("attempts", 0, "started_at"): "2026-12-20T12:00:02Z"}),
     ]
     for label, original, changes in mutations:

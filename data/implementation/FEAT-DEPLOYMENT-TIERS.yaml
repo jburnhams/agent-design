@@ -14,5 +14,5 @@ spec:
 - spec/review.md
 checked_design:
   data/decisions/DEC-REVIEW-MODEL-POLICY.yaml: eced76e70a4e
-  spec/keel/run-spec.md: 4cbe3d16973a
-  spec/review.md: 8fca2f3fa02a
+  spec/keel/run-spec.md: b591d7a929f3
+  spec/review.md: 7f1b34c5429b

@@ -106,7 +106,8 @@ The complete gate checks required findings, field types/shape, changed-file
 path, anchored line/range, duplicates and any configured finding limit. It
 is not semantic proof, independent validation, or evidence that every tool
 was used. Findings on unchanged surrounding code belong in the result only
-when a changed line causes the defect and that changed line is the anchor.
+when a change in this PR causes the defect, anchored on any new-file line the
+diff shows (added, changed, or unchanged context inside a hunk).
 During follow-up the first review's full diff, incremental diff and named
 thread updates have separate required evidence. Unposted findings are
 carried explicitly as still valid, fixed or wrong. Unread/dropped coverage
@@ -148,7 +149,7 @@ are paged and honestly reported when unread. The skipped top-level reviewer
 is replaced by completed worker findings in deterministic merge.
 `split_chars=0` disables optional mid-size splitting and large-PR splitting
 has no 18,000-character default. Both thresholds and large publication remain
-unchanged by live-profile work [@SRC-STRATA-AGENT-REVIEW-REALIGNMENT] [@EVAL-REVIEWBENCH-LARGE-PRS].
+unchanged by live-profile work [@SRC-STRATA-AGENT-REVIEW-REALIGNMENT] [@EVAL-REVIEWBENCH-LARGE-PR].
 
 Pooling retains each candidate's stage and rank before choosing grouped
 representatives. Postable groups combine same-file findings within three
@@ -333,11 +334,11 @@ The evidence read before this alignment remains distinct:
 - multiple fixed-revision prompt/one-shot efforts informed the ordinary
   reviewer, with exploratory known-bug and ReviewBench limits. They did not
   run the current small live group as one uniform arm
-  [@EVAL-REVIEW-PROMPT-C] [@EVAL-REVIEW-ONESHOT-CHEAP];
+  [@EVAL-REVIEWBENCH-PROMPT-V3] [@EVAL-REVIEW-ONESHOT-CHEAP];
 - large-disjoint-file splitting and complete-link pool behavior remain
   accepted current mechanisms, while mixed/missing large/capped experiments
   are not evidence of a systematic current findings-drop bug
-  [@EVAL-REVIEWBENCH-LARGE];
+  [@EVAL-REVIEWBENCH-LARGE-PR];
 - hint and repeated-finding models, router/replay diagnostics and four-agent
   source analyses have their recorded sample, maturity and external-validity
   limitations; they neither authorize rebuilding validation nor license
@@ -490,7 +491,7 @@ This is the *second* conditional specialist, not the first: `conventions` is
 already skipped when step 2 finds no project-conventions file scoped to the
 changed paths, on identical reasoning — "its whole job is quoting
 documented rules, so with nothing to quote it can only return an empty list
-at the cost of a full sub-agent run" ([archived multi-stage orchestrator](./system-prompts.md#the-old-multi-stage-orchestrator)). `visual`
+at the cost of a full sub-agent run" ([archived multi-stage orchestrator](./system-prompts.md#old-multi-stage-orchestrator)). `visual`
 inherits an established pattern rather than introducing one, which is the
 better argument for it.
 
@@ -1292,7 +1293,7 @@ attention tier, `risk.md` §5, because a three-line change to a
 permission check deserves the deep pass more than a two-thousand-line
 rename); nothing in the wire formats differs between them:
 
-- **Multi-stage** ([archived multi-stage orchestrator](./system-prompts.md#the-old-multi-stage-orchestrator) — the reference shape): a
+- **Multi-stage** ([archived multi-stage orchestrator](./system-prompts.md#old-multi-stage-orchestrator) — the reference shape): a
   pure orchestrator fans out to parallel role specialists, then
   dedups, validates, delivers, reports. The pipeline as originally
   designed.

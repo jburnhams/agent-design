@@ -1,7 +1,7 @@
 # System prompts
 
 The coding prompt is §1 and the accepted direct review caller contract is §2.
-The archived review prompt book in §3 preserves the retired multi-stage and
+The archived review prompt book in §4 preserves the retired multi-stage and
 single-stage shapes and their reviewer/validator sub-agents as research, not
 current review execution [@DEC-KEEL-GITHUB-REVIEW]. Each archived sub-agent runs
 under its own short, role-scoped prompt rather than inheriting the
@@ -526,9 +526,10 @@ facts that conflict with current deterministic envelope facts.
 Ask the reviewer to review changed behavior and explicitly respond to each
 named earlier thread and carried finding. Valid/fixed/wrong, issue/code
 change and proposed action are represented through the package's completion
-schema, not authority to directly resolve or publish. New findings outside
-the scoped incremental diff require the explicit blocker exception; an
-unread span remains unread. Carry a posted review's real identifiers and
+schema, not authority to directly resolve or publish. Under the default
+`delta` scope, new findings outside the scoped incremental diff require the
+explicit blocker exception; a same-head second look, or the `anywhere` scope,
+allows them on any line of the diff. An unread span remains unread. Carry a posted review's real identifiers and
 outcome, but classify no reaction as author acceptance
 [@DEC-KEEL-REVIEW-RESUME] [@DEC-REVIEW-LIVE-PROFILES].
 

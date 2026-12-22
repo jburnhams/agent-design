@@ -166,9 +166,11 @@ and requested alias are also frozen. `dataclasses.replace()` cannot fill an
 assignment after execution begins; `*spec` replacement replaces the entire
 frozen value. No pipeline/type-dependent key is required.
 
-A `RunSpec` for a pass, file worker, retry or continuation repeats the
-assignment and original resolved model/provider, and links it to the immutable
-`RunSpec` digest in its observation. A follow-up adopts the original
+The assignment lives only in that execution context, which is the harness's own
+record and not part of the `RunSpec` contract: the closed `RunSpec` schema has
+no field for it. The context of a pass, file worker, retry or continuation
+repeats the assignment and original resolved model/provider, and its
+observation links it to the immutable `RunSpec` digest. A follow-up adopts the original
 cohort/profile, even when it uses its explicitly separate responder model
 selection; it cannot prescribe the reviewer that produced the original run.
 Missing actual provider identity or an unbound profile is a provenance or
