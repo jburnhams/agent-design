@@ -1,0 +1,21 @@
+id: DEC-KEEL-TOOL-FOOTPRINT
+kind: decision
+title: An agent's loaded tools fit a byte budget, name only tools it has, and use no required mode switch
+status: accepted
+date: '2026-12-21'
+decided_by: weekly-pass
+owner: jburnhams
+chosen: 'Rendered descriptions plus input schemas of an agent''s loaded tools fit defaults.policy.tool_footprint_budget (24 KiB) or publish warns; a description naming a tool the agent lacks is a publish error; no harness tool has a required field switching it between unrelated jobs.'
+rejected:
+- option: A hard failure over budget (Crush's test)
+- option: No budget
+- option: Per-tool caps
+rationale: Every byte of the surface is sent on every request; a warning rather than a failure because MCP servers' descriptions are not Keel's to write. The number is Crush's, not derived.
+evidence:
+- ref: SRC-CRUSH-TOOL-FOOTPRINT
+  relation: motivates
+  scope: the 24 KiB budget test and the two measured description and schema rules
+origin:
+  ref: SRC-KEEL-DECISION-LOG
+  locator: §14a row "Tool footprint budget"
+supersedes_note: Adds publish rule R22; supersedes nothing.

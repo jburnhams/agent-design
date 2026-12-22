@@ -1,0 +1,14 @@
+id: SRC-ROBLOX-REVIEW-AGENT
+kind: source
+title: Roblox's code review agent, parts 1 and 2 (newsroom, 2026-12-14)
+type: vendor-engineering-post
+origin:
+  repository: about.roblox.com
+  path: newsroom/2026/12/how-roblox-uses-ai-to-review-30000-code-changes-a-week
+  locator: approval policies as code, kill switches, acceptance and LGTM alignment measures; part 2 at newsroom/2026/12/part-2-how-we-build-verify-and-scale-the-code-review-agent (evaluation set)
+  url: https://about.roblox.com/newsroom/2026/12/how-roblox-uses-ai-to-review-30000-code-changes-a-week
+uri: https://about.roblox.com/newsroom/2026/12/how-roblox-uses-ai-to-review-30000-code-changes-a-week
+access: public
+review_status: read
+synthesis: false
+note: Read 2026-12-21 through a fetch agent that returned summaries and short quotes. Self-report on an internal system; no model names or ablations; figures carry differing periods (for example 15% of merged PRs approved without a person, Nov 10 to Dec 9, 2026; acceptance 24% to 77%, Sep 11 to Dec 9, 2026).

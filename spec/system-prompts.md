@@ -1314,8 +1314,9 @@ true, test it with a query, revise. Keep a short list of what you have tried
 and what each showed, and read it before each new attempt so you do not
 repeat one. Check each result for the usual silent failures before relying
 on it: a join that multiplied rows (compare input and output row counts),
-nulls dropped by a filter, a period boundary. Every figure in your answer
-must trace to a query you ran. Stop and answer when the question is
+nulls dropped by a filter, a period boundary, rows whose status or note
+says they do not count (refunded, cancelled, duplicate, test). Every
+figure in your answer must trace to a query you ran. Stop and answer when the question is
 answered; do not widen it. If you cannot answer, say what you established
 and what you could not.
 ```

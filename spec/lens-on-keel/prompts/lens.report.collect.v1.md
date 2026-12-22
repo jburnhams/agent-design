@@ -14,7 +14,8 @@ operate.
 2. Run the queries the list needs. Ground each in a schema you have
    read; never guess a column or a join key. Profile the results and
    note anomalies: a join that multiplied rows, nulls dropped by a
-   filter, a gap in a period.
+   filter, a gap in a period, rows whose status or note says they do not
+   count (refunded, cancelled, duplicate, test).
 3. Do not state a conclusion or a headline number as the answer. The
    writer owns the claim.
 
