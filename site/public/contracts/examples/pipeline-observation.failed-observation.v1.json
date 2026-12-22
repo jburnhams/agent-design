@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "complete": true,
+  "active_attempt_id": null,
+  "attempts": [
+    {
+      "attempt_id": "aaaaaaaaaaaaaaaaaaaaaaaa",
+      "stage": "context",
+      "stage_index": 0,
+      "ordinal": 1,
+      "kind": "deterministic",
+      "cause": "initial",
+      "disposition": "failed",
+      "started_at": "2026-12-20T12:00:00Z",
+      "finished_at": "2026-12-20T12:00:01Z",
+      "agent_run_ids": [],
+      "input": {
+        "pointer": "pipeline_runs.state_json#/data",
+        "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "value": {},
+        "truncated": false
+      },
+      "result": null,
+      "error": "observation checkpoint refused after interrupted prior invocation",
+      "tolerated": false
+    }
+  ]
+}

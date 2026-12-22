@@ -6,13 +6,13 @@ implementation: not-started
 evidence_level: untested
 decisions:
 - DEC-REVIEW-MODEL-POLICY
-last_verified: '2026-12-18'
-verified_by: searched strata-agent main at 915ef11 on 2026-12-18 (llm.py, engine.py); not executed
-note: >-
-  Model choice goes through strata-models roles; no Deployment resource or tier map found. What exists
-  instead is a named fallback (a model name followed by a group to fall back to, llm.py with_fallback, #150),
-  a run pinned to the model that answered (#100) and the context ladder of FEAT-CONTEXT-OVERFLOW. The review
-  model policy is a decision, DEC-REVIEW-MODEL-POLICY. (Absence of a Deployment resource established by
-  searching the source on 2026-12-18; an unreferenced file would be missed.)
+last_verified: '2026-12-22'
+verified_by: Read review live settings/runtime, model resolution and archive at c2c04b2f23a67cd7b9f4ac216a59eb8a83f5fcb4; scoped profile/provider audit, not full generic Deployment implementation check
+note: Model choice goes through strata-models roles; no Deployment resource or tier map found. The existing resolver (src/strataagent/llm.py, src/strataagent/reviewdata/archive.py) uses global defaults with history/fallback, including an actual model identity on AgentRun/archive. This is not an enabled normal/extended live profile or full assignment binding. Evaluation free remains a distinct experimental group.
+spec:
+- spec/keel/run-spec.md
+- spec/review.md
 checked_design:
-  data/decisions/DEC-REVIEW-MODEL-POLICY.yaml: d397fd9c1c7d
+  data/decisions/DEC-REVIEW-MODEL-POLICY.yaml: eced76e70a4e
+  spec/keel/run-spec.md: b591d7a929f3
+  spec/review.md: 7f1b34c5429b

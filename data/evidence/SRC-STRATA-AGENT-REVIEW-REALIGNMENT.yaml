@@ -1,0 +1,13 @@
+id: SRC-STRATA-AGENT-REVIEW-REALIGNMENT
+kind: source
+title: strata-agent GitHub review implementation and durable run context
+type: source-code
+origin:
+  repository: jburnhams/strata-agent
+  revision: c2c04b2f23a67cd7b9f4ac216a59eb8a83f5fcb4
+  path: src/strataagent/review
+  locator: 'Read at this revision on 2026-12-20: pipeline.py (BASE_PROMPT, ReviewRuntime, ReviewStageRunner and deterministic_pipeline), envelope.py, tools.py, findings.py, passes.py, large.py, post.py, followup.py, profiles.py, choice.py, modelshare.py, dispatcher.py and runtime.py; src/strataagent/settings.py; src/strataagent/models.py, llm.py, engine.py, pipelines.py, runspec.py and archive.py; src/strataagent/reviewdata (schema.py, cli.py, compare.py, outcomes.py and prompts).'
+access: public
+review_status: read
+synthesis: false
+note: 'Static code read against immutable git objects, not a new paid evaluation or an execution of this revision. It separates implemented direct-review behavior from historical ReviewBench models and hypotheses. This remains the original c2c04b2 source pin; later bounded support at 4048ff7a4c2ceee0b77fee8caacb21b2367ca739 is separately recorded in FEAT-GITHUB-REVIEW, FEAT-PIPELINES and FEAT-OPTION-DRAWS and is not a deployment or quality proof.'

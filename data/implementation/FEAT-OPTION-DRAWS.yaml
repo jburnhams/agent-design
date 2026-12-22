@@ -6,22 +6,76 @@ implementation: prototype
 evidence_level: untested
 decisions:
 - DEC-REVIEW-TOOL-SURFACE-AND-SHARES
-last_verified: '2026-12-18'
-verified_by: read the code on strata-agent main at 915ef11 on 2026-12-18; not executed, CI not re-checked
+- DEC-REVIEW-LIVE-PROFILES
+last_verified: '2026-12-22'
+verified_by: >-
+  Read choice_protocol, review policy/runtime/pipeline and sampled decomposition/evaluation at the pinned
+  implementation SHA, including explicit/normal-only compatibility and fresh-extended execution tests.
+  Observed the full checker pass with 1772 unit tests and 95.23% combined line/branch coverage, strict
+  type checks, 14 integration tests, migration and generated-contract checks. No paid models, live
+  allocation or comparison-quality measurements were made.
 note: >-
-  Any review option can be written as alternatives `a|b|c` (an empty alternative means the option's
-  default). Each pull request draws once, with equal chance, from a hash of repository, number and option, so
-  every pass, group and follow-up review of it agrees, a re-run decides the same way and different options draw
-  independently; the runs record the alternative used in their context (review/choice.py). It exists so
-  options are tried on real pull requests over time instead of in evaluation runs. No comparison of the
-  resulting splits is recorded in these records yet. The draw is a code mechanism; the decision that options
-  are compared this way is the owner's direction of 2026-12-16, not a decision record of its own.
+  Any review option can be written as alternatives `a|b|c` (an empty alternative means the option's default).
+  Existing review/choice.py is unchanged as legacy behavior. Review profiles use the immutable Choice
+  namespace `review-profile`, subject (repository, PR number), ordered options with integer weights, and
+  exact 64-bit sha256 block intervals. Invalid options, weights, namespace draws and unknown assignments fail
+  before admission; the binding result is independent evidence, not a different selected option. A
+  configured normal-only runtime keeps explicitly supplied models and customized legacy settings without
+  being relabelled as canonical profile evidence; a fresh weighted extended choice still supplies the
+  sealed extended profile. Frozen pipeline input retains the choice, exact probability, complete
+  behavior configuration and admission exclusions on the same run. Actual serving models come from AgentRun.resolved_model when observed,
+  never an inferred configured alias. Sampled JSON is report_version 1 with source, sampling_frame, cohorts,
+  evaluated, sampled_attempts, unresolved/legacy-incomplete/excluded attempts and an excluded_note. Cohorts
+  use inverse-probability PR means, approximate design-based PR-cluster standard errors and independent
+  per-metric Kish samples; profile/model/day service failures remain separate from finding metrics. The
+  evaluated comparable slice records configuration_version, choice_namespace and execution_time_window
+  when available, and leaves implementation_release null because no source revision is persisted. Null
+  means remain unknown, never zeros or quality winners. Designed prohibitions remain: no learned size router,
+  paid/synthetic benchmark, or historical-error-as-quality. Sampled statistics are not four-profile
+  probability/ICE/live quality. Default stays normal-only unless explicitly configured otherwise. This
+  implements the mechanism, not a real matured outcome claim.
 code:
 - repository: jburnhams/strata-agent
-  revision: 915ef116c0238f2d59b933c98320f6917ccb485c
+  revision: 4048ff7a4c2ceee0b77fee8caacb21b2367ca739
+  path: src/strataagent/choice_protocol.py
+  url: https://github.com/jburnhams/strata-agent/blob/4048ff7a4c2ceee0b77fee8caacb21b2367ca739/src/strataagent/choice_protocol.py
+- repository: jburnhams/strata-agent
+  revision: 4048ff7a4c2ceee0b77fee8caacb21b2367ca739
+  path: src/strataagent/review/policy.py
+  url: https://github.com/jburnhams/strata-agent/blob/4048ff7a4c2ceee0b77fee8caacb21b2367ca739/src/strataagent/review/policy.py
+- repository: jburnhams/strata-agent
+  revision: 4048ff7a4c2ceee0b77fee8caacb21b2367ca739
+  path: src/strataagent/reviewdata/decomposition.py
+  url: https://github.com/jburnhams/strata-agent/blob/4048ff7a4c2ceee0b77fee8caacb21b2367ca739/src/strataagent/reviewdata/decomposition.py
+- repository: jburnhams/strata-agent
+  revision: 4048ff7a4c2ceee0b77fee8caacb21b2367ca739
+  path: src/strataagent/reviewdata/evaluation.py
+  url: https://github.com/jburnhams/strata-agent/blob/4048ff7a4c2ceee0b77fee8caacb21b2367ca739/src/strataagent/reviewdata/evaluation.py
+- repository: jburnhams/strata-agent
+  revision: 4048ff7a4c2ceee0b77fee8caacb21b2367ca739
   path: src/strataagent/review/choice.py
-  url: https://github.com/jburnhams/strata-agent/blob/915ef116c0238f2d59b933c98320f6917ccb485c/src/strataagent/review/choice.py
+  url: https://github.com/jburnhams/strata-agent/blob/4048ff7a4c2ceee0b77fee8caacb21b2367ca739/src/strataagent/review/choice.py
+- repository: jburnhams/strata-agent
+  revision: 4048ff7a4c2ceee0b77fee8caacb21b2367ca739
+  path: tests/unit/test_review_policy.py
+  url: https://github.com/jburnhams/strata-agent/blob/4048ff7a4c2ceee0b77fee8caacb21b2367ca739/tests/unit/test_review_policy.py
+- repository: jburnhams/strata-agent
+  revision: 4048ff7a4c2ceee0b77fee8caacb21b2367ca739
+  path: tests/unit/test_review_compare.py
+  url: https://github.com/jburnhams/strata-agent/blob/4048ff7a4c2ceee0b77fee8caacb21b2367ca739/tests/unit/test_review_compare.py
 missing:
-- any recorded comparison of the splits it makes
+- provider and cost identity are observed only when actually resolved and consumed; source implementation
+  release remains unknown because no source revision is persisted, and optional assignment provenance is
+  never inferred from requested model names
+- four-profile weights, ICE probability and mature ordinary live review outcome comparisons remain absent;
+  individual winning ratios and actionable cohorts must not be aggregated away as an overall review score
+spec:
+- spec/review.md
+- spec/keel/triggers-and-runs.md
+- spec/forge-on-keel/README.md
 checked_design:
+  data/decisions/DEC-REVIEW-LIVE-PROFILES.yaml: 11d6f03afd49
   data/decisions/DEC-REVIEW-TOOL-SURFACE-AND-SHARES.yaml: 249075be074f
+  spec/forge-on-keel/README.md: c592a5dee2e2
+  spec/keel/triggers-and-runs.md: 8ef051401b4f
+  spec/review.md: 7f1b34c5429b

@@ -6,6 +6,7 @@ summary: Templates wired exit to entry, with sinks of its own. Its run is the du
 decisions:
 - DEC-KEEL-NO-LEDGER
 - DEC-KEEL-NO-RETRY-FAILED
+- DEC-PIPELINE-OBSERVATION
 features:
 - FEAT-PIPELINES
 contract: contracts/schemas/pipeline.schema.json

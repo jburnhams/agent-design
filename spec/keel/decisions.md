@@ -21,9 +21,10 @@ Recorded in the decision log below (§14a). In short:
 - Keel knows nothing about pull requests. Opening one is an MCP tool,
   on a server that can be bound to the workspace; its result can write
   stage links (§4a, §7g).
-- Kinds become tags. Each specialist is its own sub-agent with a scope
-  and a grant. Tags only pick which conventions sections go into an
-  agent's opening message, for the run and per sub-agent (§3, §4c).
+- Kinds become tags. A declared coding sub-agent may have its own scope and
+  grant; tags only pick which conventions sections enter its opening message
+  (§3, §4c). The retired specialist review template does not imply that the
+  current GitHub direct reviewer uses those roles (2026-12-20).
 - Outputs split into effects (tools), result, sinks, continuations and
   pipeline edges, by who decides (§7). Every inter-run edge is declared.
 - *Revised against the use cases:* saved tool groups carry per-tool visibility and narrowing argument
@@ -198,6 +199,9 @@ when each was decided.
 
 ---
 
+
+| Realigned GitHub code review (2026-12-20; adopted) | **Keep current implementation as deterministic exact-head context → ordinary read-only direct review → optional passes → optional disjoint-file large workers → pooling/merge → post. Normal is 1 pass/15 ordinary slots, extended exactly two pooled passes with uncapped ordinary comments; `split_chars=0`, not 18,000, and huge workers remain uncapped. Reject specialist/model-validator reconstruction, paid/synthetic cohorts, size router, reactions as quality and claimed profiling outcomes before a mature cohort** (`../review.md`; `DEC-KEEL-GITHUB-REVIEW`; `DEC-REVIEW-LIVE-PROFILES`) | Reinstating obsolete specialist fan-out; weakening anchors, trusted boundary or publication; changing extended via model selection instead of ordinary pass policies | Actual strands: settings/runtime live `small`, history/library fallback `large`, independent evaluation `free`; audits at c2c04b2 verify mechanisms, not a quality gain. `HYP-REVIEW-SINGLE-STAGE` old specialist evidence stays exploratory; current architecture acceptance is not confirmation. Repository overviews/run knowledge do not imply `repo_guide` auto-loading. Source: [reviewed design](https://github.com/jburnhams/agent-design/pull/106); audited [implementation](https://github.com/jburnhams/strata-agent/tree/c2c04b2f23a67cd7b9f4ac216a59eb8a83f5fcb4). Supersedes specialist graph defaults and any implied live model-pool validator; retains normal/extended historical evidence under its original scope [@SRC-STRATA-AGENT-REVIEW-REALIGNMENT] |
+| Versioned durable execution observation (2026-12-20; adopted) | **Observe all deterministic/agent pipeline stages and nested runs in shared durable engine/archive with version, identity, timing, source and attempts. Queueing remains outer pipeline/stage state; reuse is `skipped` plus `cause: reuse`, continuation appends actual agent-run IDs to its same attempt, and `complete: false` marks incomplete history without new attempt-state enums; no fabricated LLM turns, silent legacy success, observation-failure success acknowledgment or authoring consolidation** (`pipelines.md` §7g; [contract](../../contracts/schemas/pipeline-observation.schema.json); `DEC-PIPELINE-OBSERVATION`) | A review-specific trace side table; treating ordinary progress/empty transcript as complete observation; payload-dependent lifecycle; mutable retry rewrites | Generic engine/result/resume records exist, while empty benchmark transcripts and specialized post paths leave deterministic/skipped observations incomplete. Old traces retain explicit provenance gaps. The checked implementation at `4048ff7a4c2ceee0b77fee8caacb21b2367ca739` remains `partial`, with explicit integration and runtime gaps; code audit is not deployment [@SRC-STRATA-AGENT-REVIEW-REALIGNMENT]. Supersedes implicit review-only observation without superseding existing survivability/safety decisions |
 
 ## 15. Open
 

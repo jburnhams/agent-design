@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "complete": true,
+  "active_attempt_id": null,
+  "attempts": [
+    {
+      "attempt_id": "aaaaaaaaaaaaaaaaaaaaaaaa",
+      "stage": "context",
+      "stage_index": 0,
+      "ordinal": 1,
+      "kind": "deterministic",
+      "cause": "initial",
+      "disposition": "completed",
+      "started_at": "2026-12-20T12:00:00Z",
+      "finished_at": "2026-12-20T12:00:01Z",
+      "agent_run_ids": [],
+      "input": {
+        "pointer": "pipeline_runs.state_json#/data",
+        "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "value": {},
+        "truncated": false
+      },
+      "result": {
+        "pointer": "pipeline_runs.state_json#/data/context",
+        "sha256": "48d95dd1f1bd8d75b9a162143a73d57c2b9cc66de18efa76f27dfb61b37df9a1",
+        "value": {
+          "head_sha": "exact-head-digest"
+        },
+        "truncated": false
+      },
+      "error": "",
+      "tolerated": false
+    }
+  ]
+}

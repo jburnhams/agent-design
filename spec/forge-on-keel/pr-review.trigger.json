@@ -1,5 +1,6 @@
 {
   "name": "bitbucket.pr-review",
+  "enabled": false,
   "owner": {
     "type": "team",
     "id": "platform-agents"

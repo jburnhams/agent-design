@@ -1,0 +1,54 @@
+{
+  "$id": "https://keel.example/schemas/pipeline-observation.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$ref": "#/components/schemas/Observation",
+  "title": "PipelineRun pipeline_observation",
+  "description": "The PipelineRun.pipeline_observation field (pipeline.schema.json). strata-agent stores it under that key of its state_json column; pointers name the implementation's own durable records. Neutral stage lifecycle in a pipeline checkpoint, resolving to PipelineRun, AgentRun and result/artifact pointers. Legacy absence is explicitly incomplete; deterministic work has no synthetic LLM turn.",
+  "components": {
+    "schemas": {
+      "Observation": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["version", "complete", "active_attempt_id", "attempts"],
+        "properties": {
+          "version": {"const": 1},
+          "complete": {"type": "boolean"},
+          "active_attempt_id": {"type": ["string", "null"], "pattern": "^[a-f0-9]{24}$"},
+          "attempts": {"type": "array", "items": {"$ref": "#/components/schemas/StageAttempt"}}
+        }
+      },
+      "StageAttempt": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["attempt_id", "stage", "stage_index", "ordinal", "kind", "cause", "disposition", "started_at", "finished_at", "agent_run_ids", "input", "result", "error", "tolerated"],
+        "properties": {
+          "attempt_id": {"type": "string", "pattern": "^[a-f0-9]{24}$"},
+          "stage": {"type": "string", "minLength": 1},
+          "stage_index": {"type": "integer", "minimum": 0},
+          "ordinal": {"type": "integer", "minimum": 1},
+          "kind": {"enum": ["deterministic", "agent"]},
+          "cause": {"type": "string", "minLength": 1},
+          "disposition": {"enum": ["running", "completed", "tolerated", "skipped", "failed", "interrupted"]},
+          "started_at": {"type": "string", "format": "date-time"},
+          "finished_at": {"type": ["string", "null"], "format": "date-time"},
+          "agent_run_ids": {"type": "array", "items": {"type": "integer", "minimum": 0}, "uniqueItems": true},
+          "input": {"anyOf": [{"$ref": "#/components/schemas/Reference"}, {"type": "null"}]},
+          "result": {"anyOf": [{"$ref": "#/components/schemas/Reference"}, {"type": "null"}]},
+          "error": {"type": "string", "maxLength": 8000, "description": "The start of the failure, cut to 8000 characters. A summary for a reader, never a tool result or transcript."},
+          "tolerated": {"type": "boolean"}
+        }
+      },
+      "Reference": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["pointer", "sha256", "value", "truncated"],
+        "properties": {
+          "pointer": {"type": "string", "minLength": 1},
+          "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+          "value": true,
+          "truncated": {"type": "boolean"}
+        }
+      }
+    }
+  }
+}

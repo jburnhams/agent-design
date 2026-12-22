@@ -11,9 +11,31 @@ system prompts, a lean tool surface, and the wire formats that connect
 them, written out in full so they could be implemented against directly
 on any model/harness.
 
-Placeholder identity name used throughout: **Forge**. Swap it everywhere
-it appears (`system-prompts.md`) before shipping — nothing else depends
-on the name.
+**Current GitHub review (accepted 2026-12-20, correcting the older Forge
+proposal below):** the implemented service is deterministic GitHub context
+→ one ordinary read-only direct reviewer → optional independent passes →
+optional disjoint-file workers for large PRs → pool/merge → exact-head
+publication. The fixed specialist/validator team below is retired as review
+architecture, not proved better or worse by the code audit. Safe tools,
+untrusted input, exact HEAD, retry, publication and follow-up remain
+load-bearing. See [`review.md`](./review.md) and
+[`DEC-KEEL-GITHUB-REVIEW`](../data/decisions/DEC-KEEL-GITHUB-REVIEW.yaml)
+[@SRC-STRATA-AGENT-REVIEW-REALIGNMENT].
+
+The later checked `4048ff7a4c2ceee0b77fee8caacb21b2367ca739` implementation has
+bounded `partial` observation/cohort support and `prototype` option-draw support,
+with remaining integration and runtime/deployment gaps. It does not establish
+live cohorts, complete implementation or quality improvement. See
+[`review.md §8`](./review.md#8-implementation-boundaries-and-current-implementation-status).
+
+**Historical notice:** this README was extracted from the earlier Forge
+proposal. Its descriptions of specialist prompts, validators, risk tiers and
+single-versus-multi-stage choices below are historical decisions and research
+records unless the current `review.md` explicitly retains their mechanism.
+They are not a claim about current deployed GitHub behavior. The shared coding
+and tool/permission design is unchanged.
+
+Placeholder identity name used throughout the historical design: **Forge**.
 
 ## Starting brief
 
@@ -22,9 +44,10 @@ The design target, as given:
 - No code, language-agnostic — a specification, not an implementation.
 - A **leaner initial tool set that can be expanded later**, rather than
   a maximal kitchen-sink surface from day one.
-- Sub-agent support from the start, but two different shapes:
-  **dynamic** (ad hoc, model-decided) delegation for the coding
-  entrypoint, and a **multi-agent** (fixed team) pipeline for review.
+- Sub-agent support from the start. The original brief proposed **dynamic**
+  (ad hoc, model-decided) coding delegation and a fixed review team. The
+  2026-12-20 direct review architecture supersedes the fixed review team while
+  retaining optional repeated workers for large files.
 - Favour Claude Code's methodology where this repo's research shows it
   converged on something good, but take inspiration from every source
   in the collection rather than cloning one product.
@@ -62,7 +85,7 @@ its question through the same `AddComment` tool used for everything
 else, and the task resumes later (webhook or poll, same pattern this
 session itself uses for `subscribe_pr_activity`) when a reply lands.
 
-## Two entrypoints, one core
+## Historical Forge entrypoints, one shared core
 
 ```
                     ┌─────────────────────────┐
@@ -134,7 +157,17 @@ brief's "dynamic for coding, multi-agent for review":
   validation pass is the only thing standing between a specialist's
   hallucinated finding and a real PR comment.
 
-## Design decisions and why
+## Historical design decisions and why
+
+The sources and rejected alternatives remain a record of the research. The
+review table is superseded by the accepted direct pipeline above; it is not a
+menu of current production graphs. In particular no specialist validator,
+precomputed review model pool, repository-guide/hint loading, or 18,000-char
+splitting change is accepted. `normal` remains one pass with 15 ordinary
+comments; `extended` retains exactly two passes and uncapped ordinary
+comments, and actual default mid-size splitting is disabled
+[@DEC-REVIEW-LIVE-PROFILES].
+
 
 Resolved through discussion before any prompt text was drafted — see the
 chat transcript for the reasoning; this is the settled position each
@@ -275,7 +308,13 @@ the long-horizon and measurement-gated ideas, kept deliberately lean.
 Both are separate from this README so they don't distract from
 implementing v1 itself.
 
-## Maintaining these documents
+## Maintaining these historical documents
+
+Prefer the accepted decisions in `data/decisions/` and Keel specifications for
+current behavior. A change here must state whether it amends a historical
+Forge record or the accepted current design. Do not reconstruct retired
+specialist/validator prose merely because it appears below.
+
 
 Two rules, adopted from the Agent Note discipline in
 [`../deepseek-harness/`](https://github.com/jburnhams/prompts/tree/main/deepseek-harness) (see
@@ -327,20 +366,16 @@ does not need lifecycle folders or a format gate):
    them is added later. Supersedes one decision in `review.md` §1 and
    promotes one `medium.md` deferral (structural write protection for the
    conventions file) into v1.
-5. `review.md` — the review entrypoint's payloads in full depth: the
-   diff-construction algorithm, the comment-thread model (including
-   stale threads' then/now rendering), the exact finder/validator
-   brief formats, the two run shapes (single-stage and multi-stage),
-   re-review sessions (state, interdiff, thread reconciliation),
-   mid-run race policy, and the seam with comment-driven fix runs.
-   **Then `risk.md`** (added 2026-10-17): the review's second output —
-   how much human attention the PR needs — as an `attention` block in the
-   Complete report, a deterministic path-rule floor that model triage and
-   post-validation rules can only raise, the tier choosing the run shape
-   (superseding §6's line-count threshold), and the harness-side,
-   SHA-bound, fail-closed approval gate it feeds — shipped in shadow until
-   follow-up-fix rates by tier (`risk.md` §8a, since the team fixes
-   forward rather than reverting) calibrate it.
+5. `review.md` — the **accepted current GitHub review contract**:
+   deterministic exact-head context, a direct read-only reviewer, optional
+   repeated whole-PR passes and disjoint-file large-PR workers, merge,
+   publication and follow-up. Safe input/tool boundaries, `normal=1 pass + 15
+   comments`, `extended=exactly two passes + uncapped comments`, and unchanged
+   large splitting (`split_chars=0` by default) are explicit. The later
+   specialist/validator design is retired, as is its risk-tier run router.
+   Durable scope-neutral stage/agent observation and optional PR-stable live
+   profile assignment continue through Keel's run/archive contracts; new
+   support is not claimed at the old audited implementation SHA.
 6. `examples/` — worked, end-to-end instances of every review
    payload, all on one fictional PR followed from first review
    through re-review to a responder run.

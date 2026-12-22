@@ -8,25 +8,24 @@ decisions:
 - DEC-KEEL-GITHUB-REVIEW
 - DEC-KEEL-REVIEW-RESUME
 last_verified: '2026-12-18'
-verified_by: re-read the review package on strata-agent main at 915ef11 on 2026-12-18 (dispatcher.py, pipeline.py, large.py, interrupt.py, choice.py by name and docstring, not run); CI not re-checked
+verified_by: re-read the review package on strata-agent main at 915ef11 on 2026-12-18 (dispatcher.py, pipeline.py, large.py, interrupt.py, choice.py by name and docstring, not run); CI not re-checked; 2026-12-20 direct review/profile changes remove its stale implementation stamp
 note: One trigger provider exists, GitHub pull requests, as a polling dispatcher keyed on (repo, number, head_sha)
-  that skips drafts, bots and forks and supersedes a run when the head moves (review/dispatcher.py). Webhooks,
-  other providers and general event rules were not found. No evaluation of review quality yet beyond the first
-  back-test in docs/review.md (20 pull requests, exploratory).
-  Built since 2026-12-06 (strata-agent PRs 43 to 84, read at ed9eafc) the poll covers all the owner's repositories from a
-  start time and skips dependency-only and documentation-only pull requests; a draft is recorded as skipped and reviewed when
-  marked ready, and every pull request the poller sees but does not review gets a comment saying why; an @mention triggers an
-  on-demand review or read-only question; a follow-up review scopes to the interdiff and reconciles earlier threads; a status
-  comment, an eyes reaction and a check run on the Checks tab show progress and outcome; a post that GitHub answers with a 500
-  or rate limit is asked again. Review profiles are normal (one pass, 15 comments) and extended (two pooled passes, no comment
-  limit). As of 915ef11 the partitioned review of large pull requests is also in the live path (pipeline.py
-  MAX_REVIEW_LINES 1500 and MAX_REVIEW_FILES 40, large.py), a model can differ between the split and the
-  single pass (#141), documentation-only pull requests are reviewed and only dependency manifests and
-  lockfiles are skipped (#142, dispatcher.py), a review queue exists (#103), and the split can be chosen
-  per pull request as an option (#107). Resume (#105) interrupts a review whose pull request was pushed to
-  and carries its findings into the next review (review/interrupt.py, followup.py); its evaluation is
-  EVAL-REVIEWBENCH-RESUME (exploratory). Any option can be a list of alternatives `a|b` drawn once per pull
-  request from a hash (review/choice.py), see FEAT-OPTION-DRAWS.
+  that skips drafts, bots and forks and supersedes a run when the head moves (review/dispatcher.py). Webhooks, other
+  providers and general event rules were not found. No evaluation of review quality yet beyond the first back-test
+  in docs/review.md (20 pull requests, exploratory). Built since 2026-12-06 (strata-agent PRs 43 to 84, read at
+  ed9eafc) the poll covers all the owner's repositories from a start time and skips dependency-only and documentation-only
+  pull requests; a draft is recorded as skipped and reviewed when marked ready, and every pull request the poller
+  sees but does not review gets a comment saying why; an @mention triggers an on-demand review or read-only question;
+  a follow-up review scopes to the interdiff and reconciles earlier threads; a status comment, an eyes reaction
+  and a check run on the Checks tab show progress and outcome; a post that GitHub answers with a 500 or rate limit
+  is asked again. Review profiles are normal (one pass, 15 comments) and extended (two pooled passes, no comment
+  limit). As of 915ef11 the partitioned review of large pull requests is also in the live path (pipeline.py MAX_REVIEW_LINES
+  1500 and MAX_REVIEW_FILES 40, large.py), a model can differ between the split and the single pass (#141), documentation-only
+  pull requests are reviewed and only dependency manifests and lockfiles are skipped (#142, dispatcher.py), a review
+  queue exists (#103), and the split can be chosen per pull request as an option (#107). Resume (#105) interrupts
+  a review whose pull request was pushed to and carries its findings into the next review (review/interrupt.py,
+  followup.py); its evaluation is EVAL-REVIEWBENCH-RESUME (exploratory). Any option can be a list of alternatives
+  `a|b` drawn once per pull request from a hash (review/choice.py), see FEAT-OPTION-DRAWS.
 code:
 - repository: jburnhams/strata-agent
   revision: 915ef116c0238f2d59b933c98320f6917ccb485c
@@ -37,11 +36,7 @@ missing:
 - providers other than GitHub pull requests
 - general event rules
 - any evaluation beyond exploratory back-tests
+- off-by-default profile choice and its full immutable assignment binding across review lifecycle
 spec:
 - spec/keel/triggers-and-runs.md
 - spec/review.md
-checked_design:
-  data/decisions/DEC-KEEL-GITHUB-REVIEW.yaml: 1df3b7bc721b
-  data/decisions/DEC-KEEL-REVIEW-RESUME.yaml: 11f46dd96e5c
-  spec/keel/triggers-and-runs.md: 3a429ced219b
-  spec/review.md: 0bc1b47e87aa

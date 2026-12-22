@@ -5,9 +5,13 @@ status: accepted
 date: '2026-12-06'
 decided_by: owner
 owner: jburnhams
-chosen: A polling GitHub trigger starts one review run per head SHA; the run reads an exact-SHA checkout through
-  confined read tools and owner-named checks (no Bash), and its completion gate refuses findings on lines the
-  diff does not show. Reviews post from day one.
+chosen: The accepted GitHub pipeline is deterministic exact-head context -> ordinary direct read-only review ->
+  optional pass2 then pass3 -> optional disjoint-file large workers -> candidate pooling/merge and validation ->
+  deterministic GitHub publication. There is no specialist-lens or model-validator stage, and large workers are
+  not synchronous child models. Preserve the nonce-wrapped untrusted GitHub envelope, real-SHA read tools, no shell,
+  line/evidence checks, exact-head retry, explicit unread/partial/failure states and follow-up carry. Live normal
+  is one pass/15 ordinary slots and extended exactly two pooled passes/uncapped ordinary comments; large split_chars=0
+  and recursive file chunking remain unchanged. The superseded specialist draft is not code-backed behavior.
 rejected:
 - option: Reading only the diff, with no checkout
 - option: Bash in the review roles
@@ -15,11 +19,24 @@ rejected:
 - option: A shadow period with a person approving each post
 rationale: Context from the whole tree at the reviewed commit, no arbitrary execution, and no comments on untouched
   lines. The diff format default (numbered) is chosen on PR-Agent's documented numbering and is unmeasured here;
-  a back-test on merged pull requests with existing reviews decides it.
+  a back-test on merged pull requests with existing reviews decides it. Current direct behavior was checked at strata-agent
+  c2c04b2f23a67cd7b9f4ac216a59eb8a83f5fcb4 on 2026-12-20. This code audit confirms mechanism, not improved quality
+  or new trial proof. Original negative/mixed benchmark scopes are not relabelled; their free evaluation models
+  remain separate from live small.
 origin:
-  ref: SRC-KEEL-DECISION-LOG
-  locator: §14a rows "GitHub pull-request review" and "Posting policy for review"
-basis: Author-owned design reasoning. The decision log records no external source or evaluation for it yet.
+  ref: SRC-STRATA-AGENT-REVIEW-REALIGNMENT
+  locator: review/pipeline.py, review/tools.py, review/large.py, review/post.py and tests/test_review_pipeline.py
+    at c2c04b2f23a67cd7b9f4ac216a59eb8a83f5fcb4
 features:
+- FEAT-GITHUB-REVIEW
 - FEAT-TRIGGERS
 - FEAT-WORKSPACE-BINDING
+evidence:
+- ref: SRC-STRATA-AGENT-REVIEW-REALIGNMENT
+  relation: supports
+  scope: Source/tests read at pinned c2c04b2; mechanism checked, no new outcome trial.
+supersedes_note: Amended 2026-12-20. Retires the specialist/model-validator graph from spec/review.md and spec/system-prompts.md. The
+  checked-in Forge specialist files are non-authoritative retained migration sketches; generic sub-agents remain
+  for unrelated work. Adds pipeline observation and immutable live-profile requirements without lowering the original
+  trusted boundary, exact-head, anchor, publication or follow-up requirements. Older replay evidence is not a model
+  pool or a reliable per-PR size router.

@@ -2,34 +2,58 @@ id: FEAT-PIPELINES
 kind: feature
 title: Pipelines of deterministic and agent stages
 design_status: accepted
-implementation: prototype
+implementation: partial
 evidence_level: untested
 decisions:
 - DEC-KEEL-NO-LEDGER
 - DEC-KEEL-NO-RETRY-FAILED
 - DEC-KEEL-NO-MODE
-last_verified: '2026-12-05'
-verified_by: read pinned code and exercised pipeline approval and interrupted-task recovery in backend tests
+- DEC-PIPELINE-OBSERVATION
+last_verified: '2026-12-21'
+verified_by: >-
+  Read neutral pipeline observation, durable state machine, archive/import and review terminal-settlement
+  code at the pinned implementation SHA. Observed the full 1772-test unit suite with 95.23% combined
+  line/branch coverage, real-pipeline/archive/export regressions and strict type checks. No paid provider
+  or live allocation claim was made.
 note: >-
-  The generic runner supports linear chains of deterministic and agent stages. Python agent stages
-  can opt into automatic retries with a total attempt cap. A classified interruption follows its
-  inherited MCP handle before the model runs, and repeated interruptions at the same call block.
-  Template defaults, budget multipliers, API controls, general edge gates and settle waits
-  remain open; spinoffs are built (FEAT-SINKS-CONTINUATIONS). Vectorisation has a dedicated approval edge.
+  Generic deterministic/agent stages, persisted progress/results, retry/resume and specialised review posting
+  now write versioned `pipeline_observation` residue. Attempts carry durable identity, stage/index/ordinal,
+  kind/cause, actual start/finish timestamps, agent-run links, input/result references and error/toleration
+  state. Completed, tolerated, skipped, failed, interrupted and running dispositions are recorded; legacy
+  resumes remain explicitly observation-incomplete rather than gaining synthetic turns or timestamps.
+  Writes fail before unobserved work can claim success, and archive import/export validates and retains
+  the same observation with bounded payloads. Even posted usage is not complete until a terminal reservation;
+  a resumable failed post can retain and settle its measured result without repeating a model call. Actual
+  provider identity is AgentRun.resolved_model on a measured turn, not an inferred configured/default alias.
+  Queueing remains outer pipeline/stage state; reuse is skipped with cause reuse, continuation appends
+  actual agent-run IDs to the same attempt, and aggregate complete: false marks incomplete history.
 code:
 - repository: jburnhams/strata-agent
-  revision: e057f6f37742a4da76a8d6d04bc7b0ddaaf20a55
-  path: src/strataagent/pipelines.py
-  url: https://github.com/jburnhams/strata-agent/blob/e057f6f37742a4da76a8d6d04bc7b0ddaaf20a55/src/strataagent/pipelines.py
+  revision: 4048ff7a4c2ceee0b77fee8caacb21b2367ca739
+  path: src/strataagent/pipeline_observation.py
+  url: https://github.com/jburnhams/strata-agent/blob/4048ff7a4c2ceee0b77fee8caacb21b2367ca739/src/strataagent/pipeline_observation.py
 - repository: jburnhams/strata-agent
-  revision: e057f6f37742a4da76a8d6d04bc7b0ddaaf20a55
-  path: src/strataagent/vectorise/agent_harness.py
-  url: https://github.com/jburnhams/strata-agent/blob/e057f6f37742a4da76a8d6d04bc7b0ddaaf20a55/src/strataagent/vectorise/agent_harness.py
+  revision: 4048ff7a4c2ceee0b77fee8caacb21b2367ca739
+  path: src/strataagent/pipelines.py
+  url: https://github.com/jburnhams/strata-agent/blob/4048ff7a4c2ceee0b77fee8caacb21b2367ca739/src/strataagent/pipelines.py
+- repository: jburnhams/strata-agent
+  revision: 4048ff7a4c2ceee0b77fee8caacb21b2367ca739
+  path: src/strataagent/review/dispatcher.py
+  url: https://github.com/jburnhams/strata-agent/blob/4048ff7a4c2ceee0b77fee8caacb21b2367ca739/src/strataagent/review/dispatcher.py
+- repository: jburnhams/strata-agent
+  revision: 4048ff7a4c2ceee0b77fee8caacb21b2367ca739
+  path: src/strataagent/reviewdata/live.py
+  url: https://github.com/jburnhams/strata-agent/blob/4048ff7a4c2ceee0b77fee8caacb21b2367ca739/src/strataagent/reviewdata/live.py
+- repository: jburnhams/strata-agent
+  revision: 4048ff7a4c2ceee0b77fee8caacb21b2367ca739
+  path: src/strataagent/reviewdata/archive.py
+  url: https://github.com/jburnhams/strata-agent/blob/4048ff7a4c2ceee0b77fee8caacb21b2367ca739/src/strataagent/reviewdata/archive.py
 missing:
-- template defaults
-- budget multipliers
-- API controls
-- general edge gates
-- settle waits
+- nested/opaque-payload observation versioning and every outer queue, reuse and continuation path remain
+  incomplete or unverified; the explicit mapping does not imply arbitrary external integrations use it
+- generic archival covers observation-bearing review-data runs; other arbitrary historical pipeline runs cannot
+  invent phase observations; staged finding references cannot be restored after rows are cleared
+- template defaults, budget multipliers, API controls, general edge gates and settle waits as previously recorded;
+  no authoring consolidation is part of this feature
 spec:
 - spec/keel/pipelines.md

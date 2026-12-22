@@ -249,8 +249,9 @@ each one's `description` as the enum text. Sub-agents add:
 - a `scope`: what this sub-agent is for, rendered into its opening
   message as a `<scope>` block before the spawner's brief. Several
   sub-agents can share one prompt version this way, each with its own
-  scope and grant. Forge's four review specialists share
-  `forge.reviewer@1`, and `visual_reviewer` alone is granted `vision`;
+  scope and grant. The retired Forge example gives four specialists the same
+  `forge.reviewer@1` prompt and grants `visual_reviewer` vision. GitHub
+  reviews do not use those roles [2026-12-20].
 - `spawn_args`: extra required `Task` fields, such as the validator's
   `finding`;
 - `conventions`: its own `<conventions>` block, rendered after its
@@ -282,10 +283,12 @@ is enforced:
 - **No recursion in v1.** Sub-agent `spawns` has `maxItems: 0`. That's
   a constant to relax, not a structure to add.
 - **Children never run above their parent unless the template says
-  so.** `clamp_to_parent` defaults to true. The review validator sets it
-  false on purpose: it runs `strong` under a `standard` orchestrator
+  so.** `clamp_to_parent` defaults to true. The retired review validator set it
+  false on purpose: it ran `strong` under a `standard` orchestrator
   (`../models.md` §7). That is a template author's decision, visible in the
-  file, never a runtime one.
+  file, never a runtime one. (The direct GitHub reviewers are pipeline stages, not
+  sub-agents: each takes the profile and requested model frozen for the pull
+  request, `run-spec.md` §3.)
 - **A sub-agent's report reaches its spawner as data** *(added
   2026-10-26)*. The `Task` result is wrapped in a nonce-tagged
   `<subagent_report>` block carrying the lowest trust of anything that

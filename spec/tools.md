@@ -1,5 +1,32 @@
 # Tools
 
+**GitHub review scope correction (2026-12-20).** The current GitHub reviewer is
+an ordinary direct read-only agent with `Read`, `Grep`, `List`, and `InspectImage`
+only when its frozen scoped tool policy grants it. Actual `review/tools.py` and
+`review/large.py` names and diff-page aliases implement those read capabilities
+without granting writes. It has no `Task`, `Edit`, `Write`, arbitrary `Bash`,
+`AskUser`, `FetchJira` or `AddComment`. Named history, definitions, outlines,
+checks and sandbox composition are explicitly configured service-side
+capabilities, not access implied by a role name, repository or untrusted
+envelope. Repeated passes and disjoint-file large workers keep the same
+read-only scope; they are not model-selected specialists
+[@DEC-KEEL-GITHUB-REVIEW] [@SRC-STRATA-AGENT-REVIEW-REALIGNMENT].
+
+`Complete` returns the ordinary review package. A large worker instead paginates
+and completes with findings anchored inside its own file scope. The reviewer
+never publishes: deterministic service code verifies the exact head, caps,
+anchors and real GitHub identifiers, and keeps outcomes, failures, retry and
+held carry distinct. No PR-owned tool description grants a write.
+
+The specialist/validator `Task` chapter and availability table below are
+retained for the historical Forge draft, not the live GitHub reviewer. That
+draft's delegation, permission narrowing, untrusted-report and tool-safety
+rules remain unchanged. Other generic pipelines keep their own tool policy
+and do not inherit this read-only scope implicitly. Where a later generic
+AddComment example posts against an old head, it is not GitHub review's
+publisher: current review publication checks the exact head in service code.
+See `review.md §2–4` and `system-prompts.md §2` for that direct contract.
+
 The full v1 tool surface: 11 tools, shared across both modes (a few are
 scoped narrower for sub-agents — noted per tool). Descriptions are
 written as the literal text that would sit in each tool's `description`
@@ -140,8 +167,7 @@ only the built-in tools:
   OpenHands' `inherit_mcp_config` rule, with the job's declaration in
   place of the parent's resolved config.
 - **Harness-side checks are not part of the subset.** The git-write
-  blocklist, the `Read` name blocklist, the secret scan in `review.md`
-  §11c and every refusal in the implementation contract below apply to
+  blocklist, the `Read` name blocklist, an input secret scan and every refusal in the implementation contract below apply to
   every role the same way. They are enforced at the tool boundary, so
   this should hold by construction; it is stated because Goose's
   sub-agents ran with an empty hook manager until 2026-10-13, and an

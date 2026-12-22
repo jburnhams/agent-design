@@ -165,3 +165,75 @@ always empty. The default list of retried statuses is unchanged.
 External writes the dead attempt may have made are still protected only
 by idempotency keys (`../adk.md` §4); the paragraph asks the model to
 check, which does not replace them.
+
+
+---
+
+## 7g. Stage and agent lifecycle observation *(adopted 2026-12-20)*
+
+Every generic pipeline/run stage is observed under the versioned
+[pipeline-observation contract](../../contracts/schemas/pipeline-observation.schema.json).
+It augments ordinary checkpoints, `Run`/`AgentRun`, turns, events, artifacts and
+saved outputs. It is not a review-only ledger or an authoring orchestration import.
+`FEAT-PIPELINES` at c2c04b2 has partial progress tracking but not this uniform
+layer; design acceptance is not runtime proof [@DEC-PIPELINE-OBSERVATION]
+[@SRC-STRATA-AGENT-REVIEW-REALIGNMENT].
+
+The v1 `Observation` is `{version: 1, complete, active_attempt_id, attempts}`.
+It is the `pipeline_observation` field of a `PipelineRun` (strata-agent keeps it in
+its `state_json` column), beside
+existing pipeline data, active-run and attempt list, with the same-pipeline
+checkpoint as the work. Generic inspection/export includes it without a second
+review state machine. Checkpointing the observation before and after every real
+stage/retry binds its immutable identity and references; it never substitutes
+for a successful call. Each `StageAttempt` has `attempt_id`, `stage`, `stage_index`, `ordinal`, `kind`,
+`cause`, `disposition`, `started_at`, `finished_at`, `agent_run_ids`, `input`,
+`result`, `error` (cut to 8,000 characters) and `tolerated`.
+
+- **Identity and dispositions.** Identity derives from persisted pipeline run,
+  stage identity and per-stage ordinal, not transient call order. Kinds are
+  `deterministic` or `agent`; dispositions are `running`, `completed`, `tolerated`,
+  `skipped`, `failed` or `interrupted`. **Queueing is not an extra attempt state:** a waiting
+  execution stays queued in its outer pipeline/stage record; a stage attempt has
+  `disposition: running` when execution starts. **Reuse is not an extra disposition:** use
+  `disposition: skipped` and `cause: reuse`, retaining the actual reused result with no fabricated
+  call. **Continuation is not a new attempt disposition:** append actual agent-run IDs to the same
+  attempt for continuation/handover. Retries are new attempts preserving earlier history. `cause`
+  records `initial`, `retry`, `resume`, `skip`, `reuse`, `continuation` or another execution reason.
+  **Incomplete history is not success:** aggregate `complete: false` marks observation-incomplete
+  or legacy history rather than synthesizing another disposition. A skipped stage is not a reviewer
+  reporting no findings. A tolerated disposition records the contained failure/result separately
+  from the `tolerated: true` marker; it never upgrades a missing observation or converts an actual
+  failure to a successful call.
+- **Strict reads.** Per-stage ordinals are contiguous from one; start times are
+  ordered; non-running attempts have nondecreasing finishes. Readers reject
+  malformed/unsupported versions, duplicate identities and agent links,
+  deterministic agent links, ambiguous active/running identity and out-of-order
+  timestamps. Missing history is not silently completed.
+- **Neutral durable references.** `input` and `result` use `Reference`: a durable
+  pointer, SHA-256 of compact canonical JSON, small snapshot and truncation marker.
+  Snapshots over 8192 bytes retain the full-data digest and pointer, not an
+  oversized snapshot. Pointers resolve to actual pipeline results, AgentRuns,
+  turns, artifacts and saved outputs under ordinary privacy/retention rules.
+  Observation readers remain independent of review/authoring payload schemas.
+- **Deterministic work is not an LLM turn.** Deterministic attempts cannot link
+  AgentRuns. Agent attempts link actual runs; existing linked run/context/archive
+  records retain requested alias, actual resolved model/provider, full effective
+  configuration, genuine turns/tools/tokens and cost. `small` is only a requested
+  alias. Unknown resolution or continuation is explicit, never substituted with
+  an invented successful model turn or another run/profile's assignment.
+- **Observation failure is not success.** Record a deterministic start before
+  invocation and an agent attempt before starting/binding its AgentRun. Record
+  actual terminal output/error before treating an execution as observed.
+  Rejected or failed observation is failed or explicitly incomplete, never a
+  successful aggregate. Exact-head/action-identity publication checks remain
+  independently mandatory. Existing authoritative failure is not overwritten.
+- **Legacy and configuration.** Absence exports v1 `complete: false` with no
+  invented attempts. Back-filling a real legacy active agent links that run and
+  marks the aggregate incomplete, without inventing earlier deterministic work.
+  There is no invented `legacy.v0` wire format; unknown versions fail closed.
+  Full profile/admission/alternatives/weights/bucket and effective configuration
+  live in the immutable RunSpec/run context through retry/pass/worker/followup.
+  Linked AgentRun/archive records carry actual model/provider identity. The
+  neutral envelope uses existing pipeline/run identities, no review-only
+  fields [@DEC-REVIEW-LIVE-PROFILES].
