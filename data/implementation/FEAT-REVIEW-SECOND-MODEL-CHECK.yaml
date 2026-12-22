@@ -1,0 +1,15 @@
+id: FEAT-REVIEW-SECOND-MODEL-CHECK
+kind: feature
+title: "Second-model check of review findings on a share of live reviews"
+design_status: accepted
+implementation: not-started
+evidence_level: untested
+decisions:
+- DEC-REVIEW-SECOND-MODEL-SHARE
+last_verified: '2026-12-22'
+verified_by: "Searched review/ and settings.py of strata-agent at 10b1766 on 2026-12-22 for a validator, a findings check and a share for one; none found."
+note: "Adopted 2026-12-22 as an option that is off by default. The per-tool shares (FEAT-OPTION-DRAWS) are the mechanism its draw should reuse."
+missing:
+- "Everything in spec/review.md section 3a."
+spec:
+- spec/review.md

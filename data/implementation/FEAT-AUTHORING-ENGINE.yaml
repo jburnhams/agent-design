@@ -7,6 +7,7 @@ evidence_level: exploratory
 decisions:
 - DEC-KEEL-AUTHORED-ARTIFACTS
 - DEC-KEEL-AUTHORING-MECHANISMS
+- DEC-KEEL-AUTHORING-OUTCOMES
 hypotheses:
 - HYP-AUTHORING-PARITY
 last_verified: '2026-12-20'
@@ -37,7 +38,7 @@ code:
   url: https://github.com/jburnhams/strata-agent/blob/0eb9e233dd98072896a799c3ee4613fd22966e0d/src/strataagent/vectorise/agent_harness.py
 missing:
 - additional legacy text-task and diagram-profile migration, including old/new candidate-decision, completion and replay parity
-- matched real-task comparisons of quality and utility before wider legacy retirement or quality conclusions
+- "a person's comparison of the two SVG paths, and an explanation of the shared path's lower universal quality, before the legacy path retires (the 30-brief comparison is EVAL-DIAGRAM-AUTHORING-CORPUS)"
 spec:
 - spec/keel/tools-and-agents.md
 checked_design:

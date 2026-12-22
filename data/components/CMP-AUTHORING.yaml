@@ -7,7 +7,11 @@ decisions:
 - DEC-KEEL-AUTHORED-ARTIFACTS
 - DEC-KEEL-AUTHORING-MECHANISMS
 - DEC-KEEL-JUDGE-NO-PROGRESS
+- DEC-KEEL-AUTHORING-OUTCOMES
+- DEC-ROUND-REVIEW-AND-ETCH
 features:
 - FEAT-AUTHORING-ENGINE
 - FEAT-JUDGE-NO-PROGRESS
+- FEAT-ROUND-REVIEW
+- FEAT-DRAWING-REQUESTS
 trust: draft output has no write authority of its own; adopting it belongs to an application continuation or content-bound approval

@@ -1,0 +1,23 @@
+id: DEC-REVIEW-SECOND-PASS-MODEL
+kind: decision
+title: "A later review pass prefers a model that has not answered yet"
+status: accepted
+date: '2026-12-22'
+decided_by: owner
+owner: jburnhams
+chosen: "When the review model is a group, each later pass asks the group to try the models that answered the earlier passes last. It is only a preference: one usable model runs every pass, a named model is used as it is, and a retry keeps what the pass avoids. The pass records the model that served it and the models it avoided."
+rejected:
+- option: "Require a different model, so the pass fails or waits when there is none"
+- option: "Name a second model in the settings for the extended profile"
+- option: "Leave it to the group's own order, which usually gives the same model twice"
+rationale: "Jonathan (2026-12-22): a second model is not always easy to have, but extended already reviews twice, so a different model in the same group should be preferred when there is one. The two passes exist to find different things; different models are a plausible way to get that and cost no extra call. The benefit is not measured, so the record keeps what is needed to read it from live reviews."
+evidence:
+- ref: EVAL-REVIEWBENCH-PASSES
+  relation: motivates
+  scope: "Repeated passes by the same model find more, at a cost per pass; no arm used a different model for the second pass."
+origin:
+  ref: SRC-STRATA-AGENT-REVIEW-REALIGNMENT
+  locator: "spec/review.md section 3; strata-agent#214 and strata-models#401"
+supersedes_note: "Amends spec/review.md section 3, where every pass had the same model policy. DEC-REVIEW-LIVE-PROFILES is unchanged: extended is still exactly two pooled passes."
+features:
+- FEAT-GITHUB-REVIEW

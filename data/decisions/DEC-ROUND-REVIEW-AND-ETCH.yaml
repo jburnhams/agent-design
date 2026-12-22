@@ -1,0 +1,25 @@
+id: DEC-ROUND-REVIEW-AND-ETCH
+kind: decision
+title: "Round review, batch triage and drawing requests use the shared run and authoring lifecycles"
+status: accepted
+date: '2026-12-22'
+decided_by: owner
+owner: jburnhams
+chosen: "A round review reads a product's review kit, meets each round before seeing its key, has a different model solve a sample blind and must show it looked before it can finish. Triage gives each template version one of five verdicts; perfect_review needs two model families; faults go to the place that can fix them and a person starts each refinement. A drawing request is an ordinary low-priority authoring run with a fixed request, allowed models, a zero cost ceiling by default and an unapproved candidate as its result."
+rejected:
+- option: "Let the reviewer import the product or read its database"
+- option: "Certify a template on one model's clean review"
+- option: "Refine or publish automatically after triage"
+- option: "A separate queue or authoring loop for drawings"
+rationale: "These were built for the round and picture work without a design text, so their rules could be lost in a refactor. Writing them down keeps the ones that carry the safety (read-only, two families, exact content hash, unapproved until a person approves)."
+evidence:
+- ref: SRC-STRATA-AGENT-LEARNING-PRODUCTS
+  relation: constrains
+  scope: "What the code does at the pinned revision; not a measure of review or drawing quality."
+origin:
+  ref: SRC-STRATA-AGENT-LEARNING-PRODUCTS
+  locator: "roundreview/, etch/"
+supersedes_note: "New text (spec/round-review.md); supersedes nothing."
+features:
+- FEAT-ROUND-REVIEW
+- FEAT-DRAWING-REQUESTS

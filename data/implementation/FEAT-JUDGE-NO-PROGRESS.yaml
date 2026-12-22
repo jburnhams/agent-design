@@ -7,6 +7,7 @@ evidence_level: untested
 decisions:
 - DEC-KEEL-JUDGE-NO-PROGRESS
 - DEC-KEEL-AUTHORING-MECHANISMS
+- DEC-KEEL-AUTHORING-OUTCOMES
 last_verified: '2026-12-20'
 verified_by: re-read the shared progress state, legacy SVG judgement machinery and replay tests at strata-agent merge commit 0eb9e233dd98072896a799c3ee4613fd22966e0d (#188). The same suite of 1,699 unit tests and the focused replay cases described in that record passed; direct worker reconstruction preserves complaint history and does not re-ask reader or delegated child models. No matched baseline or real-task utility comparison was run.
 note: >-

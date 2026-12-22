@@ -1,0 +1,14 @@
+id: SRC-STRATA-AGENT-LEARNING-PRODUCTS
+kind: source
+title: strata-agent round review, batch triage and Etch drawing requests, 2026-12-22
+type: source-code-observation
+origin:
+  repository: jburnhams/strata-agent
+  revision: 10b1766456727aeeff1a225a70a65851db842716
+  path: src/strataagent/
+  locator: roundreview/{harness,kit,triage}.py, etch/{contract,http,service}.py, authoring/kinds/round_template.py; docs/round-review.md, docs/deploying.md
+uri: https://github.com/jburnhams/strata-agent/tree/10b1766456727aeeff1a225a70a65851db842716/src/strataagent
+access: public
+review_status: read
+synthesis: false
+note: Read on 2026-12-22 to give existing mechanisms a design text. Shows what the code does, not how good the reviews, verdicts or drawings are.

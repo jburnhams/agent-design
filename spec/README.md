@@ -35,6 +35,9 @@ records unless the current `review.md` explicitly retains their mechanism.
 They are not a claim about current deployed GitHub behavior. The shared coding
 and tool/permission design is unchanged.
 
+[`round-review.md`](./round-review.md) covers reviewing and drawing for the learning products:
+round review, batch triage and drawing requests.
+
 Placeholder identity name used throughout the historical design: **Forge**.
 
 ## Starting brief

@@ -1,0 +1,80 @@
+kind: eval
+id: EVAL-DIAGRAM-AUTHORING-CORPUS
+title: On 30 briefs drawn twice, shared SVG authoring finished more of the hard ones and was slightly less faithful on the easy ones
+headline: 'Shared authoring met 59 of 60 runs against 53 of 60 for the legacy loop. Mean fidelity was 0.8505 against 0.8174, but the median paired difference was -0.0083 and the bootstrap interval of the mean difference includes zero (-0.0236 to +0.1054). The gain is on the hardest tier; tiers 1 to 3 slightly favour the legacy loop.'
+status: executed
+maturity: exploratory
+run_date: '2026-12-21'
+hypothesis: HYP-AUTHORING-PARITY
+source: SRC-STRATA-AGENT-AUTHORING-CORPUS
+origin:
+  repository: jburnhams/strata-agent
+  revision: 10b1766456727aeeff1a225a70a65851db842716
+  path: docs/progress.md
+  locator: 'experiment authoring-corpus-parity-20261221, run at strata-agent revision e2a4f16; progress log entry of 2026-12-21'
+workload:
+  dataset: the 30 public diagram briefs of strata-agent, five tiers of difficulty
+  n: 60
+  split: 'two runs per brief per arm (120 runs, 60 per arm), alternated within each brief'
+model: 'author `free:muse-ember-1.1-api`; reviewing judge and fidelity scorer `free:nemotron-3.5-super-vl-free-opencode`; no paid model calls'
+arms:
+- original `svg:direct_xml` harness
+- shared authoring `DIAGRAM_SVG`, named `author_svg` in the comparison
+intervention: 'The same briefs, prompt, font, models and budgets run through the legacy loop and the shared authoring lifecycle. The tool surface and reviewing lifecycle changed together.'
+results:
+- metric: briefs_met
+  unit: runs out of 60 completed with no code problems
+  direction: higher
+  values:
+    legacy_svg_direct_xml: 53
+    shared_author_svg: 59
+- metric: mean_strict_fidelity
+  unit: model-scored fidelity (0 to 1), every planned run counted, zero where no valid drawing existed
+  direction: higher
+  values:
+    legacy_svg_direct_xml: 0.8174
+    shared_author_svg: 0.8505
+- metric: median_strict_fidelity
+  unit: model-scored fidelity (0 to 1)
+  direction: higher
+  values:
+    legacy_svg_direct_xml: 0.8633
+    shared_author_svg: 0.8469
+- metric: universal_quality
+  unit: universal-checks quality (0 to 1)
+  direction: higher
+  values:
+    legacy_svg_direct_xml: 0.9372
+    shared_author_svg: 0.8182
+- metric: mean_fidelity_tier_5
+  unit: model-scored fidelity (0 to 1), 12 pairs on the hardest briefs
+  direction: higher
+  values:
+    legacy_svg_direct_xml: 0.5964
+    shared_author_svg: 0.7781
+- metric: author_turns
+  unit: mean turns of the authoring run
+  direction: lower
+  values:
+    legacy_svg_direct_xml: 6.917
+    shared_author_svg: 4.9
+- metric: run_tree_tokens
+  unit: mean tokens over the author and child runs, excluding scoring
+  direction: lower
+  values:
+    legacy_svg_direct_xml: 104438
+    shared_author_svg: 90646
+- metric: list_cost_usd
+  unit: mean USD at list price per run, excluding scoring ($0 charged)
+  direction: lower
+  values:
+    legacy_svg_direct_xml: 0.011668
+    shared_author_svg: 0.011658
+failures: 'Four legacy runs ended with no valid SVG and count as zero fidelity; two more used up their turns with an unapproved fallback; one legacy run blocked on judge timeouts. One shared run blocked when its judge stopped without an ending. None was recorded as stalled.'
+limitations:
+- Fidelity is one free model's score against each brief's checks, not a person's judgement; 14 pairs favour shared authoring by at least 0.05 and 18 favour the legacy loop.
+- Universal quality was lower for shared authoring and is not explained by the record.
+- Prompt surface, tools and reviewing lifecycle changed together, so no effect is attributed to the shared lifecycle alone.
+- Eleven fidelity scores were missing at first and were scored afterwards by the same free scorer; the repeat labels of two shared runs are not certain, which does not change the arm or tier means.
+- Free-group model aliases are not frozen weights, and wall time mostly shows the free queues.
+reproducibility: '`strata-agent diagram-arms` over the public briefs with `--arms svg:direct_xml,author_svg --runs 2 --parallel 2 --max-turns 20 --experiment authoring-corpus-parity-20261221`; `diagram-report` reads the stored runs back without calling a model.'

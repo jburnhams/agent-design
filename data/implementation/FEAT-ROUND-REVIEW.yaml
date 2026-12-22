@@ -1,0 +1,33 @@
+id: FEAT-ROUND-REVIEW
+kind: feature
+title: "Review of a kind of round, and batch triage of templates"
+design_status: accepted
+implementation: partial
+evidence_level: untested
+decisions:
+- DEC-ROUND-REVIEW-AND-ETCH
+last_verified: '2026-12-22'
+verified_by: "Read roundreview/harness.py, kit.py and triage.py and the round_template prompt at the pinned revision on 2026-12-22, against spec/round-review.md sections 1 and 2; its unit tests were run with the suite."
+note: "Built and used on real kinds and templates. The reviewer and solver must differ, a second triage model must come from another family, and verdicts are stored per template, version and content hash."
+code:
+- repository: jburnhams/strata-agent
+  revision: 10b1766456727aeeff1a225a70a65851db842716
+  path: src/strataagent/roundreview/
+  url: https://github.com/jburnhams/strata-agent/tree/10b1766456727aeeff1a225a70a65851db842716/src/strataagent/roundreview
+- repository: jburnhams/strata-agent
+  revision: 10b1766456727aeeff1a225a70a65851db842716
+  path: src/strataagent/authoring/kinds/round_template.py
+  url: https://github.com/jburnhams/strata-agent/blob/10b1766456727aeeff1a225a70a65851db842716/src/strataagent/authoring/kinds/round_template.py
+- repository: jburnhams/strata-agent
+  revision: 10b1766456727aeeff1a225a70a65851db842716
+  path: tests/unit/test_round_review.py
+  url: https://github.com/jburnhams/strata-agent/blob/10b1766456727aeeff1a225a70a65851db842716/tests/unit/test_round_review.py
+- repository: jburnhams/strata-agent
+  revision: 10b1766456727aeeff1a225a70a65851db842716
+  path: tests/unit/test_round_triage.py
+  url: https://github.com/jburnhams/strata-agent/blob/10b1766456727aeeff1a225a70a65851db842716/tests/unit/test_round_triage.py
+missing:
+- "No comparison of triage verdicts with what a person decided about the same templates, so how often perfect_review is right is not known."
+- "Not checked clause by clause against a live product."
+spec:
+- spec/round-review.md
