@@ -1139,7 +1139,18 @@ acceptance as "how often engineers act on a finding with a code change",
 by comparing the reviewed and merged commits, and rejects resolved or
 upvoted threads as surface signals; its figure rose from 24% to 77% under
 that definition ([research](https://github.com/jburnhams/prompts/blob/main/code-review-approaches.md#25-autonomous-approval-at-scale-robloxs-review-agent-read-2026-12-21)).
-A resolved thread is a click that costs nothing, and learnings runs
+How it is read *(2026-12-22)*: for each inline finding on a merged pull
+request, the file at the reviewed commit is compared line by line with the
+file at the merged head (following a rename), not commit range against commit
+range, which after a rebase shows the whole pull request as changed. A change
+within three lines of the anchor counts, because a guard is added just above
+what it protects; so does the file's removal, or a change inside the
+definition of a symbol the finding names. Where it cannot be told (the anchor
+is a removed line, the reviewed commit is gone, the file is unreadable) the
+finding is `unknown` and left out of every share, not counted as ignored. It
+misses a fix made in another file and counts an unrelated edit near the
+lines, alike for every reviewer, so it compares reviewers and arms and is not
+an absolute rate. A resolved thread is a click that costs nothing, and learnings runs
 (§6) tuned on it would learn what people dismiss quickly rather than what
 they fix. Supersedes "resolution reasons are recorded; elsewhere anchored
 lines changed stands in for *addressed*", which made the platform's

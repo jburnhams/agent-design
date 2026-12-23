@@ -7,18 +7,19 @@ evidence_level: exploratory
 decisions:
 - DEC-KEEL-AUTHORED-ARTIFACTS
 - DEC-KEEL-AUTHORING-MECHANISMS
+- DEC-KEEL-AUTHORING-OUTCOMES
 hypotheses:
 - HYP-AUTHORING-PARITY
-last_verified: '2026-12-20'
+last_verified: '2026-12-23'
 verified_by: >-
-  re-read the relevant merged authoring and vector implementations and tests at strata-agent merge commit 0eb9e233dd98072896a799c3ee4613fd22966e0d (#188), whose tree is the reviewed f570e591 tree. `scripts/check` passed 1,699 unit tests and met the unchanged 95.00% coverage floor, with 14 integration and 117 focused PostgreSQL tests. Current-head review found nothing new to post. The comparison adapter, font and result paths were checked again at 3ea7ec2836cdc9cc0ac83c200b1769753f4b34b1, whose `scripts/check` passed 1,707 unit tests and 95.02% total coverage, plus 14 integration tests and public tree/wheel checks. One subsequent free paired smoke ran on this exact comparison revision. A follow-up read-only diff review then found and helped reproduce four reporting faults: generic authoring runs selected as comparisons, local reversions counted as model judgements, re-ask counts lost to truncation, and a stale complaint surviving a newer verdict. `7c264a389cf46a13d206cea5a1cf03f289d692e2` fixes these and the last truncated-local-revert edge found during re-review; its final focused re-review left no blocker, should-fix or nit findings. That correction's full `scripts/check` passed 1,709 unit tests with 95.02% total coverage, a fresh 109 related authoring/comparison tests, 14 integration tests and public tree/wheel checks. The smoke and evaluation intentionally remain pinned to execution revision 3ea7ec2836cdc9cc0ac83c200b1769753f4b34b1. The final small consistency guard at 7d825486b07f0a635d28cb90d6242728450d918f rejects identical resolved author/judge model IDs on the shared and legacy comparison paths, resolving the remaining automated-review finding. Its `scripts/check` passed 1,710 unit tests with 95.02% total coverage. Repository and recovery tests are not a matched engine-quality evaluation; the live smoke is exploratory n=1 only.
+  Read the clauses added to section 4j on 2026-12-22 (no hidden problems, repeated complaints in gate kinds, a person's outcome) against authoring/kind.py, the kinds' prompts, diagnostics.py, session.py, runner.py, verdicts.py and etch/contract.py (Etch names the picture by its hash) at strata-agent#216 (504378c9), with their unit tests; the older paths kept beside the engine do not carry the no-hiding text. Earlier: re-read the relevant merged authoring and vector implementations and tests at strata-agent merge commit 0eb9e233dd98072896a799c3ee4613fd22966e0d (#188), whose tree is the reviewed f570e591 tree. `scripts/check` passed 1,699 unit tests and met the unchanged 95.00% coverage floor, with 14 integration and 117 focused PostgreSQL tests. Current-head review found nothing new to post. The comparison adapter, font and result paths were checked again at 3ea7ec2836cdc9cc0ac83c200b1769753f4b34b1, whose `scripts/check` passed 1,707 unit tests and 95.02% total coverage, plus 14 integration tests and public tree/wheel checks. One subsequent free paired smoke ran on this exact comparison revision. A follow-up read-only diff review then found and helped reproduce four reporting faults: generic authoring runs selected as comparisons, local reversions counted as model judgements, re-ask counts lost to truncation, and a stale complaint surviving a newer verdict. `7c264a389cf46a13d206cea5a1cf03f289d692e2` fixes these and the last truncated-local-revert edge found during re-review; its final focused re-review left no blocker, should-fix or nit findings. That correction's full `scripts/check` passed 1,709 unit tests with 95.02% total coverage, a fresh 109 related authoring/comparison tests, 14 integration tests and public tree/wheel checks. The smoke and evaluation intentionally remain pinned to execution revision 3ea7ec2836cdc9cc0ac83c200b1769753f4b34b1. The final small consistency guard at 7d825486b07f0a635d28cb90d6242728450d918f rejects identical resolved author/judge model IDs on the shared and legacy comparison paths, resolving the remaining automated-review finding. Its `scripts/check` passed 1,710 unit tests with 95.02% total coverage. Repository and recovery tests are not a matched engine-quality evaluation; the live smoke is exploratory n=1 only.
 note: >-
   The earlier round-spec, lesson, story, SVG-source diagram and redraw kinds are joined by structured-shape diagrams and direct/scene vectorisation. The shared lifecycle has kind-selected tool groups, recorded starter and configuration choices, common revision of generic and kind-specific mutations, and declared replay of auxiliary state including vector regions and proposals. Recorded SVG sections retain their structured effects with tool and originating-run identity; reader and delegated child-model answers are restored rather than asked again. Equivalent-approved completion and repeated-complaint handling are present and covered with real SVG, state and worker-replay tests. Historical vector rebuild and approval are idempotent for the originating run and pipeline; the duplicate synchronous vector driver is removed. Original text-task and diagram entry points remain live, so this proven implementation work does not establish universal parity or better quality. One free smoke run per SVG path completed with no code problems, with different fidelity and run-tree cost; that establishes a working paired comparison, not a winner or general parity [@EVAL-DIAGRAM-AUTHORING-PARITY-SMOKE].
 code:
 - repository: jburnhams/strata-agent
-  revision: 7d825486b07f0a635d28cb90d6242728450d918f
+  revision: 504378c944ab65efe39d6c52931cb8738aef5a8c
   path: src/strataagent/authoring/
-  url: https://github.com/jburnhams/strata-agent/tree/7d825486b07f0a635d28cb90d6242728450d918f/src/strataagent/authoring
+  url: https://github.com/jburnhams/strata-agent/tree/504378c944ab65efe39d6c52931cb8738aef5a8c/src/strataagent/authoring
 - repository: jburnhams/strata-agent
   revision: 7d825486b07f0a635d28cb90d6242728450d918f
   path: src/strataagent/diagrams/
@@ -35,12 +36,18 @@ code:
   revision: 0eb9e233dd98072896a799c3ee4613fd22966e0d
   path: src/strataagent/vectorise/agent_harness.py
   url: https://github.com/jburnhams/strata-agent/blob/0eb9e233dd98072896a799c3ee4613fd22966e0d/src/strataagent/vectorise/agent_harness.py
+- repository: jburnhams/strata-agent
+  revision: 504378c944ab65efe39d6c52931cb8738aef5a8c
+  path: tests/unit/test_authoring_verdicts.py
+  url: https://github.com/jburnhams/strata-agent/blob/504378c944ab65efe39d6c52931cb8738aef5a8c/tests/unit/test_authoring_verdicts.py
 missing:
+- "Flashtap and Etch do not send a person's verdict yet, so only one given on the authoring page or by API is recorded"
 - additional legacy text-task and diagram-profile migration, including old/new candidate-decision, completion and replay parity
-- matched real-task comparisons of quality and utility before wider legacy retirement or quality conclusions
+- "a person's comparison of the two SVG paths, and an explanation of the shared path's lower universal quality, before the legacy path retires (the 30-brief comparison is EVAL-DIAGRAM-AUTHORING-CORPUS)"
 spec:
 - spec/keel/tools-and-agents.md
 checked_design:
   data/decisions/DEC-KEEL-AUTHORED-ARTIFACTS.yaml: b9f4b4f3e568
-  data/decisions/DEC-KEEL-AUTHORING-MECHANISMS.yaml: 77ca61964bea
-  spec/keel/tools-and-agents.md: 7bd69309a997
+  data/decisions/DEC-KEEL-AUTHORING-MECHANISMS.yaml: 2417eaa19a69
+  data/decisions/DEC-KEEL-AUTHORING-OUTCOMES.yaml: 04304412adc9
+  spec/keel/tools-and-agents.md: 98762cf69519

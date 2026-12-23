@@ -1,0 +1,26 @@
+id: DEC-REVIEW-SECOND-MODEL-SHARE
+kind: decision
+title: "Check review findings with a second model on a share of live reviews, off by default"
+status: accepted
+date: '2026-12-22'
+decided_by: owner
+owner: jburnhams
+chosen: "The validator returns as an option, not a stage: a per-pull-request share, 0 until set, drawn like a tool share and recorded either way. A second model judges each pooled finding with the review's read-only tools; refuted findings are held with the reason, not posted and not deleted. It cannot add or change a finding, and a check that fails posts the findings as they were and says so."
+rejected:
+- option: "Restore the validator for every review"
+- option: "Drop it for good"
+- option: "Run it as a benchmark arm first"
+rationale: "The baseline arms already scored about 91 to 93 percent precision on the benchmark, and the nearest mechanism measured (a version check) gained 2.5 points within noise, so a check on every review is not justified. Whether authors act on more of what is posted can only be read from live reviews, and Jonathan's rule since 2026-12-16 is to try review options on a share of real pull requests rather than run more trials."
+evidence:
+- ref: EVAL-REVIEWBENCH-SMALL-OPTIONS
+  relation: constrains
+  scope: "57 PRs, one run per arm; appeal and version checks +2.5 precision points, t 1.2 and 1.4."
+- ref: EVAL-REVIEWBENCH-READ-LESS
+  relation: constrains
+  scope: "Baseline arms 91.9 and 90.8 percent precision on two prompts; no validator arm was run, exploratory."
+origin:
+  ref: SRC-STRATA-AGENT-REVIEW-REALIGNMENT
+  locator: "spec/review.md section 3a"
+supersedes_note: "Amends the retirement of the validator in DEC-KEEL-GITHUB-REVIEW: it stays out of the normal graph and becomes an optional share. The brief in spec/review.md section 5 stays archived and is not a contract for it."
+features:
+- FEAT-REVIEW-SECOND-MODEL-CHECK

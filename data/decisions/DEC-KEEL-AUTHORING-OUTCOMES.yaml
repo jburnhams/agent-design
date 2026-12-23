@@ -1,0 +1,22 @@
+id: DEC-KEEL-AUTHORING-OUTCOMES
+kind: decision
+title: "Authoring reports stuck problems, follows repeated complaints everywhere and records what a person did with the work"
+status: accepted
+date: '2026-12-22'
+decided_by: owner
+owner: jburnhams
+chosen: "An author may not remove, weaken or reword part of an artifact so that a check no longer sees a fault; what it cannot fix it lists and ends blocked. A repeated complaint is counted and told to the author in gate kinds as well as keep-or-revert ones, as advice only. A person may record approved, edited or rejected for any authored version with one quick reason from a shared list and optional free text; rows are only added and the newest stands."
+rejected:
+- option: "Free text only, which is slow to give and cannot be counted"
+- option: "A reason list per kind, which cannot be compared across kinds"
+- option: "Infer rejection from work that was never used"
+- option: "End a gate run automatically once a complaint repeats"
+rationale: "Jonathan (2026-12-22) chose a quick reason with an option for free text. The rule against hiding a problem comes from the round-template work (strata-agent#213). Reader approval says nothing about use, so without a person's outcome there is no evidence for which kind, reader or check to improve."
+basis: "Owner's choices of 2026-12-22 and a rule from the round-template work. No measurement of the effect of any of the three."
+origin:
+  ref: SRC-STRATA-AGENT-LEARNING-PRODUCTS
+  locator: "spec/keel/tools-and-agents.md section 4j"
+supersedes_note: "Extends DEC-KEEL-AUTHORED-ARTIFACTS and section 4j item 7, which followed a repeated complaint only in keep-or-revert kinds."
+features:
+- FEAT-AUTHORING-ENGINE
+- FEAT-JUDGE-NO-PROGRESS

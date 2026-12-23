@@ -1,0 +1,28 @@
+id: FEAT-DRAWING-REQUESTS
+kind: feature
+title: "Drawing requests from Etch"
+design_status: accepted
+implementation: partial
+evidence_level: untested
+decisions:
+- DEC-ROUND-REVIEW-AND-ETCH
+last_verified: '2026-12-23'
+verified_by: "Read the verdict route added in strata-agent#216, and etch/contract.py, http.py and service.py and tests/unit/test_etch.py on 2026-12-22, against spec/round-review.md section 3."
+note: "Submit, status, retry, candidate, consume and verdict routes behind a bearer token, off until configured. Requests are idempotent by key and digest, with allowed models, capped attempts and a cost ceiling."
+code:
+- repository: jburnhams/strata-agent
+  revision: 504378c944ab65efe39d6c52931cb8738aef5a8c
+  path: src/strataagent/etch/
+  url: https://github.com/jburnhams/strata-agent/tree/504378c944ab65efe39d6c52931cb8738aef5a8c/src/strataagent/etch
+- repository: jburnhams/strata-agent
+  revision: 504378c944ab65efe39d6c52931cb8738aef5a8c
+  path: tests/unit/test_etch.py
+  url: https://github.com/jburnhams/strata-agent/blob/504378c944ab65efe39d6c52931cb8738aef5a8c/tests/unit/test_etch.py
+missing:
+- "Etch does not send the person's decision back yet; the route for it is new."
+- "No record here of the service in live use."
+spec:
+- spec/round-review.md
+checked_design:
+  data/decisions/DEC-ROUND-REVIEW-AND-ETCH.yaml: b263b6f6e7ce
+  spec/round-review.md: d55ac887f8c2

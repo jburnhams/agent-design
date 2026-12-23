@@ -6,8 +6,9 @@ implementation: not-started
 evidence_level: untested
 decisions:
 - DEC-REVIEW-MODEL-POLICY
-last_verified: '2026-12-22'
-verified_by: Read review live settings/runtime, model resolution and archive at c2c04b2f23a67cd7b9f4ac216a59eb8a83f5fcb4; scoped profile/provider audit, not full generic Deployment implementation check
+last_verified: '2026-12-23'
+verified_by: >-
+  Searched src/ at strata-agent#216 (504378c9) again for a Deployment resource or tier map after the 2026-12-22 changes to spec/review.md, which do not touch it; none found. Earlier: Read review live settings/runtime, model resolution and archive at c2c04b2f23a67cd7b9f4ac216a59eb8a83f5fcb4; scoped profile/provider audit, not full generic Deployment implementation check
 note: Model choice goes through strata-models roles; no Deployment resource or tier map found. The existing resolver (src/strataagent/llm.py, src/strataagent/reviewdata/archive.py) uses global defaults with history/fallback, including an actual model identity on AgentRun/archive. This is not an enabled normal/extended live profile or full assignment binding. Evaluation free remains a distinct experimental group.
 spec:
 - spec/keel/run-spec.md
@@ -15,4 +16,4 @@ spec:
 checked_design:
   data/decisions/DEC-REVIEW-MODEL-POLICY.yaml: eced76e70a4e
   spec/keel/run-spec.md: b591d7a929f3
-  spec/review.md: 7f1b34c5429b
+  spec/review.md: 24fe1ade98cc

@@ -1,5 +1,22 @@
 # Changelog
 
+## 2026-12-22
+
+**Bring the design into line with strata-agent for code review, rounds and SVG authoring** (branch `claude/project-thread-aftx63`)
+
+Jonathan asked for the differences between `strata-agent` and this design to be settled, code review, rounds and SVG authoring first. The code is in [strata-models#401](https://github.com/jburnhams/strata-models/pull/401) and [strata-agent#214](https://github.com/jburnhams/strata-agent/pull/214) and [strata-agent#216](https://github.com/jburnhams/strata-agent/pull/216). Each change has a row in `spec/keel/decisions.md` §14a.
+
+- `spec/review.md`: a later pass prefers a model that has not answered yet (§3). A second-model check of the findings returns as an off-by-default share of live reviews (§3a, **new**, not built); this amends the 2026-12-20 text that said there is no validator.
+- `spec/review.md` §1: large and follow-up reviews wait to be asked, as built in [strata-agent#215](https://github.com/jburnhams/strata-agent/pull/215); **new** `DEC-REVIEW-ON-REQUEST`.
+- `spec/medium.md` §3e: how acted-on is read from the two commits, and when it is `unknown`.
+- `spec/keel/tools-and-agents.md` §4j: an author may not hide a fault, a repeated complaint is followed in gate kinds, and a person's approve, edit or reject is recorded with a quick reason.
+- `spec/round-review.md` (**new**): round review, batch triage and Etch's drawing requests, which were built without design text.
+- `EVAL-DIAGRAM-AUTHORING-CORPUS` and `SRC-STRATA-AGENT-AUTHORING-CORPUS` (**new**): the 30-brief, 120-run comparison of the two SVG paths. It is mixed, so the legacy path stays; `HYP-AUTHORING-PARITY` and `DEC-KEEL-AUTHORING-MECHANISMS` cite it as a constraint.
+- **New** records: `DEC-REVIEW-SECOND-PASS-MODEL`, `DEC-REVIEW-SECOND-MODEL-SHARE`, `DEC-KEEL-AUTHORING-OUTCOMES`, `DEC-ROUND-REVIEW-AND-ETCH`, `FEAT-ROUND-REVIEW`, `FEAT-DRAWING-REQUESTS`, `FEAT-REVIEW-SECOND-MODEL-CHECK` and `SRC-STRATA-AGENT-LEARNING-PRODUCTS`.
+- `data/implementation/`, `design.yaml`: strata-agent and strata-models are pinned to the merged code (strata-agent `504378c9`), and the six features this touches were re-checked against the design and stamped. What stays missing: Flashtap and Etch do not send verdicts yet.
+- `tools/validate.mjs`: citations in `spec/` must resolve too. Three that did not had been found by hand on 2026-12-22.
+- **Fix:** the two 2026-12-20 review rows had a rule and blank lines before them, which put them outside §14a's table.
+
 ## 2026-12-21 (Weekly research pass)
 
 **Eight changes adopted and three rejected from the week's research** (branch `claude/project-thread-8go41l`)

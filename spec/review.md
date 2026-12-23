@@ -22,7 +22,22 @@ a required review stage and must not be represented as executed behavior
 A review starts from a configured GitHub trigger, an explicit request or a
 follow-up. Deterministic code obtains the exact head, merge base, changed
 files, comments, carry and frozen options. A single direct reviewer reads
-that envelope and the checkout. The resulting graph is:
+that envelope and the checkout.
+
+**What starts without being asked** *(2026-12-22, Jonathan)*. Only the first
+review of a pull request within the size limits. A later push to a reviewed
+pull request, and one that would be split between reviewers (§2a), wait for a
+request: a mention of the bot by someone allowed to ask, or the command line.
+They were most of the review spend. The head is recorded as skipped, and one
+comment on the pull request says so and how to ask, so silence is never read
+as a clean review. A request is for the head as it is when taken up; the next
+push waits again, and a requested review that fails is retried without asking
+twice. Two settings turn the automatic starts back on. They decide whether a
+review starts, not how it runs, so they are no part of its frozen
+configuration; live comparisons must read follow-ups and large reviews as
+asked for, not as every one that occurred [@DEC-REVIEW-ON-REQUEST].
+
+The resulting graph is:
 
 ```text
 GitHub / specified head
@@ -30,12 +45,14 @@ GitHub / specified head
   -> direct review
   -> optional independent pass2, then pass3
   -> optional disjoint-file workers when the large-PR gate applies
-  -> deterministic pool/merge and publication checks
+  -> deterministic pool/merge
+  -> optional second-model check of the findings, on a share of reviews (§3a)
+  -> publication checks
   -> GitHub review, taken thread actions and follow-up records
 ```
 
-There is no `validator`, `judge`, `po_escalate` or per-question specialist
-stage in this graph. A `large` child is the same ordinary reviewer reading
+There is no `judge`, `po_escalate` or per-question specialist stage in this
+graph, and the second-model check of §3a is off until it is given a share. A `large` child is the same ordinary reviewer reading
 its assigned files, not a sub-agent with a different substantive role.
 Deterministic steps have no fabricated agent turns; every deterministic,
 agent, skipped, reused, failed or continued execution has the explicit lifecycle
@@ -125,9 +142,22 @@ contains the deployed prompt/caller contract instead of retired role modules
 ## 3. Passes, workers, pooling and real configuration
 
 Independent repeated passes are optional explicit passes, not a speculative
-team. Each receives the same deterministic context, prompt and configured
-tool/model policy. The graph does not ask a model to choose its own arm
+team. Each receives the same deterministic context, prompt and tool policy.
+The graph does not ask a model to choose its own arm
 [@SRC-STRATA-AGENT-REVIEW-REALIGNMENT] [@EVAL-REVIEWBENCH-PASSES].
+
+**A later pass prefers a different model** *(2026-12-22)*. When the
+configured model is a group, the first pass takes whichever model the group
+gives it, and each later pass asks the same group to try the models that
+answered the earlier passes last. It is only a preference: a group with one
+usable model runs every pass on it, a named model is used as it is, and a
+retry or continuation of a pass keeps what the pass avoids. The pass records
+the model that served it and the ones it avoided, so a pass that got another
+model can be told from one that could not. No model is added to a group, and
+no paid one is reached that the group would not have used, for this. Whether
+two models find more together than one model twice is not measured here; the
+record makes it readable from live reviews
+[@DEC-REVIEW-SECOND-PASS-MODEL].
 
 | Profile | Passes | Ordinary posted-comment cap | Mid-size `split_chars` |
 |---|---:|---:|---:|
@@ -160,6 +190,42 @@ preserved but is not truth or a publication priority vote. Partial-worker
 output, unread pages and incomplete observation must remain explicit before
 merge; a missing stage cannot become a fake successful empty review
 [@SRC-STRATA-AGENT-REVIEW-REALIGNMENT].
+
+### 3a. An optional second-model check of the findings *(adopted 2026-12-22, not built)*
+
+A configured share of live reviews has each finding checked by a second model
+before it is posted. This is the validator of the earlier design (archived in
+[§5 below](#5-the-validator-brief--exact-payload)), brought back as an option
+to learn from and not as a stage every review pays for
+[@DEC-REVIEW-SECOND-MODEL-SHARE].
+
+- **Off by default, and drawn like a tool share.** The share is 0 until it is
+  set. The draw is a stable hash of the repository, the pull-request number
+  and its own namespace (§6c's mechanism), so every head and retry of a PR
+  agrees and it is independent of the profile and the tool shares. The run
+  records the assignment whichever way it falls.
+- **What it is asked.** Per pooled finding: is this defect real in this code?
+  It reads the finding, its anchor and the checkout through the review's own
+  read-only tools. It is not told the reviewer's severity, confidence or
+  model. It prefers a model that did not write the finding, as a later pass
+  does.
+- **What its answer does.** `confirmed` and `unsure` are posted. `refuted` is
+  held: kept in the archive with the reason and the evidence, not posted, and
+  not a deletion. It cannot add a finding, change one or touch a thread. If
+  the check fails or runs out of budget, the findings are posted as they
+  would have been and the review says the check did not run.
+- **How it is judged.** On the share against the rest: findings acted on by a
+  code change ([`medium.md` §3e](./medium.md#3e-finding-outcome-telemetry)),
+  posted findings per review and cost. A person reads a sample of the held
+  ones, because a wrongly held finding leaves no trace on the pull request.
+
+Why a share and not a default: the baseline arms already score about 91 to 93
+percent precision on the benchmark [@EVAL-REVIEWBENCH-READ-LESS]
+[@EVAL-REVIEWBENCH-FREE-GROUP], and the nearest thing measured, a version
+check that drops findings, raised it 2.5 points within noise
+[@EVAL-REVIEWBENCH-SMALL-OPTIONS]. Benchmark precision counts matches with
+known issues, not whether an author wanted the comment, so live reviews are
+where a check could still pay.
 
 ## 4. Exact-head safety and publication
 
@@ -613,7 +679,7 @@ Worked example: `examples/review-envelope-initial.md`.
 
 #### 2a. Very large pull requests *(adopted 2026-12-12)*
 
-A diff over 1,500 added plus deleted lines or 40 files is reviewed, not skipped. The harness cuts the changed files, in patch order, into at most
+A diff over 1,500 added plus deleted lines or 40 files is reviewed when someone asks for it (§1, since 2026-12-22; it was automatic before). The harness cuts the changed files, in patch order, into at most
 8 contiguous groups of about 60,000 diff characters each (a file is never split across groups, and one over-long line is cut with a marker). One
 reviewer per group reads its group's diff in pages (the first page in its opening message, a `DiffPage` tool for the rest), may read any file, and
 may report only on its own files (the completion gate refuses a finding outside them). The harness pools the groups' findings by the same
@@ -1469,7 +1535,7 @@ pass is tolerated the same way.
 | both | per-PR choice of arm by features or embeddings | not significantly better than fixed `extended` | | not adopted | [@EVAL-REVIEW-ROUTER-REPLAYS] |
 | small (57) | a read-only Python sandbox (`run_python`) on three engines | 38.2 to 39.6 % in the first three-engine screen; 35.5 to 38.4 % in later arms with the docs as a function and the new tool options (plain tools 37.4 to 40.6 % on other code states), judge noise about 2 points | $0.0124 to $0.0139 | no gain, off in every profile | [@EVAL-REVIEW-SANDBOX-AND-TOOLS] |
 
-On the owner's own PRs (1,389 replayed) on the free group `extended` found 0.118 of the high and medium gold findings and `normal` 0.097, at $0.035 and $0.025 a review [@EVAL-REVIEW-ROUTER-REPLAYS]. Still unmeasured: a second reviewer from a different model, findings of earlier pull requests shown to the reviewer (replays running), and running a focused test.
+On the owner's own PRs (1,389 replayed) on the free group `extended` found 0.118 of the high and medium gold findings and `normal` 0.097, at $0.035 and $0.025 a review [@EVAL-REVIEW-ROUTER-REPLAYS]. Still unmeasured: a second reviewer from a different model (preferred for later passes since 2026-12-22, §3, and recorded per pass), findings of earlier pull requests shown to the reviewer (replays running), and running a focused test.
 
 #### 6c. The reviewer's tools, the code sandbox and per-tool shares *(adopted 2026-12-16)*
 

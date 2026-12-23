@@ -7,13 +7,9 @@ evidence_level: untested
 decisions:
 - DEC-REVIEW-TOOL-SURFACE-AND-SHARES
 - DEC-REVIEW-LIVE-PROFILES
-last_verified: '2026-12-22'
+last_verified: '2026-12-23'
 verified_by: >-
-  Read choice_protocol, review policy/runtime/pipeline and sampled decomposition/evaluation at the pinned
-  implementation SHA, including explicit/normal-only compatibility and fresh-extended execution tests.
-  Observed the full checker pass with 1772 unit tests and 95.23% combined line/branch coverage, strict
-  type checks, 14 integration tests, migration and generated-contract checks. No paid models, live
-  allocation or comparison-quality measurements were made.
+  Re-checked against the 2026-12-22 changes to spec/review.md: the second-model share of section 3a is meant to reuse this mechanism and is its own feature, and the settings of section 1 that start large and follow-up reviews are left out of the frozen configuration (review/policy.py, strata-agent#215); neither changes what is built here. Earlier: Read choice_protocol, review policy/runtime/pipeline and sampled decomposition/evaluation at the pinned implementation SHA, including explicit/normal-only compatibility and fresh-extended execution tests. Observed the full checker pass with 1772 unit tests and 95.23% combined line/branch coverage, strict type checks, 14 integration tests, migration and generated-contract checks. No paid models, live allocation or comparison-quality measurements were made.
 note: >-
   Any review option can be written as alternatives `a|b|c` (an empty alternative means the option's default).
   Existing review/choice.py is unchanged as legacy behavior. Review profiles use the immutable Choice
@@ -78,4 +74,4 @@ checked_design:
   data/decisions/DEC-REVIEW-TOOL-SURFACE-AND-SHARES.yaml: 249075be074f
   spec/forge-on-keel/README.md: c592a5dee2e2
   spec/keel/triggers-and-runs.md: 8ef051401b4f
-  spec/review.md: 7f1b34c5429b
+  spec/review.md: 24fe1ade98cc

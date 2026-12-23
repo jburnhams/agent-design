@@ -19,6 +19,9 @@ evidence:
 - ref: EVAL-DIAGRAM-AUTHORING-PARITY-SMOKE
   relation: constrains
   scope: One free brief completed through both the original and shared paths, and both reread correctly. Both met, but the shared path used more tokens and list cost and had a slightly lower scorer value; n=1 is not evidence of broad parity, retirement safety or better quality.
+- ref: EVAL-DIAGRAM-AUTHORING-CORPUS
+  relation: constrains
+  scope: 30 briefs drawn twice per path. The shared path met 59 of 60 against 53 and was better on the hardest tier, but slightly less faithful on tiers 1 to 3, lower on universal quality, and the interval of the mean difference includes zero. Not a reason to retire the legacy path.
 - ref: SRC-STRATA-AGENT-AUTHORING
   relation: constrains
   scope: The current duplicated SVG loops, generic engine's composition and replay omissions, and existing same-and-good-enough logic determine what must be shared or retained.

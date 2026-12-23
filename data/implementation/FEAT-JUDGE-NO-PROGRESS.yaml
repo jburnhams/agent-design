@@ -7,10 +7,12 @@ evidence_level: untested
 decisions:
 - DEC-KEEL-JUDGE-NO-PROGRESS
 - DEC-KEEL-AUTHORING-MECHANISMS
-last_verified: '2026-12-20'
-verified_by: re-read the shared progress state, legacy SVG judgement machinery and replay tests at strata-agent merge commit 0eb9e233dd98072896a799c3ee4613fd22966e0d (#188). The same suite of 1,699 unit tests and the focused replay cases described in that record passed; direct worker reconstruction preserves complaint history and does not re-ask reader or delegated child models. No matched baseline or real-task utility comparison was run.
+- DEC-KEEL-AUTHORING-OUTCOMES
+last_verified: '2026-12-23'
+verified_by: >-
+  Read diagnostics.py, session.py, runner.py and tools.py at strata-agent#216 (504378c9) against the 2026-12-22 text of section 4j: complaints are followed one by one in round, story and lesson kinds and counted alike after a rebuild, and an unfinished reading adds and clears nothing, by unit test. Earlier: re-read the shared progress state, legacy SVG judgement machinery and replay tests at strata-agent merge commit 0eb9e233dd98072896a799c3ee4613fd22966e0d (#188). The same suite of 1,699 unit tests and the focused replay cases described in that record passed; direct worker reconstruction preserves complaint history and does not re-ask reader or delegated child models. No matched baseline or real-task utility comparison was run.
 note: >-
-  Legacy SVG-judgement safeguards introduced in strata-agent #166 remain in their existing diagram path. Following #188, the shared authoring path also carries complaint text and repeat counts, one considered re-ask within the reader budget, a stalled outcome after repeated matching complaints, and preservation of good-enough approval when an equivalent candidate is reverted. Its reader and judgement records are reconstructed by replay without another model call. Tests exercise those lifecycle transitions for diagram and redraw. Migration to other workloads and real-task comparisons of utility or quality remain outstanding; implementation evidence alone is not a baseline comparison.
+  Legacy SVG-judgement safeguards introduced in strata-agent #166 remain in their existing diagram path. Following #188, the shared authoring path also carries complaint text and repeat counts, one considered re-ask within the reader budget, a stalled outcome after repeated matching complaints, and preservation of good-enough approval when an equivalent candidate is reverted. Its reader and judgement records are reconstructed by replay without another model call. Tests exercise those lifecycle transitions for diagram and redraw. Since #216 gate kinds follow every complaint a reader lists, each on its own, as advice with no re-ask. Migration to other workloads and real-task comparisons of utility or quality remain outstanding; implementation evidence alone is not a baseline comparison.
 code:
 - repository: jburnhams/strata-agent
   revision: 0eb9e233dd98072896a799c3ee4613fd22966e0d
@@ -21,15 +23,16 @@ code:
   path: src/strataagent/diagrams/svg_harness.py
   url: https://github.com/jburnhams/strata-agent/blob/0eb9e233dd98072896a799c3ee4613fd22966e0d/src/strataagent/diagrams/svg_harness.py
 - repository: jburnhams/strata-agent
-  revision: 0eb9e233dd98072896a799c3ee4613fd22966e0d
+  revision: 504378c944ab65efe39d6c52931cb8738aef5a8c
   path: src/strataagent/authoring/
-  url: https://github.com/jburnhams/strata-agent/tree/0eb9e233dd98072896a799c3ee4613fd22966e0d/src/strataagent/authoring
+  url: https://github.com/jburnhams/strata-agent/tree/504378c944ab65efe39d6c52931cb8738aef5a8c/src/strataagent/authoring
 missing:
 - further adoption in other applicable keep-or-revert workloads
 - any matched baseline or real-task evaluation of utility or quality
 spec:
 - spec/keel/tools-and-agents.md
 checked_design:
-  data/decisions/DEC-KEEL-AUTHORING-MECHANISMS.yaml: 77ca61964bea
+  data/decisions/DEC-KEEL-AUTHORING-MECHANISMS.yaml: 2417eaa19a69
+  data/decisions/DEC-KEEL-AUTHORING-OUTCOMES.yaml: 04304412adc9
   data/decisions/DEC-KEEL-JUDGE-NO-PROGRESS.yaml: e109c2516241
-  spec/keel/tools-and-agents.md: 7bd69309a997
+  spec/keel/tools-and-agents.md: 98762cf69519

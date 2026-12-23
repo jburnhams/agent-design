@@ -1,0 +1,14 @@
+id: SRC-STRATA-AGENT-AUTHORING-CORPUS
+kind: source
+title: strata-agent progress log — repeated legacy/shared SVG authoring comparison on 30 briefs
+type: project-log
+origin:
+  repository: jburnhams/strata-agent
+  revision: 10b1766456727aeeff1a225a70a65851db842716
+  path: docs/progress.md
+  locator: '2026-12-21: The repeated SVG comparison is mixed, concentrated in the hard briefs'
+uri: https://github.com/jburnhams/strata-agent/blob/10b1766456727aeeff1a225a70a65851db842716/docs/progress.md
+access: public
+review_status: read
+synthesis: false
+note: The dated entry gives both arms' tables, the tier breakdown, the paired bootstrap, every failed run and the bookkeeping limits. The run store, root manifest and per-pair deltas are kept with the owner's private evaluation artifacts.

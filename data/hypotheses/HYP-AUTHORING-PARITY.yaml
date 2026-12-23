@@ -16,4 +16,7 @@ evidence:
 - ref: EVAL-DIAGRAM-AUTHORING-PARITY-SMOKE
   relation: constrains
   scope: One brief went once through each path and both finished with no code problems. The shared path used more whole-tree tokens and list cost and had a slightly lower scorer value, but n=1 tests only that the mechanism can run and be read back, not general parity, utility or cost.
+- ref: EVAL-DIAGRAM-AUTHORING-CORPUS
+  relation: constrains
+  scope: 30 briefs drawn twice per path. The shared path met 59 of 60 against 53 and was better on the hardest tier, but slightly less faithful on tiers 1 to 3, lower on universal quality, and the interval of the mean difference includes zero. Not a reason to retire the legacy path.
 validation: A repeated paired corpus comparison with the old and shared path on the same author/judge/scorer, including harder briefs, restarts and stalled runs. Inspect differences in prompts/tool surfaces separately from lifecycle effects before retiring a legacy path or claiming better outcomes.

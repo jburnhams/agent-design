@@ -32,5 +32,7 @@ export function load() {
   const findings = files(path.join(ROOT, 'content', 'findings'), '.md').map((f) => splitFrontMatter(read(f), path.relative(ROOT, f)));
   const scenarios = files(path.join(ROOT, 'content', 'scenarios'), '.md').map((f) => splitFrontMatter(read(f), path.relative(ROOT, f)));
   const design = yaml.load(read(path.join(ROOT, 'design.yaml')));
-  return { records, pages, findings, scenarios, design };
+  const spec = fs.readdirSync(path.join(ROOT, 'spec'), { recursive: true }).filter((f) => f.endsWith('.md')).sort()
+    .map((f) => ({ body: read(path.join(ROOT, 'spec', f)), file: `spec/${f.split(path.sep).join('/')}` }));
+  return { records, pages, findings, scenarios, design, spec };
 }

@@ -142,8 +142,10 @@ export function validate(data = load()) {
     ...data.scenarios.map((s) => ({ text: s.body, file: s.file })),
   ];
   const cited = new Set();
-  for (const { text, file } of prose) for (const m of text.matchAll(/\[@([A-Z]+-[A-Z0-9-]+)(?::[^\]]*)?\]/g)) {
-    cited.add(m[1]);
+  // spec/ cites records too, so a citation there must resolve; it does not make an evaluation "used" (the site shows content/).
+  const spec = data.spec.map((s) => ({ text: s.body, file: s.file, spec: true }));
+  for (const { text, file, spec: inSpec } of [...prose, ...spec]) for (const m of text.matchAll(/\[@([A-Z]+-[A-Z0-9-]+)(?::[^\]]*)?\]/g)) {
+    if (!inSpec) cited.add(m[1]);
     if (!has(m[1])) err(file, `citation [@${m[1]}] does not resolve`);
   }
   // Evidence records nobody uses are suspicious: either cite them or drop them.
