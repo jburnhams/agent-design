@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-23
+
+**Flashtap and Etch send a person's verdict** (branch `claude/project-thread-aftx63`)
+
+Jonathan asked for the two apps to send approve, edit and reject to `strata-agent`. Built in [flashtap#256](https://github.com/jburnhams/flashtap/pull/256) and [strata-etch#33](https://github.com/jburnhams/strata-etch/pull/33); the design is unchanged.
+
+- `FEAT-AUTHORING-ENGINE`, `FEAT-DRAWING-REQUESTS`: cite the two senders and drop the lines that said they were missing. Both stay `partial` for what else they list. Flashtap sends nothing until its service is given strata-agent's address.
+
 ## 2026-12-22
 
 **Bring the design into line with strata-agent for code review, rounds and SVG authoring** (branch `claude/project-thread-aftx63`)
