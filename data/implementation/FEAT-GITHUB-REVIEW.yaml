@@ -10,14 +10,9 @@ decisions:
 - DEC-REVIEW-LIVE-PROFILES
 - DEC-REVIEW-SECOND-PASS-MODEL
 - DEC-REVIEW-ON-REQUEST
-last_verified: '2026-12-21'
+last_verified: '2026-12-23'
 verified_by: >-
-  Read the bounded observation, explicit profile rollout, settled usage, resumption and sampled reporting
-  code at the implementation SHA recorded below, including the configured-runtime resolution and production
-  extended-execution regressions. The full check passed 1772 unit tests with 95.23% combined line/branch
-  coverage, strict type checks, 14 integration tests, generated contracts and migrations. The complete
-  web coverage gate passed 97 tests with one worker and unchanged test timeouts; all 144 visual tests
-  passed separately. No paid models, live allocation or synthetic benchmark were run.
+  Read three changes at 504378c9 against spec/review.md sections 1 and 3 and spec/medium.md section 3e: a later pass avoids the models that answered (#214, with strata-models#401), large and follow-up reviews wait for a request (#215), and acted-on is read from the reviewed and merged file (#216), each with unit tests. The rest was not re-read. Earlier: Read the bounded observation, explicit profile rollout, settled usage, resumption and sampled reporting code at 4048ff7a, including the configured-runtime resolution and production extended-execution regressions. The full check passed 1772 unit tests with 95.23% combined line/branch coverage, strict type checks, 14 integration tests, generated contracts and migrations. The complete web coverage gate passed 97 tests with one worker and unchanged test timeouts; all 144 visual tests passed separately. No paid models, live allocation or synthetic benchmark were run.
 note: >-
   deterministic_pipeline builds context -> direct review -> optional pass2/pass3 -> optional large
   disjoint-file workers -> pool/merge/post. settings/runtime resolves live small, while the module
@@ -37,17 +32,17 @@ note: >-
   comparable ordinary first-pass slice. No automatic repo-guide/hints load.
 code:
 - repository: jburnhams/strata-agent
-  revision: 4048ff7a4c2ceee0b77fee8caacb21b2367ca739
+  revision: 504378c944ab65efe39d6c52931cb8738aef5a8c
   path: src/strataagent/review/pipeline.py
-  url: https://github.com/jburnhams/strata-agent/blob/4048ff7a4c2ceee0b77fee8caacb21b2367ca739/src/strataagent/review/pipeline.py
+  url: https://github.com/jburnhams/strata-agent/blob/504378c944ab65efe39d6c52931cb8738aef5a8c/src/strataagent/review/pipeline.py
 - repository: jburnhams/strata-agent
-  revision: 4048ff7a4c2ceee0b77fee8caacb21b2367ca739
+  revision: 504378c944ab65efe39d6c52931cb8738aef5a8c
   path: src/strataagent/review/runtime.py
-  url: https://github.com/jburnhams/strata-agent/blob/4048ff7a4c2ceee0b77fee8caacb21b2367ca739/src/strataagent/review/runtime.py
+  url: https://github.com/jburnhams/strata-agent/blob/504378c944ab65efe39d6c52931cb8738aef5a8c/src/strataagent/review/runtime.py
 - repository: jburnhams/strata-agent
-  revision: 4048ff7a4c2ceee0b77fee8caacb21b2367ca739
+  revision: 504378c944ab65efe39d6c52931cb8738aef5a8c
   path: src/strataagent/review/policy.py
-  url: https://github.com/jburnhams/strata-agent/blob/4048ff7a4c2ceee0b77fee8caacb21b2367ca739/src/strataagent/review/policy.py
+  url: https://github.com/jburnhams/strata-agent/blob/504378c944ab65efe39d6c52931cb8738aef5a8c/src/strataagent/review/policy.py
 - repository: jburnhams/strata-agent
   revision: 4048ff7a4c2ceee0b77fee8caacb21b2367ca739
   path: src/strataagent/review/post.py
@@ -57,9 +52,9 @@ code:
   path: src/strataagent/review/followup.py
   url: https://github.com/jburnhams/strata-agent/blob/4048ff7a4c2ceee0b77fee8caacb21b2367ca739/src/strataagent/review/followup.py
 - repository: jburnhams/strata-agent
-  revision: 4048ff7a4c2ceee0b77fee8caacb21b2367ca739
+  revision: 504378c944ab65efe39d6c52931cb8738aef5a8c
   path: src/strataagent/reviewdata/evaluation.py
-  url: https://github.com/jburnhams/strata-agent/blob/4048ff7a4c2ceee0b77fee8caacb21b2367ca739/src/strataagent/reviewdata/evaluation.py
+  url: https://github.com/jburnhams/strata-agent/blob/504378c944ab65efe39d6c52931cb8738aef5a8c/src/strataagent/reviewdata/evaluation.py
 - repository: jburnhams/strata-agent
   revision: 4048ff7a4c2ceee0b77fee8caacb21b2367ca739
   path: tests/unit/test_review_dispatcher.py
@@ -68,8 +63,27 @@ code:
   revision: 4048ff7a4c2ceee0b77fee8caacb21b2367ca739
   path: tests/unit/test_review_policy.py
   url: https://github.com/jburnhams/strata-agent/blob/4048ff7a4c2ceee0b77fee8caacb21b2367ca739/tests/unit/test_review_policy.py
+- repository: jburnhams/strata-agent
+  revision: 504378c944ab65efe39d6c52931cb8738aef5a8c
+  path: src/strataagent/review/dispatcher.py
+  url: https://github.com/jburnhams/strata-agent/blob/504378c944ab65efe39d6c52931cb8738aef5a8c/src/strataagent/review/dispatcher.py
+- repository: jburnhams/strata-agent
+  revision: 504378c944ab65efe39d6c52931cb8738aef5a8c
+  path: src/strataagent/reviewdata/acted.py
+  url: https://github.com/jburnhams/strata-agent/blob/504378c944ab65efe39d6c52931cb8738aef5a8c/src/strataagent/reviewdata/acted.py
+- repository: jburnhams/strata-agent
+  revision: 504378c944ab65efe39d6c52931cb8738aef5a8c
+  path: tests/unit/test_review_passes.py
+  url: https://github.com/jburnhams/strata-agent/blob/504378c944ab65efe39d6c52931cb8738aef5a8c/tests/unit/test_review_passes.py
+- repository: jburnhams/strata-agent
+  revision: 504378c944ab65efe39d6c52931cb8738aef5a8c
+  path: tests/unit/test_review_on_request.py
+  url: https://github.com/jburnhams/strata-agent/blob/504378c944ab65efe39d6c52931cb8738aef5a8c/tests/unit/test_review_on_request.py
+- repository: jburnhams/strata-agent
+  revision: 504378c944ab65efe39d6c52931cb8738aef5a8c
+  path: tests/unit/test_review_acted.py
+  url: https://github.com/jburnhams/strata-agent/blob/504378c944ab65efe39d6c52931cb8738aef5a8c/tests/unit/test_review_acted.py
 missing:
-- "at the pinned revision, a later pass does not yet prefer a model that has not answered, nor record the models it served and avoided (strata-agent#214)"
 - >-
   Live proportional review allocation is still inactive by default, with no mature weighted live cohort.
   Explicit `profiles` now records weights/admission/provenance across the retained same-run retry/follow-up,

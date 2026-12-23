@@ -13,6 +13,7 @@ Jonathan asked for the differences between `strata-agent` and this design to be 
 - `spec/round-review.md` (**new**): round review, batch triage and Etch's drawing requests, which were built without design text.
 - `EVAL-DIAGRAM-AUTHORING-CORPUS` and `SRC-STRATA-AGENT-AUTHORING-CORPUS` (**new**): the 30-brief, 120-run comparison of the two SVG paths. It is mixed, so the legacy path stays; `HYP-AUTHORING-PARITY` and `DEC-KEEL-AUTHORING-MECHANISMS` cite it as a constraint.
 - **New** records: `DEC-REVIEW-SECOND-PASS-MODEL`, `DEC-REVIEW-SECOND-MODEL-SHARE`, `DEC-KEEL-AUTHORING-OUTCOMES`, `DEC-ROUND-REVIEW-AND-ETCH`, `FEAT-ROUND-REVIEW`, `FEAT-DRAWING-REQUESTS`, `FEAT-REVIEW-SECOND-MODEL-CHECK` and `SRC-STRATA-AGENT-LEARNING-PRODUCTS`.
+- `data/implementation/`, `design.yaml`: strata-agent and strata-models are pinned to the merged code (strata-agent `504378c9`), and the six features this touches were re-checked against the design and stamped. What stays missing: Flashtap and Etch do not send verdicts yet.
 - `tools/validate.mjs`: citations in `spec/` must resolve too. Three that did not had been found by hand on 2026-12-22.
 - **Fix:** the two 2026-12-20 review rows had a rule and blank lines before them, which put them outside §14a's table.
 
