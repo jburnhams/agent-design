@@ -2,6 +2,12 @@
 
 ## 2026-12-27
 
+**More data file types are left out when the change is big** (branch `claude/more-data-types`)
+
+Jonathan: a big change to certain file types is only mentioned. Built in [strata-agent#282](https://github.com/jburnhams/strata-agent/pull/282).
+
+- `spec/review.md` §2: the list of types.
+
 **Big data files are left out of a review** (branch `claude/big-data-elision`)
 
 Jonathan: big JSON files should be noted and readable, not included or counted towards the size limit. Built in [strata-agent#281](https://github.com/jburnhams/strata-agent/pull/281).
