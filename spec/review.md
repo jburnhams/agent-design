@@ -632,6 +632,13 @@ procedure:
      pattern "package-lock.json"]`
    - *Binary files*: git's own `Binary files ... differ` line stands
      as-is.
+   - *Big data files* (adopted 2026-12-27): a JSON-family file over 300
+     changed lines or 20,000 characters is elided the same way and the
+     line says it was left out on purpose. The reviewer can still read
+     it, and unlike the other elisions its lines stay anchors. It and
+     generated files count towards neither size limit, because nobody is
+     asked to read them; a file cut only by the per-file cap or the
+     message budget still counts.
    - *Per-file cap*: a single file whose hunks exceed a configured line
      count gets `[hunks elided: exceeds per-file limit of N lines]` —
      so one enormous mechanical refactor can't starve every other file

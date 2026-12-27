@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-27
+
+**Big data files are left out of a review** (branch `claude/big-data-elision`)
+
+Jonathan: big JSON files should be noted and readable, not included or counted towards the size limit. Built in [strata-agent#281](https://github.com/jburnhams/strata-agent/pull/281).
+
+- `spec/review.md` §2: the new elision, and what counts towards the size limits.
+
 ## 2026-12-23
 
 **Flashtap and Etch send a person's verdict** (branch `claude/project-thread-aftx63`)
