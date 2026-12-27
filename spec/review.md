@@ -632,7 +632,8 @@ procedure:
      pattern "package-lock.json"]`
    - *Binary files*: git's own `Binary files ... differ` line stands
      as-is.
-   - *Big data files* (adopted 2026-12-27): a JSON-family file over 300
+   - *Big data files* (adopted 2026-12-27): a data or saved-document file
+     (JSON, CSV, TSV, DAT, text, HTML, SVG, disassembly) with over 300
      changed lines or 20,000 characters is elided the same way and the
      line says it was left out on purpose. The reviewer can still read
      it, and unlike the other elisions its lines stay anchors. It and
