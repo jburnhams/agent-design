@@ -2,6 +2,13 @@
 
 ## 2026-12-28
 
+**What strata-agent now does about the append-only conversation** (branch `claude/project-thread-2i6p5l`)
+
+Jonathan asked for the strata-agent changes the weekly pass called for. The design is unchanged.
+
+- `data/implementation/FEAT-APPEND-ONLY` (**new**, `prototype`): thinking sent back behind a setting, a tool list that stays fixed, and what still edits the history.
+- `FEAT-CONTEXT-OVERFLOW`: the compaction code was re-read against `DEC-KEEL-APPEND-ONLY`. `FEAT-TOOL-GROUPS`: deferred tools are gone.
+
 **Append-only conversations and a harness-against-effort eval rule** (branch `claude/project-thread-u808zw`)
 
 Weekly research pass. Claude 5.6 rejects a request whose earlier system prompt, tools or messages changed.
