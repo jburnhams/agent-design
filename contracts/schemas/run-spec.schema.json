@@ -800,30 +800,6 @@
               "type": "integer",
               "minimum": 1,
               "default": 8
-            },
-            "array_growth": {
-              "type": "object",
-              "description": "Providers with no deferred loading: the tools array may grow once, to this bundle, if the cached prefix is small (models.md §4a).",
-              "properties": {
-                "bundle": {
-                  "$ref": "common.schema.json#/$defs/Name"
-                },
-                "max_prefix_tokens": {
-                  "type": "integer",
-                  "minimum": 0
-                },
-                "tiers": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "common.schema.json#/$defs/Tier"
-                  }
-                }
-              },
-              "required": [
-                "bundle",
-                "max_prefix_tokens"
-              ],
-              "additionalProperties": false
             }
           },
           "additionalProperties": false

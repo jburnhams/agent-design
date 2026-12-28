@@ -44,8 +44,9 @@ front door.
    provider caches. A stronger model never replaces the model mid-run: it
    takes a new run, started by `HandOff` with a handoff. That boundary is
    also the one place a large run's tools array can change without losing
-   its prompt cache (`agent-deferred-tool-loading.md` §5). Adding *tools*
-   inside a cheap run is possible, once, under conditions (§4a).
+   its prompt cache (`agent-deferred-tool-loading.md` §5). *Tools* are
+   added inside a run only by a deferred reveal, never by changing the
+   array (§4a).
 5. **Tiers, not model names.** Config names `economy`, `standard`, `strong`;
    the deployment maps them to model IDs. Vendor features (the Anthropic
    advisor tool, OpenAI tool search) may implement a tier but no prompt or
@@ -117,19 +118,16 @@ Three kinds of widening, delivered three ways:
 |---|---|---|
 | A SQL-reachable source | text in the `Expand` result. `RunSQL` already accepts any granted source name; the executor checks the grant | none: messages only, any provider |
 | A tool, on a provider with deferred loading | a `tool_reference` or `additional_tools` item | none |
-| A tool, on a provider without it (Bedrock `Converse`) | the tools array grows **once**, at this call, to a fixed bundle (profile, fetch, table ops) | one cache miss on the prefix at that point |
+| A tool, on a provider without it (Bedrock `Converse`) | not revealed: the result names `HandOff(too_complex)` | none |
 
-The one growth is a deliberate exception to "the tools array is fixed for a
-run" (`tools.md`), allowed only when all of these hold: the provider has no
-deferral, the run is on the economy tier, and the cached prefix is below a
-configured size (a guess to set from measurement; the prefix of a quick run is
-a few hundred to a few thousand tokens, so the loss is a small absolute
-cost). Note that provider cache minimums are low on current models (512
-tokens on the newest Anthropic models; Bedrock publishes its own), so do not
-count on a quick run being too small to cache. When any condition fails, the
-result says the extra tools need a longer run and names `HandOff(too_complex)`;
-sources are still revealed because they cost no array change. The bundle is
-fixed in advance, so the array grows at most once per run.
+*(Retired 2026-12-28, weekly pass.)* The tools array used to grow once, at
+this call, on a provider without deferral, at the price of one cache miss.
+Editing `tools` now also invalidates the run's earlier thinking blocks, which
+is a 400 error on the newest models (`tools.md`, "The conversation is
+append-only"). On Bedrock, InvokeModel takes mid-conversation tool changes
+and `Converse` does not, so a deployment that wants tool reveals there uses
+InvokeModel. Sources are still revealed everywhere, because they cost no
+array change.
 
 `Expand` is the cheap widening, so it carries no cost warning. Its real cost
 is clutter: more sources and tools lower selection accuracy (Anthropic puts
@@ -324,7 +322,7 @@ SQL-and-row-count answer form, the `input_rows` fan-out stub from `data.md`
   so every expiry, refusal, fallback-model turn or dropped stream is a
   replay from Keel's copy. (2) `system` and `tools` are create-only, and
   `model`, `tool_choice`, `thinking` and `mcp_servers` are fixed, so a
-  `Expand` that grows the tools array, a model switch and a `HandOff`
+  model switch and a `HandOff`
   each start a new thread. A `defer_loading` reveal changes no request
   field and needs none. *Not verified:* whether the docs' mid-conversation
   tool-change path (a monitor's `reveal`) can be sent on a continue
@@ -340,8 +338,8 @@ SQL-and-row-count answer form, the `input_rows` fan-out stub from `data.md`
   than failing the turn. Not on Bedrock or Vertex (Anthropic-managed
   Google Cloud only).
 - **Bedrock `Converse`:** no deferral, no advisor tool. Sources are revealed as
-  text; tools by the once-only array growth in a small economy run, or by
-  `HandOff`. *Not verified:* how Bedrock orders and invalidates cache
+  text; tools only by `HandOff`. InvokeModel on Bedrock takes
+  mid-conversation tool changes. *Not verified:* how Bedrock orders and invalidates cache
   checkpoints for `toolConfig` changes, and its per-model cache minimums.
 - **OpenAI Responses (`gpt-5.4`+):** client-executed `tool_search` and
   `additional_tools` can do what Anthropic's path does.

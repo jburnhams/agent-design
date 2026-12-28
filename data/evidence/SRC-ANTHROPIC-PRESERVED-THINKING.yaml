@@ -1,0 +1,14 @@
+id: SRC-ANTHROPIC-PRESERVED-THINKING
+kind: source
+title: Prefix checks on thinking blocks (Claude Platform docs)
+type: vendor-documentation
+origin:
+  repository: platform.claude.com
+  path: docs/en/build-with-claude/preserved-thinking/prefix-checks
+  locator: what must stay the same; what each model does when the check fails
+  url: https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/prefix-checks
+uri: https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/prefix-checks
+access: public
+review_status: read
+synthesis: false
+note: Read 2026-12-28 as the page's Markdown, with the pages on changing tools or instructions, mid-conversation tool changes and the Opus 5.6 migration guide.

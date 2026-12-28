@@ -587,7 +587,14 @@ re-litigated later.
   artifact contract is ready for it; nothing else in this design assumes
   a server — except `Bash`, which assumes a machine, and that is the
   whole of the remaining gap.
-- **Non-destructive compaction — summaries as read-time overlays.** This
+- **Non-destructive compaction — summaries as read-time overlays.**
+  *(2026-12-28)* An overlay changes what is sent, so on a model with
+  preserved thinking it fails the prefix check (`tools.md`, "The conversation
+  is append-only"). Keep the store-level overlay, and send through it only
+  with the provider's server-side compaction or context editing, or with
+  the thinking of every kept turn removed, cutting rarely and in large steps
+  ([research](https://github.com/jburnhams/prompts/blob/main/agent-context-compaction.md#6b-the-provider-now-enforces-append-only-read-2026-12-28)).
+  Stubbing old results in place is not allowed. This
   design has no compaction, and the note is about what to build if it
   ever does. Cloudflare stores a compaction as a row
   (`from_message_id`, `to_message_id`, `summary`) and applies it when

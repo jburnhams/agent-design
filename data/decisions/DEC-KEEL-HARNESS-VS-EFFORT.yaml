@@ -1,0 +1,18 @@
+id: DEC-KEEL-HARNESS-VS-EFFORT
+kind: decision
+title: A harness feature is compared with more effort, at cost
+status: accepted
+date: '2026-12-28'
+decided_by: weekly-pass
+owner: jburnhams
+chosen: 'A change that adds a stage, reviewer, skill set or loop must beat the unchanged arm one effort level up at no more cost, or match it for less.'
+rejected:
+- option: Matched-spend comparison for multi-agent shapes only
+rationale: Raising effort is the cheapest alternative to a harness feature, and a feature that loses to it is not worth maintaining.
+evidence:
+- ref: SRC-SURGE-HARNESS-BENCH
+  relation: motivates
+  scope: one model on 100 tasks; effort added more than the harness add-ons tried
+origin:
+  ref: SRC-KEEL-DECISION-LOG
+  locator: §14a row "A harness feature is compared with more effort"

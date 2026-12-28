@@ -298,9 +298,6 @@ def check_spec(where, params, spec):
         for gid in expand.get("reveals", []):
             if gid not in orch["grant"]:
                 err(where, f"R8 Expand reveals {gid}, outside the orchestrator's grant")
-        growth = expand.get("array_growth")
-        if growth and growth["bundle"] not in expand.get("reveals", []):
-            err(where, "R8 array_growth.bundle must be one of expand.reveals")
     revealable = set(expand.get("reveals", [])) if expand else set()
     revealable |= {ht["action"]["reveal"] for ht in spec.get("monitors", []) if "reveal" in ht["action"]}
     granted_anywhere = {gid for r in agents.values() for gid in r.get("grant", [])}

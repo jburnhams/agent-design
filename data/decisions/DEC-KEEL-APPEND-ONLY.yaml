@@ -1,0 +1,20 @@
+id: DEC-KEEL-APPEND-ONLY
+kind: decision
+title: The conversation is append-only, and the tools array never grows
+status: accepted
+date: '2026-12-28'
+decided_by: weekly-pass
+owner: jburnhams
+chosen: 'Turns are sent back as returned and nothing sent is edited; resume and retry keep the last system and tools; sent content is removed only for secrets, personal data or injection, with later thinking; the once-only tools array growth is retired; tests run with the mismatch behaviour set to error.'
+rejected:
+- option: Let the provider drop mismatched thinking blocks everywhere
+- option: Keep the once-only array growth
+rationale: The newest models reject a request whose earlier system, tools or messages changed after a thinking block; dropping the blocks loses reasoning without saying so.
+evidence:
+- ref: SRC-ANTHROPIC-PRESERVED-THINKING
+  relation: motivates
+  scope: which edits fail the check, and which models return a 400
+origin:
+  ref: SRC-KEEL-DECISION-LOG
+  locator: §14a rows "The conversation is append-only" and "Once-only tools array growth retired"
+supersedes_note: Supersedes the array-growth exception of 2026-12-03 and the cache-only reading of the fixed tools and system rule.
