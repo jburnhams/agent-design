@@ -1,0 +1,14 @@
+id: SRC-SURGE-HARNESS-BENCH
+kind: source
+title: We benchmarked coding agent harnesses; thinking harder beat all of them (Surge AI, 2026-12-18)
+type: vendor-engineering-post
+origin:
+  repository: surgehq.ai
+  path: blog/benchmarking-coding-agent-harnesses
+  locator: results on 100 tasks, one model
+  url: https://surgehq.ai/blog/benchmarking-coding-agent-harnesses
+uri: https://surgehq.ai/blog/benchmarking-coding-agent-harnesses
+access: public
+review_status: read
+synthesis: false
+note: Read 2026-12-28 through a fetch agent; the results table is an image and was not read. One model, one vendor's benchmark, no intervals in the text. The page also shows an earlier date, 2026-11-03.

@@ -21,7 +21,7 @@ publish against the real snapshot.
 | R5 | `completion.form: text` has no report schema, completion gates, spinoffs or ending tools, and status `done` only |
 | R6 | monitor handoffs name declared reasons; a template with HandOff reasons that no pipeline wires is a warning, since alone it has no HandOff |
 | R7 | continuations (to `self` only, by schema): required params bound, carry inputs accept what is carried, spinoff edges have spinoffs enabled; `at` appears only on pipeline sinks; `approve` questions have an execute edge |
-| R8 | `Expand` reveals only what the orchestrator is granted; `array_growth.bundle` is revealable; hidden groups have a reveal path (warning) |
+| R8 | `Expand` reveals only what the orchestrator is granted; hidden groups have a reveal path (warning) |
 | R9 | a read-only or absent workspace grants no `Edit`/`Write` |
 | R10 | literal tiers are within `max_tier`; a clamped child above its parent is a warning |
 | R11 | tool names, after aliasing, are unique per agent, including generated ending tools |

@@ -219,8 +219,10 @@ spec states intent; the resolver picks the mechanism and records it in
   `tool_addition` block that references the tool by name. A
   `tool_removal` block withdraws one the same way. Neither changes the
   cached prefix, so "the tools array and system prompt are fixed for a
-  run" still holds. Supported on Opus 5, Opus 5.5, Opus 4.8, Fable 5 and
-  5.1 and Sonnet 5.5, not on Sonnet 5, and not on Foundry. A tier whose
+  run" still holds. Listed on 2026-12-28 for Fable 5 to 5.2, Mythos 5 to
+  5.2, Opus 4.8 to 5.6, Sonnet 5.5 and 5.6 and Haiku 5.5, not on Sonnet 5,
+  on every Claude platform including Foundry; on Bedrock's runtime API it is
+  InvokeModel only. A tier whose
   model isn't covered sets `supports_reveal: false`. One caution, if a
   deployment ever adds Anthropic's own tool-search tool: search can find
   a deferred tool by itself, so a tool that must stay hidden would have
@@ -229,9 +231,9 @@ spec states intent; the resolver picks the mechanism and records it in
 - **OpenAI Responses:** client-executed `tool_search` and
   `additional_tools`.
 - **Bedrock `Converse`, or a model without reveal:** `hidden` resolves to
-  `deferred` where deferral exists, otherwise to `loaded`, or to the
-  once-only array growth that `hatches.expand.array_growth` permits
-  (`../models.md` §4a). Authority is unaffected in every case: the
+  `deferred` where deferral exists, otherwise to `loaded`; a tool that
+  cannot be either is reached by `HandOff` (`../models.md` §4a). The array
+  never changes. Authority is unaffected in every case: the
   executor checks the grant on every call.
 
 ### 4c. Agents

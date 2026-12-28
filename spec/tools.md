@@ -213,11 +213,33 @@ Rules:
    deferred definitions are excluded from the cached prefix and expanded
    inline in the history. Where the provider has no equivalent (Bedrock
    `Converse`), the surface changes only **at a run boundary**: the run ends
-   with a handoff and the next run starts with a different array. One
-   narrow exception, for the cheap `analyse` run only: `Expand` may grow the
-   array once, to a fixed bundle, when the provider has no deferral, the run
-   is on the economy tier and its cached prefix is small (`models.md` §4a).
-   The loss is one cache miss on a small prefix, taken once.
+   with a handoff and the next run starts with a different array. There
+   is no exception: the once-only array growth once allowed for the cheap
+   `analyse` run was retired on 2026-12-28 (`models.md` §4a).
+   **The conversation is append-only, not just cached** *(adopted
+   2026-12-28, weekly pass)*. A model with preserved thinking checks that
+   `system`, `tools` and every earlier message are unchanged when a thinking
+   block is sent back; Claude Opus 5.6, Sonnet 5.6, Fable 5.2 and Mythos 5.x
+   return a 400 when they are not, and the 5.5 models may
+   ([research](https://github.com/jburnhams/prompts/blob/main/agent-context-compaction.md#6b-the-provider-now-enforces-append-only-read-2026-12-28)).
+   So the harness:
+
+   - sends each assistant turn back exactly as returned, thinking blocks with
+     empty text included;
+   - shortens or converts a result or image **before** its first send, never
+     after the model has answered it. Stubbing the trailing batch after an
+     overflow refusal is allowed, because no answer followed it;
+   - resumes, retries and continues a conversation with the `system` and
+     `tools` of its last successful request, even after a newer version of
+     the template is published;
+   - removes sent content only for a secret, personal data or injected
+     instructions, and then also removes every thinking block after it;
+   - never sets `tool_choice` to `any` or `tool`, which the 5.6 models
+     reject, and never executes a call from a response whose `stop_reason`
+     is `schema_enforcement_failed`;
+   - runs its tests and evals with `prefix_mismatch_behavior: "error"`, so
+     an accidental edit fails loudly on every model.
+
 3. **Four availability states.**
 
    | State | In the model's context | How it gets used | Typical use here |

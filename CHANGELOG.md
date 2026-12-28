@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-28
+
+**Append-only conversations and a harness-against-effort eval rule** (branch `claude/project-thread-u808zw`)
+
+Weekly research pass. Claude 5.6 rejects a request whose earlier system prompt, tools or messages changed.
+
+- `spec/tools.md`: the conversation is append-only. `spec/future.md`: what that means for compaction.
+- `spec/models.md` §4a, `spec/keel/`, the run-spec schema and the Lens quick template: the once-only tools array growth is retired. **Breaking:** `hatches.expand.array_growth` is no longer accepted.
+- `spec/eval.md` rule 9: a harness feature must beat one more effort level at cost.
+- `data/`: `DEC-KEEL-APPEND-ONLY`, `DEC-KEEL-HARNESS-VS-EFFORT`, two sources, a line on `FEAT-CONTEXT-OVERFLOW`.
+
 ## 2026-12-27
 
 **More data file types are left out when the change is big** (branch `claude/more-data-types`)

@@ -137,14 +137,7 @@
         "reveals": [
           "sql.extended"
         ],
-        "max_results": 8,
-        "array_growth": {
-          "bundle": "sql.extended",
-          "max_prefix_tokens": 4000,
-          "tiers": [
-            "economy"
-          ]
-        }
+        "max_results": 8
       },
       "handoff": {
         "reasons": [

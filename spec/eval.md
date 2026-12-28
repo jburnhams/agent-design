@@ -569,7 +569,7 @@ research pass found, and adopted wholesale rather than reinvented:
 ### Measurement rules from Anthropic's 2026 eval posts *(adopted 2026-12-03; proposed 2026-11-30)*
 
 Rules 1 to 5 each come from a post that measured the failure it prevents
-(`../anthropic-posts-2026.md` §2–§3). Rules 6 to 8 were added later, each
+(`../anthropic-posts-2026.md` §2–§3). Rules 6 to 9 were added later, each
 marked with its date, source and how thin its evidence is. They tighten
 the rules above and rule 2 supersedes one of them.
 
@@ -658,6 +658,20 @@ the rules above and rule 2 supersedes one of them.
    and teaches the tuning to chase noise. Supersedes nothing; it narrows
    what Suite 3's sets admit. Thin: one vendor's description, no measure
    of how many cases the filter removes.
+
+9. **A harness feature is compared with more effort, at cost** *(adopted
+   2026-12-28, weekly pass)*. A change that adds a stage, a reviewer, a
+   skill set or a loop to an arm also runs the unchanged arm one effort
+   level higher (where a higher level exists), and ships only if it beats
+   that arm at no more cost, or matches it for less. Every arm reports cost
+   per task beside quality. Why: on 100 tasks with one model, raising effort
+   added 11.3 points at 3.5 times the cost, the two light harness add-ons 2.4
+   and 3.3 points, and a 17-agent review set cost 8 times as much for no
+   clear gain (Surge); across eight models and three harnesses the harness
+   moved success little and cost a lot (HarnessTax)
+   ([research](https://github.com/jburnhams/prompts/blob/main/coding-agent-approaches.md#harness-or-effort-read-2026-12-28)).
+   Thin: one vendor benchmark, and one paper read as its abstract. It adds
+   to rule 6, which covers multi-agent shapes only.
 
 ## Output: a ship/no-ship log
 
