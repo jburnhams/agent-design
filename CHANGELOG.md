@@ -6,7 +6,7 @@
 
 Jonathan asked for the strata-agent changes the weekly pass called for. The design is unchanged.
 
-- `data/implementation/FEAT-APPEND-ONLY` (**new**, `prototype`): thinking sent back behind a setting, a tool list that stays fixed, and what still edits the history.
+- `data/implementation/FEAT-APPEND-ONLY` (**new**, `prototype`): thinking sent back in half of the runs, drawn once per run and recorded, a tool list that stays fixed, and what still edits the history.
 - `FEAT-CONTEXT-OVERFLOW`: the compaction code was re-read against `DEC-KEEL-APPEND-ONLY`. `FEAT-TOOL-GROUPS`: deferred tools are gone.
 
 **Append-only conversations and a harness-against-effort eval rule** (branch `claude/project-thread-u808zw`)

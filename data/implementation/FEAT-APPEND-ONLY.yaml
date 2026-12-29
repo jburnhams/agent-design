@@ -6,30 +6,31 @@ implementation: prototype
 evidence_level: untested
 decisions:
 - DEC-KEEL-APPEND-ONLY
-last_verified: '2026-12-28'
-verified_by: read the code of the two pull requests that build it on 2026-12-28 (strata-agent f1aa2c9, strata-models 87e4b58, both before merge); unit tests run, no call made to a provider
+last_verified: '2026-12-29'
+verified_by: read the merged code on 2026-12-29 (strata-agent a41093f, strata-models 4aa494b); unit tests run, no call made to a provider
 note: >-
   strata-models returns the thinking behind an answer as one opaque field and replays it for Claude, Gemini, SubQ,
   OpenCode, OpenRouter and Groq (docs/reasoning.md there has the table). strata-agent keeps it on the assistant
-  message with a hash of what the model had read, behind the setting resend_thinking, off by default until its cost
-  and quality are measured. The tool list no longer changes during a run: a brief tool stays brief and deferred
+  message with a hash of what the model had read, behind the setting resend_thinking. By default half of the
+  new runs send it: each run is drawn once when it is created, keeps that for its whole life, and records it with the
+  turns that returned and carried thinking, so that cost and quality can be compared (owner, 2026-12-28); no result yet. The tool list no longer changes during a run: a brief tool stays brief and deferred
   tools were removed. Where the history is still edited, the thinking up to the last edited turn is dropped, so the
   provider's check has nothing to refuse.
 code:
 - repository: jburnhams/strata-agent
-  revision: f1aa2c9306398a8a0dab84f328612e5db901ab41
+  revision: a41093fa2a232223d4e9eb4dd78e1337be039292
   path: src/strataagent/thinking.py
-  url: https://github.com/jburnhams/strata-agent/blob/f1aa2c9306398a8a0dab84f328612e5db901ab41/src/strataagent/thinking.py
+  url: https://github.com/jburnhams/strata-agent/blob/a41093fa2a232223d4e9eb4dd78e1337be039292/src/strataagent/thinking.py
 - repository: jburnhams/strata-agent
-  revision: f1aa2c9306398a8a0dab84f328612e5db901ab41
+  revision: a41093fa2a232223d4e9eb4dd78e1337be039292
   path: src/strataagent/engine.py
-  url: https://github.com/jburnhams/strata-agent/blob/f1aa2c9306398a8a0dab84f328612e5db901ab41/src/strataagent/engine.py
+  url: https://github.com/jburnhams/strata-agent/blob/a41093fa2a232223d4e9eb4dd78e1337be039292/src/strataagent/engine.py
 - repository: jburnhams/strata-models
-  revision: 87e4b58ae1bfdb99e62ca5d36c849eccc5d2779e
+  revision: 4aa494b47eefbe5c3f7f226346b260c6c40a6c4c
   path: src/stratamodels/runtimes/claude.py
-  url: https://github.com/jburnhams/strata-models/blob/87e4b58ae1bfdb99e62ca5d36c849eccc5d2779e/src/stratamodels/runtimes/claude.py
+  url: https://github.com/jburnhams/strata-models/blob/4aa494b47eefbe5c3f7f226346b260c6c40a6c4c/src/stratamodels/runtimes/claude.py
 missing:
-- thinking is sent back only when resend_thinking is on; by default Claude turns are still sent without it
+- by default thinking is sent back in half of the runs, to measure it; the design asks for all
 - results already answered are still edited by compaction (engine.py compact_history) and by the eviction of one-turn images (_materialise_messages); the thinking is dropped instead of the edit being avoided
 - a follow-up review takes its tools from the current code, not from its last successful request (review/followup.py)
 - "prefix_mismatch_behavior: error in tests and evals, and the refusal of a schema_enforcement_failed response: neither found by name in either repository"

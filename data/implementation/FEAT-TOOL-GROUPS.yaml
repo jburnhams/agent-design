@@ -14,7 +14,7 @@ note: >-
   Saved, versioned groups and `:preview` were not found. Added since the first read: a one-line description
   whose full text comes with the tool's first result (`brief`, review/reveal.py, #143), a per-tool usage note
   (review/toolnotes.py, #140) and per-tool shares of calls (review/shares.py, #136). Deferred tools, which joined
-  the list during a run, were removed on 2026-12-28 for DEC-KEEL-APPEND-ONLY (read at f1aa2c9, that change only).
+  the list during a run, were removed on 2026-12-28 for DEC-KEEL-APPEND-ONLY (read at a41093f, that change only).
   The evaluation behind the review's tool surface is EVAL-REVIEW-SANDBOX-AND-TOOLS (exploratory).
 code:
 - repository: jburnhams/strata-agent
