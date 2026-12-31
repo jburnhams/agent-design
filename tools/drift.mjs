@@ -8,6 +8,9 @@
 //   npm run drift                  list features whose design changed since their stamp, and those with no stamp
 //   npm run drift -- --strict      exit 1 if any feature drifted, has no stamp, or names no design file (CI runs this)
 //   npm run stamp -- FEAT-X ...    after re-reading the code against the CURRENT design, record that (also sets last_verified)
+//   npm run stamp -- --unaffected FEAT-X ...
+//                                  the design change does not touch what this feature is judged on: record the new hashes and
+//                                  leave last_verified alone, since the code was not read again
 //
 // Hashes are per file, so a change anywhere in a named spec file flags every feature that names it: a prompt to re-check, not
 // proof the code is wrong. Re-check, fix `implementation` and `missing` (a feature can drop from implemented to partial here),
@@ -51,7 +54,7 @@ export function drift(data = load()) {
   return out;
 }
 
-function stamp(ids) {
+function stamp(ids, { reread = true } = {}) {
   const data = load();
   for (const id of ids) {
     const hit = data.records.find((r) => r.schema === 'feature' && r.rec.id === id);
@@ -61,15 +64,19 @@ function stamp(ids) {
     const lines = Object.entries(currentStamp(hit.rec)).map(([f, h]) => `  ${f}: ${h}\n`).join('');
     if (!lines) console.warn(`${id} names no decision or spec file, so it cannot drift`);
     const today = new Date().toISOString().slice(0, 10);
-    text = text.replace(/^last_verified: .*$/m, `last_verified: '${today}'`) + (lines ? `checked_design:\n${lines}` : 'checked_design: {}\n');
+    if (reread) text = text.replace(/^last_verified: .*$/m, `last_verified: '${today}'`);
+    text += lines ? `checked_design:\n${lines}` : 'checked_design: {}\n';
     fs.writeFileSync(p, text);
-    console.log(`stamped ${id}`);
+    console.log(`stamped ${id}${reread ? '' : ' (unaffected: last_verified kept)'}`);
   }
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
   const args = process.argv.slice(2);
-  if (args[0] === '--stamp') stamp(args.slice(1));
+  if (args[0] === '--stamp') {
+    const ids = args.slice(1).filter((x) => x !== '--unaffected');
+    stamp(ids, { reread: !args.includes('--unaffected') });
+  }
   else {
     const rows = drift();
     const bad = rows.filter((r) => r.state === 'drifted');
@@ -79,7 +86,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     const count = (state) => rows.filter((r) => r.state === state).length;
     console.log(`${count('current')} current, ${bad.length} drifted, ${count('unstamped')} unstamped, ${count('untracked')} untracked`);
     if (args.includes('--strict') && rows.some((r) => r.state !== 'current')) {
-      console.error('Re-read each listed feature against the current design, update its record, then `npm run stamp -- FEAT-X`. A feature that names no decision or spec file needs one.');
+      console.error('Re-read each listed feature against the current design, update its record, then `npm run stamp -- FEAT-X`. If the change does not touch what the feature is judged on, `npm run stamp -- --unaffected FEAT-X` records that without claiming a new reading. A feature that names no decision or spec file needs one.');
       process.exit(1);
     }
   }
