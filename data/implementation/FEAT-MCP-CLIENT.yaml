@@ -10,21 +10,24 @@ decisions:
 - DEC-KEEL-TASK-HANDLES
 - DEC-KEEL-ELICITATION
 - DEC-KEEL-ASYNC-RESULTS
-last_verified: '2026-12-05'
-verified_by: read the pinned code and exercised restart recovery against a loopback MCP server
+last_verified: '2026-12-31'
+verified_by: >-
+  At strata-agent ad81da21 on 2026-12-31, not executed: read the diff of mcp_client.py since the last reading and searched src for FollowTask and a responder. Found: audio blocks from an MCP tool are kept as artifacts with a stub for the model; a run's MCP servers can be given over the API, at most eight, each an http or https URL with a host name and no user name or password (#241, store.py); no FollowTask and no responder. DEC-KEEL-ASYNC-RESULTS (results that arrive later) has no code. Earlier: read the pinned code and exercised restart recovery against a loopback MCP server
 note: >-
-  The shared strata-python client handles MCP 2026-07-28. Keel Core records acknowledged task
-  handles and parks the calling turn. A restarted worker polls the original handle. Lost handles
-  produce an unknown outcome in the run report and trace; expired handles block the stage with
-  expired_task_handle so a person checks the outside system. Explicit retries and automatic retries of classified
-  interruptions follow inherited handles before the model runs. Model-invoked harness/FollowTask and
-  configured responders remain open. Large tool catalogs support
-  progressive disclosure through SearchMcpTools and CallMcpTool.
+  The shared strata-python client handles MCP 2026-07-28. Keel Core records acknowledged task handles and parks the calling turn. A restarted worker polls the original handle. Lost handles produce an unknown outcome in the run report and trace; expired handles block the stage with expired_task_handle so a person checks the outside system. Explicit retries and automatic retries of classified interruptions follow inherited handles before the model runs. Model-invoked harness/FollowTask and configured responders remain open. Large tool catalogs support progressive disclosure through SearchMcpTools and CallMcpTool. POST /api/runs takes mcp_servers since 2026-12-24.
 code:
 - repository: jburnhams/strata-agent
-  revision: e057f6f37742a4da76a8d6d04bc7b0ddaaf20a55
+  revision: ad81da21dfe99eec79e503c8dbc69d7eab7e5338
   path: src/strataagent/mcp_client.py
-  url: https://github.com/jburnhams/strata-agent/blob/e057f6f37742a4da76a8d6d04bc7b0ddaaf20a55/src/strataagent/mcp_client.py
+  url: https://github.com/jburnhams/strata-agent/blob/ad81da21dfe99eec79e503c8dbc69d7eab7e5338/src/strataagent/mcp_client.py
 missing:
 - model-invoked harness/FollowTask
 - configured responders
+- results that arrive after the call returns (DEC-KEEL-ASYNC-RESULTS)
+- an egress rule for MCP server URLs given over the API beyond the scheme, host name and credentials check
+checked_design:
+  data/decisions/DEC-KEEL-ASYNC-RESULTS.yaml: d07f74d14047
+  data/decisions/DEC-KEEL-ELICITATION.yaml: d088cc643c86
+  data/decisions/DEC-KEEL-MCP-REVISION.yaml: 4e6a600585a9
+  data/decisions/DEC-KEEL-RESPONDER-REISSUE.yaml: 948f5e15e4f5
+  data/decisions/DEC-KEEL-TASK-HANDLES.yaml: 1ed156006810

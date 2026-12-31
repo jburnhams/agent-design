@@ -6,15 +6,18 @@ implementation: prototype
 evidence_level: untested
 decisions:
 - DEC-KEEL-BUDGET-ADMISSION
-last_verified: '2026-12-05'
-verified_by: read the implementation at the pinned revision
+last_verified: '2026-12-31'
+verified_by: >-
+  At strata-agent ad81da21 on 2026-12-31, not executed: read _admit and the hard-budget check in engine.py and searched src for keel/charge and a budget note. Found: the three admission points (model request, tool start, sub-agent spawn) record a budget_stop event naming the point; a run's time budget counts from when a driver takes it up (#243, tests/unit/test_time_budget.py); no keel/charge and no budget note. A turn served over ACP adds no money to the ledger but does add its reported input tokens, which the input-token cap reads (FEAT-ACP-MODEL-SOURCE). Earlier: read the implementation at the pinned revision
 note: >-
-  The engine checks the root run and its descendants at model request, tool start, and sub-agent spawn. The turn cap applies at model request. MCP keel/charge and transcript budget notes are still open.
+  The engine checks the root run and its descendants at model request, tool start, and sub-agent spawn. The turn cap applies at model request. MCP keel/charge and transcript budget notes are still open. Since 2026-12-24 a queued run's time budget starts when a driver takes it up. Runs served over ACP carry no price, so the money limit never stops them; turns, time and the input-token cap do, since an ACP turn still reports its tokens to the ledger.
 code:
 - repository: jburnhams/strata-agent
-  revision: 50ffb4929d8f611a12389730729bfa1d4296989c
+  revision: ad81da21dfe99eec79e503c8dbc69d7eab7e5338
   path: src/strataagent/engine.py
-  url: https://github.com/jburnhams/strata-agent/blob/50ffb4929d8f611a12389730729bfa1d4296989c/src/strataagent/engine.py
+  url: https://github.com/jburnhams/strata-agent/blob/ad81da21dfe99eec79e503c8dbc69d7eab7e5338/src/strataagent/engine.py
 missing:
 - MCP keel/charge
 - transcript budget notes
+checked_design:
+  data/decisions/DEC-KEEL-BUDGET-ADMISSION.yaml: 3d5e3076f9d9

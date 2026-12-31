@@ -1,0 +1,17 @@
+id: FEAT-TELEMETRY
+kind: feature
+title: Telemetry export, transcript format, scores and the run view
+design_status: accepted
+implementation: not-started
+evidence_level: untested
+decisions: []
+last_verified: '2026-12-31'
+verified_by: searched src/strataagent of strata-agent at ad81da21 on 2026-12-31 for OpenTelemetry, a trace context, the gen_ai attribute names and a score record; not executed
+note: >-
+  The design (telemetry.md §17, adopted 2026-12-03) has no code: no span or metric export, no trace context passed to tools or child runs, no pinned attribute mapping, no score records and no export backend. What exists is the engine's own event rows and usage counts for each run, the run page of the web app, and a collector for faults and plain events from the owner's browser applications, none of which follows §17. Step 1 of the build order (§17n) was not started. No decision record cites it: the adoption is a row in spec/keel/decisions.md §14a only. (Absence established by searching the source; an unreferenced file would be missed.)
+missing:
+- everything in spec/keel/telemetry.md §17
+spec:
+- spec/keel/telemetry.md
+checked_design:
+  spec/keel/telemetry.md: ebe63929473f

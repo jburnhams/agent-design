@@ -1,0 +1,20 @@
+id: FEAT-MCP-SKILLS-EVENTS
+kind: feature
+title: Skills and events served by MCP servers
+design_status: accepted
+implementation: not-started
+evidence_level: untested
+decisions: []
+last_verified: '2026-12-31'
+verified_by: searched src/strataagent of strata-agent at ad81da21 on 2026-12-31 for skill resources, a skill loader, an events subscription and MCP notifications; not executed
+note: >-
+  Skills served by MCP servers (tools-and-agents.md §4f) and triggers from MCP server events (triggers-and-runs.md §9a), both adopted 2026-12-03, have no code. The MCP client lists and calls tools, follows task handles and keeps returned audio; it reads no skill and subscribes to nothing. The "skills" a round template author is given since 2026-12-30 are learning skills of the owner's product, a different thing. No decision record cites either: the adoptions are rows in spec/keel/decisions.md §14a only. (Absence established by searching the source; an unreferenced file would be missed.)
+missing:
+- skills served by MCP servers (spec/keel/tools-and-agents.md §4f)
+- events from MCP servers as triggers (spec/keel/triggers-and-runs.md §9a)
+spec:
+- spec/keel/tools-and-agents.md
+- spec/keel/triggers-and-runs.md
+checked_design:
+  spec/keel/tools-and-agents.md: 6630b2232279
+  spec/keel/triggers-and-runs.md: 671766d302fb

@@ -1,0 +1,22 @@
+id: DEC-KEEL-PARKED-RUNS
+kind: decision
+title: "A run parks on a provider batch, an MCP task or a gate, and priority decides the batch"
+status: accepted
+date: '2026-12-31'
+decided_by: owner
+owner: jburnhams
+chosen: "A run waits in waiting_llm, waiting_tool or waiting_human holding only its stored state. Priority alone decides whether a model turn parks on a provider batch: low and normal park, high and urgent are answered at once. A job lost to a gateway restart is sent again; one lost any other way is not. Parked time counts toward wall time, and runs parked on a job or a task are advanced before queued runs start; a gate reply requeues its run. A submission carries a key the run already holds, so a stop between the gateway's acceptance and the commit cannot lose the job (not built)."
+rejected:
+- option: "A flag on the template that turns batching on"
+- option: "Resend any lost job"
+- option: "Stop the clock while a run is parked"
+rationale: "The engine has parked runs this way since its first version and the design had no clause for it, so the feature could not be checked against anything. This records the built behaviour as the design. A job that may have been billed must not be sent twice, and a stopped clock would let a parked run outlive the time its caller allowed."
+basis: "Recorded from the owner's implementation on the owner's instruction to reconcile the design with the code; no evaluation supports the cost claim, which stays a hypothesis."
+origin:
+  ref: SRC-STRATA-AGENT-CODE
+  locator: "src/strataagent/engine.py (module docstring, drive_run, resume_waiting_runs) and src/strataagent/llm.py at ad81da21"
+supersedes_note: "New text (spec/keel/triggers-and-runs.md §10b); supersedes nothing."
+features:
+- FEAT-BATCH-PARKING
+hypotheses:
+- HYP-PARKED-BATCH-COST

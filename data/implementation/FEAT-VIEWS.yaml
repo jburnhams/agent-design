@@ -1,0 +1,17 @@
+id: FEAT-VIEWS
+kind: feature
+title: Views (MCP Apps) as client, host and server
+design_status: accepted
+implementation: not-started
+evidence_level: untested
+decisions: []
+last_verified: '2026-12-31'
+verified_by: searched src/strataagent and web/ of strata-agent at ad81da21 on 2026-12-31 for ui:// resources, a view host and resources/read; not executed
+note: >-
+  The design (views.md §18, adopted 2026-12-03) has no code. The web app shows runs, gates and galleries of its own and does not host a view from an MCP server; the MCP client reads tools only. No decision record cites it: the adoption is a row in spec/keel/decisions.md §14a only. (Absence established by searching the source; an unreferenced file would be missed.)
+missing:
+- everything in spec/keel/views.md §18
+spec:
+- spec/keel/views.md
+checked_design:
+  spec/keel/views.md: 840b2b80bdc8

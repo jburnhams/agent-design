@@ -18,8 +18,15 @@ jobs:
       - run: pip install 'jsonschema>=4.18' PyYAML
       - run: python3 -I spec/keel/check.py
       - run: npm test
+      # Every feature record is stamped against the design as it stands: a change to a decision or a named spec file
+      # is re-read against the code in the same pull request (AGENTS.md, evidence rule 5).
+      - run: npm run drift -- --strict
       - run: npm run build
         env: { GITHUB_SHA: "${{ github.sha }}" }
+      # The site's copy of the contracts is made by the build; a stale committed copy, or a copy never committed, fails here.
+      - run: |
+          git status --porcelain -- site/public/contracts
+          test -z "$(git status --porcelain -- site/public/contracts)"
       - run: npm run typecheck
       - uses: actions/upload-pages-artifact@v5
         with: { path: dist }
