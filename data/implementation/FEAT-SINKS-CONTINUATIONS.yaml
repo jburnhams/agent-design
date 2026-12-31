@@ -6,6 +6,7 @@ implementation: prototype
 evidence_level: untested
 decisions:
 - DEC-KEEL-OUTPUTS
+- DEC-KEEL-AUTHORING-PLATFORM
 last_verified: '2026-12-31'
 verified_by: >-
   At strata-agent ad81da21 on 2026-12-31, not executed: continuations.py is unchanged and spinoffs.py changed by one line since #82; searched src for a sink: none. The owner's deployed database on 2026-12-30 held no spin-off row (SRC-STRATA-AGENT-LIVE-2026-12-30). Earlier: read pinned code (strata-agent PR 82) and its unit, integration and web tests, which run the worker, the gate API and the run page in SQLite; not run on Postgres
@@ -24,8 +25,10 @@ missing:
 - sinks
 - the approve-to-execute continuation as a declared edge
 - health queries
+- 'added to the design on 2026-12-31 and not built: submission of an authored draft as a sink, and the wants exit'
 spec:
 - spec/keel/outputs.md
 checked_design:
+  data/decisions/DEC-KEEL-AUTHORING-PLATFORM.yaml: 422af34131cf
   data/decisions/DEC-KEEL-OUTPUTS.yaml: 7cd3ee9fc375
-  spec/keel/outputs.md: 203eeb3e174d
+  spec/keel/outputs.md: ac00a79b0675

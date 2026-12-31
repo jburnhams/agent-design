@@ -19,6 +19,35 @@ case shares. Each choice below is Forge's, made with what Keel provides.
 | [`reports/`](./reports) | Forge's report schemas, from `../formats.md` §3–§4 and `../risk.md` §2 |
 | [`registry.json`](./registry.json) | which file each prompt and report-schema ref resolves to |
 
+**Plan and implement are authoring kinds, and are not scheduled**
+*(2026-12-31, Jonathan: Forge "is not a priority to implement but I think
+it has a lot in common with other authoring")*. A plan and a code change
+are authored artifacts like a round template or a 3D model, so they run
+on the one authoring platform ([`../keel/tools-and-agents.md`](../keel/tools-and-agents.md)
+§4j and §4k) and Forge builds no engine of its own:
+
+| Forge | On the authoring platform | §4k clause |
+|---|---|---|
+| the working tree `forge.implement` leaves | a tree artifact whose store is a checkout; each commit is a candidate | 1 |
+| `write_scope` | the kind's write scope on the tree | 1 |
+| tests, lint and build before `done` | declared checks that run in a box, never in the harness's process | 2 |
+| the validator, and review of the result | a reader that is a run: the reviewer of [`../review.md`](../review.md) over the diff from the base commit | 3 |
+| frozen acceptance criteria | the kind's criteria (§4j item 7) | |
+| "must not weaken a test to pass" | the no-hiding rule in the terms of this artifact (§4j) | |
+| the pipeline opens the pull request | submission as a sink; the author holds no tool that pushes | 4 |
+| waiting for the merge | the stage settles on a person's verdict: merged is `approved`, closed is `rejected` | 5 |
+| review → fix | a verdict that sends the work back: a new attempt with cause `revise`, not a fix template | 6 |
+| a plan, approved before work starts | the `plan` kind; the plan → implement edge stays gated on the plan's hash | |
+| `forge.campaign` | a batch whose units and oracle come from a plan run | 9 |
+
+The template and pipeline files in this folder were written before this
+and still pass the checker as Keel configuration. They are kept as they
+are. When the `code_change` and `plan` kinds are built, `forge.implement`
+and `forge.plan` are re-derived from the kinds; until then nothing here
+is deployed, and no work on them is planned ahead of the kinds the owner
+uses today (round templates, 3D models) and wants next (game levels,
+places in a world model).
+
 **Forge's choices, which Keel leaves open:**
 
 - **Who opens the PR.** `forge.implement` run alone leaves its working
@@ -54,7 +83,7 @@ The files are the mapping, and [`../keel/check.py`](../keel/check.py) passes on 
 | what Forge calls the coding modes | three templates: the base [`forge.coding`](./forge.coding.template.json) (`runnable: false`) and its siblings [`forge.plan`](./forge.plan.template.json) (read-only, `jira.comment` granted, `require_tool_called: AddComment`, strong tier) and `forge.implement` |
 | plan → implement handoff | pipeline [`jira.plan-implement`](./jira-plan-implement.pipeline.json), edge gated on `plan_hash` |
 | review, multi-stage | retired, non-authoritative migration draft; the accepted direct GitHub pipeline is in [`../review.md`](../review.md) |
-| review → fix | retired draft: pipeline [`pr.review-fix`](./pr-review-fix.pipeline.json), approval by the PR author |
+| review → fix | retired draft: pipeline [`pr.review-fix`](./pr-review-fix.pipeline.json), approval by the PR author. Its replacement is a `revise` attempt on the stage that made the change (`../keel/tools-and-agents.md` §4k clause 6) |
 | the `analyse` entrypoint (`../data.md` §2g) | no longer Forge's: it is [Lens](../lens-on-keel/README.md), a separate set of use cases |
 | "the job declares the tools; each sub-agent gets a subset" | `tools.groups` + `agents.*.grant`, R1 |
 | `AddComment` absent in `implement` | declared in `tools.groups`, not granted to the orchestrator |

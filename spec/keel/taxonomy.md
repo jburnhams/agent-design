@@ -113,7 +113,23 @@ These working terms were checked against the `agents` glossary on 2026-12-20. Th
 
 **Acceptance policy.** A kind's rule selecting which candidate may be exposed as outcome, and with what evidence: all required readers passed this hash, keep-or-revert comparison approved it, or it is a labelled direct or metric-best candidate. *Not:* the eventual completion gate deciding whether the run may end, a person's approval authorising a side effect, or the frozen acceptance criteria against which a candidate is judged.
 
-Where: `tools-and-agents.md` §4j. A kind's artifact representation and acceptance policy are not a new `kind_scope` on a sub-agent.
+**Tree artifact.** An artifact that is a set of paths, each with the digest of its bytes, identified by the digest of that list. A checkout is a tree artifact whose store is a repository. *Not:* a workspace (where a run's tools act), or a bundle of unrelated artifacts.
+
+**Declared check.** A code check a kind lists, with the place it runs (`process`, `sandbox`, `box`, `owner`) and its limits. Its result is no problems, a list of problems, or `could_not_run`. *Not:* a completion gate (which decides whether the run may end), a reader (which is a model), or a harness check (§4d, which the harness applies to every run).
+
+**Submission.** The delivery of a passing draft to the application that owns it, by a declared sink. *Not:* adoption (promoting, approving, publishing or merging), which a person does there.
+
+**Verdict.** What a person made of a submitted draft: `approved`, `edited` or `rejected`, with a reason. It settles the stage (proposed 2026-12-31; the alternative is a gate). *Not:* a reader's verdict on a candidate (a model's reading), or a gate reply (an answer to a question Keel asked).
+
+**Want.** A declared exit by which a run says it needs something that does not exist and that another pipeline could make. *Not:* a spin-off (follow-on work of the same template), a change request (something only a person or a code change can supply), or a `HandOff` (which passes the work on and does not come back).
+
+**Batch.** Harness code that runs a list of briefs through one template in groups and stops when a group mostly fails. A campaign is a batch. *Not:* a pipeline, which has no parallel branches.
+
+**Reason class.** The one cause recorded beside an authoring ending that is not `done`. *Not:* the ending status, and not a finding.
+
+The seven terms above were added on 2026-12-31 with a term request to the `agents` glossary ([#269](https://github.com/jburnhams/taxonomies/issues/269)); they do not change existing schema identifiers.
+
+Where: `tools-and-agents.md` §4j and §4k. A kind's artifact representation and acceptance policy are not a new `kind_scope` on a sub-agent.
 
 ---
 

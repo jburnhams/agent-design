@@ -188,6 +188,89 @@ def finish_tools(spec, agent_name="orchestrator"):
     return [t for gid in agent.get("grant", []) for t in tools_by_group.get(gid, []) if "finish" in uses(t)]
 
 
+def want_reasons(spec):
+    wants = (spec.get("completion") or {}).get("wants")
+    return {r["id"] for r in wants["reasons"]} if wants else set()
+
+def p10(where, name, stages, specs, wants, known=None):
+    """P10: every want reason of every stage is wired once to another pipeline, and nothing else is wired."""
+    ids, pairs = set(), set()
+    for w in wants:
+        if w["id"] in ids:
+            err(where, f"P10 want id {w['id']} is used twice")
+        ids.add(w["id"])
+        pair = (w["from"], w["reason"])
+        if pair in pairs:
+            err(where, f"P10 stage {w['from']} wires want reason {w['reason']} twice")
+        pairs.add(pair)
+        if w["from"] not in stages:
+            err(where, f"P10 want {w['id']} is from unknown stage {w['from']}")
+        elif w["from"] in specs and w["reason"] not in want_reasons(specs[w["from"]][1]):
+            err(where, f"P10 want {w['id']} wires reason {w['reason']}, which {specs[w['from']][0]} does not declare")
+        target = w["pipeline"]
+        if target["name"] == name:
+            err(where, f"P10 want {w['id']} names its own pipeline")
+        elif known is not None and target["name"] not in known:
+            warn(where, f"P10 want {w['id']} names pipeline {target['name']}, not among the examples")
+        elif known is not None and known[target["name"]] != target["version"]:
+            err(where, f"P10 want {w['id']} names {target['name']}@{target['version']}, but the pipeline is at version {known[target['name']]}")
+    for sid, (tname, spec) in specs.items():
+        wired = {w["reason"] for w in wants if w["from"] == sid}
+        for r in sorted(want_reasons(spec) - wired):
+            err(where, f"P10 stage {sid} ({tname}) has want reason {r} wired to no pipeline")
+        if want_reasons(spec) and "want_result" not in carry_inputs(spec):
+            err(where, f"P10 stage {sid} ({tname}) declares wants but has no want_result carry input")
+
+def p11(where, stages, specs):
+    """P11: a stage that settles on a verdict and allows a revise attempt takes the verdict as a carry input."""
+    for sid, (tname, spec) in specs.items():
+        settle = stages[sid].get("settle") or (spec.get("stage_defaults") or {}).get("settle")
+        if not settle or settle["event"] != "verdict":
+            continue
+        if (settle.get("revise") or {}).get("max_attempts", 2) > 0 and "verdict" not in carry_inputs(spec):
+            err(where, f"P11 stage {sid} ({tname}) may be revised after a verdict but has no verdict carry input; declare one or set settle.revise.max_attempts to 0")
+
+def p10_self_test():
+    """P10 and P11 fire on the cases tools-and-agents.md §4k clauses 6 and 7 name (no failing example ships in contracts/)."""
+    carry = lambda c: {"name": c, "source": {"carry": c}}
+    spec = {"completion": {"wants": {"reasons": [{"id": "picture", "situation": "x"}]}}, "inputs": [carry("want_result")]}
+    plain = {"completion": {}}
+    wire = {"id": "w", "from": "author", "reason": "picture", "pipeline": {"name": "drawing", "version": 1}}
+    known = {"drawing": 1}
+    cases = [
+        ({"author": ("t", spec)}, [wire], 0),
+        ({"author": ("t", spec)}, [], 1),
+        ({"author": ("t", plain)}, [wire], 1),
+        ({"author": ("t", spec)}, [{**wire, "pipeline": {"name": "self", "version": 1}}], 1),
+        ({"author": ("t", spec)}, [wire, {**wire, "id": "v", "from": "nobody"}], 1),
+        ({"author": ("t", spec)}, [wire, wire], 2),
+        ({"author": ("t", spec)}, [wire, {**wire, "id": "v", "pipeline": {"name": "drawing", "version": 1}}], 1),
+        ({"author": ("t", spec)}, [{**wire, "pipeline": {"name": "drawing", "version": 2}}], 1),
+        ({"author": ("t", {**spec, "inputs": []})}, [wire], 1),
+    ]
+    for specs, wants, want in cases:
+        before = len(errors)
+        p10("check.py self-test", "self", {"author": {}}, specs, wants, known)
+        got = len(errors) - before
+        del errors[before:]
+        if got != want:
+            err("check.py self-test", f"P10 on {wants} gave {got} errors, expected {want}")
+    verdict = {"event": "verdict", "ref": "stage.links.submission", "done_when": ["approved", "edited"]}
+    cases = [
+        ({"settle": verdict}, {"inputs": [carry("verdict")]}, 0),
+        ({"settle": verdict}, {"inputs": []}, 1),
+        ({"settle": {**verdict, "revise": {"max_attempts": 0}}}, {"inputs": []}, 0),
+        ({"settle": {**verdict, "event": "pr"}}, {"inputs": []}, 0),
+        ({}, {"inputs": [], "stage_defaults": {"settle": verdict}}, 1),
+    ]
+    for stage, tspec, want in cases:
+        before = len(errors)
+        p11("check.py self-test", {"author": stage}, {"author": ("t", tspec)})
+        got = len(errors) - before
+        del errors[before:]
+        if got != want:
+            err("check.py self-test", f"P11 on {stage} gave {got} errors, expected {want}")
+
 def carry_inputs(spec):
     return {i["source"]["carry"] for i in spec.get("inputs", []) if "carry" in i["source"]}
 
@@ -255,7 +338,7 @@ def check_spec(where, params, spec):
     # R5 completion form text is the bare form
     comp = spec["completion"]
     if comp.get("form") == "text":
-        for k in ("report_schema", "checks", "spinoffs"):
+        for k in ("report_schema", "checks", "spinoffs", "wants"):
             if comp.get(k):
                 err(where, f"R5 completion.form text forbids {k}")
         if finish_tools(spec):
@@ -453,7 +536,7 @@ def check_server_auth(where, spec, servers):
 
 # --- pipeline rules -----------------------------------------------------------
 
-def check_pipeline(where, pipe, flat_specs, params_by_template, servers, base_templates):
+def check_pipeline(where, pipe, flat_specs, params_by_template, servers, base_templates, known_pipelines=None):
     stages = pipe["stages"]
     pparams = pipe.get("params", {})
     if pipe["entry"] not in stages:
@@ -494,6 +577,9 @@ def check_pipeline(where, pipe, flat_specs, params_by_template, servers, base_te
             bad = set(e["on"].get("status", [])) - set(spec["completion"]["statuses"])
             if bad:
                 err(where, f"P2 edge {e['id']} waits for status {sorted(bad)}, which {tname} never ends with")
+
+    p10(where, pipe["name"], stages, specs, pipe.get("wants", []), known_pipelines)
+    p11(where, stages, specs)
 
     # P3 carry, P4 params
     for e in pipe["edges"]:
@@ -786,6 +872,7 @@ def main():
     check_openapi()
     r21_self_test()
     r23_self_test()
+    p10_self_test()
 
     docs = {p.name: json.loads(p.read_text()) for d in EXAMPLES for p in sorted(d.glob("*.json")) if p.name != "registry.json"}
     # run-spec.md §3f: a tier's harness members name harnesses the deployment registers
@@ -851,8 +938,10 @@ def main():
             check_refs(where, flat_specs[tname], registry)
             if handoff_reasons(flat_specs[tname]) and not any(st["template"]["name"] == tname for p in pipelines.values() for st in p["stages"].values()):
                 warn(where, "R6 declares HandOff reasons but no pipeline wires them; run alone it has no HandOff")
+            if want_reasons(flat_specs[tname]) and not any(st["template"]["name"] == tname for p in pipelines.values() for st in p["stages"].values()):
+                warn(where, "P10 declares want reasons but no pipeline wires them; run alone it has no wants exit")
     for name, p in pipelines.items():
-        check_pipeline(f"{name}@{p['version']}", p, flat_specs, params_by_template, servers, base_templates)
+        check_pipeline(f"{name}@{p['version']}", p, flat_specs, params_by_template, servers, base_templates, {n: q["version"] for n, q in pipelines.items()})
 
     targets = {**{t: params_by_template[t] for t in params_by_template}, **{f"pipeline:{n}": p["params"] for n, p in pipelines.items()}}
     for fname, doc in docs.items():

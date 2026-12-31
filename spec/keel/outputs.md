@@ -79,6 +79,12 @@ issue, the PR), which the trigger records as `Run.origin`.
 A rendered body passes the `outbound_text` check before delivery
 (`tools-and-agents.md` §4d, adopted 2026-12-03).
 
+**Submitting an authored draft is a sink** *(2026-12-31)*: a `tool` or
+`webhook` sink fired when an authoring run ends `done`, keyed on the
+pipeline run and the candidate's digest. It files a draft with the
+application that owns the work and never adopts it; the stage then
+settles on a person's verdict (`tools-and-agents.md` §4k clauses 4 and 5).
+
 ### 7c. Continuations and pipeline edges
 
 There is one rule for every inter-run edge, and two places to write
@@ -95,6 +101,7 @@ their own, and wiring is a separate, versioned thing.
 |---|---|---|---|---|---|
 | approve → execute (`../formats.md` §5) | template continuation | `suspend`, `answer: approve` | `self` | `approved_action`, `resumed_answer` | `auto` (the gate was the question) |
 | `blocks_this` spinoff (`../orchestration.md` §6) | template continuation | `complete`, `blocked`, `spinoff: blocks_this` | a child pipeline run; this stage waits on it | `prior_attempt` | `auto` |
+| a want (`tools-and-agents.md` §4k clause 7, 2026-12-31) | pipeline `wants` | `complete`, `blocked`, a declared want reason | a child run of another pipeline; this stage waits on it | the want's brief out, `want_result` back | `auto` |
 | `follows_this` spinoff | template continuation | `complete`, `spinoff: follows_this` | a child pipeline run | `prior_attempt` | `approval` |
 | plan → implement (`../formats.md` §6) | pipeline [`jira.plan-implement`](../forge-on-keel/jira-plan-implement.pipeline.json) | `complete`, `planned` | `implement` | `plan` | `approval`, `bind: plan_hash` (gated), or `auto` (auto-chained) |
 | HandOff `too_complex` (`../models.md` §4b) | pipeline [`lens`](../lens-on-keel/lens.pipeline.json) | `handoff`, reason | `investigate` | `prior_attempt` | `auto` |

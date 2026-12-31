@@ -450,6 +450,11 @@ self-limiting.
 
 ### 6a. Campaigns: work an oracle can split *(adopted 2026-12-03)*
 
+*(2026-12-31)* A campaign is a **batch** (`keel/tools-and-agents.md` §4k
+clause 9) whose unit list and oracle come from a plan run. The grouping
+and the rule that stops a batch whose group mostly failed are the
+batch's; what follows is what a campaign adds.
+
 For a ticket too large for one implement run (a migration, a framework
 upgrade, a codemod over hundreds of files), `forge.campaign` is **harness
 code over the existing templates, not a new pipeline shape**: Keel's

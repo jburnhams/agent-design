@@ -9,6 +9,8 @@ decisions:
 - DEC-KEEL-NO-RETRY-FAILED
 - DEC-KEEL-NO-MODE
 - DEC-PIPELINE-OBSERVATION
+- DEC-KEEL-AUTHORING-PLATFORM
+- DEC-KEEL-VERDICT-SETTLES
 last_verified: '2026-12-31'
 verified_by: >-
   At strata-agent ad81da21 on 2026-12-31, not executed: read the diffs of pipeline_observation.py, pipelines.py and reviewdata/live.py since 4048ff7: a later pass avoiding the models that answered (#214) and the fixed tool list (#309) only; the stage machine and the observation record are as recorded. Authoring kinds still run through the authoring runner, not a declared pipeline. Earlier: Read neutral pipeline observation, durable state machine, archive/import and review terminal-settlement code at the pinned implementation SHA. Observed the full 1772-test unit suite with 95.23% combined line/branch coverage, real-pipeline/archive/export regressions and strict type checks. No paid provider or live allocation claim was made.
@@ -52,11 +54,14 @@ missing:
   invent phase observations; staged finding references cannot be restored after rows are cleared
 - template defaults, budget multipliers, API controls, general edge gates and settle waits as previously recorded;
   no authoring consolidation is part of this feature
+- 'added to the design on 2026-12-31 and not built: the verdict settle event, the revise attempt cause, and wants wired to another pipeline (rule P10)'
 spec:
 - spec/keel/pipelines.md
 checked_design:
+  data/decisions/DEC-KEEL-AUTHORING-PLATFORM.yaml: 422af34131cf
   data/decisions/DEC-KEEL-NO-LEDGER.yaml: 418ba4f31455
   data/decisions/DEC-KEEL-NO-MODE.yaml: c2b5fe29fdd8
   data/decisions/DEC-KEEL-NO-RETRY-FAILED.yaml: f46bcb280874
+  data/decisions/DEC-KEEL-VERDICT-SETTLES.yaml: a8f34dddbbb5
   data/decisions/DEC-PIPELINE-OBSERVATION.yaml: f0ce62946576
-  spec/keel/pipelines.md: c52b1ecd0cd0
+  spec/keel/pipelines.md: fee79ecdbd3c
