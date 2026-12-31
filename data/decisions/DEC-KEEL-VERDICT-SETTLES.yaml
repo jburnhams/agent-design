@@ -1,20 +1,21 @@
 id: DEC-KEEL-VERDICT-SETTLES
 kind: decision
-title: "A person's verdict on a submitted draft settles its stage"
-status: proposed
+title: "A verdict on a submitted draft settles its stage, and may come from the owning application's check"
+status: accepted
 date: '2026-12-31'
-decided_by: weekly-pass
+decided_by: owner
 owner: jburnhams
-chosen: "A stage that submitted an authored draft waits in settling for the owning application to report a person's verdict (settle.event verdict): approved or edited is done, rejected is abandoned. The wait on a pull request is the same clause for a checkout. Settling stages are listed with open gates when the question is what waits on a person."
+chosen: "A stage that submitted an authored draft waits in settling for the owning application to report a verdict (settle.event verdict), from a person or from the application's own acceptance check (by: person or check): approved or edited is done, rejected is abandoned, and either may send the work back as a revise attempt. Every kind aims at acceptance by check, with a person only for what no check can decide; a check's verdicts are counted apart from a person's, and a kind moves to check only on a reading of the check against a person's verdicts. The wait on a pull request is the same clause for a checkout. Settling stages are listed with open gates when the question is what waits on a person."
 rejected:
 - option: "A gate opened at submission and answered by the owning application"
 - option: "The verdict table beside the pipeline run, as built"
-rationale: "The decision is taken in the owning application, where the thing is used, and a gate is for a question Keel itself asks. Settle already models this wait for a pull request, so one mechanism serves every kind. Proposed and not adopted: whether a person's verdicts go through a gate is a question the owner has been asked and has not answered."
-basis: "Design reasoning from the existing settle wait; no measurement. Awaiting the owner."
+- option: "A check's approval counted as a person's"
+rationale: "The decision is taken in the owning application, where the thing is used, and a gate is for a question Keel itself asks. Settle already models this wait for a pull request, so one mechanism serves every kind. The owner, 2026-12-31: the work is mostly out of the agent's reach at that point so it is not a gate, the result must be able to come back for further work so the link stays, and approval is to move from manual to automated checks."
+basis: "Design reasoning from the existing settle wait and the owner's direction; no measurement."
 origin:
   ref: SRC-STRATA-AGENT-DOCS-2026-12-30
   locator: "docs/authoring.md, \"A person's verdict\""
-supersedes_note: "Would extend spec/keel/pipelines.md §7f settle and the verdict record of DEC-KEEL-AUTHORING-OUTCOMES."
+supersedes_note: "Extends spec/keel/pipelines.md §7f settle and the verdict record of DEC-KEEL-AUTHORING-OUTCOMES."
 features:
 - FEAT-AUTHORING-ENGINE
 - FEAT-PIPELINES

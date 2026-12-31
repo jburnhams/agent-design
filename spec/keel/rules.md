@@ -46,7 +46,7 @@ publish against the real snapshot.
 | P8 | pipeline sinks call only tools the pipeline declares, on servers it declares; `at` names a real stage, and `settled` only a stage that settles |
 | P9 | a sink calling a tool on a workspace-bound server names its stage with `at`, and that stage's checkout is retained for the stage |
 | P10 | *(adopted 2026-12-31, `tools-and-agents.md` §4k clause 7)* every want reason a stage's template declares (`completion.wants`) is wired once by the pipeline's `wants` to another pipeline; a wire has its own id, names a real stage, a reason that stage's template declares and a pipeline at its published version, and never its own pipeline; a template that declares wants has a `want_result` carry input |
-| P11 | *(2026-12-31, `tools-and-agents.md` §4k clause 6; follows the proposed verdict settle event)* a stage that settles on a `verdict` and allows a revise attempt (`settle.revise.max_attempts`, default 2, above 0) uses a template with a `verdict` carry input |
+| P11 | *(2026-12-31, `tools-and-agents.md` §4k clause 6)* a stage that settles on a `verdict` and allows a revise attempt (`settle.revise.max_attempts`, default 2, above 0) uses a template with a `verdict` carry input |
 
 At resolve time, before a run starts: tool snapshot drift, delegation
 scope and consent digest, deployment tier ceiling, param values against
