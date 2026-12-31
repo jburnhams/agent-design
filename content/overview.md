@@ -17,7 +17,7 @@ An agent that runs unattended for minutes or hours fails in ways a chat session 
 
 - Keel has no concept of a pull request, a ticket or a dataset. Those arrive as MCP tools and typed inputs ([@DEC-KEEL-NO-PRS], [@DEC-KEEL-ONE-VOCABULARY]).
 - Pipelines are paths. No loops, parallel branches or joins; fan-out lives in sub-agents.
-- Keel is not a model host. [strata-models](https://github.com/jburnhams/strata-models) owns the GPU, provider keys, spend limits and the batch API.
+- Keel is not a model host. [strata-models](https://github.com/jburnhams/strata-models) owns the GPU, provider keys, spend limits and the batch API. A deployment may also take model turns from outside harnesses on plan sign-ins; Keel still owns the loop and the tools ([@DEC-KEEL-MODEL-SOURCES]).
 
 ## What exists
 
@@ -26,4 +26,4 @@ The design in this repository is larger than the code. The [Implementation](#/im
 ## Constraints
 
 - **Product constraint, author-owned:** Keel runs unattended on MCP servers and containers, so interactive patterns such as run-time approval are translated into approval at publish time and enforcement in the harness.
-- **Product constraint, author-owned:** model access goes through strata-models, so Keel holds no provider keys ([@FEAT-BATCH-PARKING]).
+- **Product constraint, author-owned:** Keel holds no provider keys. Paid model access goes through strata-models ([@FEAT-BATCH-PARKING]); an outside harness on a plan sign-in keeps its own sign-in, which Keel never reads ([@DEC-KEEL-MODEL-SOURCES], [@FEAT-ACP-MODEL-SOURCE]).

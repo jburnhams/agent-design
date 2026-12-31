@@ -307,6 +307,26 @@ changing the cached prefix. How it is done depends on the provider
 Recorded with its capabilities, such as whether it supports deferred
 tool loading.
 
+**Model source.** What answers a run's model turns. Two kinds:
+`gateway` (Keel's own loop over model calls, through a provider) and
+`harness` (an outside harness on its vendor's plan sign-in, reached over
+ACP, with its own tools denied). The deployment binds tiers to sources;
+a template only says what it `requires` and which kinds it accepts
+(`run-spec.md` §3f). Keel owns the loop, the tools and the ledger on
+both.
+
+**Member.** One outside harness and model that may serve a tier, with a
+priority. A run stays on the member that served its first turn.
+
+**Allowance.** What a plan sign-in has left of its rate windows. Not
+money: a plan bills nothing per turn. The **reserve** is the share kept
+back for the operator's own use; **spent** is the plan saying it is used
+up, as distinct from a passing rate limit.
+
+**List cost.** Tokens at the gateway's price for the same model family,
+recorded beside a zero cost and marked calculated. Comparisons read it;
+budgets do not.
+
 ---
 
 ## 5. How a run ends

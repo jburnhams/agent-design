@@ -3,8 +3,9 @@ kind: component
 title: strata-models
 group: External
 summary: Owns the GPU, cloud keys, spend limits, routing and the provider batch API. Keel calls it for
-  every model turn.
-decisions: []
+  every model turn that is not served by an outside harness on a plan sign-in.
+decisions:
+- DEC-KEEL-MODEL-SOURCES
 features:
 - FEAT-BATCH-PARKING
 trust: owns credentials and spend; Keel never holds provider keys in the current implementation

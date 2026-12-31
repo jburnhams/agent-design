@@ -114,6 +114,40 @@
         "max_tier": {
           "$ref": "common.schema.json#/$defs/Tier",
           "description": "Ceiling for this run and for anything it continues into. The deployment ceiling still applies on top. Never bindable."
+        },
+        "requires": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "enum": [
+              "exact_prompt",
+              "forced_tool_choice",
+              "sampling",
+              "batch",
+              "priced",
+              "thinking_replay"
+            ]
+          },
+          "default": [],
+          "description": "What the run needs from whatever answers its turns (run-spec.md §3f). A tier with no model source that gives all of them refuses the run before its first model call with no_model_source. Never bindable."
+        },
+        "sources": {
+          "type": "array",
+          "uniqueItems": true,
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "enum": [
+              "gateway",
+              "harness"
+            ]
+          },
+          "default": [
+            "gateway",
+            "harness"
+          ],
+          "description": "Which kinds of model source may serve this run: the gateway (Keel's own loop over model calls) or an outside harness on a plan sign-in, reached over ACP (run-spec.md §3f). Never bindable: a param cannot widen where a run's content is sent."
         }
       },
       "required": [

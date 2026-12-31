@@ -1,0 +1,14 @@
+id: SRC-STRATA-AGENT-ACP
+kind: source
+title: strata-agent model turns over ACP, documentation and code, 2026-12-30
+type: source-code-observation
+origin:
+  repository: jburnhams/strata-agent
+  revision: ad81da21dfe99eec79e503c8dbc69d7eab7e5338
+  path: docs/acp.md
+  locator: 'docs/acp.md whole; docs/thinking.md "ACP agents"; src/strataagent/acp.py, acp_agents.py, acp_groups.py, acp_gate.py, clients.py; settings llm_backend, review_llm_backend, acp_models, acp_groups, acp_concurrency, acp_reserve_percent; tests/unit/test_acp.py, test_acp_groups.py, test_acp_places.py'
+uri: https://github.com/jburnhams/strata-agent/blob/ad81da21dfe99eec79e503c8dbc69d7eab7e5338/docs/acp.md
+access: public
+review_status: read
+synthesis: false
+note: docs/acp.md and docs/thinking.md were read in full on 2026-12-30. The code was read by search for each clause of spec/keel/run-spec.md §3f (own tools denied, tools over MCP, held calls, the transcript restart, the spent mark, the reserve, concurrency, the 1800 second turn timeout, priority tiers in a group), not line by line. The documentation is the implementer's own account; it is not a measurement.

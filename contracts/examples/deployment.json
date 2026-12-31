@@ -5,7 +5,19 @@
     "economy": {
       "provider": "bedrock",
       "model_id": "claude-haiku-5-5",
-      "vision": true
+      "vision": true,
+      "harnesses": [
+        {
+          "harness": "claude-code",
+          "model_id": "haiku"
+        },
+        {
+          "harness": "codex",
+          "model_id": "gpt-6-luna",
+          "priority": 1
+        }
+      ],
+      "on_unavailable": "wait"
     },
     "standard": {
       "provider": "bedrock",
@@ -38,6 +50,32 @@
         "mechanism": "tool_changes",
         "beta": "mid-conversation-tool-changes-2026-07-01"
       }
+    }
+  },
+  "harnesses": {
+    "claude-code": {
+      "protocol": "acp",
+      "control": {
+        "system_prompt": "replace",
+        "own_tools": "none",
+        "parallel_calls": "native",
+        "usage": "log"
+      },
+      "concurrency": 4,
+      "reserve_percent": 10,
+      "allowance": "reported"
+    },
+    "codex": {
+      "protocol": "acp",
+      "control": {
+        "system_prompt": "append",
+        "own_tools": "residual",
+        "parallel_calls": "native",
+        "usage": "log"
+      },
+      "concurrency": 3,
+      "reserve_percent": 10,
+      "allowance": "reported"
     }
   },
   "max_tier": "strong",

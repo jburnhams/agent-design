@@ -1,5 +1,19 @@
 # Changelog
 
+## 2026-12-31
+
+**Outside harnesses on plan sign-ins are a model source** (branch `claude/acp-model-source`)
+
+Jonathan: ACP is to be a first-class option beside Keel's own loop over model calls. His concern is that Keel does not have total control of an outside harness, so it may be less effective. Already built in part in strata-agent, with no design text until now.
+
+- `spec/keel/run-spec.md` §3f (**new**): two kinds of model source, the gateway and outside harnesses. Keel owns the loop on both. Each harness source declares `control` facts; a template states `model.requires` and may narrow `model.sources`; a run no source can serve is refused with `no_model_source`. Allowance, reserve, `on_unavailable`, a run staying on its member, list cost, and comparing the sources on real work.
+- `contracts/schemas/run-spec.schema.json`: `model.requires`, `model.sources`. `contracts/schemas/deployment.schema.json`: `harnesses`, and on a tier `harnesses` members and `on_unavailable`. The example deployment uses them.
+- `spec/keel/rules.md` and `spec/keel/check.py`: R23 (**new**), a run a harness may serve needs a turn limit and a time or token limit. **Breaking** for a template with a money budget only, unless it sets `model.sources: ["gateway"]`; no template in this repository is affected.
+- `spec/eval.md` rule 10 (**new**): a model source is compared on the same model family.
+- `spec/keel/taxonomy.md`: model source, member, allowance, list cost. `spec/keel/decisions.md`: four rows and a summary line.
+- `content/overview.md`: the constraint that all model access goes through strata-models is replaced; Keel still holds no provider keys.
+- `data/`: `DEC-KEEL-MODEL-SOURCES`, `FEAT-ACP-MODEL-SOURCE` (**new**, `partial`, seven missing items), `HYP-ACP-SOURCE-PARITY`, `EVAL-ACP-SOURCE-OBSERVED` (observational: one model family found as much on live reviews through either source), two sources; `FEAT-DEPLOYMENT-TIERS` and `CMP-STRATA-MODELS` updated.
+
 ## 2026-12-28
 
 **What strata-agent now does about the append-only conversation** (branch `claude/project-thread-2i6p5l`)

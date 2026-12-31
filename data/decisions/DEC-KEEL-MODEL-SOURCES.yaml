@@ -1,0 +1,34 @@
+id: DEC-KEEL-MODEL-SOURCES
+kind: decision
+title: "Outside harnesses on plan sign-ins are a first-class model source beside the gateway"
+status: accepted
+date: '2026-12-31'
+decided_by: owner
+owner: jburnhams
+chosen: "A deployment may serve a tier from the model gateway, from outside harnesses on plan sign-ins over ACP, or both. Keel owns the loop on both: an outside harness runs with its own tools off, takes Keel's tools over MCP and answers one turn at a time. Each harness source declares what it does not let Keel control; a template states what it requires and a run no source can serve is refused before its first model call. A member is limited by allowance, a run never moves to a paid source unless its tier says so, a harness-served run carries a limit that needs no price (R23), and the two sources are compared on real work for the same model family."
+rejected:
+- option: "Keep the gateway as the only model source"
+- option: "Hand the whole task to an outside harness's own loop and tools"
+- option: "Treat a harness source as a sub-agent"
+- option: "Fall back to the gateway silently when the plans are spent"
+- option: "Assume the two sources are equally effective"
+rationale: "The plans are paid for whether used or not, and the implementation already takes about half its turns this way with no design text. The owner made it first class and named the risk: Keel does not have total control of an outside harness, so it may be less effective. The design keeps everything except the model turn in Keel, makes the uncontrolled parts declared facts a run can refuse, and requires the sources to be compared on outcomes instead of assumed equal."
+evidence:
+- ref: SRC-STRATA-AGENT-ACP
+  relation: motivates
+  scope: "What the implementation does and what its own documentation says a plan sign-in cannot give; not a measure of quality."
+- ref: SRC-STRATA-AGENT-LIVE-2026-12-30
+  relation: motivates
+  scope: "Share of runs and turns served over ACP in the owner's deployment on one day's reading."
+- ref: EVAL-ACP-SOURCE-OBSERVED
+  relation: supports
+  scope: "Code review, one model family, successive weeks, findings counted and not judged; says nothing about authoring or the other harnesses."
+origin:
+  ref: SRC-STRATA-AGENT-ACP
+  locator: "docs/acp.md; owner's instruction of 2026-12-31 in the private project thread"
+supersedes_note: "Supersedes the constraint in content/overview.md that all model access goes through strata-models. Keel still holds no provider keys."
+features:
+- FEAT-ACP-MODEL-SOURCE
+- FEAT-DEPLOYMENT-TIERS
+hypotheses:
+- HYP-ACP-SOURCE-PARITY

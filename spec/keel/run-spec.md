@@ -15,6 +15,9 @@ The fields, with the reason each is shaped the way it is:
   applies to this run and to every continuation from it, so a handoff
   chain can't climb above it (`../models.md` §5, "escalation is clamped by
   config"). `max_tier` is never bindable.
+  `requires` lists what the run needs from whatever answers its turns,
+  and `sources` narrows which kind of model source may (§3f). Neither is
+  bindable: a param cannot widen where a run's content is sent.
 - **`system_prompt`**: `base` is a versioned prompt ref (or inline text).
   `omit_sections` is subtraction by heading, the only variation the
   README's per-model-prompt decision allows. `generated` lists the
@@ -183,11 +186,166 @@ routing [@DEC-REVIEW-LIVE-PROFILES] [@DEC-PIPELINE-OBSERVATION].
 
 [`deployment.schema.json`](../../contracts/schemas/deployment.schema.json).
 The tier map, provider capabilities (`deferred_tools: native | client |
-none`, cache minimum, advisor), the global `max_tier`, default budgets,
-and checks added to every template that no template can remove. This is
+none`, cache minimum, advisor), the outside harnesses that may serve
+model turns and what each tier may use of them (§3f), the global
+`max_tier`, default budgets, and checks added to every template that no
+template can remove. This is
 where `../models.md` §10's open point ("the tier→model mapping … needs a
 home") lands. It isn't in the template, because the same template should
 run on Bedrock and on the Anthropic API without a new version.
+
+### 3f. Model sources: the gateway and outside harnesses *(adopted 2026-12-31, Jonathan)*
+
+A model turn can come from two kinds of source, and both are first
+class. The deployment says which sources serve each tier; a template
+never names one.
+
+- **`gateway`**: Keel's own loop over plain model calls. The model
+  gateway (strata-models in the implementation) holds the provider keys
+  and the spend ledger, and Keel sends it the whole request: system
+  prompt, tools, messages, sampling settings. This is the source every
+  earlier section assumes.
+- **`harness`**: an outside harness (Claude Code, Codex, Antigravity,
+  OpenCode) signed in to its vendor's plan, reached over the Agent
+  Client Protocol (ACP). The harness is used as a model source only.
+  Keel holds no key and no token for it: the sign-in belongs to the
+  operator's account on the machine.
+
+**Keel owns the loop on both.** On a `harness` source the outside
+harness is started with every tool of its own denied, Keel's tools
+offered over an MCP server that the run's executor answers, and the
+template's system prompt. A tool call it makes is held and returned to
+the engine as the turn's tool calls; the engine runs the tool, through
+the same grants, argument checks, completion gates and budget ledger as
+on the gateway, and the result answers the held call. Nothing the
+outside harness does can end a run, widen a grant or skip a completion
+gate, because none of those are its to do.
+
+**What Keel does not control on a `harness` source** is stated, not
+hidden. Each outside harness is registered in the deployment (`harnesses`) with
+its `control` facts:
+
+| Fact | Values | Why it matters |
+|---|---|---|
+| `system_prompt` | `replace`, `append` | `append` means the vendor's own prompt, and any global rules file of the signed-in account, sit in front of ours |
+| `own_tools` | `none`, `residual` | `residual` means some built-ins cannot be switched off; a run of one is refused and stops the turn |
+| `parallel_calls` | `native`, `recovered`, `serial` | whether a response's several tool calls arrive as one turn, are rebuilt into one from the outside harness's log, or come one per turn |
+| `usage` | `reported`, `log` | where token counts come from; `log` is read after the step and can lag |
+| `thinking` | `process` | thinking lives in the outside harness's process and is lost when the conversation moves to another process |
+
+An outside harness adds its own hidden steps and prompt text to a turn. Their
+tokens are counted when reported; their content is not in the ledger.
+That is the price of this source, and the reason the two rules below
+exist.
+
+**A template says what it needs; Keel refuses a source that cannot
+give it.** `model.requires` takes any of:
+
+| Capability | `gateway` | `harness` |
+|---|---|---|
+| `exact_prompt`: the request the model reads is the one Keel built, with nothing added | yes | only where `control.system_prompt` is `replace` and `own_tools` is `none` |
+| `forced_tool_choice` | provider-dependent | no |
+| `sampling`: temperature and the output token limit | yes | no |
+| `batch`: a turn may park on a provider batch | yes | no; every turn is taken at once |
+| `priced`: every turn has a money cost in the ledger | yes | no; a plan bills nothing per turn |
+| `thinking_replay`: thinking is sent back as returned (`../tools.md`, append-only) | provider-dependent | within one process only |
+
+`model.sources` (`["gateway"]`, `["harness"]`, or both, the default)
+narrows by kind. A run whose tier has no source that meets `requires`
+and `sources` is refused before its first model call with
+`no_model_source`; it never runs on less than it asked for. A judge
+that needs `temperature: 0`, an evaluation that must be priced, and a
+template whose content may not go to a plan that keeps prompts
+(`sources: ["gateway"]`) are the cases this is for.
+
+**Tier bindings.** A tier keeps its gateway binding (`provider`,
+`model_id`) and may add `harnesses`: an ordered list of members, each
+`{harness, model_id, effort?, priority?}`. Members of the lowest
+`priority` number are tried first; a higher number is asked only when
+none of the earlier ones can take the call. Among members of one
+priority, Keel draws in proportion to what each plan has left
+(the smaller of its windows), so the fullest plan is used first. A
+member whose plan reports nothing takes the average of those that do.
+The gateway binding serves the tier when it has no members, when
+`requires` or `sources` rules them all out, or under
+`on_unavailable: gateway`.
+
+**Allowance.** A plan is a shared, unpriced, rate-limited resource, so
+Keel tracks it per `harnesses` entry:
+
+- `reserve_percent` (default 10): a plan with no more than this share
+  of any window left takes no new runs. It keeps room for the
+  operator's own interactive use of the same sign-in.
+- **Spent** is the plan's own used-up message, not a passing rate
+  limit. It marks that outside harness (or that model family within it, where
+  allowances are separate) for every process on the machine; one call
+  every ten minutes tries it, and the first success clears the mark.
+- `concurrency`: turns an outside harness may work on at once, across all
+  processes, as the gateway limits turns per model. A conversation
+  waiting on a tool result holds no place, so a run waiting on its own
+  sub-agent cannot deadlock.
+- `on_unavailable`, per tier: `wait` (default) keeps the run queued and
+  goes round the members again every ten minutes; `gateway` moves the
+  run to the tier's gateway binding; `fail` ends the call. A member that
+  fails for another reason (the process will not start) is tried after
+  the others for ten minutes. Work never moves to the gateway unless
+  the tier says `gateway`, because that is the difference between
+  spending nothing and spending money. A run that has waited
+  `stranded_after_s` is reported `stranded` like any stage that cannot
+  start (§7f).
+
+**A run stays on the member that served it.** Its conversation is in
+that process. When the conversation has to move (the process died,
+another worker took the run, the member is spent mid-run and the tier
+allows another), the next member starts from the transcript written out
+as text, and the run records `conversation_restart` with the reason.
+That is a new conversation in the sense of the append-only rule: the
+earlier thinking is gone and no earlier request is edited. A context
+overflow is not a reason to change member.
+
+**Budgets without a price.** `cost_usd` cannot stop a run whose turns
+cost nothing, so:
+
+- publish rule R23 (`rules.md`): a template that a `harness` source may
+  serve sets `turns` and at least one of `wall_seconds` and
+  `tokens_by_tier`. `cost_usd` alone is refused.
+- the ledger records, beside the zero cost, a **list cost**: the
+  tokens at the gateway's price for the same model family, marked as
+  calculated. Budgets do not read it. Comparisons do, so that a
+  `harness` arm and a `gateway` arm can be set side by side at matched
+  spend (`../eval.md`, rule 10).
+- a turn with no reply within the harness entry's `turn_timeout_s`
+  (default 1800, at least 60)
+  fails the call, and the member is treated as failed, not spent.
+
+**What is recorded per turn**: the tier asked for, the member that
+served it (harness, model and effort), tokens in, out, cache read and
+write, the thinking part of the output, the number of model requests
+the outside harness made inside the turn, and `source: gateway | harness`. A
+run's summary carries the source of its first turn and whether it
+restarted.
+
+**Sources are compared on real work, not assumed equal.** Less control
+may mean worse results, and nothing settles that but outcomes. So a
+tier with both kinds of source may be drawn per subject like any other
+option (`a|b`, `../review.md` §6), the draw is recorded, and the workload's own
+outcome measure is reported by source and model family: findings acted
+on for review, readers passed and a person's verdict for authored
+artifacts. A workload keeps a `harness` member only while its outcome
+per run on that member is not worse than the gateway's for the same
+model family at the same effort; the first reading is
+`EVAL-ACP-SOURCE-OBSERVED` and it is observational. `exact_prompt` and
+`sources: ["gateway"]` are there for a template that should not wait
+for that evidence.
+
+**What a `harness` source is not.** It is not a sub-agent: nothing is
+delegated to it, and it has no grant of its own. It is not a way to
+hand a task to Claude Code or Codex with their own tools and loop; a
+deployment that wants that registers that harness's work as an MCP tool
+with a task handle (§4e), where its authority is declared like any
+other tool's. And the provider's terms apply to everything sent: a plan
+sign-in may log prompts and train on them, which is why `sources` is a
+template field and not a deployment default.
 
 ---
 

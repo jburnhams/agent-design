@@ -1,0 +1,13 @@
+id: SRC-STRATA-AGENT-LIVE-2026-12-30
+kind: source
+title: Counts read from the owner's live strata-agent database on 2026-12-30
+type: database-observation
+origin:
+  repository: jburnhams/strata-agent
+  revision: ad81da21dfe99eec79e503c8dbc69d7eab7e5338
+  path: src/strataagent/models.py
+  locator: 'tables runs, rd_review_runs and pr_reviews of the deployed service; read-only SQL on 2026-12-30, grouped by runs.resolved_model (else runs.model) for the review stage of each recorded review'
+access: private
+review_status: read
+synthesis: false
+note: The database is the owner's deployed instance and has no URI. The queries were run once, by an AI assistant, and their text is in the owner's private project thread of 2026-12-30; the table definitions are public at the revision above. Counts are of rows as stored that day and were not checked against GitHub.
