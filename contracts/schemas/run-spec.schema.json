@@ -344,7 +344,9 @@
                     "other_replies",
                     "approved_action",
                     "findings",
-                    "spinoff_report"
+                    "spinoff_report",
+                    "verdict",
+                    "want_result"
                   ]
                 }
               },
@@ -809,6 +811,39 @@
             ],
             "additionalProperties": false
           }
+        },
+        "wants": {
+          "type": "object",
+          "description": "Generates the wants exit: something this run needs that does not exist and that another pipeline could make (../tools-and-agents.md §4k clause 7). Each reason is an exit a pipeline wires to another pipeline (P10). Run on its own, a template has no wired wants, so the exit is not generated. The model chooses a reason and never names a target. Wants count with spinoffs against spinoffs.max_per_run.",
+          "properties": {
+            "reasons": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9_]{0,40}$"
+                  },
+                  "situation": {
+                    "type": "string",
+                    "maxLength": 300,
+                    "description": "What the model can observe that means it needs this, e.g. 'the brief names a picture that the library does not have'."
+                  }
+                },
+                "required": [
+                  "id",
+                  "situation"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "reasons"
+          ],
+          "additionalProperties": false
         }
       },
       "required": [

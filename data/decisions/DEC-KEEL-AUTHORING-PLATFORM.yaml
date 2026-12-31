@@ -1,0 +1,30 @@
+id: DEC-KEEL-AUTHORING-PLATFORM
+kind: decision
+title: "One authoring platform: what sits around the lifecycle is built once for every kind"
+status: accepted
+date: '2026-12-31'
+decided_by: owner
+owner: jburnhams
+chosen: "What sits around the authoring lifecycle belongs to the platform and is built once for every kind: an artifact may be a tree of files, a kind lists declared checks with the place each runs and a could_not_run result, a reader may be a run, submission is a sink, a verdict may send the work back as a revise attempt, a run asks for what it needs through wants that pipelines wire, every ending that is not done records a reason class, batches run in groups of ten and stop when a group mostly fails, and every kind can be queued."
+rejected:
+- option: "A second engine for code changes"
+- option: "Each kind keeping its own checks, review reader and submission code"
+- option: "An author that can push, merge or publish"
+- option: "A fix template separate from the kind"
+- option: "A batch that runs to the end whatever its first group shows"
+rationale: "The owner said on 2026-12-31 that the coding use case has a lot in common with the other authoring (rounds, 3D models, worlds). A round template, a 3D model, a game level, a place in a world model and a code change are the same shape of work, and the two built kinds each run their checks, their review reader and their submission in code of their own. Each clause reuses a mechanism the design already has (sinks, settle, stage attempts, spin-offs, the code sandbox, the review's box), so no new kind of resource is added."
+evidence:
+- ref: SRC-STRATA-AGENT-DOCS-2026-12-30
+  relation: motivates
+  scope: "What the implementation's documentation says each built kind does in its own code (checks, the review reader, draft submission); not a measure of quality, and nothing in the decision has been measured."
+- ref: SRC-STRATA-AGENT-LIVE-2026-12-30
+  relation: constrains
+  scope: "159 of 982 round template runs ended done in 14 days with the cause unread; it is why the clauses are proved on the built kinds before a new kind uses them, and why an ending records a reason class."
+origin:
+  ref: SRC-STRATA-AGENT-DOCS-2026-12-30
+  locator: "docs/authoring.md, docs/asset-models.md; owner's instruction of 2026-12-31 in the private project thread"
+supersedes_note: "Adds spec/keel/tools-and-agents.md §4k and publish rule P10; supersedes nothing in §4j."
+features:
+- FEAT-AUTHORING-ENGINE
+- FEAT-PIPELINES
+- FEAT-SINKS-CONTINUATIONS

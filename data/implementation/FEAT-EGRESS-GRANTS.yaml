@@ -14,4 +14,4 @@ missing:
 spec:
 - spec/keel/tools-and-agents.md
 checked_design:
-  spec/keel/tools-and-agents.md: 1efda430b7be
+  spec/keel/tools-and-agents.md: 7005ef2e6b0c

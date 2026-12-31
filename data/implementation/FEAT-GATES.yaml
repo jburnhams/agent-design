@@ -49,4 +49,4 @@ spec:
 - spec/keel/api.md
 checked_design:
   spec/keel/api.md: 3a2bd1b88aed
-  spec/keel/outputs.md: 203eeb3e174d
+  spec/keel/outputs.md: ac00a79b0675

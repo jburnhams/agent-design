@@ -1,0 +1,20 @@
+id: DEC-KEEL-VERDICT-SETTLES
+kind: decision
+title: "A person's verdict on a submitted draft settles its stage"
+status: proposed
+date: '2026-12-31'
+decided_by: weekly-pass
+owner: jburnhams
+chosen: "A stage that submitted an authored draft waits in settling for the owning application to report a person's verdict (settle.event verdict): approved or edited is done, rejected is abandoned. The wait on a pull request is the same clause for a checkout. Settling stages are listed with open gates when the question is what waits on a person."
+rejected:
+- option: "A gate opened at submission and answered by the owning application"
+- option: "The verdict table beside the pipeline run, as built"
+rationale: "The decision is taken in the owning application, where the thing is used, and a gate is for a question Keel itself asks. Settle already models this wait for a pull request, so one mechanism serves every kind. Proposed and not adopted: whether a person's verdicts go through a gate is a question the owner has been asked and has not answered."
+basis: "Design reasoning from the existing settle wait; no measurement. Awaiting the owner."
+origin:
+  ref: SRC-STRATA-AGENT-DOCS-2026-12-30
+  locator: "docs/authoring.md, \"A person's verdict\""
+supersedes_note: "Would extend spec/keel/pipelines.md §7f settle and the verdict record of DEC-KEEL-AUTHORING-OUTCOMES."
+features:
+- FEAT-AUTHORING-ENGINE
+- FEAT-PIPELINES

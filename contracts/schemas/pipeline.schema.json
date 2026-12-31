@@ -67,6 +67,46 @@
         "$ref": "run-spec.schema.json#/$defs/Sink"
       }
     },
+    "wants": {
+      "type": "array",
+      "description": "Wires each want reason a stage's template declares (completion.wants) to the pipeline that can make the wanted thing (../tools-and-agents.md §4k clause 7, P10). A want starts a child pipeline run; the stage waits on it and gets a new attempt with cause dependency_cleared and want_result carried in.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "$ref": "common.schema.json#/$defs/Name"
+          },
+          "from": {
+            "$ref": "common.schema.json#/$defs/Name",
+            "description": "The stage whose run may raise the reason."
+          },
+          "reason": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]{0,40}$"
+          },
+          "pipeline": {
+            "$ref": "common.schema.json#/$defs/VersionedRef",
+            "description": "The pipeline that makes it. Never this pipeline."
+          },
+          "resume_on": {
+            "type": "string",
+            "enum": [
+              "done",
+              "settled"
+            ],
+            "default": "done",
+            "description": "done: the stage resumes when the child's last stage ends done. settled: when it has settled, e.g. a person approved what it made."
+          }
+        },
+        "required": [
+          "id",
+          "from",
+          "reason",
+          "pipeline"
+        ],
+        "additionalProperties": false
+      }
+    },
     "max_hops": {
       "type": "integer",
       "minimum": 0,
@@ -219,14 +259,15 @@
         },
         "settle": {
           "type": "object",
-          "description": "A stage whose run ended done is not finished until an external event: the PR it led to merges. The stage waits in settling, holding its concurrency key if the template says so. orchestration.md's handoff state. Replaces the template's stage_defaults.settle.",
+          "description": "A stage whose run ended done is not finished until an external event: the PR it led to merges. The stage waits in settling, holding its concurrency key if the template says so. orchestration.md's handoff state. Replaces the template's stage_defaults.settle. With event verdict, the stage of an authored draft waits for what a person made of it in the owning application (../tools-and-agents.md §4k clause 5).",
           "properties": {
             "event": {
               "type": "string",
               "enum": [
                 "pr",
                 "build",
-                "jira"
+                "jira",
+                "verdict"
               ]
             },
             "ref": {
@@ -238,19 +279,32 @@
               "items": {
                 "type": "string"
               },
-              "description": "e.g. [merged]."
+              "description": "e.g. [merged]. For event verdict: [approved, edited]."
             },
             "abandon_when": {
               "type": "array",
               "items": {
                 "type": "string"
               },
-              "description": "e.g. [closed_unmerged]. A closed PR is a decision, not a failure to retry."
+              "description": "e.g. [closed_unmerged]. A closed PR is a decision, not a failure to retry. For event verdict: [rejected]."
             },
             "link_within_s": {
               "type": "integer",
               "minimum": 60,
               "description": "If no ref appears in this time (the committer never ran), the stage is flagged unlinked."
+            },
+            "revise": {
+              "type": "object",
+              "description": "event verdict only: a rejected or edited verdict that asks for a revision gives the stage a new attempt with cause revise, starting from the judged candidate with the verdict carried in (../tools-and-agents.md §4k clause 6).",
+              "properties": {
+                "max_attempts": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "default": 2,
+                  "description": "Revise attempts allowed; past it the stage is blocked for a person. 0: a verdict never starts a revision."
+                }
+              },
+              "additionalProperties": false
             }
           },
           "required": [
@@ -370,7 +424,7 @@
       "properties": {
         "pipeline_observation": {
           "$ref": "pipeline-observation.schema.json",
-          "description": "The versioned lifecycle of every stage attempt (../pipelines.md \u00a77g). Absent on a run made before it was captured."
+          "description": "The versioned lifecycle of every stage attempt (../pipelines.md §7g). Absent on a run made before it was captured."
         },
         "id": {
           "$ref": "common.schema.json#/$defs/Id"
@@ -564,7 +618,7 @@
         },
         "pipeline_run_id": {
           "$ref": "common.schema.json#/$defs/Id",
-          "description": "dependency: the child pipeline run a blocks_this spinoff started."
+          "description": "dependency: the child pipeline run a blocks_this spinoff or a want started."
         },
         "event": {
           "type": "object",
@@ -644,7 +698,8 @@
                   "retry",
                   "resume",
                   "approved_action",
-                  "dependency_cleared"
+                  "dependency_cleared",
+                  "revise"
                 ]
               },
               "started_at": {

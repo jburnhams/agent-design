@@ -281,7 +281,8 @@
             "resume",
             "retry",
             "approved_action",
-            "dependency_cleared"
+            "dependency_cleared",
+            "revise"
           ]
         },
         "trigger_id": {

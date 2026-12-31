@@ -1,0 +1,19 @@
+id: DEC-FORGE-AUTHORING-KINDS
+kind: decision
+title: "Forge plan and implement are kinds on the authoring platform, and are not scheduled"
+status: accepted
+date: '2026-12-31'
+decided_by: owner
+owner: jburnhams
+chosen: "A plan and a code change are authoring kinds: the artifact of a code change is a checkout as a tree, its checks are the repository's checks in a box, its reader is the existing code reviewer run over the diff, its submission is a pull request opened by the pipeline, and its verdict is the merge. Forge builds no engine of its own and is not scheduled ahead of the kinds in use."
+rejected:
+- option: "Build Forge first because it exercises every platform part"
+- option: "Keep review-then-fix as its own pipeline and template"
+rationale: "The owner's priority, in his words of 2026-12-31: Forge is not a priority to implement, and it has a lot in common with other authoring. Putting it on the authoring platform means the work done for the kinds in use is the work Forge needs."
+basis: "Owner's instruction of 2026-12-31. No evaluation: neither kind is built."
+origin:
+  ref: SRC-STRATA-AGENT-DOCS-2026-12-30
+  locator: "owner's instruction of 2026-12-31 in the private project thread; docs/authoring.md for what the engine already does"
+supersedes_note: "Changes how spec/forge-on-keel/README.md reads its plan and implement templates; the template and pipeline files are unchanged. Supersedes the retired pr.review-fix draft as the way a fix is made."
+features:
+- FEAT-AUTHORING-ENGINE

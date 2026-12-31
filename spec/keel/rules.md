@@ -45,6 +45,7 @@ publish against the real snapshot.
 | P7 | there is a principal type every stage allows |
 | P8 | pipeline sinks call only tools the pipeline declares, on servers it declares; `at` names a real stage, and `settled` only a stage that settles |
 | P9 | a sink calling a tool on a workspace-bound server names its stage with `at`, and that stage's checkout is retained for the stage |
+| P10 | *(adopted 2026-12-31, `tools-and-agents.md` §4k clause 7)* every want reason a stage's template declares (`completion.wants`) is wired by the pipeline's `wants` to another pipeline; a wire names a real stage, a reason that stage's template declares, and never its own pipeline |
 
 At resolve time, before a run starts: tool snapshot drift, delegation
 scope and consent digest, deployment tier ceiling, param values against

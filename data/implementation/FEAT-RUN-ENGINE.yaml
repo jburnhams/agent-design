@@ -21,6 +21,7 @@ code:
   path: src/strataagent/engine.py
   url: https://github.com/jburnhams/strata-agent/blob/ad81da21dfe99eec79e503c8dbc69d7eab7e5338/src/strataagent/engine.py
 missing:
+- 'the revise attempt cause added to the design on 2026-12-31 (pipelines.md section 7f) is not built'
 - provisioning and finalizing states and the suspended state of spec/keel/triggers-and-runs.md §10; the code ends in four terminal statuses, not one ended state
 - a refusal code for a failure before the first model call, which provisioning was to give
 - the urgent priority of the run contract
@@ -30,5 +31,5 @@ spec:
 - spec/keel/pipelines.md
 - spec/keel/triggers-and-runs.md
 checked_design:
-  spec/keel/pipelines.md: c52b1ecd0cd0
+  spec/keel/pipelines.md: 434aa7f8bff2
   spec/keel/triggers-and-runs.md: 671766d302fb

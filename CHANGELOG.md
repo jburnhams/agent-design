@@ -2,6 +2,18 @@
 
 ## 2026-12-31
 
+**One authoring platform, and Forge as kinds on it** (branch `claude/authoring-platform`)
+
+Jonathan: Forge "is not a priority to implement but I think it has a lot in common with other authoring - Flashtap rounds, 3D models and worlds". Item 2.1 of the plan of work. Design only; nothing here is built beyond what the two live kinds do in code of their own.
+
+- `spec/keel/tools-and-agents.md` §4k (**new**): what a kind takes from the platform, in ten clauses. A tree artifact (a checkout is one); declared checks with a place to run (`process`, `sandbox`, `box`, `owner`) and a `could_not_run` result; a reader that may be a run; submission as a sink; a person's verdict that settles the stage (**proposed**, for the owner to confirm against a gate); a verdict that sends the work back as a `revise` attempt; wants wired by pipelines; a reason class on every ending that is not `done`; batches of ten that stop when a group mostly fails; every kind on the queue. Four kinds it makes room for, none built: `game_level`, `world_place`, `plan`, `code_change`.
+- `spec/forge-on-keel/README.md`: plan and implement are authoring kinds and are not scheduled, with a table of what each Forge part becomes. The template and pipeline files are unchanged. `spec/orchestration.md` §6a: a campaign is a batch.
+- `spec/keel/pipelines.md` §7f, `spec/keel/outputs.md` §7b and §7c: the `verdict` settle event, the `revise` attempt cause, the want edge, submission as a sink.
+- Contracts: `pipeline.schema.json` (`settle.event: verdict`, `settle.revise`, attempt cause `revise`, `wants`), `run-spec.schema.json` (`completion.wants`, carry inputs `verdict` and `want_result`), `run.schema.json` (cause `revise`).
+- `spec/keel/rules.md` P10 (**new**) and `check.py` with a self-test: every want reason of every stage is wired to another pipeline.
+- `spec/keel/taxonomy.md` §1a: tree artifact, declared check, submission, verdict, want, batch, reason class.
+- `spec/keel/decisions.md`: three rows. `data/`: `DEC-KEEL-AUTHORING-PLATFORM`, `DEC-FORGE-AUTHORING-KINDS`, `DEC-KEEL-VERDICT-SETTLES` (proposed); `FEAT-AUTHORING-ENGINE` lists each clause as missing, read against the code at the pin; `FEAT-PIPELINES`, `FEAT-SINKS-CONTINUATIONS` and `FEAT-RUN-ENGINE` list what was added and is not built.
+
 **What was built without design text is written down** (branch `claude/phase0-undesigned`)
 
 Phase 0 of the reconciliation plan, last design step. Each item was asked for by Jonathan in strata-agent during December and built there; the text records it and names what is unmeasured.

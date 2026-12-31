@@ -80,8 +80,8 @@ record has:
   or `abandoned`;
 - its frozen params;
 - its **attempts**, each one run, with its cause (`entered`, `retry`,
-  `resume`, `approved_action`, `dependency_cleared`), terminal, status
-  and summary;
+  `resume`, `approved_action`, `dependency_cleared`, `revise`), terminal,
+  status and summary;
 - `waiting_on`, when it's waiting;
 - `links` written back from downstream;
 - the last outcome, and the concurrency key it holds.
@@ -91,9 +91,9 @@ Where each ledger job now lives:
 | `../orchestration.md` (ledger) | Pipeline run |
 |---|---|
 | `attempts`, `max_attempts`, retry with a raised budget on `budget_exhausted` | the stage's `retry`: `max_attempts`, which ending statuses retry (by default `budget_exhausted`, `infra_failure` and a lost lease, but not `failed`), `raise_budgets` multipliers capped by the params' maxima. The previous attempt's report rides in as `prior_attempt`, so the persistence rule still spans attempts |
-| `handoff` until the PR merges or closes | the stage's `settle`. A `done` run moves the stage to `settling`. The committer links the PR (`POST …/stages/{stage}:link`); merged → `done`, closed unmerged → `abandoned`. The concurrency key is held throughout (`held_while_settling`). `link_within_s` flags the case where the committer never ran |
+| `handoff` until the PR merges or closes | the stage's `settle`. A `done` run moves the stage to `settling`. The committer links the PR (`POST …/stages/{stage}:link`); merged → `done`, closed unmerged → `abandoned`. The concurrency key is held throughout (`held_while_settling`). `link_within_s` flags the case where the committer never ran. *(2026-12-31)* A second settle event, `verdict`, is the same wait for an authored draft that was submitted to the application that owns it: `approved` or `edited` → `done`, `rejected` → `abandoned`, and a verdict that asks for a revision gives the stage a new attempt with cause `revise`, capped by `settle.revise.max_attempts` (`tools-and-agents.md` §4k clauses 5 and 6). Settling stages are listed with open gates when the question is what waits on a person |
 | `parked` with a wake predicate | `waiting_on`: a gate, a child pipeline run, a settle event, a concurrency key held elsewhere, or a timer |
-| `depends_on` from a `blocks_this` spinoff | the spinoff is a **child pipeline run** of the same template. The parent stage waits on it, and when it's done the parent gets a new attempt with `spinoff_report` carried in. If the child is abandoned, the parent stage is blocked with `dependency_abandoned` |
+| `depends_on` from a `blocks_this` spinoff | the spinoff is a **child pipeline run** of the same template. The parent stage waits on it, and when it's done the parent gets a new attempt with `spinoff_report` carried in. If the child is abandoned, the parent stage is blocked with `dependency_abandoned`. *(2026-12-31)* A **want** is the same wait on a child run of another pipeline, one the pipeline's `wants` wires to a reason the stage's template declares; the parent resumes with `want_result` (`tools-and-agents.md` §4k clause 7, P10) |
 | `follows_this` spinoff, gated | a child pipeline run that starts only after a `spinoff_approval` gate. The parent doesn't wait |
 | caps: 2 per run, depth 0, 8 per ticket | `completion.spinoffs.max_per_run`, the pipeline's `limits.spinoff_depth` and `limits.runs_per_subject` |
 | one task per owner, `handoff` occupied | the template's concurrency key, taken per stage and held while settling. Read-only stages declare none, so they never queue behind implementation |
