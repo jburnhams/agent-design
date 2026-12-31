@@ -1,0 +1,13 @@
+id: SRC-STRATA-AGENT-LIVE-2026-12-31
+kind: source
+title: Readings of the running trials from the owner's live strata-agent store on 2026-12-31
+type: database-observation
+origin:
+  repository: jburnhams/strata-agent
+  revision: ad81da21dfe99eec79e503c8dbc69d7eab7e5338
+  path: src/strataagent/reviewdata/impact.py
+  locator: 'read-only commands on 2026-12-31 against the deployed service, each printing a report from the stored review runs. (1) `strata-agent thinking --days 14`: runs created in the last 14 days by whether they send thinking back, and finished runs on a model that returned thinking. (2) `strata-agent review-data impact` and `--by-size`: for each name in the per-tool shares, reviews drawn on and off, findings for a review, the share of findings on merged pull requests that were acted on, calls and call errors. (3) `strata-agent review odds`: first reviews of the last 14 days by (model, effort) with mean findings capped at 3 and the chance each arm has. (4) `strata-agent review-data compare --since 2026-12-17`: reviews by model asked, model that served and the drawn context option, with turns, list cost, findings, acted share, peak context, compactions and switches. (5) the settings `review_tool_shares`, `review_context_cope`, `review_context_limits`, `resend_thinking` and `review_model` as set that day. (6) read-only SQL on rd_review_runs: reviews of the last 14 days by drawn context option and by whether the model asked for was a group of harness members, with counts of reviews that compacted or switched; and all reviews with a recorded peak by peak size'
+access: private
+review_status: read
+synthesis: false
+note: The store is the owner's deployed instance and has no URI. The reports were printed once, by an AI assistant, and their output is in the owner's private project thread of 2026-12-31; the code that prints them is public in the repository above, at the deployed revision, which was not recorded and may be later than the pin. Findings are counted and not judged. The share acted on is the implementer's measure on merged pull requests. The two sides of each draw differ by chance in size of pull request and in the model that served, and no interval was computed. The reports for the per-tool shares compare every pull request drawn on with every one drawn off, including those the ability could not have changed.

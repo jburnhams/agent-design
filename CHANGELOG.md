@@ -2,6 +2,17 @@
 
 ## 2026-12-31
 
+**The running trials read, and a context policy adopted** (branch `claude/trial-readings`)
+
+Jonathan: "Do the remaining design work". Items 1.11 and 1.13 of the plan of work. Design only. Every reading is one printing of the implementation's own reports on live reviews (`SRC-STRATA-AGENT-LIVE-2026-12-31`): findings counted and not judged, no interval.
+
+- `spec/review.md` §2b, "First reading": `RunCode` and `Dependency` to every review, `Query` and `LongContext` removed, the notes by kind of file and the two shared tools kept on their shares (adopted by Jonathan the same day). §6d, "First reading": the draw of model and effort by findings is kept unchanged. §2c (**new**): how the built context options compared.
+- `spec/tools.md`, "When a conversation nears its model's limit" (**new**, adopted by Jonathan the same day, not built): switch up the tier's ladder at 90 % of a trusted limit, then a new conversation from a summary where the template allows, then the final-turn steer; a result the model has answered is never stubbed in place, which retires the built `compact` behaviour; a harness member copes for itself. Rule 2: the half-and-half trial of sending thinking back has no data and ends.
+- Contracts: `deployment.schema.json` (`context_limit_tokens` and `context_ladder` on a tier's binding), `run-spec.schema.json` (`budgets.context_restarts`, 0 by default), the example deployment, and `check.py` refuses a ladder that does not rise, with a self-test.
+- `spec/keel/taxonomy.md` §1a: trusted limit, context ladder, conversation restart. `spec/keel/decisions.md`: four rows. `data/`: `DEC-REVIEW-ABILITIES-FIRST-READING`, `DEC-KEEL-THINKING-TRIAL-ENDS` and `DEC-KEEL-CONTEXT-POLICY`, `DEC-REVIEW-ARM-WEIGHT-KEPT`; `HYP-REVIEW-DRAWN-ABILITIES` moves from untested to exploratory evidence; `FEAT-CONTEXT-OVERFLOW` and `FEAT-APPEND-ONLY` re-read at the pin and list what the decisions change.
+- `spec/keel/tools-and-agents.md` §4k clause 5 is adopted and widened: a verdict settles the stage and is not a gate, the link stays so the result can come back as a `revise` attempt, and a verdict may come from the owning application's own acceptance check (`by: person | check`), which is where every kind is to move (Jonathan: "I mostly want to migrate to automated checks not manual approval"). A check's verdicts are counted apart from a person's. `DEC-KEEL-VERDICT-SETTLES` is accepted.
+- Jonathan, 2026-12-31: "Yes to 123" (compaction goes, the abilities, the thinking trial ends).
+
 **One authoring platform, and Forge as kinds on it** (branch `claude/authoring-platform`)
 
 Jonathan: Forge "is not a priority to implement but I think it has a lot in common with other authoring - Flashtap rounds, 3D models and worlds". Item 2.1 of the plan of work. Design only; nothing here is built beyond what the two live kinds do in code of their own.

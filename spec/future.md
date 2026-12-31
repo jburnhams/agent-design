@@ -126,7 +126,11 @@ re-litigated later.
   element of that name (`../agent-run-steering.md` §2b). That framing
   is the part not to skip. **Trigger:** long runs drift in ways the
   existing monitors cannot name (scope creep, claims nobody checked).
-- **Context compaction.** A run that outgrows its budgets ends via the
+- **Context compaction.** *(2026-12-31: a policy is now adopted in
+  `tools.md`, "When a conversation nears its model's limit": switch to
+  a larger model, then a new conversation from a summary written to the
+  template below. The rest of this note is the template's history.)*
+  A run that outgrows its budgets ends via the
   final-turn steer with an honest partial report (`formats.md` §7)
   rather than summarizing and continuing — compaction is a genuine
   subsystem (`agent-context-compaction.md`) and the natural lever if

@@ -85,7 +85,16 @@ server or tool is labelled `custom` unless the deployment opts in.
 The transcript is append-only JSONL of typed entries with stable ids and
 parent ids: user, model and tool messages, tool results, reveals,
 compactions with tokens before and after, model changes, harness notes,
-waits. Every `RunEvent` with a matching entry carries `entry_id`, and
+waits. Two of these are named by the context policy (`../tools.md`,
+"When a conversation nears its model's limit", 2026-12-31): a model
+change made because the conversation neared a limit is a
+`context_switch` entry with the model left, the model taken and the
+size of the largest request; and a `conversation_restart` entry, with
+a reason (`context`, or one of the member moves of `run-spec.md` §3f)
+and the tokens before and after, marks where a new conversation
+begins. The entries before a restart stay in the transcript. A
+compaction entry is written only for a provider's own server-side
+compaction, since the harness makes none. Every `RunEvent` with a matching entry carries `entry_id`, and
 every span carries `keel.transcript.entry_id`, so a content-free trace
 reaches the content in one hop. `GET /v1/runs/{id}/transcript?format=atif`
 exports ATIF v1.8 with sub-agents embedded by `trajectory_id`. Memory's

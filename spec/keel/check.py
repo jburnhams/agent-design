@@ -676,6 +676,30 @@ def check_pipeline(where, pipe, flat_specs, params_by_template, servers, base_te
 
 # --- main ---------------------------------------------------------------------
 
+def check_ladder(where, tier, binding):
+    """tools.md, "When a conversation nears its model's limit": a tier's context ladder rises from its own limit."""
+    last = binding.get("context_limit_tokens")
+    for i, step in enumerate(binding.get("context_ladder", [])):
+        limit = step.get("context_limit_tokens")
+        if last is not None and limit is not None and limit <= last:
+            err(where, f"tier {tier} context_ladder[{i}] has a limit of {limit}, not above the {last} before it")
+        last = limit if limit is not None else last
+
+
+def ladder_self_test():
+    """A ladder that falls, or repeats a limit, is an error; one that rises is not."""
+    global errors
+    saved_errors, errors = errors, []
+    try:
+        check_ladder("t", "economy", {"context_limit_tokens": 100, "context_ladder": [{"context_limit_tokens": 200}, {"context_limit_tokens": 300}]})
+        assert not errors, errors
+        check_ladder("t", "economy", {"context_limit_tokens": 100, "context_ladder": [{"context_limit_tokens": 100}]})
+        check_ladder("t", "economy", {"context_limit_tokens": 100, "context_ladder": [{"context_limit_tokens": 300}, {"context_limit_tokens": 200}]})
+        assert len(errors) == 2, errors
+    finally:
+        errors = saved_errors
+
+
 def check_openapi():
     openapi = yaml.safe_load((CONTRACTS / "openapi.yaml").read_text())
     refs = set()
@@ -873,6 +897,7 @@ def main():
     r21_self_test()
     r23_self_test()
     p10_self_test()
+    ladder_self_test()
 
     docs = {p.name: json.loads(p.read_text()) for d in EXAMPLES for p in sorted(d.glob("*.json")) if p.name != "registry.json"}
     # run-spec.md §3f: a tier's harness members name harnesses the deployment registers
@@ -882,6 +907,7 @@ def main():
                 for member in binding.get("harnesses", []):
                     if member["harness"] not in doc.get("harnesses", {}):
                         err(name, f"tier {tier} names harness {member['harness']}, which the deployment does not register")
+                check_ladder(name, tier, binding)
     registry = load_registries()
     pipeline_observation_self_test(docs)
     templates, servers, saved, pipelines = {}, {}, {}, {}

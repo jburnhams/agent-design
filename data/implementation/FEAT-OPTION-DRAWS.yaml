@@ -8,6 +8,8 @@ decisions:
 - DEC-REVIEW-TOOL-SURFACE-AND-SHARES
 - DEC-REVIEW-LIVE-PROFILES
 - DEC-REVIEW-DRAWN-ABILITIES
+- DEC-REVIEW-ABILITIES-FIRST-READING
+- DEC-REVIEW-ARM-WEIGHT-KEPT
 last_verified: '2026-12-31'
 verified_by: >-
   At strata-agent ad81da21 on 2026-12-31, not executed: read the diffs of choice_protocol.py, review/policy.py, review/choice.py and reviewdata/decomposition.py and evaluation.py since 4048ff7, and review/modelshare.py. Found: effort can be alternatives drawn per pull request (#227); inside an ACP group a member and an effort are drawn together for each run, weighted by the findings each has produced (#307, armodds.py; strata-agent review odds prints the weights), which is a draw per run and so is not fixed across the reviews of one pull request; the choice record and the sampled report are otherwise as recorded. Earlier: Re-checked against the 2026-12-22 changes to spec/review.md: the second-model share of section 3a is meant to reuse this mechanism and is its own feature, and the settings of section 1 that start large and follow-up reviews are left out of the frozen configuration (review/policy.py, strata-agent#215); neither changes what is built here. Earlier: Read choice_protocol, review policy/runtime/pipeline and sampled decomposition/evaluation at the pinned implementation SHA, including explicit/normal-only compatibility and fresh-extended execution tests. Observed the full checker pass with 1772 unit tests and 95.23% combined line/branch coverage, strict type checks, 14 integration tests, migration and generated-contract checks. No paid models, live allocation or comparison-quality measurements were made.
@@ -48,15 +50,18 @@ missing:
   never inferred from requested model names
 - four-profile weights, ICE probability and mature ordinary live review outcome comparisons remain absent;
   individual winning ratios and actionable cohorts must not be aggregated away as an overall review score
+- 'the impact report (reviewdata/impact.py, present at the pin, not read line by line) compares every pull request drawn on with every one drawn off and prints no interval; section 2b asks for the comparison among pull requests the ability could have changed'
 - 'the findings weight counts findings and does not judge them: section 6d commits to moving it to findings acted on, which is not built'
 spec:
 - spec/review.md
 - spec/keel/triggers-and-runs.md
 - spec/forge-on-keel/README.md
 checked_design:
+  data/decisions/DEC-REVIEW-ABILITIES-FIRST-READING.yaml: e74ec8a2e739
+  data/decisions/DEC-REVIEW-ARM-WEIGHT-KEPT.yaml: 7f1e4a705b3d
   data/decisions/DEC-REVIEW-DRAWN-ABILITIES.yaml: cd9f25e6e37e
   data/decisions/DEC-REVIEW-LIVE-PROFILES.yaml: 11d6f03afd49
   data/decisions/DEC-REVIEW-TOOL-SURFACE-AND-SHARES.yaml: 249075be074f
   spec/forge-on-keel/README.md: 3eb297606a54
   spec/keel/triggers-and-runs.md: 671766d302fb
-  spec/review.md: e4c85afa4bd5
+  spec/review.md: 61ce75a3405b

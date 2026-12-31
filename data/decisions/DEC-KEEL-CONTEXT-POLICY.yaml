@@ -1,0 +1,33 @@
+id: DEC-KEEL-CONTEXT-POLICY
+kind: decision
+title: "Near its model's limit a run switches model, then continues in a new conversation; a sent result is never edited"
+status: accepted
+date: '2026-12-31'
+decided_by: owner
+owner: jburnhams
+chosen: "Size is the largest request the provider reported. At 90 % of the model's trusted limit the run moves to the next model of its tier's ladder, carrying the messages without the earlier model's thinking. With no model above, a template that allows it (budgets.context_restarts, 0 by default, at most 2) continues in a new conversation from a summary listing every check run and every change to something the run did not create; otherwise the final-turn steer ends the run budget_exhausted. A result the model has answered is never stubbed in place: the built compact behaviour and the LongContext ability are retired. The overflow refusal is unchanged. A harness member manages its own context."
+rejected:
+- option: "Stub old results in place, as built"
+- option: "A new conversation from a summary as the default before it is read"
+- option: "A ladder that crosses tiers"
+rationale: "In-place stubbing edits a conversation that was sent, which the append-only rule forbids on models that check it, and dropping the thinking to get past the check loses reasoning silently. Where stubbing was measured it cost more for no gain. Switching carries a first send to a new model and edits nothing. A new conversation from a summary is the only way to continue past the last model without an edit, but it is unbuilt and untested, so it enters as a drawn option. Adopted by the owner on 2026-12-31."
+evidence:
+- ref: EVAL-REVIEW-REPORT-COMPACTION
+  relation: supports
+  scope: "12 large pull requests, one run an arm: compaction at 1.6 to 2.5 times the cost of the plain review with recall unchanged. Says nothing about switching or about a restart from a summary."
+- ref: SRC-STRATA-AGENT-LIVE-2026-12-31
+  relation: supports
+  scope: "Live reviews by drawn context option, printed once on 2026-12-31: on one gateway model, stubbing in place at 23.8 turns and 0.172 dollars a review against 7.1 and 0.021 for switching, on pull requests that were also larger; reviews served by harness members almost never compacted and never switched. Observational, no interval."
+- ref: SRC-ANTHROPIC-PRESERVED-THINKING
+  relation: constrains
+  scope: "Which edits to a sent conversation the provider refuses."
+origin:
+  ref: SRC-STRATA-AGENT-LIVE-2026-12-31
+  locator: "reports (4), (5) and (6)"
+supersedes_note: "Adds to spec/tools.md and spec/review.md §2c, and extends DEC-KEEL-CONTEXT-OVERFLOW, whose refusal recovery is kept. Replaces the open note on compaction in spec/future.md."
+features:
+- FEAT-CONTEXT-OVERFLOW
+- FEAT-APPEND-ONLY
+- FEAT-GITHUB-REVIEW
+hypotheses:
+- HYP-REVIEW-LONG-CONTEXT

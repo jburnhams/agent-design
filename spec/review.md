@@ -208,6 +208,72 @@ so pull requests with no such file are left out of both sides. *Not
 built: the impact report compares all drawn against all withheld.* Until that reading exists the ability is a
 trial, and its effect is unknown [@HYP-REVIEW-DRAWN-ABILITIES].
 
+**First reading, 2026-12-31** *(the decisions adopted by Jonathan the
+same day)*. The implementation's impact report was read once on live
+reviews [@SRC-STRATA-AGENT-LIVE-2026-12-31]. It counts findings and
+does not judge them, compares every pull request drawn on with every
+one drawn off, and gives no interval, so each row below is a first
+reading and not a result. "Acted on" is the share of findings on merged
+pull requests that the author acted on.
+
+| Ability | Drawn on | Drawn off | Read as | Decided |
+|---|---|---|---|---|
+| `RunCode` | 329 reviews, 1.81 findings a review, 79 % acted on, 1.36 calls a review | 612 reviews, 1.22, 71 % | more findings and no smaller share acted on; the gap is widest on pull requests of 500 to 1,999 changed lines (2.79 against 1.42) | **every review**, where the box can set all its limits. The deployment's share was already 100 on the day of the reading |
+| `Dependency` | 304 reviews, 1.68, 77 %, 1.1 calls a review | 637 reviews, 1.31, 73 % | more findings, share acted on level | **every review**. The share was already 100 |
+| `Query` | 260 reviews, 1.39, 75 %, 0.38 calls a review, 22 failed calls | 681 reviews, 1.45, 74 % | no difference; seldom called and often failing; fewer findings on pull requests under 100 lines (0.58 against 0.85) | **removed**. The files it reads stay readable with the ordinary tools |
+| `LongContext` | 245 reviews, 1.44, 70 % | 696 reviews, 1.42, 76 % | no difference; a review rarely reaches the limit it raises | **removed**, with in-place compaction (§2c) |
+| Note for CI and deployment files | 615 reviews, 1.28, 73 % | 633 reviews, 1.21, 74 % | no difference in findings | **kept on its share** until the report compares only pull requests that change such files, which is the comparison this section asks for |
+| Note for tests | 660 reviews, 1.26, 74 % | 588 reviews, 1.24, 73 % | no difference in findings | **kept on its share**, for the same reason |
+
+Two tools of §6b's surface are on a share as well and were read the
+same way. The problem report tool on its tenth of reviews went with
+more turns (8.2 against 6.9) and more findings (1.33 against 1.16);
+the read-only Python sandbox went with more turns (7.2 against 5.6),
+more findings (1.3 against 1.06) and 74 failed calls. Both shares are
+small and their two sides are not the same mix of models, so **both
+stay at a tenth** and nothing is concluded.
+
+The hypothesis is not confirmed by this. It moves from untested to
+exploratory evidence [@HYP-REVIEW-DRAWN-ABILITIES], and the report's
+two gaps come first: the comparison restricted to pull requests an
+ability could have changed, and an interval beside each difference.
+
+### 2c. When a review's context nears its model's limit *(adopted 2026-12-31, Jonathan)*
+
+A review's context grows with every tool result. The rule for every run
+is in `tools.md`, "When a conversation nears its model's limit": move
+to a model with a larger limit, start a new conversation from a summary
+when there is none, and never stub a result the model has already
+answered. Review adds nothing to it and takes its limits and its ladder
+of models from the deployment.
+
+What is built differs. Each pull request draws one of three ways of
+coping (stub old results in place, switch, or stub and then switch),
+and the first and third edit a conversation that was sent, against the
+append-only rule. The draw was read on 2026-12-31
+[@SRC-STRATA-AGENT-LIVE-2026-12-31]:
+
+- **Most reviews never come near a limit.** Of 3,257 reviews with a
+  recorded peak, 373 passed 100,000 tokens and 18 passed 200,000.
+- **Where a group of harness members serves the review, the option
+  does nothing.** In 14 days those reviews compacted in 27 of 2,488
+  and switched in none: the member manages its own context
+  (`keel/run-spec.md` §3f).
+- **Where the gateway serves it, stubbing in place costs far more.**
+  On the one model with the most such reviews, stubbing in place took
+  23.8 turns and 0.172 dollars at list price for a review, against 7.1
+  turns and 0.021 dollars for switching, for 2.02 findings against 1.52
+  with 70 % and 79 % acted on. Its pull requests were also larger on
+  average (2,584 changed lines against 845), so the findings are not
+  like for like; the cost is the clearer signal, and it agrees with the
+  replay of 2026-12-13, where compaction cost 1.6 to 2.5 times the
+  plain review for the same recall [@EVAL-REVIEW-REPORT-COMPACTION].
+
+So the two arms that stub in place are retired, switching is the
+default, and the new conversation from a summary comes in as a drawn
+option against ending the review at the limit
+[@HYP-REVIEW-LONG-CONTEXT].
+
 ## 3. Passes, workers, pooling and real configuration
 
 Independent repeated passes are optional explicit passes, not a speculative
@@ -484,6 +550,33 @@ change: the weight moves to findings acted on once enough reviews have
 matured, and until then the draw is an allocation rule, not evidence
 that one arm reviews better. The fixed weights of the profile choice
 above are unaffected.
+
+**First reading, 2026-12-31.** The draw has run for three days of the
+fourteen its weights look back over, so the table read that day
+[@SRC-STRATA-AGENT-LIVE-2026-12-31] mostly shows what the arms found
+before it began:
+
+| Member's model | Reviews (low, medium, high effort) | Findings a review, capped at 3 | Chance of each arm |
+|---|---|---|---|
+| the weakest arm | 180, 89, 107 | 0.11, 0.21, 0.37 | 1.4 %, 2.2 %, 2.4 % |
+| the strongest arm | 32, 20, 34 | 2.66, 2.65, 2.82 | 13.7 %, 10.6 %, 10.1 % |
+| the other three | 29 to 152 each | 0.29 to 2.10 | 3.5 % to 8.6 % |
+
+Three things follow. The weight does what it was built for: the arm
+that finds least has gone from the most reviews to about 6 % of the
+chance, and is still sampled. Effort is not worth the same on every
+model: on the strongest arm low effort finds as much as high, so the
+charge moves its work to low, while on the other three high effort finds
+from nearly twice to four times what low does and keeps its share. And the fear that
+counting findings would move work to arms whose findings are acted on
+less is not borne out so far: the arm that gained most has 71 % to 80 %
+of its findings acted on and the arm that lost most has 50 % to 56 %.
+
+**The draw is kept as it is.** No arm is removed, since the floor is
+what keeps a weak arm measured. The one change is the one already
+committed to, the weight on findings acted on, and it stays first. A
+reading of arms against each other still has to allow for the member
+that is asked first.
 
 ## 7. Evidence and distinct future hypotheses
 

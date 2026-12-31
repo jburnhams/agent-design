@@ -119,7 +119,7 @@ These working terms were checked against the `agents` glossary on 2026-12-20. Th
 
 **Submission.** The delivery of a passing draft to the application that owns it, by a declared sink. *Not:* adoption (promoting, approving, publishing or merging), which a person does there.
 
-**Verdict.** What a person made of a submitted draft: `approved`, `edited` or `rejected`, with a reason. It settles the stage (proposed 2026-12-31; the alternative is a gate). *Not:* a reader's verdict on a candidate (a model's reading), or a gate reply (an answer to a question Keel asked).
+**Verdict.** What the owning application made of a submitted draft, by a person or by its own acceptance check (`by`): `approved`, `edited` (a person only) or `rejected`, with a reason. It settles the stage. *Not:* a reader's verdict on a candidate (a model's reading), or a gate reply (an answer to a question Keel asked).
 
 **Want.** A declared exit by which a run says it needs something that does not exist and that another pipeline could make. *Not:* a spin-off (follow-on work of the same template), a change request (something only a person or a code change can supply), or a `HandOff` (which passes the work on and does not come back).
 
@@ -127,7 +127,15 @@ These working terms were checked against the `agents` glossary on 2026-12-20. Th
 
 **Reason class.** The one cause recorded beside an authoring ending that is not `done`. *Not:* the ending status, and not a finding.
 
-The seven terms above were added on 2026-12-31 with a term request to the `agents` glossary ([#269](https://github.com/jburnhams/taxonomies/issues/269)); they do not change existing schema identifiers.
+**Trusted limit.** The context a deployment trusts a model with (`context_limit_tokens`), measured against the largest request the provider reported. It may be lower than the provider's limit, where a price step or a loss of quality starts earlier. *Not:* the provider's context window, and not `context_high_water_tokens`, which is a template's budget.
+
+**Context ladder.** The models of one tier's binding with larger trusted limits, in rising order, that a run moves up as its conversation nears a limit. *Not:* the tiers, and not the members of a harness group.
+
+**Conversation restart.** A run continuing in a new conversation, from its transcript written out as text (a move between harness members) or from a summary (context), with the old conversation kept whole in the transcript. *Not:* compaction, which edits a conversation that continues and is not allowed.
+
+The three terms above were added on 2026-12-31 with the context policy, with a term request to the `agents` glossary ([#270](https://github.com/jburnhams/taxonomies/issues/270)). The seven terms before them were added on 2026-12-31 with a term request to the `agents` glossary ([#269](https://github.com/jburnhams/taxonomies/issues/269)); they do not change existing schema identifiers.
+
+**Naming still to be decided.** The state of a stage whose output has been handed over and awaits an outside outcome is called `settling` here, was `handoff` in `../orchestration.md`, and is a hand-over in the owner's words. The name is to be decided by the taxonomy process once prior art has been found ([#271](https://github.com/jburnhams/taxonomies/issues/271), Jonathan, 2026-12-31); until then `settling`, submission and verdict stand, and no schema identifier changes.
 
 Where: `tools-and-agents.md` §4j and §4k. A kind's artifact representation and acceptance policy are not a new `kind_scope` on a sub-agent.
 

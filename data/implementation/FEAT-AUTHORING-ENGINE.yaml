@@ -61,6 +61,7 @@ missing:
 - 'section 4k clause 3: a reader is a function each kind supplies; none is declared as a template at a version'
 - 'section 4k clause 4: each kind submits its own draft in its record_result; there is no sink'
 - 'section 4k clauses 5 and 6: a verdict is a row in its own table and settles nothing; no revise attempt'
+- 'section 4k clause 5 (2026-12-31): the verdict row records which application sent it (source, authoring/verdicts.py at the pin) and not whether a person or a check decided; no kind states its acceptance'
 - 'section 4k clause 7: no wants exit; an author that needs something ends blocked or files a change request'
 - 'section 4k clause 8: no reason class on an ending that is not done'
 - 'section 4k clause 9: no batch; briefs are submitted one at a time'
@@ -76,6 +77,6 @@ checked_design:
   data/decisions/DEC-KEEL-AUTHORING-MECHANISMS.yaml: 2417eaa19a69
   data/decisions/DEC-KEEL-AUTHORING-OUTCOMES.yaml: 04304412adc9
   data/decisions/DEC-KEEL-AUTHORING-PLATFORM.yaml: 422af34131cf
-  data/decisions/DEC-KEEL-VERDICT-SETTLES.yaml: a8f34dddbbb5
+  data/decisions/DEC-KEEL-VERDICT-SETTLES.yaml: f305fb3dab0b
   spec/forge-on-keel/README.md: 3eb297606a54
-  spec/keel/tools-and-agents.md: b0ac59694c18
+  spec/keel/tools-and-agents.md: 92b865c5769d

@@ -259,7 +259,7 @@
         },
         "settle": {
           "type": "object",
-          "description": "A stage whose run ended done is not finished until an external event: the PR it led to merges. The stage waits in settling, holding its concurrency key if the template says so. orchestration.md's handoff state. Replaces the template's stage_defaults.settle. With event verdict (proposed 2026-12-31, awaiting the owner's choice between this and a gate), the stage of an authored draft waits for what a person made of it in the owning application (../tools-and-agents.md §4k clause 5).",
+          "description": "A stage whose run ended done is not finished until an external event: the PR it led to merges. The stage waits in settling, holding its concurrency key if the template says so. orchestration.md's handoff state. Replaces the template's stage_defaults.settle. With event verdict (adopted 2026-12-31), the stage of an authored draft waits for what the owning application made of it, by a person or by its own acceptance check (../tools-and-agents.md §4k clause 5).",
           "properties": {
             "event": {
               "type": "string",

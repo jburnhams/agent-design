@@ -293,13 +293,48 @@
           ],
           "default": "wait",
           "description": "When no harness member can take a call for want of allowance. wait: the run stays queued and the members are tried again every ten minutes. gateway: the run moves to this tier's gateway binding, which is the difference between spending nothing and spending money, so it is never the default. fail: the call ends."
+        },
+        "context_limit_tokens": {
+          "type": "integer",
+          "minimum": 1000,
+          "description": "Adopted 2026-12-31 (../tools.md, 'When a conversation nears its model's limit'). The context this model is trusted with, which may be lower than the provider's limit where a price step or a loss of quality starts earlier. Measured against the largest request the provider has reported for the conversation. Absent: the run has only the overflow refusal and its template's context_high_water_tokens."
+        },
+        "context_ladder": {
+          "type": "array",
+          "description": "Adopted 2026-12-31. Models of the same tier with larger trusted limits, in rising order. At 90 % of the current model's limit the rest of the run moves to the next entry, carrying the messages without the earlier model's thinking; a run never moves down. Needs context_limit_tokens; every entry's limit is above the one before it. Not used by a harness member, which manages its own context.",
+          "items": {
+            "type": "object",
+            "properties": {
+              "provider": {
+                "type": "string"
+              },
+              "model_id": {
+                "type": "string"
+              },
+              "context_limit_tokens": {
+                "type": "integer",
+                "minimum": 1000
+              }
+            },
+            "required": [
+              "provider",
+              "model_id",
+              "context_limit_tokens"
+            ],
+            "additionalProperties": false
+          }
         }
       },
       "required": [
         "provider",
         "model_id"
       ],
-      "additionalProperties": false
+      "additionalProperties": false,
+      "dependentRequired": {
+        "context_ladder": [
+          "context_limit_tokens"
+        ]
+      }
     },
     "HarnessSource": {
       "type": "object",

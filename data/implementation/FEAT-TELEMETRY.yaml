@@ -14,4 +14,4 @@ missing:
 spec:
 - spec/keel/telemetry.md
 checked_design:
-  spec/keel/telemetry.md: ebe63929473f
+  spec/keel/telemetry.md: 825458619b51

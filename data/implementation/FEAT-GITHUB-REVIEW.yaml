@@ -11,6 +11,8 @@ decisions:
 - DEC-REVIEW-SECOND-PASS-MODEL
 - DEC-REVIEW-ON-REQUEST
 - DEC-REVIEW-DRAWN-ABILITIES
+- DEC-REVIEW-ABILITIES-FIRST-READING
+- DEC-KEEL-CONTEXT-POLICY
 last_verified: '2026-12-31'
 verified_by: >-
   At strata-agent ad81da21 on 2026-12-31, not executed: read the change log entries and diff summaries for review/ since #216 and searched the code for each. Found, each with unit tests named in its change: model turns over ACP and model groups (#221 to #232, FEAT-ACP-MODEL-SOURCE); effort as alternatives drawn once for each pull request (#227); review model alternatives weighted by context size only when review_context_route is on (off by default) and the size of the pull request is known (review/modelshare.py); and, when the review model is an ACP group, a member and an effort drawn together for each run, weighted by what each has found (#307, armodds.py), which is a draw per run and not per pull request; four abilities on a share of reviews, namely data queries and longer context (#297, review/query.py), locked dependencies (#298, review/dependency.py), tests and code run in a box (#300, review/runbox.py), and viewing changed pictures and reading the owner's other repositories (#304, review/images.py, review/siblings.py), with a list of private repositories a public review may read (#324); big data files left out of the review and of the size limits (#281, #282); notes by file kind under a drawn share (review/kindnotes.py); learned advice in the reviewer prompt (#310); all GitHub requests through one gateway (#305). No second-model check of findings was found (FEAT-REVIEW-SECOND-MODEL-CHECK). Earlier: Read three changes at 504378c9 against spec/review.md sections 1 and 3 and spec/medium.md section 3e: a later pass avoids the models that answered (#214, with strata-models#401), large and follow-up reviews wait for a request (#215), and acted-on is read from the reviewed and merged file (#216), each with unit tests. The rest was not re-read. Earlier: Read the bounded observation, explicit profile rollout, settled usage, resumption and sampled reporting code at 4048ff7a, including the configured-runtime resolution and production extended-execution regressions. The full check passed 1772 unit tests with 95.23% combined line/branch coverage, strict type checks, 14 integration tests, generated contracts and migrations. The complete web coverage gate passed 97 tests with one worker and unchanged test timeouts; all 144 visual tests passed separately. No paid models, live allocation or synthetic benchmark were run.
@@ -71,6 +73,8 @@ code:
   url: https://github.com/jburnhams/strata-agent/blob/ad81da21dfe99eec79e503c8dbc69d7eab7e5338/tests/unit/test_review_acted.py
 missing:
 - >-
+  DEC-REVIEW-ABILITIES-FIRST-READING and DEC-KEEL-CONTEXT-POLICY (both adopted 2026-12-31): Query and LongContext are still offered on a share, and each pull request still draws compact, switch or compact+switch (docs/review.md at the pin and the deployment's settings read that day; the code was not re-read for this).
+- >-
   Live proportional review allocation is still inactive by default, with no mature weighted live cohort.
   Explicit `profiles` now records weights/admission/provenance across the retained same-run retry/follow-up,
   including actual serving model when supplied by a generic LLM-driven path, without inventing it later.
@@ -87,12 +91,14 @@ spec:
 - spec/system-prompts.md
 - spec/tools.md
 checked_design:
+  data/decisions/DEC-KEEL-CONTEXT-POLICY.yaml: 114a2d3c419e
   data/decisions/DEC-KEEL-GITHUB-REVIEW.yaml: 37a369a0513f
+  data/decisions/DEC-REVIEW-ABILITIES-FIRST-READING.yaml: e74ec8a2e739
   data/decisions/DEC-REVIEW-DRAWN-ABILITIES.yaml: cd9f25e6e37e
   data/decisions/DEC-REVIEW-LIVE-PROFILES.yaml: 11d6f03afd49
   data/decisions/DEC-REVIEW-MODEL-POLICY.yaml: eced76e70a4e
   data/decisions/DEC-REVIEW-ON-REQUEST.yaml: 0266b1d380fc
   data/decisions/DEC-REVIEW-SECOND-PASS-MODEL.yaml: 77c96187afae
-  spec/review.md: e4c85afa4bd5
+  spec/review.md: 61ce75a3405b
   spec/system-prompts.md: bb0088d590f6
-  spec/tools.md: 72b2b6ffe352
+  spec/tools.md: e4bf67b9afe3

@@ -6,15 +6,17 @@ implementation: prototype
 evidence_level: untested
 decisions:
 - DEC-KEEL-APPEND-ONLY
+- DEC-KEEL-THINKING-TRIAL-ENDS
+- DEC-KEEL-CONTEXT-POLICY
 last_verified: '2026-12-31'
 verified_by: >-
-  At strata-agent ad81da21 on 2026-12-31, not executed: read the repeated-read note in engine.py (_shown_before and its caller) against the rule added to spec/tools.md that day. The note replaces the content of a tool result of the latest turn before that result is first sent, compares it with earlier results still whole in the conversation, writes a repeat_noted event, and changes no earlier message; a call id used twice in one turn is not noted. So the note adds to the conversation and does not edit it. The rest of the record was not re-read at this revision. Earlier: read the merged code on 2026-12-29 (strata-agent a41093f, strata-models 4aa494b); unit tests run, no call made to a provider
+  At strata-agent ad81da21 on 2026-12-31, not executed: also read engine.py cope_with_context against the context policy adopted that day (compact still stubs answered results; see FEAT-CONTEXT-OVERFLOW). And read the repeated-read note in engine.py (_shown_before and its caller) against the rule added to spec/tools.md that day. The note replaces the content of a tool result of the latest turn before that result is first sent, compares it with earlier results still whole in the conversation, writes a repeat_noted event, and changes no earlier message; a call id used twice in one turn is not noted. So the note adds to the conversation and does not edit it. The rest of the record was not re-read at this revision. Earlier: read the merged code on 2026-12-29 (strata-agent a41093f, strata-models 4aa494b); unit tests run, no call made to a provider
 note: >-
   strata-models returns the thinking behind an answer as one opaque field and replays it for Claude, Gemini, SubQ,
   OpenCode, OpenRouter and Groq (docs/reasoning.md there has the table). strata-agent keeps it on the assistant
   message with a hash of what the model had read, behind the setting resend_thinking. By default half of the
   new runs send it: each run is drawn once when it is created, keeps that for its whole life, and records it with the
-  turns that returned and carried thinking, so that cost and quality can be compared (owner, 2026-12-28); no result yet. The tool list no longer changes during a run: a brief tool stays brief and deferred
+  turns that returned and carried thinking, so that cost and quality can be compared (owner, 2026-12-28). Read on 2026-12-31 the trial had no data: no finished run on either side was on a model that returned thinking (DEC-KEEL-THINKING-TRIAL-ENDS, which ends it; the setting is still half). The tool list no longer changes during a run: a brief tool stays brief and deferred
   tools were removed. Where the history is still edited, the thinking up to the last edited turn is dropped, so the
   provider's check has nothing to refuse.
 code:
@@ -40,4 +42,6 @@ spec:
 - spec/tools.md
 checked_design:
   data/decisions/DEC-KEEL-APPEND-ONLY.yaml: 04464a0d5c71
-  spec/tools.md: 72b2b6ffe352
+  data/decisions/DEC-KEEL-CONTEXT-POLICY.yaml: 114a2d3c419e
+  data/decisions/DEC-KEEL-THINKING-TRIAL-ENDS.yaml: e48838743640
+  spec/tools.md: e4bf67b9afe3

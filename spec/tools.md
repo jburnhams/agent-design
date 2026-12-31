@@ -240,6 +240,23 @@ Rules:
    - runs its tests and evals with `prefix_mismatch_behavior: "error"`, so
      an accidental edit fails loudly on every model.
 
+   What a run does as its conversation nears its model's limit follows
+   from this and is in "When a conversation nears its model's limit"
+   below *(adopted 2026-12-31)*.
+
+   **Thinking is sent back in every run** *(the trial ended, Jonathan,
+   2026-12-31)*. The implementation sends thinking back in a drawn half
+   of new runs, to compare cost and quality (asked for by Jonathan,
+   2026-12-28). Read on 2026-12-31, the draw had split 592 runs of 14
+   days into 300 and 292 and not one finished run on either side was
+   on a model that returned any thinking, because the work in those
+   days went to harness members, which hold their own conversation
+   [@SRC-STRATA-AGENT-LIVE-2026-12-31]. The trial is measuring nothing
+   and cannot until traffic changes, while it withholds from half of the
+   gateway's runs what this rule asks for. So it ends:
+   thinking is sent back wherever the model returns it, and a comparison
+   is drawn again only when a named question needs one.
+
 3. **Four availability states.**
 
    | State | In the model's context | How it gets used | Typical use here |
@@ -802,6 +819,101 @@ outside harness keeps its own context, so the note is not used there.
 **Why:** reviewers reported making the identical call again several
 turns later, and paying for the same pages twice. No measurement of
 the saving exists yet.
+
+### When a conversation nears its model's limit *(adopted 2026-12-31, Jonathan; not built)*
+
+A conversation that only grows will reach its model's limit on a long
+enough task. The design had one answer, the overflow refusal
+(`overflow_stub_floor_chars` below, and `keel/decisions.md` §14a,
+"Context-overflow recovery"), and noted compaction as future work
+(`future.md`). The implementation went further for reviews and stubs
+old results in a conversation that was sent, which the append-only
+rule above forbids. This section is the policy that replaces both.
+Jonathan adopted it on 2026-12-31; the implementation still has the
+three drawn methods.
+
+**What is measured.** The size of a conversation is the largest request
+the provider has reported for it, not an estimate from characters. The
+deployment gives each model a trusted limit, which may be lower than
+the provider's where a price step or a loss of quality starts earlier,
+and the models with limits, in order, are the **ladder**
+(`context_limit_tokens` and `context_ladder` on a tier's binding in the
+deployment). A ladder belongs to one tier's binding: a step is served
+as that tier, its tokens count in that tier's budget, and the cost
+budget counts what the step's model really costs. The check of the
+examples refuses a ladder that does not rise.
+
+**The order of answers.** Each is tried only when the one before it
+cannot be:
+
+1. **Keep it out.** A large result is shortened or made an artifact
+   reference before its first send (rule 2 above). This is the only
+   answer that costs nothing, and the others do not excuse a tool from
+   it.
+2. **Switch up the ladder**, at 90 % of the limit. The rest of the run
+   goes to the next model with a larger limit. For that model this is
+   a first send, so nothing it was sent is edited: the messages are
+   carried as they were returned, without the earlier model's thinking,
+   which no other model can take. The run records `context_switch` with
+   the two models and the size (`keel/telemetry.md` §17f). A switch never goes down the ladder,
+   and happens at most once for each step of it.
+3. **A new conversation from a summary**, when there is no model above.
+   The model is asked, in one turn with no tools, for a summary to the
+   template of `future.md` ("Context compaction"): the task in the
+   requester's words, limits quoted exactly, every check run with what
+   it showed, every change to something the run did not create, and the
+   next step. The run then continues in a new conversation: the same
+   `system` and `tools`, the original task message, and the summary,
+   with every earlier result still readable as an artifact. The
+   transcript keeps the old conversation whole, and the run records
+   `conversation_restart` with reason `context` and the tokens before
+   and after (`keel/telemetry.md`). It is the same event as a move
+   between harness members (`keel/run-spec.md` §3f), so the earlier
+   thinking is gone by the same rule.
+4. **The final-turn steer**, ending `budget_exhausted` with an honest
+   partial report, when a restart is not allowed or did not help.
+
+**Limits on the third answer.** A template allows restarts with
+`budgets.context_restarts`: 0 by default, so a template that says
+nothing goes from the second answer to the fourth, and at most 2. A
+restart that leaves the new conversation above half the limit counts
+as not having helped and is the run's last. The summary turn is
+charged to the run like any other.
+
+**The template's own budget comes first.** `context_high_water_tokens`
+is a budget, not a model's limit: a run that crosses it gets the
+final-turn nudge whatever the ladder still offers, and a restart does
+not reset the run's other budgets.
+
+**What is not allowed.** Replacing, shortening or removing a result
+the model has already answered, in the conversation that continues.
+That is the built `compact` behaviour, and it is retired by this
+section: it breaks the provider's check wherever thinking is sent
+back, the fix for that (dropping the thinking) loses reasoning
+without saying so, and where it was measured it cost more for no
+gain ([@EVAL-REVIEW-REPORT-COMPACTION]; `review.md` §2c). The
+store-level overlay of `future.md` stays a note for a provider's own
+server-side compaction, which is the provider editing its own context
+and is allowed where a model source offers it.
+
+**The overflow refusal is unchanged.** A request refused for length
+before any of this could act (one very large trailing batch) is still
+answered by stubbing that batch and retrying once, because no answer
+followed it. After that retry the order above applies from the second
+answer.
+
+**A harness source copes for itself.** A member of a harness group
+(`keel/run-spec.md` §3f) holds the conversation and manages its size.
+Keel sets no policy for it, draws no option for it, and records what
+the member reports. A context overflow is not a reason to change
+member.
+
+**What is unknown.** No run has used the third answer; it is not
+built. Whether a review continued from a summary finds anything more
+than one ended at the limit is a hypothesis
+[@HYP-REVIEW-LONG-CONTEXT], so it comes in as an option drawn on a
+share (`review.md` §2c), compared with the fourth answer on the same
+weeks, and is not the default for any template until that is read.
 
 ## Configuration and defaults
 
