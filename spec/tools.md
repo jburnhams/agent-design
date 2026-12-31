@@ -774,11 +774,11 @@ cost nothing to follow. Supersedes nothing.
 
 **A reading tool takes several items.** `ReadFile` takes several
 windows or files, `Grep` several patterns, and so on: one call, one
-result, each item answered under its own heading. A model that wants
-five reads should not need five turns, and a sandbox was not the
-answer to that (`review.md` §6c). A heading that had to be cut says
-so, so a shortened echo of the request is never mistaken for the
-answer. An item that fails does not fail the others.
+result, each item answered as if it had been asked alone, under its
+own heading and one shared size budget. A model that wants five reads
+should not need five turns, and a sandbox was not the answer to that
+(`review.md` §6c). A heading that had to be cut says so, so a
+shortened echo of the request is never mistaken for the answer.
 
 **A model may make several tool calls in one turn**, on both kinds of
 model source (`keel/run-spec.md` §3f). Each is admitted, checked and

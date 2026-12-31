@@ -6,7 +6,7 @@ origin:
   repository: jburnhams/strata-agent
   revision: ad81da21dfe99eec79e503c8dbc69d7eab7e5338
   path: src/strataagent/models.py
-  locator: 'tables runs, rd_review_runs and pr_reviews of the deployed service; read-only SQL on 2026-12-30, grouped by runs.resolved_model (else runs.model) for the review stage of each recorded review'
+  locator: 'read-only SQL on 2026-12-30 against the deployed service. (1) Row counts of the templates, gates, clarify_gates and spinoffs tables: 0 each. (2) runs counted by template_name and status over the 14 days before, and in total since 2026-11-30. (3) problem_reports and learning_candidates counted by status. (4) rd_review_runs and pr_reviews joined to runs, grouped by runs.resolved_model (else runs.model) for the review stage of each recorded review'
 access: private
 review_status: read
 synthesis: false

@@ -8,7 +8,7 @@ decisions:
 - DEC-KEEL-PARKED-RUNS
 last_verified: '2026-12-31'
 verified_by: >-
-  At strata-agent ad81da21 on 2026-12-31, not executed: read the engine's module text, the submit and poll paths of drive_run, resume_waiting_runs, the budget clock (DRIVEN_AT, max_seconds) and the lost-job rule in llm.py against triggers-and-runs.md section 10b, which was written from them the same day. Found each clause: low and normal priority submit a job and park as waiting_llm with an llm_submitted event, high is answered at once, a client that answers now (an outside harness) never parks, a job lost to a gateway restart is sent again and no other, an overflow at the poll goes to overflow recovery, the time budget counts from when a driver first takes the run up, and the worker advances parked runs before queued ones. No test was run for this record. The engine has no urgent priority. Earlier: clause-by-clause audit against the design on 2026-12-18: read strata-agent main at 915ef11 (engine.py, tools.py, store.py, models.py, builtins.py, llm.py) and searched src and tests by name; not executed
+  At strata-agent ad81da21 on 2026-12-31, not executed: read the engine's module text, the submit and poll paths of drive_run, resume_waiting_runs, the budget clock (DRIVEN_AT, max_seconds) and the lost-job rule in llm.py against triggers-and-runs.md section 10b, which was written from them the same day. Found each clause: low and normal priority submit a job and park as waiting_llm with an llm_submitted event, high is answered at once, a client that answers now (an outside harness) never parks, a job lost to a gateway restart is sent again and no other, an overflow at the poll goes to overflow recovery, the time budget counts from when a driver first takes the run up, and the worker advances runs parked on a job or a task before queued ones (a gate reply sets its run to queued). No test was run for this record. The engine has no urgent priority. Earlier: clause-by-clause audit against the design on 2026-12-18: read strata-agent main at 915ef11 (engine.py, tools.py, store.py, models.py, builtins.py, llm.py) and searched src and tests by name; not executed
 note: >-
   Normal- and low-priority turns are submitted to strata-models and the run parks as waiting_llm until the job finishes. One batch-routed run is recorded in the log; no cost or latency comparison with synchronous runs. The design clause was written on 2026-12-31 from this code, so agreement between the two is by construction and is not evidence that the rule is right.
 code:
@@ -27,11 +27,12 @@ code:
 hypotheses:
 - HYP-PARKED-BATCH-COST
 missing:
+- 'a submission key the run already holds: the job id is stored after the gateway answers (engine.py), so a worker that stops between acceptance and the commit loses the job'
 - cost and latency against synchronous runs are not recorded
 - a test that names each clause of section 10b, including recovery of a parked run after a worker restart, was not identified
 - 'the urgent priority of the run contract: the engine has low, normal and high'
 spec:
 - spec/keel/triggers-and-runs.md
 checked_design:
-  data/decisions/DEC-KEEL-PARKED-RUNS.yaml: 210d0054a8a8
-  spec/keel/triggers-and-runs.md: 4826d630ccb2
+  data/decisions/DEC-KEEL-PARKED-RUNS.yaml: bd72642648f0
+  spec/keel/triggers-and-runs.md: 671766d302fb

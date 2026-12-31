@@ -39,4 +39,4 @@ spec:
 - spec/tools.md
 checked_design:
   data/decisions/DEC-KEEL-APPEND-ONLY.yaml: 04464a0d5c71
-  spec/tools.md: 449bdb59874f
+  spec/tools.md: 6ebb7b601ac2

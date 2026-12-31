@@ -5,7 +5,7 @@ status: accepted
 date: '2026-12-31'
 decided_by: owner
 owner: jburnhams
-chosen: "A run waits in waiting_llm, waiting_tool or waiting_human holding only its stored state. Priority alone decides whether a model turn parks on a provider batch: low and normal park, high and urgent are answered at once. A job lost to a gateway restart is sent again; one lost any other way is not. Parked time counts toward wall time, and parked runs are advanced before queued runs start."
+chosen: "A run waits in waiting_llm, waiting_tool or waiting_human holding only its stored state. Priority alone decides whether a model turn parks on a provider batch: low and normal park, high and urgent are answered at once. A job lost to a gateway restart is sent again; one lost any other way is not. Parked time counts toward wall time, and runs parked on a job or a task are advanced before queued runs start; a gate reply requeues its run. A submission carries a key the run already holds, so a stop between the gateway's acceptance and the commit cannot lose the job (not built)."
 rejected:
 - option: "A flag on the template that turns batching on"
 - option: "Resend any lost job"

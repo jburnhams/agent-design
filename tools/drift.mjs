@@ -47,8 +47,9 @@ export function drift(data = load()) {
       continue;
     }
     const now = currentStamp(rec);
-    const files = new Set([...Object.keys(now), ...Object.keys(rec.checked_design)]);
-    const changed = [...files].filter((f) => now[f] !== rec.checked_design[f]).sort();
+    // A named design file that does not exist (mistyped, renamed or deleted) is a change too: nothing is tracked for it.
+    const files = new Set([...designFiles(rec), ...Object.keys(rec.checked_design)]);
+    const changed = [...files].filter((f) => now[f] === undefined || now[f] !== rec.checked_design[f]).sort();
     out.push({ id: rec.id, file, state: changed.length ? 'drifted' : 'current', changed });
   }
   return out;
