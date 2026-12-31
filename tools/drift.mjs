@@ -6,7 +6,7 @@
 // `spec` files it names. A record with no stamp has never been checked this way (drift unknown).
 //
 //   npm run drift                  list features whose design changed since their stamp, and those with no stamp
-//   npm run drift -- --strict      exit 1 if any stamped feature drifted
+//   npm run drift -- --strict      exit 1 if any feature drifted, has no stamp, or names no design file (CI runs this)
 //   npm run stamp -- FEAT-X ...    after re-reading the code against the CURRENT design, record that (also sets last_verified)
 //
 // Hashes are per file, so a change anywhere in a named spec file flags every feature that names it: a prompt to re-check, not
@@ -32,6 +32,11 @@ export function currentStamp(rec) {
 export function drift(data = load()) {
   const out = [];
   for (const { rec, file } of data.records.filter((r) => r.schema === 'feature')) {
+    if (rec.checked_design && !Object.keys(rec.checked_design).length && !designFiles(rec).length) {
+      // Stamped, but against nothing: with no decision and no spec file named it can never drift, so it is not tracked.
+      out.push({ id: rec.id, file, state: 'untracked', changed: [] });
+      continue;
+    }
     if (!rec.checked_design) {
       // No stamp: the best available signal is a decision dated after the last check.
       const later = rec.decisions.filter((d) => String(data.records.find((r) => r.rec.id === d)?.rec.date ?? '') > String(rec.last_verified));
@@ -71,7 +76,11 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     for (const r of rows.filter((x) => x.state !== 'current')) {
       console.log(`${r.state.padEnd(9)} ${r.id}${r.changed.length ? `  (${r.changed.join(', ')})` : ''}`);
     }
-    console.log(`${rows.filter((r) => r.state === 'current').length} current, ${bad.length} drifted, ${rows.filter((r) => r.state === 'unstamped').length} unstamped`);
-    if (args.includes('--strict') && bad.length) process.exit(1);
+    const count = (state) => rows.filter((r) => r.state === state).length;
+    console.log(`${count('current')} current, ${bad.length} drifted, ${count('unstamped')} unstamped, ${count('untracked')} untracked`);
+    if (args.includes('--strict') && rows.some((r) => r.state !== 'current')) {
+      console.error('Re-read each listed feature against the current design, update its record, then `npm run stamp -- FEAT-X`. A feature that names no decision or spec file needs one.');
+      process.exit(1);
+    }
   }
 }

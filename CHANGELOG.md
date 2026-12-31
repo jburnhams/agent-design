@@ -10,6 +10,8 @@ Phase 0 of the reconciliation plan Jonathan asked for: make the record true. The
 - `data/implementation/`: the 17 feature records that had drifted or were never stamped were re-read against the code at the new pin, by search and change history, not by running it. Each says what was found, what was built without design text, and what is still missing. No status moved.
 - Six records are **new**: `FEAT-TELEMETRY`, `FEAT-VIEWS`, `FEAT-QUERY-DSL`, `FEAT-MCP-SKILLS-EVENTS` and `FEAT-EGRESS-GRANTS` (`not-started`: adopted design with no code) and `FEAT-OUTBOUND-TEXT` (`partial`: built for GitHub text only).
 - `content/limitations.md`: counts brought up to date (33 evaluations, 42 features), and two limitations added: much accepted design has no code, and the built platform parts are unused by live work.
+- `spec/keel/triggers-and-runs.md` §10b (**new**): parked runs. The engine has parked runs on a provider batch, an MCP task or a gate since its first version and the design had no clause for it, so `FEAT-BATCH-PARKING` could not be checked against anything. The section records what is built; `DEC-KEEL-PARKED-RUNS` and a decision row go with it.
+- CI (**new**): `npm run drift -- --strict` fails a pull request that leaves a feature drifted, unstamped or naming no design file, and a stale committed copy of the contracts under `site/public/` fails after the build. `AGENTS.md` says so.
 - `spec/keel/decisions.md` §14: the summary line said completion "checks (not gates)"; the word has been "completion gate" since 2026-12-11 (`taxonomy.md`).
 
 **Outside harnesses on plan sign-ins are a model source** (branch `claude/acp-model-source`)

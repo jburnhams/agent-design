@@ -14,3 +14,10 @@ test('a feature stamped against the current design is current; a stale hash is d
   assert.deepEqual(r.changed, ['spec/keel/endings.md']);
   assert.equal(drift(mk(undefined))[0].state, 'unstamped');
 });
+
+test('a feature stamped against no design file is untracked, not current', () => {
+  const rec = { id: 'FEAT-Y', decisions: [], checked_design: {} };
+  assert.equal(drift({ records: [{ schema: 'feature', file: 'y.yaml', rec }] })[0].state, 'untracked');
+  const named = { id: 'FEAT-Z', decisions: [], spec: ['spec/keel/endings.md'], checked_design: {} };
+  assert.equal(drift({ records: [{ schema: 'feature', file: 'z.yaml', rec: named }] })[0].state, 'drifted');
+});

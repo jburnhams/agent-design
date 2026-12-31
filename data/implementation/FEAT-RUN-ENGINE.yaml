@@ -5,9 +5,9 @@ design_status: accepted
 implementation: partial
 evidence_level: exploratory
 decisions: []
-last_verified: '2026-12-22'
-verified_by: read the code on strata-agent main at 915ef11 on 2026-12-18; not executed, CI not re-checked; 2026-12-20
-  scoped observation design change not re-stamped as runtime status
+last_verified: '2026-12-31'
+verified_by: >-
+  At strata-agent ad81da21 on 2026-12-31, not executed: read RunStatus and the parked paths of engine.py against triggers-and-runs.md section 10b (written that day) and searched engine.py for provisioning, finalizing and suspended. Found the nine statuses as recorded and the three parked states as section 10b describes them; no provisioning, finalizing or suspended state. The engine's priorities are low, normal and high; urgent is not one. Earlier: read the code on strata-agent main at 915ef11 on 2026-12-18; not executed, CI not re-checked; 2026-12-20 scoped observation design change not re-stamped as runtime status
 note: >-
   Statuses are queued, running, waiting_llm, waiting_tool, waiting_human, done, failed, blocked and
   budget_exhausted (engine.py RunStatus; waiting_tool was added for tasks parked on an MCP server).
@@ -17,12 +17,13 @@ note: >-
   written: a search of engine.py found no provisioning or finalizing state.
 code:
 - repository: jburnhams/strata-agent
-  revision: 915ef116c0238f2d59b933c98320f6917ccb485c
+  revision: ad81da21dfe99eec79e503c8dbc69d7eab7e5338
   path: src/strataagent/engine.py
-  url: https://github.com/jburnhams/strata-agent/blob/915ef116c0238f2d59b933c98320f6917ccb485c/src/strataagent/engine.py
+  url: https://github.com/jburnhams/strata-agent/blob/ad81da21dfe99eec79e503c8dbc69d7eab7e5338/src/strataagent/engine.py
 missing:
 - provisioning and finalizing states and the suspended state of spec/keel/triggers-and-runs.md §10; the code ends in four terminal statuses, not one ended state
 - a refusal code for a failure before the first model call, which provisioning was to give
+- the urgent priority of the run contract
 - "complete versioned lifecycle observation linkage under spec/keel/pipelines.md \xA77g and immutable profile/provider\
   \ context under spec/keel/triggers-and-runs.md \xA710"
 spec:
@@ -30,4 +31,4 @@ spec:
 - spec/keel/triggers-and-runs.md
 checked_design:
   spec/keel/pipelines.md: c52b1ecd0cd0
-  spec/keel/triggers-and-runs.md: 8ef051401b4f
+  spec/keel/triggers-and-runs.md: 4826d630ccb2

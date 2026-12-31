@@ -250,6 +250,46 @@ queued → provisioning → running ⇄ waiting_human
   name, and any links its result wrote), so a pipeline edge or sink can
   tell which ending was chosen.
 
+### 10b. Parked runs *(recorded 2026-12-31 from what is built; Jonathan)*
+
+Between turns a run is its stored state and nothing else, so it can
+wait without a worker, a slot or a lease. It waits in one of three
+parked states, each on one thing:
+
+| State | Waits on | Resumes when |
+|---|---|---|
+| `waiting_llm` | a model turn submitted to the gateway as a job that a provider batch will answer | a worker asks about the job and it has finished |
+| `waiting_tool` | a task handle an MCP server acknowledged (`tools-and-agents.md` §4a) | a poll of the handle returns, or its deadline passes |
+| `waiting_human` | an open gate (§10 above, `outputs.md` §7d) | a reply bound to the gate arrives, or the gate expires |
+
+- **Which turns park on a batch.** `priority` decides, and nothing
+  else: a `low` or `normal` run submits each model turn as a job and
+  parks; a `high` or `urgent` run is answered at once. A turn served by
+  an outside harness is always answered at once, whatever the priority
+  (`run-spec.md` §3f), and a template that depends on the batch price
+  says so with `model.requires: ["batch"]`.
+- **What parking records.** The job or task handle on the run, and an
+  event (`llm_submitted` with the job and the priority). The run's
+  state is committed before the wait, so a worker that restarts picks
+  the run up from the handle and sends nothing twice.
+- **A lost job.** If the gateway restarted while the job ran, the turn
+  is sent again: nothing was billed. A job lost any other way may have
+  been billed, so it is not sent again on that ground: the error goes
+  through the engine's ordinary failure handling. A finished job whose answer overflows the context goes
+  through overflow recovery like any other turn.
+- **Budgets.** Wall time counts from when a worker first takes the run
+  up, and parked time is part of it: a run that waits is still using
+  the time its caller allowed. Turns, tokens and cost are counted when
+  the answer arrives.
+- **Order.** Parked runs are advanced before queued runs are started,
+  so finished work is never held behind new work.
+
+**Why:** a batch answers at about half the price and takes minutes to
+hours; work nobody is waiting for should take it, and work somebody is
+waiting for should not. Tying it to `priority` keeps the choice with
+whoever asked for the run. Whether the saving justifies the wait is
+untested ([@HYP-PARKED-BATCH-COST]).
+
 ---
 
 ## 10a. Draft runs on a sandbox
