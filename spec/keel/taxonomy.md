@@ -127,7 +127,13 @@ These working terms were checked against the `agents` glossary on 2026-12-20. Th
 
 **Reason class.** The one cause recorded beside an authoring ending that is not `done`. *Not:* the ending status, and not a finding.
 
-The seven terms above were added on 2026-12-31 with a term request to the `agents` glossary ([#269](https://github.com/jburnhams/taxonomies/issues/269)); they do not change existing schema identifiers.
+**Trusted limit.** The context a deployment trusts a model with (`context_limit_tokens`), measured against the largest request the provider reported. It may be lower than the provider's limit, where a price step or a loss of quality starts earlier. *Not:* the provider's context window, and not `context_high_water_tokens`, which is a template's budget.
+
+**Context ladder.** The models of one tier's binding with larger trusted limits, in rising order, that a run moves up as its conversation nears a limit. *Not:* the tiers, and not the members of a harness group.
+
+**Conversation restart.** A run continuing in a new conversation, from its transcript written out as text (a move between harness members) or from a summary (context), with the old conversation kept whole in the transcript. *Not:* compaction, which edits a conversation that continues and is not allowed.
+
+The three terms above were proposed on 2026-12-31 with the context policy, with a term request to the `agents` glossary ([#270](https://github.com/jburnhams/taxonomies/issues/270)). The seven terms before them were added on 2026-12-31 with a term request to the `agents` glossary ([#269](https://github.com/jburnhams/taxonomies/issues/269)); they do not change existing schema identifiers.
 
 Where: `tools-and-agents.md` §4j and §4k. A kind's artifact representation and acceptance policy are not a new `kind_scope` on a sub-agent.
 

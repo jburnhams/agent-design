@@ -111,7 +111,10 @@ The fields, with the reason each is shaped the way it is:
   each time and stopped one repairing six fields one at a time. No
   schema change: `threshold` keeps its meaning, counted in steps.
 - **`budgets`**: crossing `turns` or `context_high_water_tokens` triggers
-  the final-turn steer. `tokens_by_tier` counts the run and its children
+  the final-turn steer. `context_restarts` *(proposed 2026-12-31)* lets
+  a run continue in a new conversation from a summary when it nears the
+  limit of the last model it can switch to (`../tools.md`, "When a
+  conversation nears its model's limit"); 0 by default. `tokens_by_tier` counts the run and its children
   together, so spend can't hide in a cheap child (`../models.md` §10).
   **Where the hard budgets are checked** *(added 2026-11-16, weekly pass,
   from Codex's rollout budgets #61578–#61583; `../../sources.md`, "The

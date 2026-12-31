@@ -6,8 +6,10 @@ implementation: partial
 evidence_level: untested
 decisions:
 - DEC-KEEL-CONTEXT-OVERFLOW
-last_verified: '2026-12-18'
-verified_by: read the code on strata-agent main at 915ef11 on 2026-12-18; not executed, CI not re-checked
+- DEC-KEEL-CONTEXT-POLICY
+last_verified: '2026-12-31'
+verified_by: >-
+  At strata-agent ad81da21 on 2026-12-31, not executed: read engine.py ContextPolicy and cope_with_context and the function names of review/context.py against the policy proposed that day in spec/tools.md. Found the three cope methods as the note has them (compact at 0.8 of the limit, switch at 0.9, compact+switch), the switch carrying the conversation over as it is and writing a context_switch event, and LongContext doubling the limits. _handle_overflow was not re-read at this revision. Earlier: read the code on strata-agent main at 915ef11 on 2026-12-18; not executed, CI not re-checked
 note: >-
   Overflow recovery was re-read at 915ef11 (engine.py _handle_overflow): the trailing tool results above a
   floor are stubbed to artifact references and the turn retried once, then a final-turn steer is sent. It differs
@@ -17,7 +19,7 @@ note: >-
   the model can read any back), switch (the rest of the run goes to the next model of a ladder with a larger
   limit, conversation carried over) or compact+switch (switch when compaction is not keeping up). The review
   pipeline wires it through review/context.py. This policy is not part of the decision DEC-KEEL-CONTEXT-OVERFLOW;
-  no record yet says whether compact or switch helped. No run that exercised either was found in the records.
+  a first reading of the live draw between them was made on 2026-12-31 (spec/review.md section 2c): stubbing in place cost several times what switching did, on unlike pull requests.
 code:
 - repository: jburnhams/strata-agent
   revision: 915ef116c0238f2d59b933c98320f6917ccb485c
@@ -26,6 +28,16 @@ code:
 missing:
 - the design ends the run as budget_exhausted after the final-turn steer; engine.py ends it failed with error context_overflow if the steered turn overflows again
 - no run that exercised the recovery is recorded
+- "DEC-KEEL-CONTEXT-POLICY (proposed 2026-12-31): the compact and compact+switch methods the proposal retires are built and are live arms of the review draw; LongContext, which it retires, is built"
+- "DEC-KEEL-CONTEXT-POLICY: a switch carries the conversation over as it is; leaving out the earlier model's thinking on a switch was not found"
+- "DEC-KEEL-CONTEXT-POLICY: a new conversation from a summary (budgets.context_restarts) is not built, and the conversation_restart record with reason context does not exist"
+- "DEC-KEEL-CONTEXT-POLICY: the ladder is one list of model limits for reviews (review_context_limits), not a ladder on each tier's binding, and only the review pipeline uses the policy"
 - "DEC-KEEL-APPEND-ONLY (2026-12-28): the compact policy stubs tool results the model has already answered (compact_history, re-read at strata-agent a41093f on 2026-12-29); the thinking they would invalidate is dropped, see FEAT-APPEND-ONLY"
+spec:
+- spec/tools.md
+- spec/review.md
 checked_design:
   data/decisions/DEC-KEEL-CONTEXT-OVERFLOW.yaml: acb4ee904401
+  data/decisions/DEC-KEEL-CONTEXT-POLICY.yaml: ac2b8cbb9a72
+  spec/review.md: 823c366ff02c
+  spec/tools.md: f85e1de48070

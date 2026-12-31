@@ -2,6 +2,16 @@
 
 ## 2026-12-31
 
+**The running trials read, and a context policy proposed** (branch `claude/trial-readings`)
+
+Jonathan: "Do the remaining design work". Items 1.11 and 1.13 of the plan of work. Design only. Every reading is one printing of the implementation's own reports on live reviews (`SRC-STRATA-AGENT-LIVE-2026-12-31`): findings counted and not judged, no interval.
+
+- `spec/review.md` §2b, "First reading": `RunCode` and `Dependency` to every review, `Query` and `LongContext` removed, the notes by kind of file and the two shared tools kept on their shares (**proposed**). §6d, "First reading": the draw of model and effort by findings is kept unchanged. §2c (**new, proposed**): how the built context options compared.
+- `spec/tools.md`, "When a conversation nears its model's limit" (**new, proposed**): switch up the tier's ladder at 90 % of a trusted limit, then a new conversation from a summary where the template allows, then the final-turn steer; a result the model has answered is never stubbed in place, which retires the built `compact` behaviour; a harness member copes for itself. Rule 2: the half-and-half trial of sending thinking back has no data and is proposed to end.
+- Contracts: `deployment.schema.json` (`context_limit_tokens` and `context_ladder` on a tier's binding), `run-spec.schema.json` (`budgets.context_restarts`, 0 by default), the example deployment, and `check.py` refuses a ladder that does not rise, with a self-test.
+- `spec/keel/taxonomy.md` §1a: trusted limit, context ladder, conversation restart. `spec/keel/decisions.md`: four rows. `data/`: `DEC-REVIEW-ABILITIES-FIRST-READING`, `DEC-KEEL-THINKING-TRIAL-ENDS` and `DEC-KEEL-CONTEXT-POLICY` (all proposed), `DEC-REVIEW-ARM-WEIGHT-KEPT`; `HYP-REVIEW-DRAWN-ABILITIES` moves from untested to exploratory evidence; `FEAT-CONTEXT-OVERFLOW` and `FEAT-APPEND-ONLY` re-read at the pin and list what the proposal would change.
+- For the owner: whether the three proposed rows stand.
+
 **One authoring platform, and Forge as kinds on it** (branch `claude/authoring-platform`)
 
 Jonathan: Forge "is not a priority to implement but I think it has a lot in common with other authoring - Flashtap rounds, 3D models and worlds". Item 2.1 of the plan of work. Design only; nothing here is built beyond what the two live kinds do in code of their own.

@@ -1,0 +1,24 @@
+id: DEC-REVIEW-ARM-WEIGHT-KEPT
+kind: decision
+title: "The draw of model and effort by findings is kept unchanged after a first reading"
+status: accepted
+date: '2026-12-31'
+decided_by: weekly-pass
+owner: jburnhams
+chosen: "The findings-weighted draw of (model, effort) among a tier's members stays as built, with its floor and with no arm removed. Moving the weight to findings acted on remains the first change."
+rejected:
+- option: "Remove the arm that finds least"
+- option: "A fixed effort for each model"
+rationale: "Three days after the draw began, the arm that finds least holds about 6 % of the chance and is still sampled, the charge for effort moves the strongest arm to low effort where high finds no more, and the arm that gained most has a larger share of its findings acted on than the arm that lost most. Nothing in the reading argues for a change, and most of the fourteen days it covers predate the draw."
+evidence:
+- ref: SRC-STRATA-AGENT-LIVE-2026-12-31
+  relation: constrains
+  scope: "First reviews of 14 days by arm with capped mean findings and chances, and the share of findings acted on by serving model, printed once on 2026-12-31. Observational; arms differ in the pull requests they received."
+origin:
+  ref: SRC-STRATA-AGENT-LIVE-2026-12-31
+  locator: "reports (3) and (4)"
+supersedes_note: "Changes nothing in DEC-REVIEW-DRAWN-ABILITIES; records that its second half was read once."
+features:
+- FEAT-OPTION-DRAWS
+hypotheses:
+- HYP-REVIEW-DRAWN-ABILITIES
