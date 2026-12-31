@@ -29,7 +29,7 @@ hypotheses:
 missing:
 - cost and latency against synchronous runs are not recorded
 - a test that names each clause of section 10b, including recovery of a parked run after a worker restart, was not identified
-- the urgent priority of the run contract: the engine has low, normal and high
+- 'the urgent priority of the run contract: the engine has low, normal and high'
 spec:
 - spec/keel/triggers-and-runs.md
 checked_design:
