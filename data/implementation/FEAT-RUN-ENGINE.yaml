@@ -31,5 +31,5 @@ spec:
 - spec/keel/pipelines.md
 - spec/keel/triggers-and-runs.md
 checked_design:
-  spec/keel/pipelines.md: 434aa7f8bff2
+  spec/keel/pipelines.md: fee79ecdbd3c
   spec/keel/triggers-and-runs.md: 671766d302fb

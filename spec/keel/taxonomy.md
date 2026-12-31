@@ -119,7 +119,7 @@ These working terms were checked against the `agents` glossary on 2026-12-20. Th
 
 **Submission.** The delivery of a passing draft to the application that owns it, by a declared sink. *Not:* adoption (promoting, approving, publishing or merging), which a person does there.
 
-**Verdict.** What a person made of a submitted draft: `approved`, `edited` or `rejected`, with a reason. It settles the stage. *Not:* a reader's verdict on a candidate (a model's reading), or a gate reply (an answer to a question Keel asked).
+**Verdict.** What a person made of a submitted draft: `approved`, `edited` or `rejected`, with a reason. It settles the stage (proposed 2026-12-31; the alternative is a gate). *Not:* a reader's verdict on a candidate (a model's reading), or a gate reply (an answer to a question Keel asked).
 
 **Want.** A declared exit by which a run says it needs something that does not exist and that another pipeline could make. *Not:* a spin-off (follow-on work of the same template), a change request (something only a person or a code change can supply), or a `HandOff` (which passes the work on and does not come back).
 

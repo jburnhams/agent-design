@@ -69,7 +69,7 @@
     },
     "wants": {
       "type": "array",
-      "description": "Wires each want reason a stage's template declares (completion.wants) to the pipeline that can make the wanted thing (../tools-and-agents.md §4k clause 7, P10). A want starts a child pipeline run; the stage waits on it and gets a new attempt with cause dependency_cleared and want_result carried in.",
+      "description": "Wires each want reason a stage's template declares (completion.wants) to the pipeline that can make the wanted thing (../tools-and-agents.md §4k clause 7, P10). A want starts a child pipeline run; the stage waits on it and gets a new attempt with cause dependency_cleared and want_result carried in. Each (from, reason) is wired once. The stage's template declares a want_result carry input.",
       "items": {
         "type": "object",
         "properties": {
@@ -259,7 +259,7 @@
         },
         "settle": {
           "type": "object",
-          "description": "A stage whose run ended done is not finished until an external event: the PR it led to merges. The stage waits in settling, holding its concurrency key if the template says so. orchestration.md's handoff state. Replaces the template's stage_defaults.settle. With event verdict, the stage of an authored draft waits for what a person made of it in the owning application (../tools-and-agents.md §4k clause 5).",
+          "description": "A stage whose run ended done is not finished until an external event: the PR it led to merges. The stage waits in settling, holding its concurrency key if the template says so. orchestration.md's handoff state. Replaces the template's stage_defaults.settle. With event verdict (proposed 2026-12-31, awaiting the owner's choice between this and a gate), the stage of an authored draft waits for what a person made of it in the owning application (../tools-and-agents.md §4k clause 5).",
           "properties": {
             "event": {
               "type": "string",
@@ -295,7 +295,7 @@
             },
             "revise": {
               "type": "object",
-              "description": "event verdict only: a rejected or edited verdict that asks for a revision gives the stage a new attempt with cause revise, starting from the judged candidate with the verdict carried in (../tools-and-agents.md §4k clause 6).",
+              "description": "event verdict only (the schema refuses it on another event): a rejected or edited verdict that asks for a revision gives the stage a new attempt with cause revise, starting from the judged candidate with the verdict carried in (../tools-and-agents.md §4k clause 6, P11). A verdict that asks for a revision takes precedence over done_when and abandon_when while attempts remain; once they are used up the stage is blocked, not done or abandoned.",
               "properties": {
                 "max_attempts": {
                   "type": "integer",
@@ -312,7 +312,19 @@
             "ref",
             "done_when"
           ],
-          "additionalProperties": false
+          "additionalProperties": false,
+          "if": {
+            "required": [
+              "revise"
+            ]
+          },
+          "then": {
+            "properties": {
+              "event": {
+                "const": "verdict"
+              }
+            }
+          }
         },
         "priority": {
           "type": "string",

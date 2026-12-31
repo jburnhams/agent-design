@@ -78,4 +78,4 @@ checked_design:
   data/decisions/DEC-KEEL-AUTHORING-PLATFORM.yaml: 422af34131cf
   data/decisions/DEC-KEEL-VERDICT-SETTLES.yaml: a8f34dddbbb5
   spec/forge-on-keel/README.md: 3eb297606a54
-  spec/keel/tools-and-agents.md: 7005ef2e6b0c
+  spec/keel/tools-and-agents.md: b0ac59694c18

@@ -10,7 +10,7 @@ Jonathan: Forge "is not a priority to implement but I think it has a lot in comm
 - `spec/forge-on-keel/README.md`: plan and implement are authoring kinds and are not scheduled, with a table of what each Forge part becomes. The template and pipeline files are unchanged. `spec/orchestration.md` §6a: a campaign is a batch.
 - `spec/keel/pipelines.md` §7f, `spec/keel/outputs.md` §7b and §7c: the `verdict` settle event, the `revise` attempt cause, the want edge, submission as a sink.
 - Contracts: `pipeline.schema.json` (`settle.event: verdict`, `settle.revise`, attempt cause `revise`, `wants`), `run-spec.schema.json` (`completion.wants`, carry inputs `verdict` and `want_result`), `run.schema.json` (cause `revise`).
-- `spec/keel/rules.md` P10 (**new**) and `check.py` with a self-test: every want reason of every stage is wired to another pipeline.
+- `spec/keel/rules.md` P10 and P11 (**new**) and `check.py` with a self-test: every want reason of every stage is wired once to another pipeline, and a stage that may be revised after a verdict takes the verdict as an input. R5 forbids wants on the text form.
 - `spec/keel/taxonomy.md` §1a: tree artifact, declared check, submission, verdict, want, batch, reason class.
 - `spec/keel/decisions.md`: three rows. `data/`: `DEC-KEEL-AUTHORING-PLATFORM`, `DEC-FORGE-AUTHORING-KINDS`, `DEC-KEEL-VERDICT-SETTLES` (proposed); `FEAT-AUTHORING-ENGINE` lists each clause as missing, read against the code at the pin; `FEAT-PIPELINES`, `FEAT-SINKS-CONTINUATIONS` and `FEAT-RUN-ENGINE` list what was added and is not built.
 

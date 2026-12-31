@@ -64,4 +64,4 @@ checked_design:
   data/decisions/DEC-KEEL-NO-RETRY-FAILED.yaml: f46bcb280874
   data/decisions/DEC-KEEL-VERDICT-SETTLES.yaml: a8f34dddbbb5
   data/decisions/DEC-PIPELINE-OBSERVATION.yaml: f0ce62946576
-  spec/keel/pipelines.md: 434aa7f8bff2
+  spec/keel/pipelines.md: fee79ecdbd3c

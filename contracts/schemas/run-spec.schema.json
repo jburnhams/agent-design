@@ -699,7 +699,7 @@
             "text"
           ],
           "default": "tool",
-          "description": "text: the run ends on an assistant message with no tool calls and status done. Allowed only with no report_schema, no checks, no spinoffs and no finish tools (the quick analysis run)."
+          "description": "text: the run ends on an assistant message with no tool calls and status done. Allowed only with no report_schema, no checks, no spinoffs, no wants and no finish tools (the quick analysis run)."
         },
         "tool_name": {
           "type": "string",
@@ -814,8 +814,14 @@
         },
         "wants": {
           "type": "object",
-          "description": "Generates the wants exit: something this run needs that does not exist and that another pipeline could make (../tools-and-agents.md §4k clause 7). Each reason is an exit a pipeline wires to another pipeline (P10). Run on its own, a template has no wired wants, so the exit is not generated. The model chooses a reason and never names a target. Wants count with spinoffs against spinoffs.max_per_run.",
+          "description": "Generates the wants exit: something this run needs that does not exist and that another pipeline could make (../tools-and-agents.md §4k clause 7). Each reason is an exit a pipeline wires to another pipeline (P10). Run on its own, a template has no wired wants, so the exit is not generated. The model chooses a reason and never names a target. Not allowed with form text (R5). The template declares a want_result carry input (P10).",
           "properties": {
+            "max_per_run": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 2,
+              "description": "Wants one run may raise. A pipeline's limits.spinoff_depth and limits.runs_per_subject count wants and spinoffs together."
+            },
             "reasons": {
               "type": "array",
               "minItems": 1,
