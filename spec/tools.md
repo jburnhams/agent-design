@@ -774,8 +774,11 @@ cost nothing to follow. Supersedes nothing.
 
 **A reading tool takes several items.** `ReadFile` takes several
 windows or files, `Grep` several patterns, and so on: one call, one
-result, each item answered as if it had been asked alone, under its
-own heading and one shared size budget. A model that wants five reads
+result, each item under its own heading and one shared size budget.
+An item is answered as the plain tool would answer it, except where
+the batch sets a tighter default so that the items fit: a search with
+several patterns returns fewer matches for each pattern than a single
+search would, unless the caller asks for more. A model that wants five reads
 should not need five turns, and a sandbox was not the answer to that
 (`review.md` §6c). A heading that had to be cut says so, so a
 shortened echo of the request is never mistaken for the answer.

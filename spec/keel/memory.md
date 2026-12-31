@@ -57,10 +57,12 @@ they say: each gets an embedding of its text, and the groups are
 recomputed from all the vectors on every refresh, so the grouping does
 not depend on the order reports arrived in. A group keeps its identity
 by overlap with the group it was before, so a title or a link survives
-a regrouping; a model may name a group from a few of its members.
+a regrouping. A model may name a group: the text of a few members is
+sent to it for a title and a summary, and to nothing else.
 Grouping edits no report: a group's status is its members' statuses,
-and resolving a group resolves each member. This is a reading aid for the person in the loop of §16f; it
-feeds no model.
+and resolving a group resolves each member. This is a reading aid for the person in the loop of §16f: no
+task run's prompt is fed from a group, and the naming model is the
+only model that reads report text.
 
 ### 16b. What the field does, in one table
 

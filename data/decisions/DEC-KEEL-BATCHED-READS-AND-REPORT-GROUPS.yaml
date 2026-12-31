@@ -5,12 +5,12 @@ status: accepted
 date: '2026-12-30'
 decided_by: owner
 owner: jburnhams
-chosen: "Reading tools take several items in one call, a model may make several calls in a turn, and an unchanged repeated read is answered with a one-line note that adds to the conversation and edits nothing. Problem reports and candidate learnings are grouped by embedding for the person who reads them; grouping edits no report and feeds no model."
+chosen: "Reading tools take several items in one call, a model may make several calls in a turn, and an unchanged repeated read is answered with a one-line note that adds to the conversation and edits nothing. Problem reports and candidate learnings are grouped by embedding for the person who reads them; grouping edits no report and feeds no task prompt; only the model that names a group reads report text."
 rejected:
 - option: "Drop the earlier result from the conversation"
 - option: "A sandbox as the way to batch reads"
 - option: "Merge reports that say the same thing into one row"
-rationale: "Reviewers reported needing a turn for each read and paying for the same pages twice; a person faced hundreds of reports of one fault. The note keeps the conversation append-only, and grouping keeps every report and its status. The owner's instructions of 2026-12-18, 2026-12-25 and 2026-12-30, recorded on 2026-12-31 from the implementation's documentation. Neither has a measurement."
+rationale: "Reviewers reported needing a turn for each read and paying for the same pages twice; a person faced hundreds of reports of one fault. The note keeps the conversation append-only, and grouping keeps every report and its status. The owner's instructions of 2026-12-18, 2026-12-25 and 2026-12-30, recorded on 2026-12-31 from the implementation's documentation. The grouping method was compared by the implementer on 405 live reports (thresholds, a second level over titles, and a greedy method that depended on arrival order), with no evaluation record here; the time it saves a reader, and the saving from the repeated-read note, are unmeasured."
 evidence:
 - ref: SRC-STRATA-AGENT-DOCS-2026-12-30
   relation: constrains

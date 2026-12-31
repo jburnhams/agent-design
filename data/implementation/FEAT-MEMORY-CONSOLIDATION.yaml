@@ -22,4 +22,4 @@ spec:
 - spec/keel/memory.md
 checked_design:
   data/decisions/DEC-KEEL-STAGED-CONSOLIDATION.yaml: 0356b28b552a
-  spec/keel/memory.md: 408a28de7979
+  spec/keel/memory.md: 6b9f9ffbad6c

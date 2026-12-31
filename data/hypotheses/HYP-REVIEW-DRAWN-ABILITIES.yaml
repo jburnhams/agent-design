@@ -3,7 +3,7 @@ kind: hypothesis
 owner: jburnhams
 status: untested
 statement: Each review ability on a drawn share (data queries, longer context, locked dependencies, a boxed run, notes by kind of file) raises findings acted on for a review by enough to justify its turns, tokens and cost, and drawing model and effort by findings does not move work towards arms whose findings are acted on less.
-comparison: For each ability, the pull requests drawn to have it against those drawn not to, over the same weeks; for the findings weight, arms by findings acted on against arms by findings counted.
+comparison: For each ability, the pull requests drawn to have it against those drawn not to, over the same weeks, counting only pull requests the ability could have changed (for a note by kind of file, those that change such files); for the findings weight, arms by findings acted on against arms by findings counted.
 measures:
 - Findings acted on for a review
 - Findings posted for a review, and the share of them acted on

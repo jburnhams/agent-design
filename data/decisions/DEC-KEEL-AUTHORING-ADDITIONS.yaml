@@ -5,13 +5,13 @@ status: accepted
 date: '2026-12-28'
 decided_by: owner
 owner: jburnhams
-chosen: "Drawings checked by code alone, a 3D model written as a sandboxed program, a change request that ends a run blocked when no generator can express the brief, learned advice entering prompts only through a person, and a service queue whose slots go to reviews first and then to queued runs by priority."
+chosen: "Drawings checked by code alone, a 3D model written as a sandboxed program, a change request that lets a run end blocked early when no generator can express the brief (the author must still end the run), learned advice entering prompts only through a person, and a service queue for the kinds whose brief names no local file, whose slots go to reviews first and then to queued runs by priority."
 rejected:
 - option: "A judge on every drawing"
 - option: "An unsandboxed fallback for model-written programs"
 - option: "Forcing a template that hides a missing capability"
 - option: "Feeding learnings into prompts automatically"
-rationale: "Each uses a choice the authoring section already allows and was built on the owner's asking between 2026-12-23 and 2026-12-28 with no design text. Recording them keeps their safety rules (no unsandboxed fallback, unapproved until a person approves, nothing filed by a run reaches a prompt by itself) from being lost in a refactor. The owner's instructions of 2026-12-23 to 2026-12-28, recorded on 2026-12-31 from the implementation's documentation. The claim that a one-reply drawing matches the judged loop has no evaluation record."
+rationale: "Each uses a choice the authoring section already allows and was built on the owner's asking between 2026-12-23 and 2026-12-28 with no design text. Recording them keeps their safety rules (no unsandboxed fallback, unapproved until a person approves, nothing filed by a run reaches a prompt by itself) from being lost in a refactor. The owner's instructions of 2026-12-23 to 2026-12-28, recorded on 2026-12-31 from the implementation's documentation. The implementer's observations on the two drawing kinds (16 briefs against the judged loop; 10 briefs on clearing code-detectable faults) have no evaluation record."
 evidence:
 - ref: SRC-STRATA-AGENT-DOCS-2026-12-30
   relation: constrains

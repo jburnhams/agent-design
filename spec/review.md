@@ -139,20 +139,23 @@ independent agents. [`system-prompts.md §2`](./system-prompts.md#2-direct-code-
 contains the deployed prompt/caller contract instead of retired role modules
 [@DEC-KEEL-GITHUB-REVIEW].
 
-### 2a. Abilities on trial on a drawn share *(recorded 2026-12-31 from what is built; asked for by Jonathan, 2026-12-28)*
+### 2b. Abilities on trial on a drawn share *(recorded 2026-12-31 from what is built; asked for by Jonathan, 2026-12-28)*
 
 Reviewers' own problem reports asked for access they did not have. Each
 ability below was built to answer one, and each is offered to a drawn
 share of pull requests through the per-tool shares (§6c of the historical
 part: one draw for each pull request and name, recorded as `tool_draws`),
-so that reviews with and without it can be compared on live work. None is
+so that reviews with and without it can be compared on live work.
+Unlike an ordinary tool, which is offered unless a share withholds it,
+every ability in the table is **off until the deployment gives it a
+share**. None is
 part of §2's ordinary tool surface until a reading of that comparison
 keeps it. Every one is read-only towards the repository and GitHub.
 
 | Ability | What it gives the reviewer | Its limits |
 |---|---|---|
-| `Query` | a question asked of a JSON, JSON Lines, CSV, TSV, TOML or lock file: SQL over the file, its shape, or what the pull request changed in it | a fresh read-only database for each call, one `SELECT`, stopped after 5 seconds; no YAML |
-| `LongContext` | twice the context before old results are compacted or the model is switched | not a tool; costs more on a model billed by context size |
+| `Query` | a question asked of a JSON, JSON Lines, CSV, TSV, TOML or lock file: SQL over the file, its shape, or what the pull request changed in it | a fresh read-only database for each call and one `SELECT`, whose execution is stopped after 5 seconds (reading and loading the file are not timed); no YAML |
+| `LongContext` | a higher context limit before old results are compacted or the model is switched: up to twice the configured limit, under a fixed cap, so a limit already near the cap rises by less than double | not a tool; no effect where context coping is off; costs more on a model billed by context size |
 | `Dependency` | the source of a library at the version the head's lock file pins | only public package hosts and the owner's repositories; checked against the lock file's hash; unpacked file by file and never run |
 | `RunCode` | the pull request's tests, or a few lines that try its code, run in a box | see below |
 | Notes by kind of file | a few questions about tests, or about CI and deployment files, added to the prompt when the pull request changes such files | prompt text only |
@@ -168,19 +171,25 @@ new risk class:
   under review is private, or when the deployment lists it as readable
   from public reviews, because a public review may quote what it reads.
 
-**`RunCode` runs code a stranger may have written, so it is boxed.**
-§2 gives the reviewer no shell, and this does not change that: the model
-chooses among the pull request's own tests or supplies a few lines, and
-never a command line. Every run is in a sandbox with no network but its
-own loopback, no home folder, a cleared environment, read-only system
-files, a fresh copy of the checkout and limits on memory, processes,
-CPU, file size and time. Dependencies are installed first, with the
-network and without running any code of the pull request: a lock file
-that names a host outside the allowed set is refused, package scripts
-do not run, and the project is then built with the network off. Where
-the host cannot make such a box, the ability is not offered. The
-configured named checks (`RunCheck`) are a different thing and stay as
-§2 has them.
+**`RunCode` is a shell inside a box.** §2 gives the reviewer no shell
+on the host, and that still holds. Inside the box it does not: the
+reviewer supplies a command on every call and a shell runs it. The
+safety of this ability is therefore the box and nothing else, and the
+box is what must be reviewed when it changes. Every command runs in a
+sandbox with no network but its own loopback, no home folder, a cleared
+environment, read-only system files and a fresh copy of the checkout,
+with a time limit. Memory, process and CPU limits come from a resource
+scope of the host: **a host that can make the namespaces but not that
+scope still offers the ability, without those three limits**, which is
+a gap in what is built and not a rule of this design. The design's
+rule is that the ability is not offered where any of the limits cannot
+be set. Dependencies are installed first, with the network and without
+running any code of the pull request: a lock file that names a host
+outside the allowed set is refused, package scripts do not run, and
+the project is then built with the network off. Where the host cannot
+make the namespaces at all, the ability is not offered. The configured
+named checks (`RunCheck`) are a different thing and stay as §2 has
+them.
 
 **Two limits a reader should know.** The dependency install shares the
 host's network, so its safety rests on the lock file check and on
@@ -192,7 +201,11 @@ pull request can change.
 **Keeping or dropping one.** An ability keeps its share, grows to every
 review, or is removed on a reading of findings acted on for the drawn
 and withheld pull requests, with turns, tokens and cost beside it
-(`eval.md` rules 6 and 9). Until that reading exists the ability is a
+(`eval.md` rules 6 and 9). The comparison is made only among
+pull requests the ability could have changed: a note by kind of file is
+drawn for every pull request but shown only where such files change,
+so pull requests with no such file are left out of both sides. *Not
+built: the impact report compares all drawn against all withheld.* Until that reading exists the ability is a
 trial, and its effect is unknown [@HYP-REVIEW-DRAWN-ABILITIES].
 
 ## 3. Passes, workers, pooling and real configuration
@@ -434,12 +447,16 @@ to profile, independently of reliability or retrospective run health.
 Insufficient maturity is a missing outcome, not a negative finding. No one PR
 selects a winner.
 
-### 6a. Model and effort drawn by what each has found *(recorded 2026-12-31 from what is built; asked for by Jonathan, 2026-12-28)*
+### 6d. Model and effort drawn by what each has found *(recorded 2026-12-31 from what is built; asked for by Jonathan, 2026-12-28)*
 
-When the review tier is served by several members (`keel/run-spec.md`
-§3f), the member and the thinking effort are drawn together, once for
-each run, and the run keeps both. The chance of each (model, effort)
-arm is weighted by what it has found:
+When the review tier is served by a group of harness members
+(`keel/run-spec.md` §3f), the member and the thinking effort for the
+review stage are drawn together, once for each run, and the run keeps
+both for as long as that member answers. This is a draw for each run,
+not for each pull request, so two reviews of one pull request may fall
+to different arms. Other stages, and a tier served by the gateway,
+keep the effort drawn once for each pull request (§6). The chance of
+each (model, effort) arm is weighted by what it has found:
 
 - the weight is the arm's mean findings for a review over the last 14
   days' first reviews, counting at most 3 findings a review, divided by
@@ -448,10 +465,16 @@ arm is weighted by what it has found:
 - an arm with few reviews is pulled towards the average, as if it had
   20 average reviews behind it; an arm with none has the average; with
   no data all arms are equal;
-- no arm falls below a tenth of the average, so every arm keeps being
-  sampled and can recover;
+- no arm's weight falls below a tenth of the average;
 - a member's chance is the mean of its efforts' weights times the
   allowance its plan has left.
+
+**The weights do not decide everything, and the floor does not
+guarantee traffic.** The group's priority tiers come first, and a
+member with an allowance of its own is asked first within its tier, so
+while it answers the other arms of that tier receive nothing and their
+weights go stale. A run also moves to another member when its own
+fails. A reading of arms against each other has to allow for both.
 
 **This weight counts findings; it does not judge them.** An arm that
 posts more wrong findings gains share, within the cap of 3 a review.

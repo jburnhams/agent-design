@@ -19,7 +19,7 @@ evidence:
 origin:
   ref: SRC-STRATA-AGENT-DOCS-2026-12-30
   locator: "docs/review.md, \"Per-tool shares\" and \"Thinking effort\""
-supersedes_note: "New text (spec/review.md §2a and §6a); supersedes nothing. The fixed weights of DEC-REVIEW-LIVE-PROFILES are unaffected."
+supersedes_note: "New text (spec/review.md §2b and §6d); supersedes nothing. The fixed weights of DEC-REVIEW-LIVE-PROFILES are unaffected."
 features:
 - FEAT-GITHUB-REVIEW
 - FEAT-OPTION-DRAWS
