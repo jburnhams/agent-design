@@ -7,11 +7,12 @@ evidence_level: untested
 decisions:
 - DEC-KEEL-NO-PRS
 - DEC-KEEL-GITHUB-REVIEW
+- DEC-REVIEW-DRAWN-ABILITIES
 last_verified: '2026-12-31'
 verified_by: >-
   At strata-agent ad81da21 on 2026-12-31, not executed: read the tool list of review/tools.py and the modules beside it. Found: FileDiff, RunCheck, ReportFindings and the reading tools as recorded, and since c2c04b2 a run box for a pull request's tests and code (review/runbox.py, #300), locked dependency reading (#298), data queries (#297), picture viewing and read-only checkouts of the owner's other repositories (#304, #324). None publishes to GitHub. No workspace bound to an MCP server. Earlier: Re-read review/tools.py, review/pipeline.py and tests/test_review_tools.py at c2c04b2 via git show on 2026-12-20; static audit, not a new runtime evaluation.
 note: >-
-  Exact-head checkout and in-process Grep/Glob/Read and InspectImage read tools were re-read at c2c04b2 on 2026-12-20 (review/tools.py, review/pipeline.py and tests). None grants arbitrary shell or GitHub publication. Named checks are explicitly configured service-side, not ordinary review defaults. A workspace bound to an MCP server was not found. The check/sandbox remains limited by its configured composition; the authoring container is not the review permission boundary. The old ReadFile/History wording is historical and no longer describes this revision. The review workspace can now also hold read-only checkouts of sibling repositories and a run box, on a drawn share of reviews.
+  Exact-head checkout and in-process Grep/Glob/Read and InspectImage read tools were re-read at c2c04b2 on 2026-12-20 (review/tools.py, review/pipeline.py and tests). None grants arbitrary shell or GitHub publication. Named checks are explicitly configured service-side, not ordinary review defaults. A workspace bound to an MCP server was not found. The check/sandbox remains limited by its configured composition; the authoring container is not the review permission boundary. The old ReadFile/History wording is historical and no longer describes this revision. The review workspace can now also hold read-only checkouts of sibling repositories and a run box, on a drawn share of reviews, in which the reviewer supplies a command that a shell runs.
 code:
 - repository: jburnhams/strata-agent
   revision: ad81da21dfe99eec79e503c8dbc69d7eab7e5338
@@ -20,6 +21,8 @@ code:
 missing:
 - a workspace bound to an MCP server
 - sandboxing of the checks beyond a scratch copy and network isolation
+- 'the run box is offered on a host that can make the namespaces but not the resource scope, so memory, process and CPU limits may be absent (review/runbox.py); spec/review.md section 2b asks for it not to be offered there'
 checked_design:
   data/decisions/DEC-KEEL-GITHUB-REVIEW.yaml: 37a369a0513f
   data/decisions/DEC-KEEL-NO-PRS.yaml: d5b10043def0
+  data/decisions/DEC-REVIEW-DRAWN-ABILITIES.yaml: cd9f25e6e37e

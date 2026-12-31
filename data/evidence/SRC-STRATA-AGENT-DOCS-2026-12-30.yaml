@@ -1,0 +1,14 @@
+id: SRC-STRATA-AGENT-DOCS-2026-12-30
+kind: source
+title: strata-agent documentation of review abilities, authoring kinds, the queue and report groups, 2026-12-30
+type: source-code-observation
+origin:
+  repository: jburnhams/strata-agent
+  revision: ad81da21dfe99eec79e503c8dbc69d7eab7e5338
+  path: docs/review.md
+  locator: 'docs/review.md ("Tools the reviewer has", "Thinking effort", "Per-tool shares"); docs/authoring.md ("Queueing on the running service", "Slots", "When a reader cannot run"); docs/asset-models.md; module text of src/strataagent/reportclusters.py, authoring/kinds/diagram_solo.py and diagram_checked.py; CHANGELOG.md entries of 2026-12-23 to 2026-12-30'
+uri: https://github.com/jburnhams/strata-agent/blob/ad81da21dfe99eec79e503c8dbc69d7eab7e5338/docs/review.md
+access: public
+review_status: read
+synthesis: false
+note: The named sections were read on 2026-12-31. They are the implementer's own account of what was built; the code behind them was searched by name and not read line by line, and nothing was run. Figures quoted in them (16 and 10 briefs for the one-reply drawings) are the implementer's and have no evaluation record.

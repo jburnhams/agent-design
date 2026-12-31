@@ -6,8 +6,9 @@ implementation: prototype
 evidence_level: untested
 decisions:
 - DEC-KEEL-APPEND-ONLY
-last_verified: '2026-12-29'
-verified_by: read the merged code on 2026-12-29 (strata-agent a41093f, strata-models 4aa494b); unit tests run, no call made to a provider
+last_verified: '2026-12-31'
+verified_by: >-
+  At strata-agent ad81da21 on 2026-12-31, not executed: read the repeated-read note in engine.py (_shown_before and its caller) against the rule added to spec/tools.md that day. The note replaces the content of a tool result of the latest turn before that result is first sent, compares it with earlier results still whole in the conversation, writes a repeat_noted event, and changes no earlier message; a call id used twice in one turn is not noted. So the note adds to the conversation and does not edit it. The rest of the record was not re-read at this revision. Earlier: read the merged code on 2026-12-29 (strata-agent a41093f, strata-models 4aa494b); unit tests run, no call made to a provider
 note: >-
   strata-models returns the thinking behind an answer as one opaque field and replays it for Claude, Gemini, SubQ,
   OpenCode, OpenRouter and Groq (docs/reasoning.md there has the table). strata-agent keeps it on the assistant
@@ -39,4 +40,4 @@ spec:
 - spec/tools.md
 checked_design:
   data/decisions/DEC-KEEL-APPEND-ONLY.yaml: 04464a0d5c71
-  spec/tools.md: 33fd8aa44264
+  spec/tools.md: 72b2b6ffe352

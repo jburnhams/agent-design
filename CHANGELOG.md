@@ -2,6 +2,16 @@
 
 ## 2026-12-31
 
+**What was built without design text is written down** (branch `claude/phase0-undesigned`)
+
+Phase 0 of the reconciliation plan, last design step. Each item was asked for by Jonathan in strata-agent during December and built there; the text records it and names what is unmeasured.
+
+- `spec/review.md` §2b (**new**): abilities on trial on a drawn share (data queries, longer context, locked dependencies, a boxed run of tests or a few lines, notes by kind of file), pictures and the owner's other repositories for every review, and how an ability is kept or dropped. §6d (**new**): model and effort drawn by what each has found, with the limit that the weight counts findings and does not judge them.
+- `spec/keel/tools-and-agents.md` §4j: kinds and service behaviour added since (drawings checked by code alone, a 3D model as a sandboxed program, a change request that lets a run end `blocked` early, learned advice through a person only, the service queue), and the open problem that most round template runs do not end done.
+- `spec/tools.md`: several items in one call, several calls in a turn, and an unchanged repeated read shown once. `spec/keel/memory.md` §16a: reports that say the same thing are read as one.
+- `spec/keel/decisions.md`: four rows. `data/`: `DEC-REVIEW-DRAWN-ABILITIES`, `DEC-KEEL-AUTHORING-ADDITIONS`, `DEC-KEEL-BATCHED-READS-AND-REPORT-GROUPS`, `HYP-REVIEW-DRAWN-ABILITIES` (untested), `SRC-STRATA-AGENT-DOCS-2026-12-30`; six feature records lose their "no design text" items and cite the decisions.
+- Not recorded here: how a review copes with a full context (compaction against the append-only rule), which waits on a decision.
+
 **The implementation record re-read at a new pin** (branch `claude/phase0-reread`)
 
 Phase 0 of the reconciliation plan Jonathan asked for: make the record true. The design is unchanged.

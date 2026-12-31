@@ -27,4 +27,4 @@ spec:
 - spec/keel/outputs.md
 checked_design:
   spec/keel/outputs.md: 203eeb3e174d
-  spec/keel/tools-and-agents.md: 6630b2232279
+  spec/keel/tools-and-agents.md: 1efda430b7be

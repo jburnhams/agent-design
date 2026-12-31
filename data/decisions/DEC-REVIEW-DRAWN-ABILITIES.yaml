@@ -1,0 +1,28 @@
+id: DEC-REVIEW-DRAWN-ABILITIES
+kind: decision
+title: "New review abilities are offered on a drawn share, and members are drawn by what they have found"
+status: accepted
+date: '2026-12-28'
+decided_by: owner
+owner: jburnhams
+chosen: "Data queries, longer context, locked dependencies, a boxed run of the pull request's tests or a few lines, and notes by kind of file are each offered to a drawn share of pull requests and kept, grown or removed on a reading of live reviews. Pictures and the owner's other repositories are read by every review. Among a tier's members, the model and effort are drawn together for each run, weighted by recent findings for a review, capped, charged for effort and never below a floor."
+rejected:
+- option: "Give every review every ability at once"
+- option: "A shell for the reviewer"
+- option: "A benchmark run for each ability"
+- option: "Fixed equal shares between models and efforts, or the single best arm"
+rationale: "Reviewers' own problem reports asked for this access, and the owner asked for it to be introduced to a proportion of reviews and monitored. A drawn share lets each ability be compared on live work at no extra cost. The findings weight moves work to arms that find more while still sampling every arm; it counts findings and does not judge them, and is to move to findings acted on when those are mature. The owner's instruction of 2026-12-28, recorded on 2026-12-31 from the implementation's documentation. No reading of any ability's effect exists yet."
+evidence:
+- ref: SRC-STRATA-AGENT-DOCS-2026-12-30
+  relation: constrains
+  scope: "What the implementation's documentation says each ability does and is limited to; not a measure of its effect."
+origin:
+  ref: SRC-STRATA-AGENT-DOCS-2026-12-30
+  locator: "docs/review.md, \"Per-tool shares\" and \"Thinking effort\""
+supersedes_note: "New text (spec/review.md §2b and §6d); supersedes nothing. The fixed weights of DEC-REVIEW-LIVE-PROFILES are unaffected."
+features:
+- FEAT-GITHUB-REVIEW
+- FEAT-OPTION-DRAWS
+- FEAT-WORKSPACE-BINDING
+hypotheses:
+- HYP-REVIEW-DRAWN-ABILITIES

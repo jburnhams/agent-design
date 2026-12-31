@@ -296,8 +296,8 @@ Keel tracks it per `harnesses` entry:
 
 **A run stays on the member that served it.** Its conversation is in
 that process. When the conversation has to move (the process died,
-another worker took the run, the member is spent mid-run and the tier
-allows another), the next member starts from the transcript written out
+another worker took the run, the member failed a call, or the member
+is spent mid-run and the tier allows another), the next member starts from the transcript written out
 as text, and the run records `conversation_restart` with the reason.
 That is a new conversation in the sense of the append-only rule: the
 earlier thinking is gone and no earlier request is edited. A context

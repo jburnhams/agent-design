@@ -770,6 +770,39 @@ cost nothing to follow. Supersedes nothing.
 
 ---
 
+### Several items in one call, and a read shown once *(recorded 2026-12-31 from what is built; asked for by Jonathan, 2026-12-25 and 2026-12-30)*
+
+**A reading tool takes several items.** `ReadFile` takes several
+windows or files, `Grep` several patterns, and so on: one call, one
+result, each item under its own heading and one shared size budget.
+An item is answered as the plain tool would answer it, except where
+the batch sets a tighter default so that the items fit: a search with
+several patterns returns fewer matches for each pattern than a single
+search would, unless the caller asks for more. A model that wants five reads
+should not need five turns, and a sandbox was not the answer to that
+(`review.md` §6c). A heading that had to be cut says so, so a
+shortened echo of the request is never mistaken for the answer.
+
+**A model may make several tool calls in one turn**, on both kinds of
+model source (`keel/run-spec.md` §3f). Each is admitted, checked and
+counted as its own call; the turn is one turn.
+
+**An unchanged repeated read is not shown twice.** A reading tool may
+opt in: when a call has the same arguments and returns exactly what an
+earlier call returned, and that earlier result is still whole in the
+conversation, the new result is one line, "already shown at turn N,
+unchanged". The call still runs, so anything that changed is shown in
+full, and a result that was compacted away is shown again. It never
+applies to an error, to a result with a picture, to a result of 300
+characters or fewer, or to a tool that runs code. It adds to the
+conversation and edits nothing earlier, so the conversation stays
+append-only (above, and `keel/decisions.md` §14a). A run served by an
+outside harness keeps its own context, so the note is not used there.
+
+**Why:** reviewers reported making the identical call again several
+turns later, and paying for the same pages twice. No measurement of
+the saving exists yet.
+
 ## Configuration and defaults
 
 Every number in this document is a **default, not a constant** — and every
