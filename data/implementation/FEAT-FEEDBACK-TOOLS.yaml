@@ -28,4 +28,5 @@ missing:
 spec:
 - spec/keel/memory.md
 checked_design:
-  spec/keel/memory.md: cf1836220bd4
+  data/decisions/DEC-KEEL-BATCHED-READS-AND-REPORT-GROUPS.yaml: d45f5fb90716
+  spec/keel/memory.md: 408a28de7979

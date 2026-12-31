@@ -57,6 +57,7 @@ spec:
 - spec/keel/tools-and-agents.md
 checked_design:
   data/decisions/DEC-KEEL-AUTHORED-ARTIFACTS.yaml: b9f4b4f3e568
+  data/decisions/DEC-KEEL-AUTHORING-ADDITIONS.yaml: 364c965f3d74
   data/decisions/DEC-KEEL-AUTHORING-MECHANISMS.yaml: 2417eaa19a69
   data/decisions/DEC-KEEL-AUTHORING-OUTCOMES.yaml: 04304412adc9
-  spec/keel/tools-and-agents.md: 6630b2232279
+  spec/keel/tools-and-agents.md: 1ff6fc3b3bc1

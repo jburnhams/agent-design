@@ -24,3 +24,4 @@ missing:
 checked_design:
   data/decisions/DEC-KEEL-GITHUB-REVIEW.yaml: 37a369a0513f
   data/decisions/DEC-KEEL-NO-PRS.yaml: d5b10043def0
+  data/decisions/DEC-REVIEW-DRAWN-ABILITIES.yaml: f66ae7a85f92

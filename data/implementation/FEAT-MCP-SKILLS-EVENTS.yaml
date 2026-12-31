@@ -16,5 +16,5 @@ spec:
 - spec/keel/tools-and-agents.md
 - spec/keel/triggers-and-runs.md
 checked_design:
-  spec/keel/tools-and-agents.md: 6630b2232279
+  spec/keel/tools-and-agents.md: 1ff6fc3b3bc1
   spec/keel/triggers-and-runs.md: 4826d630ccb2

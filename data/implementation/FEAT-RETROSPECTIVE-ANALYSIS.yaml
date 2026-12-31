@@ -24,4 +24,4 @@ missing:
 spec:
 - spec/keel/memory.md
 checked_design:
-  spec/keel/memory.md: cf1836220bd4
+  spec/keel/memory.md: 408a28de7979

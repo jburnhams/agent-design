@@ -88,10 +88,11 @@ spec:
 - spec/tools.md
 checked_design:
   data/decisions/DEC-KEEL-GITHUB-REVIEW.yaml: 37a369a0513f
+  data/decisions/DEC-REVIEW-DRAWN-ABILITIES.yaml: f66ae7a85f92
   data/decisions/DEC-REVIEW-LIVE-PROFILES.yaml: 11d6f03afd49
   data/decisions/DEC-REVIEW-MODEL-POLICY.yaml: eced76e70a4e
   data/decisions/DEC-REVIEW-ON-REQUEST.yaml: 0266b1d380fc
   data/decisions/DEC-REVIEW-SECOND-PASS-MODEL.yaml: 77c96187afae
-  spec/review.md: 990d0d68d43a
+  spec/review.md: 9cdacf064f32
   spec/system-prompts.md: bb0088d590f6
-  spec/tools.md: 33fd8aa44264
+  spec/tools.md: 449bdb59874f
