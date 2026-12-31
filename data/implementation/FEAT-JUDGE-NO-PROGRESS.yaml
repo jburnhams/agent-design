@@ -35,4 +35,4 @@ checked_design:
   data/decisions/DEC-KEEL-AUTHORING-MECHANISMS.yaml: 2417eaa19a69
   data/decisions/DEC-KEEL-AUTHORING-OUTCOMES.yaml: 04304412adc9
   data/decisions/DEC-KEEL-JUDGE-NO-PROGRESS.yaml: e109c2516241
-  spec/keel/tools-and-agents.md: 4a56d75208ba
+  spec/keel/tools-and-agents.md: 5c3951652466
