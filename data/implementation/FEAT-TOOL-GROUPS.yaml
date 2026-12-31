@@ -27,5 +27,5 @@ spec:
 checked_design:
   data/decisions/DEC-KEEL-PARAMS.yaml: 822c10047740
   data/decisions/DEC-REVIEW-TOOL-SURFACE-AND-SHARES.yaml: 249075be074f
-  spec/keel/run-spec.md: 62a20c2eb868
+  spec/keel/run-spec.md: c88620ae2ee3
   spec/keel/tools-and-agents.md: 6630b2232279
