@@ -314,7 +314,8 @@ cost nothing, so:
   calculated. Budgets do not read it. Comparisons do, so that a
   `harness` arm and a `gateway` arm can be set side by side at matched
   spend (`../eval.md`, rule 10).
-- a turn with no reply within `harness_turn_timeout_s` (default 1800)
+- a turn with no reply within the harness entry's `turn_timeout_s`
+  (default 1800, at least 60)
   fails the call, and the member is treated as failed, not spent.
 
 **What is recorded per turn**: the tier asked for, the member that
