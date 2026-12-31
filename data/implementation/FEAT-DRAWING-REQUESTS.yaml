@@ -6,7 +6,7 @@ implementation: partial
 evidence_level: untested
 decisions:
 - DEC-ROUND-REVIEW-AND-ETCH
-last_verified: '2026-12-23'
+last_verified: '2026-12-31'
 verified_by: "Read Etch's sender of the person's decision (strata-etch#33) on 2026-12-23, with its unit tests. Read the verdict route added in strata-agent#216, and etch/contract.py, http.py and service.py and tests/unit/test_etch.py on 2026-12-22, against spec/round-review.md section 3."
 note: "Submit, status, retry, candidate, consume and verdict routes behind a bearer token, off until configured. Requests are idempotent by key and digest, with allowed models, capped attempts and a cost ceiling."
 code:

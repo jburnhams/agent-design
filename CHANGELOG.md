@@ -2,6 +2,16 @@
 
 ## 2026-12-31
 
+**The implementation record re-read at a new pin** (branch `claude/phase0-reread`)
+
+Phase 0 of the reconciliation plan Jonathan asked for: make the record true. The design is unchanged.
+
+- `design.yaml`: strata-agent pinned at `ad81da2` (2026-12-30), 162 commits after the old pin.
+- `data/implementation/`: the 17 feature records that had drifted or were never stamped were re-read against the code at the new pin, by search and change history, not by running it. Each says what was found, what was built without design text, and what is still missing. No status moved.
+- Six records are **new**: `FEAT-TELEMETRY`, `FEAT-VIEWS`, `FEAT-QUERY-DSL`, `FEAT-MCP-SKILLS-EVENTS` and `FEAT-EGRESS-GRANTS` (`not-started`: adopted design with no code) and `FEAT-OUTBOUND-TEXT` (`partial`: built for GitHub text only).
+- `content/limitations.md`: counts brought up to date (33 evaluations, 42 features), and two limitations added: much accepted design has no code, and the built platform parts are unused by live work.
+- `spec/keel/decisions.md` §14: the summary line said completion "checks (not gates)"; the word has been "completion gate" since 2026-12-11 (`taxonomy.md`).
+
 **Outside harnesses on plan sign-ins are a model source** (branch `claude/acp-model-source`)
 
 Jonathan: ACP is to be a first-class option beside Keel's own loop over model calls. His concern is that Keel does not have total control of an outside harness, so it may be less effective. Already built in part in strata-agent, with no design text until now.

@@ -7,28 +7,25 @@ evidence_level: exploratory
 decisions:
 - DEC-KEEL-PARAMS
 - DEC-REVIEW-TOOL-SURFACE-AND-SHARES
-last_verified: '2026-12-18'
-verified_by: read the code on strata-agent main at 915ef11 on 2026-12-18; not executed, CI not re-checked
+last_verified: '2026-12-31'
+verified_by: >-
+  At strata-agent ad81da21 on 2026-12-31, not executed: read ToolGroup and ToolOverride in tools.py and searched src for saved groups and a preview route: none. Found since the last reading: the tool list is fixed for the run (#309), reading tools take several items in one call and an outside harness may make several calls in one turn (#256, #286), and an unchanged repeated read is not shown twice (#329, #330). Earlier: read the code on strata-agent main at 915ef11 on 2026-12-18; not executed, CI not re-checked
 note: >-
-  ToolGroup and ToolOverride support rename, fixed or narrowed arguments, and loaded or hidden visibility.
-  Saved, versioned groups and `:preview` were not found. Added since the first read: a one-line description
-  whose full text comes with the tool's first result (`brief`, review/reveal.py, #143), a per-tool usage note
-  (review/toolnotes.py, #140) and per-tool shares of calls (review/shares.py, #136). Deferred tools, which joined
-  the list during a run, were removed on 2026-12-28 for DEC-KEEL-APPEND-ONLY (read at a41093f, that change only).
-  The evaluation behind the review's tool surface is EVAL-REVIEW-SANDBOX-AND-TOOLS (exploratory).
+  ToolGroup and ToolOverride support rename, fixed or narrowed arguments, and loaded or hidden visibility. Saved, versioned groups and `:preview` were not found. Added since the first read: a one-line description whose full text comes with the tool's first result (`brief`, review/reveal.py, #143), a per-tool usage note (review/toolnotes.py, #140) and per-tool shares of calls (review/shares.py, #136). Deferred tools, which joined the list during a run, were removed on 2026-12-28 for DEC-KEEL-APPEND-ONLY (read at a41093f, that change only). The evaluation behind the review's tool surface is EVAL-REVIEW-SANDBOX-AND-TOOLS (exploratory). Batched reading calls and the repeat note (#256, #329) are built and are not in the design text.
 code:
 - repository: jburnhams/strata-agent
-  revision: 915ef116c0238f2d59b933c98320f6917ccb485c
+  revision: ad81da21dfe99eec79e503c8dbc69d7eab7e5338
   path: src/strataagent/tools.py
-  url: https://github.com/jburnhams/strata-agent/blob/915ef116c0238f2d59b933c98320f6917ccb485c/src/strataagent/tools.py
+  url: https://github.com/jburnhams/strata-agent/blob/ad81da21dfe99eec79e503c8dbc69d7eab7e5338/src/strataagent/tools.py
 missing:
 - saved, versioned tool groups and :preview
 - 'rule R4: grant-bearing fields take no params, and config params with a declared ceiling (DEC-KEEL-PARAMS): params binding not found'
+- design text for batched calls and the repeated-read note
 spec:
 - spec/keel/tools-and-agents.md
 - spec/keel/run-spec.md
 checked_design:
   data/decisions/DEC-KEEL-PARAMS.yaml: 822c10047740
   data/decisions/DEC-REVIEW-TOOL-SURFACE-AND-SHARES.yaml: 249075be074f
-  spec/keel/run-spec.md: ae6dae3e9f7c
-  spec/keel/tools-and-agents.md: c0f537d6a64d
+  spec/keel/run-spec.md: 62a20c2eb868
+  spec/keel/tools-and-agents.md: 6630b2232279

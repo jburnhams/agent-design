@@ -7,8 +7,12 @@ evidence_level: untested
 decisions:
 - DEC-KEEL-OBO
 - DEC-KEEL-WORKLOAD-GRANT
-last_verified: '2026-12-02'
-verified_by: searched the code at the pinned revision; not executed
+last_verified: '2026-12-31'
+verified_by: >-
+  At strata-agent ad81da21 on 2026-12-31, not executed: searched src for token exchange, delegation, on-behalf-of and a principal id: none. The gate replies resolve principal sets (principals.py), which is not a delegation. Earlier: searched the code at the pinned revision; not executed
 note: No principal, delegation or token-exchange code found. strata-agent is a local-first single-owner
   platform today, which is the reason, not an oversight. (Absence established by searching the source
   at the pinned revision on 2026-12-02; an unreferenced file would be missed.)
+checked_design:
+  data/decisions/DEC-KEEL-OBO.yaml: 69b4227eb648
+  data/decisions/DEC-KEEL-WORKLOAD-GRANT.yaml: 7a39db21776f

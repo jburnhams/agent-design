@@ -7,15 +7,20 @@ evidence_level: untested
 decisions:
 - DEC-KEEL-TOOL-SNAPSHOTS
 - DEC-KEEL-HIDDEN-TEXT
-last_verified: '2026-12-05'
-verified_by: read the implementation at the pinned revision
+last_verified: '2026-12-31'
+verified_by: >-
+  At strata-agent ad81da21 on 2026-12-31, not executed: read the snapshot code in engine.py (MCP_SNAPSHOTS_KEY, repin_run) and mcp_client.py: a run's MCP catalogs are pinned, a changed catalog is refused and strata-agent repin re-pins, as recorded. Searched for a template-version or deployment pin and for the hidden-text rule of DEC-KEEL-HIDDEN-TEXT: none. Earlier: read the implementation at the pinned revision
 note: >-
   The worker pins each MCP tool catalog per run, refuses a changed catalog after reattachment, and exposes explicit repinning. Template-version and deployment pins are still open.
 code:
 - repository: jburnhams/strata-agent
-  revision: 50ffb4929d8f611a12389730729bfa1d4296989c
+  revision: ad81da21dfe99eec79e503c8dbc69d7eab7e5338
   path: src/strataagent/worker.py
-  url: https://github.com/jburnhams/strata-agent/blob/50ffb4929d8f611a12389730729bfa1d4296989c/src/strataagent/worker.py
+  url: https://github.com/jburnhams/strata-agent/blob/ad81da21dfe99eec79e503c8dbc69d7eab7e5338/src/strataagent/worker.py
 missing:
 - template-version pins
 - deployment pins
+- the hidden-text check on tool descriptions (DEC-KEEL-HIDDEN-TEXT)
+checked_design:
+  data/decisions/DEC-KEEL-HIDDEN-TEXT.yaml: faafaf709de2
+  data/decisions/DEC-KEEL-TOOL-SNAPSHOTS.yaml: 989ded10a35c

@@ -1,0 +1,18 @@
+id: FEAT-QUERY-DSL
+kind: feature
+title: Query DSL extensions and the metrics layer for Lens
+design_status: accepted
+implementation: not-started
+evidence_level: untested
+decisions: []
+last_verified: '2026-12-31'
+verified_by: searched src/strataagent of strata-agent at ad81da21 on 2026-12-31 for a query DSL, metric definitions and a join rule; not executed. The query DSL that query-dsl.md says exists today is not in strata-agent and was not read
+note: >-
+  The extensions of query-dsl.md §19 (adopted 2026-12-03: metric definitions, joins, provenance as the query, who writes definitions) have no code in strata-agent, and Lens has no template or pipeline there. The reviewer's data query tool (review/query.py) reads data files in a pull request with SQL and is not this DSL. No decision record cites it: the adoption is a row in spec/keel/decisions.md §14a only. (Absence established by searching the source; an unreferenced file would be missed.)
+missing:
+- everything in spec/keel/query-dsl.md §19
+- a reading of the existing query DSL, which lives outside strata-agent
+spec:
+- spec/keel/query-dsl.md
+checked_design:
+  spec/keel/query-dsl.md: bbd4efa0a8b1

@@ -6,28 +6,26 @@ implementation: prototype
 evidence_level: untested
 decisions:
 - DEC-KEEL-OUTPUTS
-last_verified: '2026-12-11'
-verified_by: read pinned code (strata-agent PR 82) and its unit, integration and web tests, which run the worker, the gate API and the run page in SQLite; not run on Postgres
+last_verified: '2026-12-31'
+verified_by: >-
+  At strata-agent ad81da21 on 2026-12-31, not executed: continuations.py is unchanged and spinoffs.py changed by one line since #82; searched src for a sink: none. The owner's deployed database on 2026-12-30 held no spin-off row (SRC-STRATA-AGENT-LIVE-2026-12-30). Earlier: read pinned code (strata-agent PR 82) and its unit, integration and web tests, which run the worker, the gate API and the run page in SQLite; not run on Postgres
 note: >-
-  Continuations are built for spin-offs only. A template declares spinoffs and one continuation edge per relation
-  (blocks_this, follows_this); Complete(spun_off=[...]) proposals are filed as child pipeline runs of the same template
-  with caps (per run, depth, per subject), a blocks_this parent waits and resumes with the child's report and no
-  transcript, and an approval edge opens a spinoff_approval gate. Adaptations are in the decision row of 2026-12-11:
-  literal params, no on.expr, bind report_hash only, no channel on an approval, no run_as service, routes under /api. Not
-  built: sinks, the approve-to-execute continuation as a declared edge (it is built in for runs that can ask), health
-  queries, and spin-off approvals on a channel.
+  Continuations are built for spin-offs only. A template declares spinoffs and one continuation edge per relation (blocks_this, follows_this); Complete(spun_off=[...]) proposals are filed as child pipeline runs of the same template with caps (per run, depth, per subject), a blocks_this parent waits and resumes with the child's report and no transcript, and an approval edge opens a spinoff_approval gate. Adaptations are in the decision row of 2026-12-11: literal params, no on.expr, bind report_hash only, no channel on an approval, no run_as service, routes under /api. Not built: sinks, the approve-to-execute continuation as a declared edge (it is built in for runs that can ask), health queries, and spin-off approvals on a channel. No spin-off has been proposed in the owner's deployment as of 2026-12-30.
 code:
 - repository: jburnhams/strata-agent
-  revision: 464186a4a72a5c37d0ab3be7fac305164645d953
+  revision: ad81da21dfe99eec79e503c8dbc69d7eab7e5338
   path: src/strataagent/continuations.py
-  url: https://github.com/jburnhams/strata-agent/blob/464186a4a72a5c37d0ab3be7fac305164645d953/src/strataagent/continuations.py
+  url: https://github.com/jburnhams/strata-agent/blob/ad81da21dfe99eec79e503c8dbc69d7eab7e5338/src/strataagent/continuations.py
 - repository: jburnhams/strata-agent
-  revision: 464186a4a72a5c37d0ab3be7fac305164645d953
+  revision: ad81da21dfe99eec79e503c8dbc69d7eab7e5338
   path: src/strataagent/spinoffs.py
-  url: https://github.com/jburnhams/strata-agent/blob/464186a4a72a5c37d0ab3be7fac305164645d953/src/strataagent/spinoffs.py
+  url: https://github.com/jburnhams/strata-agent/blob/ad81da21dfe99eec79e503c8dbc69d7eab7e5338/src/strataagent/spinoffs.py
 missing:
 - sinks
 - the approve-to-execute continuation as a declared edge
 - health queries
 spec:
 - spec/keel/outputs.md
+checked_design:
+  data/decisions/DEC-KEEL-OUTPUTS.yaml: 7cd3ee9fc375
+  spec/keel/outputs.md: 203eeb3e174d
