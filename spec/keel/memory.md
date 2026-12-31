@@ -48,6 +48,20 @@ Lens has no repository at all for most runs, so for Lens the context
 service's learned tier holds nothing. These are the gaps this section
 fills, as generic Keel resources that Forge and Lens configure.
 
+**Reports that say the same thing are read as one** *(recorded
+2026-12-31 from what is built; asked for by Jonathan, 2026-12-18)*. A
+run files a problem report each time it meets a fault, so one broken
+tool becomes a hundred rows and the person reading stops reading.
+Problem reports and candidate learnings are therefore grouped by what
+they say: each gets an embedding of its text, and the groups are
+recomputed from all the vectors on every refresh, so the grouping does
+not depend on the order reports arrived in. A group keeps its identity
+by overlap with the group it was before, so a title or a link survives
+a regrouping; a model may name a group from a few of its members.
+Grouping edits no report: a group's status is its members' statuses,
+and resolving a group resolves each member. This is a reading aid for the person in the loop of §16f; it
+feeds no model.
+
 ### 16b. What the field does, in one table
 
 The detail is in [`../../agent-memory-learning.md`](https://github.com/jburnhams/prompts/blob/main/agent-memory-learning.md)

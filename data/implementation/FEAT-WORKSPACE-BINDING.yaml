@@ -7,6 +7,7 @@ evidence_level: untested
 decisions:
 - DEC-KEEL-NO-PRS
 - DEC-KEEL-GITHUB-REVIEW
+- DEC-REVIEW-DRAWN-ABILITIES
 last_verified: '2026-12-31'
 verified_by: >-
   At strata-agent ad81da21 on 2026-12-31, not executed: read the tool list of review/tools.py and the modules beside it. Found: FileDiff, RunCheck, ReportFindings and the reading tools as recorded, and since c2c04b2 a run box for a pull request's tests and code (review/runbox.py, #300), locked dependency reading (#298), data queries (#297), picture viewing and read-only checkouts of the owner's other repositories (#304, #324). None publishes to GitHub. No workspace bound to an MCP server. Earlier: Re-read review/tools.py, review/pipeline.py and tests/test_review_tools.py at c2c04b2 via git show on 2026-12-20; static audit, not a new runtime evaluation.

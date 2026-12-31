@@ -139,6 +139,62 @@ independent agents. [`system-prompts.md §2`](./system-prompts.md#2-direct-code-
 contains the deployed prompt/caller contract instead of retired role modules
 [@DEC-KEEL-GITHUB-REVIEW].
 
+### 2a. Abilities on trial on a drawn share *(recorded 2026-12-31 from what is built; asked for by Jonathan, 2026-12-28)*
+
+Reviewers' own problem reports asked for access they did not have. Each
+ability below was built to answer one, and each is offered to a drawn
+share of pull requests through the per-tool shares (§6c of the historical
+part: one draw for each pull request and name, recorded as `tool_draws`),
+so that reviews with and without it can be compared on live work. None is
+part of §2's ordinary tool surface until a reading of that comparison
+keeps it. Every one is read-only towards the repository and GitHub.
+
+| Ability | What it gives the reviewer | Its limits |
+|---|---|---|
+| `Query` | a question asked of a JSON, JSON Lines, CSV, TSV, TOML or lock file: SQL over the file, its shape, or what the pull request changed in it | a fresh read-only database for each call, one `SELECT`, stopped after 5 seconds; no YAML |
+| `LongContext` | twice the context before old results are compacted or the model is switched | not a tool; costs more on a model billed by context size |
+| `Dependency` | the source of a library at the version the head's lock file pins | only public package hosts and the owner's repositories; checked against the lock file's hash; unpacked file by file and never run |
+| `RunCode` | the pull request's tests, or a few lines that try its code, run in a box | see below |
+| Notes by kind of file | a few questions about tests, or about CI and deployment files, added to the prompt when the pull request changes such files | prompt text only |
+
+Two more were given to every review, because they add reading and no
+new risk class:
+
+- **Pictures.** A changed image is shown as base, head and changed
+  pixels where the reviewer's model takes pictures.
+- **The owner's other repositories.** The reading tools take `repo`:
+  another repository of the same owner, at its default branch or a named
+  tag or commit. A private repository is read only when the repository
+  under review is private, or when the deployment lists it as readable
+  from public reviews, because a public review may quote what it reads.
+
+**`RunCode` runs code a stranger may have written, so it is boxed.**
+§2 gives the reviewer no shell, and this does not change that: the model
+chooses among the pull request's own tests or supplies a few lines, and
+never a command line. Every run is in a sandbox with no network but its
+own loopback, no home folder, a cleared environment, read-only system
+files, a fresh copy of the checkout and limits on memory, processes,
+CPU, file size and time. Dependencies are installed first, with the
+network and without running any code of the pull request: a lock file
+that names a host outside the allowed set is refused, package scripts
+do not run, and the project is then built with the network off. Where
+the host cannot make such a box, the ability is not offered. The
+configured named checks (`RunCheck`) are a different thing and stay as
+§2 has them.
+
+**Two limits a reader should know.** The dependency install shares the
+host's network, so its safety rests on the lock file check and on
+package scripts not running. And a private repository listed as
+readable from public reviews is a standing grant: it belongs in the
+deployment's configuration, reviewed by its owner, never in anything a
+pull request can change.
+
+**Keeping or dropping one.** An ability keeps its share, grows to every
+review, or is removed on a reading of findings acted on for the drawn
+and withheld pull requests, with turns, tokens and cost beside it
+(`eval.md` rules 6 and 9). Until that reading exists the ability is a
+trial, and its effect is unknown [@HYP-REVIEW-DRAWN-ABILITIES].
+
 ## 3. Passes, workers, pooling and real configuration
 
 Independent repeated passes are optional explicit passes, not a speculative
@@ -377,6 +433,34 @@ Where quality judgment is required, adjudicate frozen actual comments blind
 to profile, independently of reliability or retrospective run health.
 Insufficient maturity is a missing outcome, not a negative finding. No one PR
 selects a winner.
+
+### 6a. Model and effort drawn by what each has found *(recorded 2026-12-31 from what is built; asked for by Jonathan, 2026-12-28)*
+
+When the review tier is served by several members (`keel/run-spec.md`
+§3f), the member and the thinking effort are drawn together, once for
+each run, and the run keeps both. The chance of each (model, effort)
+arm is weighted by what it has found:
+
+- the weight is the arm's mean findings for a review over the last 14
+  days' first reviews, counting at most 3 findings a review, divided by
+  a charge for effort (low 1, medium 1.25, high 1.6), so more effort
+  has to find enough more to keep its share;
+- an arm with few reviews is pulled towards the average, as if it had
+  20 average reviews behind it; an arm with none has the average; with
+  no data all arms are equal;
+- no arm falls below a tenth of the average, so every arm keeps being
+  sampled and can recover;
+- a member's chance is the mean of its efforts' weights times the
+  allowance its plan has left.
+
+**This weight counts findings; it does not judge them.** An arm that
+posts more wrong findings gains share, within the cap of 3 a review.
+That is accepted for now because judged outcomes for these weeks are
+not mature (§6, "Mature real outcomes"), and it is the first thing to
+change: the weight moves to findings acted on once enough reviews have
+matured, and until then the draw is an allocation rule, not evidence
+that one arm reviews better. The fixed weights of the profile choice
+above are unaffected.
 
 ## 7. Evidence and distinct future hypotheses
 

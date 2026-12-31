@@ -4,15 +4,17 @@ title: Retrospect and ReportProblem built-ins
 design_status: proposed
 implementation: prototype
 evidence_level: exploratory
-decisions: []
-last_verified: '2026-12-18'
-verified_by: re-read builtins.py and engine.py on strata-agent main at 915ef11 on 2026-12-18; not executed
+decisions:
+- DEC-KEEL-BATCHED-READS-AND-REPORT-GROUPS
+last_verified: '2026-12-31'
+verified_by: >-
+  At strata-agent ad81da21 on 2026-12-31, not executed: read the module text of reportclusters.py against the paragraph on grouped reports in memory.md section 16a, written from it that day; the grouping, the identity by overlap and the status written to members are as the module text says. The clustering code itself was not read line by line. The owner's deployed database on 2026-12-30 held 434 open, 2,220 resolved and 108 set-aside problem reports, and 11 promoted and 182 rejected learnings (SRC-STRATA-AGENT-LIVE-2026-12-30). Earlier: re-read builtins.py and engine.py on strata-agent main at 915ef11 on 2026-12-18; not executed
 note: >-
   Built from the early memory proposal (memory.md §3 and §6), not from the adopted store design of §16, which
   is not built (FEAT-MEMORY-STORES). ReportProblem stores a problem report for people, never fed back to a model;
   Retrospect stores a candidate learning (learning_candidates); a person can promote learnings and a template that
   sets inject_promoted_learnings has the promoted ones put in its prompt (engine.py format_promoted_learnings).
-  Nothing is loaded automatically otherwise. The after-run analysis is FEAT-RETROSPECTIVE-ANALYSIS.
+  Nothing is loaded automatically otherwise. The after-run analysis is FEAT-RETROSPECTIVE-ANALYSIS. Reports and candidate learnings that say the same thing are grouped by embedding for the person reading them (reportclusters.py, strata-agent #170).
 code:
 - repository: jburnhams/strata-agent
   revision: 915ef116c0238f2d59b933c98320f6917ccb485c
