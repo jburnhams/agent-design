@@ -1,0 +1,15 @@
+id: HYP-ACP-SOURCE-PARITY
+kind: hypothesis
+owner: jburnhams
+status: exploratory-evidence
+statement: A run whose model turns come from an outside harness on a plan sign-in (own tools denied, Keel's tools over MCP) does the work as well as the same model family reached through the gateway, although the outside harness adds prompt text and hidden steps Keel does not control.
+comparison: Draw each subject (a pull request, an authoring brief) to the gateway or to a harness member of the same model family and effort; score both on the workload's own outcome measure, and report turns, tokens and list cost beside it.
+measures:
+- Findings acted on per review, and findings per review, for code review
+- Share of authoring runs ending done with every reader passed, and a person's verdict
+- Turns, tokens and list cost per run
+evidence:
+- ref: EVAL-ACP-SOURCE-OBSERVED
+  relation: supports
+  scope: 'code review only, one model family (Haiku), 580 and 414 reviews in two successive weeks, findings counted and not judged, not drawn'
+validation: A per-pull-request draw between the two sources for one model family over the same weeks, read on findings acted on; then the same on one authoring kind.

@@ -673,6 +673,19 @@ the rules above and rule 2 supersedes one of them.
    Thin: one vendor benchmark, and one paper read as its abstract. It adds
    to rule 6, which covers multi-agent shapes only.
 
+10. **A model source is compared on the same model family** *(adopted
+    2026-12-31, Jonathan)*. A `harness` source (`keel/run-spec.md` §3f)
+    gives up part of the request to an outside harness, so it is not
+    assumed to match the gateway. Compare the two only on the same model
+    family and effort, on the workload's own outcome measure (findings
+    acted on, readers passed, a person's verdict), report turns and
+    tokens beside it, and price the unpriced arm at list cost so rule 6's
+    matched spend can be read. Completion rate alone says little: the
+    arms differ in model far more often than in source. Where runs cannot
+    be bought, the comparison is a per-subject draw on real work, read
+    when enough has accrued, and it says so. First reading:
+    `EVAL-ACP-SOURCE-OBSERVED` (observational, not drawn).
+
 ## Output: a ship/no-ship log
 
 Results are per-feature, not a leaderboard. Each entry records the change,

@@ -329,6 +329,9 @@ def check_spec(where, params, spec):
         if agent_name != "orchestrator" and agent["model"].get("clamp_to_parent", True) and isinstance(top, str) and TIER_ORDER[t] > TIER_ORDER[top]:
             warn(where, f"R10 agent {agent_name} asks for {t} but is clamped to its parent's {top}")
 
+    # R23 a template an outside harness may serve needs a budget that binds without a price (run-spec.md §3f)
+    r23(where, spec)
+
     # R11 tool names unique per agent, including generated ending tools
     for agent_name, agent in agents.items():
         names = {}
@@ -366,6 +369,33 @@ def check_spec(where, params, spec):
                     err(where, f"R14 {t['tool']} has an argument named {arg}, which an ending tool reserves")
     if comp.get("complete") is False and not finish_tools(spec):
         err(where, "R14 completion.complete is false but the orchestrator has no tool marked use: finish")
+
+def r23(where, spec):
+    """A turn on a plan sign-in has no money cost, so cost_usd cannot stop the run: turns and one of wall_seconds
+    and tokens_by_tier must be set unless the template keeps to the gateway."""
+    if "harness" not in spec["model"].get("sources", ["gateway", "harness"]):
+        return
+    budgets = spec.get("budgets") or {}
+    if "turns" not in budgets or not ({"wall_seconds", "tokens_by_tier"} & set(budgets)):
+        err(where, "R23 budget_needs_unpriced_limit: a template an outside harness may serve sets budgets.turns and one of wall_seconds and tokens_by_tier (cost_usd cannot stop an unpriced run); or set model.sources to [\"gateway\"]")
+
+def r23_self_test():
+    """R23 fires on the cases run-spec.md §3f names (no failing example ships in contracts/)."""
+    cases = [
+        ({"model": {"tier": "economy"}, "budgets": {"turns": 10, "wall_seconds": 60}}, 0),
+        ({"model": {"tier": "economy"}, "budgets": {"turns": 10, "tokens_by_tier": {"economy": 1}}}, 0),
+        ({"model": {"tier": "economy"}, "budgets": {"turns": 10, "cost_usd": 1}}, 1),
+        ({"model": {"tier": "economy"}, "budgets": {"wall_seconds": 60}}, 1),
+        ({"model": {"tier": "economy"}}, 1),
+        ({"model": {"tier": "economy", "sources": ["gateway"]}, "budgets": {"cost_usd": 1}}, 0),
+    ]
+    for spec, want in cases:
+        before = len(errors)
+        r23("check.py self-test", spec)
+        got = len(errors) - before
+        del errors[before:]
+        if got != want:
+            err("check.py self-test", f"R23 on {spec} gave {got} errors, expected {want}")
 
 def r12(where, run_as, tool_addresses, servers):
     """Actor credentials (service or workload) plus write tools plus user principals need a harness entitlement check."""
@@ -755,8 +785,16 @@ def main():
         Draft202012Validator.check_schema(json.loads(path.read_text()))
     check_openapi()
     r21_self_test()
+    r23_self_test()
 
     docs = {p.name: json.loads(p.read_text()) for d in EXAMPLES for p in sorted(d.glob("*.json")) if p.name != "registry.json"}
+    # run-spec.md §3f: a tier's harness members name harnesses the deployment registers
+    for name, doc in docs.items():
+        if isinstance(doc, dict) and "tiers" in doc and "providers" in doc:
+            for tier, binding in doc["tiers"].items():
+                for member in binding.get("harnesses", []):
+                    if member["harness"] not in doc.get("harnesses", {}):
+                        err(name, f"tier {tier} names harness {member['harness']}, which the deployment does not register")
     registry = load_registries()
     pipeline_observation_self_test(docs)
     templates, servers, saved, pipelines = {}, {}, {}, {}

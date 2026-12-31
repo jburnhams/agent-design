@@ -212,6 +212,13 @@
       ],
       "default": "monty",
       "description": "Which Runner executes a template's run_python programs (../keel/tools-and-agents.md §4i). monty: an in-process capability-free interpreter; subprocess: bubblewrap (else unshare -rn) with no network; eryx: CPython compiled to WebAssembly, capability-free, whose host functions are awaited. With no runner that can run, the sandbox tools are not offered."
+    },
+    "harnesses": {
+      "type": "object",
+      "description": "Outside harnesses that may serve model turns over the Agent Client Protocol, each on its vendor's plan sign-in (run-spec.md §3f). Keel holds no credential for them.",
+      "additionalProperties": {
+        "$ref": "#/$defs/HarnessSource"
+      }
     }
   },
   "required": [
@@ -247,11 +254,147 @@
           "type": "boolean",
           "default": true,
           "description": "Whether this tier's model supports the provider's reveal mechanism. As listed on 2026-12-28, Anthropic's mid-conversation tool changes cover Fable 5 to 5.2, Mythos 5 to 5.2, Opus 4.8 to 5.6, Sonnet 5.5 and 5.6 and Haiku 5.5, not Sonnet 5; on Bedrock, InvokeModel only, not Converse."
+        },
+        "harnesses": {
+          "type": "array",
+          "description": "Members on outside harnesses that may serve this tier before its gateway binding. Lower priority numbers are tried first; within one priority the draw is weighted by what each plan has left.",
+          "items": {
+            "type": "object",
+            "properties": {
+              "harness": {
+                "type": "string",
+                "description": "A key of the deployment's harnesses."
+              },
+              "model_id": {
+                "type": "string"
+              },
+              "effort": {
+                "$ref": "common.schema.json#/$defs/Effort"
+              },
+              "priority": {
+                "type": "integer",
+                "minimum": 0,
+                "default": 0
+              }
+            },
+            "required": [
+              "harness",
+              "model_id"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "on_unavailable": {
+          "type": "string",
+          "enum": [
+            "wait",
+            "gateway",
+            "fail"
+          ],
+          "default": "wait",
+          "description": "When no harness member can take a call for want of allowance. wait: the run stays queued and the members are tried again every ten minutes. gateway: the run moves to this tier's gateway binding, which is the difference between spending nothing and spending money, so it is never the default. fail: the call ends."
         }
       },
       "required": [
         "provider",
         "model_id"
+      ],
+      "additionalProperties": false
+    },
+    "HarnessSource": {
+      "type": "object",
+      "properties": {
+        "protocol": {
+          "type": "string",
+          "enum": [
+            "acp"
+          ]
+        },
+        "control": {
+          "type": "object",
+          "description": "What Keel does and does not control on this harness. Decides which model.requires capabilities it can meet.",
+          "properties": {
+            "system_prompt": {
+              "type": "string",
+              "enum": [
+                "replace",
+                "append"
+              ],
+              "description": "append: the vendor's own prompt, and any global rules file of the signed-in account, come before the template's."
+            },
+            "own_tools": {
+              "type": "string",
+              "enum": [
+                "none",
+                "residual"
+              ],
+              "description": "residual: some built-ins cannot be switched off; a call to one is refused and stops the turn."
+            },
+            "parallel_calls": {
+              "type": "string",
+              "enum": [
+                "native",
+                "recovered",
+                "serial"
+              ],
+              "description": "native: a response's tool calls arrive together. recovered: they arrive one at a time and the turn is rebuilt from the harness's own log. serial: one call per turn."
+            },
+            "usage": {
+              "type": "string",
+              "enum": [
+                "reported",
+                "log"
+              ],
+              "description": "Where token counts come from: reported over ACP as the turn goes, or read from the harness's log or server after the step."
+            },
+            "thinking": {
+              "type": "string",
+              "enum": [
+                "process"
+              ],
+              "default": "process",
+              "description": "Thinking lives in the harness's process and is lost when the conversation moves to another."
+            }
+          },
+          "required": [
+            "system_prompt",
+            "own_tools",
+            "parallel_calls",
+            "usage"
+          ],
+          "additionalProperties": false
+        },
+        "concurrency": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Turns this harness may work on at once, across every process on the machine."
+        },
+        "reserve_percent": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100,
+          "default": 10,
+          "description": "A plan with no more than this share of any window left takes no new runs. 0: no reserve."
+        },
+        "allowance": {
+          "type": "string",
+          "enum": [
+            "reported",
+            "unknown"
+          ],
+          "default": "unknown",
+          "description": "Whether the plan says how much of its windows is left. unknown: it is weighted as the average of those that do, and has no reserve."
+        },
+        "turn_timeout_s": {
+          "type": "integer",
+          "minimum": 60,
+          "default": 1800,
+          "description": "A turn with no reply within this fails the call; the member is treated as failed, not spent."
+        }
+      },
+      "required": [
+        "protocol",
+        "control"
       ],
       "additionalProperties": false
     }

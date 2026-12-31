@@ -1,0 +1,63 @@
+id: FEAT-ACP-MODEL-SOURCE
+kind: feature
+title: Model turns from outside harnesses on plan sign-ins (ACP)
+design_status: accepted
+implementation: partial
+evidence_level: exploratory
+decisions:
+- DEC-KEEL-MODEL-SOURCES
+last_verified: '2026-12-31'
+verified_by: >-
+  Read docs/acp.md and docs/thinking.md in full at ad81da21 and searched src/strataagent for each clause of run-spec.md §3f. Found: the engine keeps the loop and an outside harness answers one turn (acp.py); its own tools are denied and the run's tools are offered over MCP, with calls held and answered by the engine; four harnesses are registered (acp_agents.py); named groups with priority tiers draw a member by allowance left, skip one at the reserve and rest one that fails (acp_groups.py, acp_gate.py); a run keeps its member; a transcript restart is taken when a conversation cannot be resumed; the turn timeout is 1800 seconds (acp.py). Searched for and did not find: model.requires, model.sources, no_model_source, a conversation_restart event, stranded, an R23 check, a move to the gateway. Queried the deployed database on 2026-12-30: no ACP-served run has a list cost. The unit tests (tests/unit/test_acp.py, test_acp_groups.py, test_acp_places.py) were not run for this record.
+note: >-
+  Built before the design text. The code calls the outside harnesses "agents" and selects them by settings (llm_backend, review_llm_backend, acp_models, acp_groups, acp_concurrency, acp_reserve_percent), not by a Deployment resource. The evidence level is exploratory for one observational reading (EVAL-ACP-SOURCE-OBSERVED).
+code:
+- repository: jburnhams/strata-agent
+  revision: ad81da21dfe99eec79e503c8dbc69d7eab7e5338
+  path: docs/acp.md
+  url: https://github.com/jburnhams/strata-agent/blob/ad81da21dfe99eec79e503c8dbc69d7eab7e5338/docs/acp.md
+- repository: jburnhams/strata-agent
+  revision: ad81da21dfe99eec79e503c8dbc69d7eab7e5338
+  path: src/strataagent/acp.py
+  url: https://github.com/jburnhams/strata-agent/blob/ad81da21dfe99eec79e503c8dbc69d7eab7e5338/src/strataagent/acp.py
+- repository: jburnhams/strata-agent
+  revision: ad81da21dfe99eec79e503c8dbc69d7eab7e5338
+  path: src/strataagent/acp_agents.py
+  url: https://github.com/jburnhams/strata-agent/blob/ad81da21dfe99eec79e503c8dbc69d7eab7e5338/src/strataagent/acp_agents.py
+- repository: jburnhams/strata-agent
+  revision: ad81da21dfe99eec79e503c8dbc69d7eab7e5338
+  path: src/strataagent/acp_groups.py
+  url: https://github.com/jburnhams/strata-agent/blob/ad81da21dfe99eec79e503c8dbc69d7eab7e5338/src/strataagent/acp_groups.py
+- repository: jburnhams/strata-agent
+  revision: ad81da21dfe99eec79e503c8dbc69d7eab7e5338
+  path: src/strataagent/acp_gate.py
+  url: https://github.com/jburnhams/strata-agent/blob/ad81da21dfe99eec79e503c8dbc69d7eab7e5338/src/strataagent/acp_gate.py
+- repository: jburnhams/strata-agent
+  revision: ad81da21dfe99eec79e503c8dbc69d7eab7e5338
+  path: src/strataagent/clients.py
+  url: https://github.com/jburnhams/strata-agent/blob/ad81da21dfe99eec79e503c8dbc69d7eab7e5338/src/strataagent/clients.py
+- repository: jburnhams/strata-agent
+  revision: ad81da21dfe99eec79e503c8dbc69d7eab7e5338
+  path: tests/unit/test_acp.py
+  url: https://github.com/jburnhams/strata-agent/blob/ad81da21dfe99eec79e503c8dbc69d7eab7e5338/tests/unit/test_acp.py
+- repository: jburnhams/strata-agent
+  revision: ad81da21dfe99eec79e503c8dbc69d7eab7e5338
+  path: tests/unit/test_acp_groups.py
+  url: https://github.com/jburnhams/strata-agent/blob/ad81da21dfe99eec79e503c8dbc69d7eab7e5338/tests/unit/test_acp_groups.py
+missing:
+- model.requires and model.sources are not read, and no run is refused with no_model_source; a run that needs a forced tool choice, a sampling setting or a batch is kept off ACP by configuration only
+- no registry of harness sources with declared control facts; what each outside harness allows is in code and documentation
+- on_unavailable is always wait; there is no declared move to the gateway and no fail, and a waiting run is not reported as stranded (queued group runs were seen with no turns for hours)
+- list cost is not recorded for unpriced turns, so the two sources cannot be compared at matched spend
+- a transcript restart is not written as a conversation_restart event
+- R23 is not enforced; a harness-served run may hold a money budget only
+- no report of outcomes by source for the same model family; the per-subject draw between sources is not configured
+spec:
+- spec/keel/run-spec.md
+- spec/keel/rules.md
+- spec/eval.md
+checked_design:
+  data/decisions/DEC-KEEL-MODEL-SOURCES.yaml: 4d7774c4877d
+  spec/eval.md: 3aa189ed009f
+  spec/keel/rules.md: a542a2d9e04e
+  spec/keel/run-spec.md: 62a20c2eb868
