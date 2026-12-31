@@ -73,7 +73,7 @@ code:
   url: https://github.com/jburnhams/strata-agent/blob/ad81da21dfe99eec79e503c8dbc69d7eab7e5338/tests/unit/test_review_acted.py
 missing:
 - >-
-  DEC-REVIEW-ABILITIES-FIRST-READING and DEC-KEEL-CONTEXT-POLICY (both proposed 2026-12-31): Query and LongContext are still offered on a share, and each pull request still draws compact, switch or compact+switch (docs/review.md at the pin and the deployment's settings read that day; the code was not re-read for this).
+  DEC-REVIEW-ABILITIES-FIRST-READING and DEC-KEEL-CONTEXT-POLICY (both adopted 2026-12-31): Query and LongContext are still offered on a share, and each pull request still draws compact, switch or compact+switch (docs/review.md at the pin and the deployment's settings read that day; the code was not re-read for this).
 - >-
   Live proportional review allocation is still inactive by default, with no mature weighted live cohort.
   Explicit `profiles` now records weights/admission/provenance across the retained same-run retry/follow-up,
@@ -91,14 +91,14 @@ spec:
 - spec/system-prompts.md
 - spec/tools.md
 checked_design:
-  data/decisions/DEC-KEEL-CONTEXT-POLICY.yaml: ac2b8cbb9a72
+  data/decisions/DEC-KEEL-CONTEXT-POLICY.yaml: 114a2d3c419e
   data/decisions/DEC-KEEL-GITHUB-REVIEW.yaml: 37a369a0513f
-  data/decisions/DEC-REVIEW-ABILITIES-FIRST-READING.yaml: 5376bd8dc893
+  data/decisions/DEC-REVIEW-ABILITIES-FIRST-READING.yaml: e74ec8a2e739
   data/decisions/DEC-REVIEW-DRAWN-ABILITIES.yaml: cd9f25e6e37e
   data/decisions/DEC-REVIEW-LIVE-PROFILES.yaml: 11d6f03afd49
   data/decisions/DEC-REVIEW-MODEL-POLICY.yaml: eced76e70a4e
   data/decisions/DEC-REVIEW-ON-REQUEST.yaml: 0266b1d380fc
   data/decisions/DEC-REVIEW-SECOND-PASS-MODEL.yaml: 77c96187afae
-  spec/review.md: 823c366ff02c
+  spec/review.md: 61ce75a3405b
   spec/system-prompts.md: bb0088d590f6
-  spec/tools.md: f85e1de48070
+  spec/tools.md: 3d4a74cc7b54

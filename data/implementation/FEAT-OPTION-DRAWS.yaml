@@ -57,11 +57,11 @@ spec:
 - spec/keel/triggers-and-runs.md
 - spec/forge-on-keel/README.md
 checked_design:
-  data/decisions/DEC-REVIEW-ABILITIES-FIRST-READING.yaml: 5376bd8dc893
+  data/decisions/DEC-REVIEW-ABILITIES-FIRST-READING.yaml: e74ec8a2e739
   data/decisions/DEC-REVIEW-ARM-WEIGHT-KEPT.yaml: 7f1e4a705b3d
   data/decisions/DEC-REVIEW-DRAWN-ABILITIES.yaml: cd9f25e6e37e
   data/decisions/DEC-REVIEW-LIVE-PROFILES.yaml: 11d6f03afd49
   data/decisions/DEC-REVIEW-TOOL-SURFACE-AND-SHARES.yaml: 249075be074f
   spec/forge-on-keel/README.md: 3eb297606a54
   spec/keel/triggers-and-runs.md: 671766d302fb
-  spec/review.md: 823c366ff02c
+  spec/review.md: 61ce75a3405b

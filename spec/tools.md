@@ -242,9 +242,9 @@ Rules:
 
    What a run does as its conversation nears its model's limit follows
    from this and is in "When a conversation nears its model's limit"
-   below *(proposed 2026-12-31)*.
+   below *(adopted 2026-12-31)*.
 
-   **Thinking is sent back in every run** *(the trial's end is proposed,
+   **Thinking is sent back in every run** *(the trial ended, Jonathan,
    2026-12-31)*. The implementation sends thinking back in a drawn half
    of new runs, to compare cost and quality (asked for by Jonathan,
    2026-12-28). Read on 2026-12-31, the draw had split 592 runs of 14
@@ -253,7 +253,7 @@ Rules:
    days went to harness members, which hold their own conversation
    [@SRC-STRATA-AGENT-LIVE-2026-12-31]. The trial is measuring nothing
    and cannot until traffic changes, while it withholds from half of the
-   gateway's runs what this rule asks for. So the proposal is to end it:
+   gateway's runs what this rule asks for. So it ends:
    thinking is sent back wherever the model returns it, and a comparison
    is drawn again only when a named question needs one.
 
@@ -820,7 +820,7 @@ outside harness keeps its own context, so the note is not used there.
 turns later, and paying for the same pages twice. No measurement of
 the saving exists yet.
 
-### When a conversation nears its model's limit *(proposed 2026-12-31; the owner has been asked)*
+### When a conversation nears its model's limit *(adopted 2026-12-31, Jonathan; not built)*
 
 A conversation that only grows will reach its model's limit on a long
 enough task. The design had one answer, the overflow refusal
@@ -828,8 +828,9 @@ enough task. The design had one answer, the overflow refusal
 "Context-overflow recovery"), and noted compaction as future work
 (`future.md`). The implementation went further for reviews and stubs
 old results in a conversation that was sent, which the append-only
-rule above forbids. This section is the policy that replaces both. It
-is proposed and nothing below is adopted until the owner decides.
+rule above forbids. This section is the policy that replaces both.
+Jonathan adopted it on 2026-12-31; the implementation still has the
+three drawn methods.
 
 **What is measured.** The size of a conversation is the largest request
 the provider has reported for it, not an estimate from characters. The

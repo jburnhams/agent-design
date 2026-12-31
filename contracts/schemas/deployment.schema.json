@@ -297,11 +297,11 @@
         "context_limit_tokens": {
           "type": "integer",
           "minimum": 1000,
-          "description": "Proposed 2026-12-31 (../tools.md, 'When a conversation nears its model's limit'). The context this model is trusted with, which may be lower than the provider's limit where a price step or a loss of quality starts earlier. Measured against the largest request the provider has reported for the conversation. Absent: the run has only the overflow refusal and its template's context_high_water_tokens."
+          "description": "Adopted 2026-12-31 (../tools.md, 'When a conversation nears its model's limit'). The context this model is trusted with, which may be lower than the provider's limit where a price step or a loss of quality starts earlier. Measured against the largest request the provider has reported for the conversation. Absent: the run has only the overflow refusal and its template's context_high_water_tokens."
         },
         "context_ladder": {
           "type": "array",
-          "description": "Proposed 2026-12-31. Models of the same tier with larger trusted limits, in rising order. At 90 % of the current model's limit the rest of the run moves to the next entry, carrying the messages without the earlier model's thinking; a run never moves down. Needs context_limit_tokens; every entry's limit is above the one before it. Not used by a harness member, which manages its own context.",
+          "description": "Adopted 2026-12-31. Models of the same tier with larger trusted limits, in rising order. At 90 % of the current model's limit the rest of the run moves to the next entry, carrying the messages without the earlier model's thinking; a run never moves down. Needs context_limit_tokens; every entry's limit is above the one before it. Not used by a harness member, which manages its own context.",
           "items": {
             "type": "object",
             "properties": {

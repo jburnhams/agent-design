@@ -1,15 +1,15 @@
 id: DEC-KEEL-THINKING-TRIAL-ENDS
 kind: decision
 title: "The half-and-half trial of sending thinking back ends, and thinking is sent back in every run"
-status: proposed
+status: accepted
 date: '2026-12-31'
-decided_by: weekly-pass
+decided_by: owner
 owner: jburnhams
 chosen: "Thinking is sent back wherever the model returns it, as the append-only rule asks. The draw that withholds it from half of new runs ends, and a comparison is drawn again only for a named question."
 rejected:
 - option: "Keep the draw until gateway traffic returns"
 - option: "Send no thinking back"
-rationale: "In 14 days the draw split 592 runs into 300 and 292, and no finished run on either side was on a model that returned thinking, because the work went to harness members that hold their own conversation. The trial measures nothing while it withholds what the design asks for from half of the gateway's runs. Proposed and not adopted: the owner asked for the trial."
+rationale: "In 14 days the draw split 592 runs into 300 and 292, and no finished run on either side was on a model that returned thinking, because the work went to harness members that hold their own conversation. The trial measures nothing while it withholds what the design asks for from half of the gateway's runs. Adopted by the owner on 2026-12-31."
 evidence:
 - ref: SRC-STRATA-AGENT-LIVE-2026-12-31
   relation: supports
@@ -17,6 +17,6 @@ evidence:
 origin:
   ref: SRC-STRATA-AGENT-LIVE-2026-12-31
   locator: "report (1)"
-supersedes_note: "Would end the trial noted on FEAT-APPEND-ONLY; DEC-KEEL-APPEND-ONLY is unchanged."
+supersedes_note: "Ends the trial noted on FEAT-APPEND-ONLY; DEC-KEEL-APPEND-ONLY is unchanged."
 features:
 - FEAT-APPEND-ONLY

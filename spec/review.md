@@ -208,15 +208,15 @@ so pull requests with no such file are left out of both sides. *Not
 built: the impact report compares all drawn against all withheld.* Until that reading exists the ability is a
 trial, and its effect is unknown [@HYP-REVIEW-DRAWN-ABILITIES].
 
-**First reading, 2026-12-31** *(proposed; the owner decides each
-row)*. The implementation's impact report was read once on live
+**First reading, 2026-12-31** *(the decisions adopted by Jonathan the
+same day)*. The implementation's impact report was read once on live
 reviews [@SRC-STRATA-AGENT-LIVE-2026-12-31]. It counts findings and
 does not judge them, compares every pull request drawn on with every
 one drawn off, and gives no interval, so each row below is a first
 reading and not a result. "Acted on" is the share of findings on merged
 pull requests that the author acted on.
 
-| Ability | Drawn on | Drawn off | Read as | Proposed |
+| Ability | Drawn on | Drawn off | Read as | Decided |
 |---|---|---|---|---|
 | `RunCode` | 329 reviews, 1.81 findings a review, 79 % acted on, 1.36 calls a review | 612 reviews, 1.22, 71 % | more findings and no smaller share acted on; the gap is widest on pull requests of 500 to 1,999 changed lines (2.79 against 1.42) | **every review**, where the box can set all its limits. The deployment's share was already 100 on the day of the reading |
 | `Dependency` | 304 reviews, 1.68, 77 %, 1.1 calls a review | 637 reviews, 1.31, 73 % | more findings, share acted on level | **every review**. The share was already 100 |
@@ -238,7 +238,7 @@ exploratory evidence [@HYP-REVIEW-DRAWN-ABILITIES], and the report's
 two gaps come first: the comparison restricted to pull requests an
 ability could have changed, and an interval beside each difference.
 
-### 2c. When a review's context nears its model's limit *(proposed 2026-12-31)*
+### 2c. When a review's context nears its model's limit *(adopted 2026-12-31, Jonathan)*
 
 A review's context grows with every tool result. The rule for every run
 is in `tools.md`, "When a conversation nears its model's limit": move
@@ -269,9 +269,9 @@ append-only rule. The draw was read on 2026-12-31
   replay of 2026-12-13, where compaction cost 1.6 to 2.5 times the
   plain review for the same recall [@EVAL-REVIEW-REPORT-COMPACTION].
 
-So the proposal is to retire the two arms that stub in place, make
-switching the default, and bring the new conversation from a summary
-in as a drawn option against ending the review at the limit
+So the two arms that stub in place are retired, switching is the
+default, and the new conversation from a summary comes in as a drawn
+option against ending the review at the limit
 [@HYP-REVIEW-LONG-CONTEXT].
 
 ## 3. Passes, workers, pooling and real configuration

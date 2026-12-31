@@ -1,15 +1,15 @@
 id: DEC-REVIEW-ABILITIES-FIRST-READING
 kind: decision
 title: "After a first reading, two review abilities go to every review and two are removed"
-status: proposed
+status: accepted
 date: '2026-12-31'
-decided_by: weekly-pass
+decided_by: owner
 owner: jburnhams
 chosen: "RunCode and Dependency are offered to every review. Query and LongContext are removed. The notes by kind of file, the problem report tool and the read-only Python sandbox stay on their shares until the impact report compares only pull requests an ability could have changed and gives an interval."
 rejected:
 - option: "Keep all six drawing until an interval exists"
 - option: "Remove the notes by kind of file on a comparison that includes pull requests they could not change"
-rationale: "One reading of live reviews: more findings for a review with RunCode and with Dependency and no smaller share acted on; no difference with Query or LongContext, and Query is seldom called and often fails. The deployment already offered RunCode and Dependency to every review on the day of the reading. Proposed and not adopted: keeping or dropping an ability is the owner's decision, and the reading counts findings without judging them."
+rationale: "One reading of live reviews: more findings for a review with RunCode and with Dependency and no smaller share acted on; no difference with Query or LongContext, and Query is seldom called and often fails. The deployment already offered RunCode and Dependency to every review on the day of the reading. Adopted by the owner on 2026-12-31, on a first reading that counts findings without judging them."
 evidence:
 - ref: SRC-STRATA-AGENT-LIVE-2026-12-31
   relation: supports
@@ -17,7 +17,7 @@ evidence:
 origin:
   ref: SRC-STRATA-AGENT-LIVE-2026-12-31
   locator: "reports (2) and (5)"
-supersedes_note: "Would settle part of DEC-REVIEW-DRAWN-ABILITIES, which stays: the drawn share remains how a new ability is introduced."
+supersedes_note: "Settles part of DEC-REVIEW-DRAWN-ABILITIES, which stays: the drawn share remains how a new ability is introduced."
 features:
 - FEAT-GITHUB-REVIEW
 - FEAT-OPTION-DRAWS

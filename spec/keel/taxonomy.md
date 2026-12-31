@@ -133,7 +133,7 @@ These working terms were checked against the `agents` glossary on 2026-12-20. Th
 
 **Conversation restart.** A run continuing in a new conversation, from its transcript written out as text (a move between harness members) or from a summary (context), with the old conversation kept whole in the transcript. *Not:* compaction, which edits a conversation that continues and is not allowed.
 
-The three terms above were proposed on 2026-12-31 with the context policy, with a term request to the `agents` glossary ([#270](https://github.com/jburnhams/taxonomies/issues/270)). The seven terms before them were added on 2026-12-31 with a term request to the `agents` glossary ([#269](https://github.com/jburnhams/taxonomies/issues/269)); they do not change existing schema identifiers.
+The three terms above were added on 2026-12-31 with the context policy, with a term request to the `agents` glossary ([#270](https://github.com/jburnhams/taxonomies/issues/270)). The seven terms before them were added on 2026-12-31 with a term request to the `agents` glossary ([#269](https://github.com/jburnhams/taxonomies/issues/269)); they do not change existing schema identifiers.
 
 Where: `tools-and-agents.md` §4j and §4k. A kind's artifact representation and acceptance policy are not a new `kind_scope` on a sub-agent.
 

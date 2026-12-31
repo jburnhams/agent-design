@@ -960,7 +960,7 @@
           "minimum": 0,
           "maximum": 2,
           "default": 0,
-          "description": "Proposed 2026-12-31 (../tools.md, 'When a conversation nears its model's limit'). How many times the run may continue in a new conversation started from a summary, when its conversation nears the limit of the last model on the ladder. 0: the run goes to the final-turn nudge instead. A restart that leaves the new conversation above half the limit is the run's last. The summary turn is charged to the run."
+          "description": "Adopted 2026-12-31 (../tools.md, 'When a conversation nears its model's limit'). How many times the run may continue in a new conversation started from a summary, when its conversation nears the limit of the last model on the ladder. 0: the run goes to the final-turn nudge instead. A restart that leaves the new conversation above half the limit is the run's last. The summary turn is charged to the run."
         }
       },
       "additionalProperties": false
