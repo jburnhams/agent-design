@@ -44,4 +44,4 @@ checked_design:
   data/decisions/DEC-KEEL-APPEND-ONLY.yaml: 04464a0d5c71
   data/decisions/DEC-KEEL-CONTEXT-POLICY.yaml: 114a2d3c419e
   data/decisions/DEC-KEEL-THINKING-TRIAL-ENDS.yaml: e48838743640
-  spec/tools.md: 3d4a74cc7b54
+  spec/tools.md: e4bf67b9afe3

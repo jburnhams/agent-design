@@ -854,8 +854,8 @@ cannot be:
    goes to the next model with a larger limit. For that model this is
    a first send, so nothing it was sent is edited: the messages are
    carried as they were returned, without the earlier model's thinking,
-   which no other model can take. The run records `model_switch` with
-   the two models and the size. A switch never goes down the ladder,
+   which no other model can take. The run records `context_switch` with
+   the two models and the size (`keel/telemetry.md` §17f). A switch never goes down the ladder,
    and happens at most once for each step of it.
 3. **A new conversation from a summary**, when there is no model above.
    The model is asked, in one turn with no tools, for a summary to the
