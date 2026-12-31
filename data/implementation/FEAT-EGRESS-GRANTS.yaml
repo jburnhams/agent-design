@@ -8,7 +8,7 @@ decisions: []
 last_verified: '2026-12-31'
 verified_by: searched src/strataagent of strata-agent at ad81da21 on 2026-12-31 for an egress allow list, an egress_refused event and a host, method and path grant; not executed
 note: >-
-  The egress_allowlist check and its grants of host, methods and paths (tools-and-agents.md §4d) have no code. What limits the network today is coarser: a review's named checks and the code of a pull request in its run box run with no network, and an MCP server URL given over the API must be http or https with no password (FEAT-MCP-CLIENT). Nothing records a refused request. No decision record cites it: the adoption is a row in spec/keel/decisions.md §14a only. (Absence established by searching the source; an unreferenced file would be missed.)
+  The egress_allowlist check and its grants of host, methods and paths (tools-and-agents.md §4d) have no code. What limits the network today is coarser: the code of a pull request in a review's run box runs with no network, and a review's named checks run with none where the host can cut it off (a deployment may set require_isolation to false, and a named check then runs with the network), and an MCP server URL given over the API must be http or https, name a host and carry no user name or password (FEAT-MCP-CLIENT). Nothing records a refused request. No decision record cites it: the adoption is a row in spec/keel/decisions.md §14a only. (Absence established by searching the source; an unreferenced file would be missed.)
 missing:
 - the egress_allowlist harness check, its grants and the egress_refused event
 spec:

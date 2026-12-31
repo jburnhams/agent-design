@@ -269,9 +269,15 @@ parked states, each on one thing:
   (`run-spec.md` §3f), and a template that depends on the batch price
   says so with `model.requires: ["batch"]`.
 - **What parking records.** The job or task handle on the run, and an
-  event (`llm_submitted` with the job and the priority). The run's
-  state is committed before the wait, so a worker that restarts picks
-  the run up from the handle and sends nothing twice.
+  event (`llm_submitted` with the job and the priority), committed
+  with the run's state once the gateway has accepted the job. A worker
+  that restarts during the wait picks the run up from the handle and
+  sends nothing twice. **The handle must be stored before the job can
+  be lost:** the submission carries a key the run already holds (its
+  id and turn), so a worker that stops between the gateway's
+  acceptance and the commit finds the same job again instead of
+  submitting a second one. *Not built: today the handle is stored
+  after the gateway answers, so a stop in between loses it.*
 - **A lost job.** If the gateway restarted while the job ran, the turn
   is sent again: nothing was billed. A job lost any other way may have
   been billed, so it is not sent again on that ground: the error goes
@@ -281,8 +287,10 @@ parked states, each on one thing:
   up, and parked time is part of it: a run that waits is still using
   the time its caller allowed. Turns, tokens and cost are counted when
   the answer arrives.
-- **Order.** Parked runs are advanced before queued runs are started,
-  so finished work is never held behind new work.
+- **Order.** Runs parked on a job or a task are advanced before queued
+  runs are started, so a finished answer is never held behind new
+  work. A reply to a gate is different: it puts the run back in the
+  queue, where it waits its turn like any other run.
 
 **Why:** a batch answers at about half the price and takes minutes to
 hours; work nobody is waiting for should take it, and work somebody is

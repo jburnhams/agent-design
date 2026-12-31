@@ -23,8 +23,10 @@ jobs:
       - run: npm run drift -- --strict
       - run: npm run build
         env: { GITHUB_SHA: "${{ github.sha }}" }
-      # The site's copy of the contracts is made by the build; a stale committed copy fails here.
-      - run: git diff --exit-code -- site/public/contracts
+      # The site's copy of the contracts is made by the build; a stale committed copy, or a copy never committed, fails here.
+      - run: |
+          git status --porcelain -- site/public/contracts
+          test -z "$(git status --porcelain -- site/public/contracts)"
       - run: npm run typecheck
       - uses: actions/upload-pages-artifact@v5
         with: { path: dist }
