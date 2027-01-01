@@ -524,10 +524,15 @@ to different arms. Other stages, and a tier served by the gateway,
 keep the effort drawn once for each pull request (§6). The chance of
 each (model, effort) arm is weighted by what it has found:
 
-- the weight is the arm's mean findings for a review over the last 14
-  days' first reviews, counting at most 3 findings a review, divided by
-  a charge for effort (low 1, medium 1.25, high 1.6), so more effort
-  has to find enough more to keep its share;
+- the weight is the arm's score per million tokens over the last 14
+  days' first reviews (asked for by Jonathan, 2027-01-01): posted
+  findings acted on before the merge, weighted by severity (nit 0.25,
+  low 1, medium 2, high 4; none recorded counts as low) and without any
+  judged untrue, over all the tokens in and out of those reviews. Only
+  reviews of merged pull requests whose findings have matured count, a
+  review answered by more than one arm counts for none, and nor does a
+  dry run. There is no separate
+  charge for effort, since its tokens are in the measure;
 - an arm with few reviews is pulled towards the average, as if it had
   20 average reviews behind it; an arm with none has the average; with
   no data all arms are equal;
@@ -542,16 +547,15 @@ while it answers the other arms of that tier receive nothing and their
 weights go stale. A run also moves to another member when its own
 fails. A reading of arms against each other has to allow for both.
 
-**This weight counts findings; it does not judge them.** An arm that
-posts more wrong findings gains share, within the cap of 3 a review.
-That is accepted for now because judged outcomes for these weeks are
-not mature (§6, "Mature real outcomes"), and it is the first thing to
-change: the weight moves to findings acted on once enough reviews have
-matured, and until then the draw is an allocation rule, not evidence
-that one arm reviews better. The fixed weights of the profile choice
-above are unaffected.
+**This weight follows what was acted on, not what is true.** A changed
+line near a finding counts even if the finding was not the cause, and a
+fix made elsewhere does not count. The weight trails the reviews until
+pull requests merge, and until then the draw is an allocation rule, not
+evidence that one arm reviews better. The fixed weights of the profile
+choice above are unaffected.
 
-**First reading, 2026-12-31.** The draw has run for three days of the
+**First reading, 2026-12-31**, of the weight as it was until 2027-01-01
+(findings for a review, capped at 3, with a charge for effort). The draw has run for three days of the
 fourteen its weights look back over, so the table read that day
 [@SRC-STRATA-AGENT-LIVE-2026-12-31] mostly shows what the arms found
 before it began:
