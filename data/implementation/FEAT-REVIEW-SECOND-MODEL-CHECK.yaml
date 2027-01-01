@@ -16,4 +16,4 @@ spec:
 - spec/review.md
 checked_design:
   data/decisions/DEC-REVIEW-SECOND-MODEL-SHARE.yaml: 82cee9c6f3fa
-  spec/review.md: 0427ac1f556f
+  spec/review.md: de7aa83b99c2

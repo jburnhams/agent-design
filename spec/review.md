@@ -527,9 +527,11 @@ each (model, effort) arm is weighted by what it has found:
 - the weight is the arm's score per million tokens over the last 14
   days' first reviews (asked for by Jonathan, 2027-01-01): posted
   findings acted on before the merge, weighted by severity (nit 0.25,
-  low 1, medium 2, high 4) and without any judged untrue, over all the
-  tokens in and out of those reviews. Only reviews of merged pull
-  requests whose findings have matured count. There is no separate
+  low 1, medium 2, high 4; none recorded counts as low) and without any
+  judged untrue, over all the tokens in and out of those reviews. Only
+  reviews of merged pull requests whose findings have matured count, a
+  review answered by more than one arm counts for none, and nor does a
+  dry run. There is no separate
   charge for effort, since its tokens are in the measure;
 - an arm with few reviews is pulled towards the average, as if it had
   20 average reviews behind it; an arm with none has the average; with
