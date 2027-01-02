@@ -273,16 +273,23 @@ parked states, each on one thing:
   with the run's state once the gateway has accepted the job. A worker
   that restarts during the wait picks the run up from the handle and
   sends nothing twice. **The handle must be stored before the job can
-  be lost:** the submission carries a key the run already holds (its
-  id and turn), so a worker that stops between the gateway's
+  be lost:** the submission carries a key made only of what the run
+  already holds (its id and creation time, the turn, and how many of
+  its jobs have ended), so a worker that stops between the gateway's
   acceptance and the commit finds the same job again instead of
-  submitting a second one. *Not built: today the handle is stored
-  after the gateway answers, so a stop in between loses it.*
+  submitting a second one.
 - **A lost job.** If the gateway restarted while the job ran, the turn
-  is sent again: nothing was billed. A job lost any other way may have
+  is sent again: nothing was billed. It is sent again up to three times
+  in a row, and a fourth loss in a row fails the run, so a job that
+  takes the gateway down cannot do so for ever. A job lost any other way may have
   been billed, so it is not sent again on that ground: the error goes
   through the engine's ordinary failure handling. A finished job whose answer overflows the context goes
   through overflow recovery like any other turn.
+- **A gateway that cannot be asked.** An unanswered look at a job says
+  nothing about the job, so the run stays parked and asks again. It
+  gives up only on an unanswered look: one that comes an hour or more
+  after the first unanswered one, or after its own time budget has run
+  out. An answer at any later look is accepted.
 - **Budgets.** Wall time counts from when a worker first takes the run
   up, and parked time is part of it: a run that waits is still using
   the time its caller allowed. Turns, tokens and cost are counted when

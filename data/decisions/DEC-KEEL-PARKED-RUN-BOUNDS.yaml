@@ -1,0 +1,20 @@
+id: DEC-KEEL-PARKED-RUN-BOUNDS
+kind: decision
+title: "Bounds on resending a lost job and on waiting for a gateway that cannot be asked"
+status: accepted
+date: '2027-01-02'
+decided_by: weekly-pass
+owner: jburnhams
+chosen: "A turn lost to a gateway restart is sent again up to three times in a row; a fourth loss in a row fails the run. A gateway that cannot be asked about a job leaves the run parked; the run gives up at the first unanswered look that comes an hour or more after the first one, or after its own time budget has run out."
+rejected:
+- option: "Resend a restart-lost job without limit"
+- option: "Fail at the first unanswered look"
+- option: "Wait without limit"
+rationale: "Without a bound a job that crashes the gateway is sent for ever, and failing on one unanswered look throws away a job that is probably still running."
+basis: "Chosen while building the submission key, not measured. A record of restart losses or of outages longer than an hour would settle both numbers."
+origin:
+  ref: SRC-STRATA-AGENT-CODE
+  locator: "src/strataagent/engine.py (MAX_LOST_JOBS, MAX_UNREACHABLE_S, _wait_out) at d830512c"
+supersedes_note: "Amends DEC-KEEL-PARKED-RUNS, which set no bound on resending and said nothing of an unreachable gateway."
+features:
+- FEAT-BATCH-PARKING
