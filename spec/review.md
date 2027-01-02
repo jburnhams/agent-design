@@ -527,21 +527,39 @@ to different arms. Other stages, and a tier served by the gateway,
 keep the effort drawn once for each pull request (§6). The chance of
 each (model, effort) arm is weighted by what it has found:
 
-- the weight is the arm's score per million tokens over the last 14
-  days' first reviews (asked for by Jonathan, 2027-01-01): posted
-  findings acted on before the merge, weighted by severity (nit 0.25,
-  low 1, medium 2, high 4; none recorded counts as low) and without any
-  judged untrue, over all the tokens in and out of those reviews. Only
+- the weight is the arm's score per effective dollar over the last 14
+  days' first reviews (asked for by Jonathan, 2027-01-02). The score is
+  the posted findings acted on before the merge, weighted by severity
+  (nit 0.25, low 1, medium 2, high 4; none recorded counts as low) and
+  without any judged untrue. The effective dollars are what the review's
+  runs were worth in money paid: list price over what a dollar of the
+  plan buys for that model, read daily from the plans the harnesses are
+  signed in to, keeping the last figures and raising an alert when that
+  read fails. A review on a free model, or one whose cost cannot be
+  worked out, is taken to cost the average of reviews of its size. Only
   reviews of merged pull requests whose findings have matured count, a
   review answered by more than one arm counts for none, and nor does a
-  dry run. There is no separate
-  charge for effort, since its tokens are in the measure;
-- an arm with few reviews is pulled towards the average, as if it had
-  20 average reviews behind it; an arm with none has the average; with
-  no data all arms are equal;
-- no arm's weight falls below a tenth of the average;
+  dry run. There is no separate charge for effort, since its tokens are
+  in the cost;
+- an arm's score is set against what all arms scored per dollar on
+  reviews of the same size of pull request on the same day, as arms do
+  not all see the same work, and a newer review counts for more (half at
+  5 days old);
+- an arm with few reviews is blended with its model's record over all
+  efforts, and that with all reviews together, as if each level had 20
+  reviews behind it; with no data all arms are equal;
+- no arm's weight falls below a tenth of the overall figure;
 - a member's chance is the mean of its efforts' weights times the
-  allowance its plan has left.
+  allowance its plan has left. Members whose plan has an allowance of
+  its own (OpenCode, in the implementation) are asked first, as listed,
+  and are not drawn.
+
+**The same weights serve every caller of a harness group** *(asked for
+by Jonathan, 2027-01-02)*, not only the review stage: they are the
+general preference between the models. A request that names no effort
+and no choices has one drawn between the deployment's default review
+efforts by the same weights. This assumes that what reviews well does
+other work well, which nothing has measured.
 
 **Every member is asked first now and then** *(2027-01-02)*. The
 weights do not decide everything, and the floor does not guarantee
