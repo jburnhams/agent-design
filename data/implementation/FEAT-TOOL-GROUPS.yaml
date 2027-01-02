@@ -31,4 +31,4 @@ checked_design:
   data/decisions/DEC-REVIEW-TOOL-SURFACE-AND-SHARES.yaml: 249075be074f
   spec/keel/run-spec.md: 90a145ab42a3
   spec/keel/tools-and-agents.md: 92b865c5769d
-  spec/tools.md: e4bf67b9afe3
+  spec/tools.md: dfbbb0599983

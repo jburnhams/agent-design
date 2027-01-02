@@ -396,7 +396,9 @@ the status exists.
 were working on. Name the obstacle and what you had tried in the report
 body; the status is about why you stopped *now*, and "I had more to try
 and no room to try it" is a different fact from "there is nothing left
-to try." A bigger budget fixes one of those and not the other.
+to try." A bigger budget fixes one of those and not the other. Where no
+budget would fix it (access you do not have, a decision only a person can
+make), report `blocked` and say what you need.
 
 This is about persistence, not stubbornness. AskUser still exists for
 ambiguity a human must resolve, and a genuinely irreversible or unsafe

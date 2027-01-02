@@ -1920,9 +1920,10 @@ Summarised here so the tool set reads complete in one place:
 > a run hits its turn or context budget (`formats.md` §7): the report is
 > partial and honest, but running out of room is a different fact from
 > being unable to do the work, and only one of them is worth retrying
-> with a bigger budget. It **outranks `blocked`** on a nudged turn — if
-> you were working on an obstacle when the budget ran out, the status
-> names why you stopped now and the obstacle goes in the report body.
+> with a bigger budget. On a nudged turn, if more room could get you past
+> an obstacle you were working on, use it and name the obstacle in the
+> report body; if no budget would (missing access, a person's decision),
+> use `blocked` and say what you need.
 > Use `failed` instead when the run genuinely could not do the work and
 > more room would not have helped.
 >
