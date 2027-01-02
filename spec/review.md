@@ -553,9 +553,7 @@ each (model, effort) arm is weighted by what it has found:
   reviews behind it; with no data all arms are equal;
 - no arm's weight falls below a tenth of the overall figure;
 - a member's chance is the mean of its efforts' weights times the
-  allowance its plan has left. Members whose plan has an allowance of
-  its own (OpenCode, in the implementation) are asked first, as listed,
-  and are not drawn.
+  allowance its plan has left.
 
 **The same weights serve every caller of a harness group** *(asked for
 by Jonathan, 2027-01-02)*, not only the review stage: they are the
@@ -569,12 +567,11 @@ other work well, which nothing has measured.
 
 **Every member is asked first now and then** *(2027-01-02)*. The
 weights do not decide everything, and the floor does not guarantee
-traffic: the group's priority tiers come first, and a member with an
-allowance of its own is asked first within its tier, so on weights
-alone the other arms would receive nothing while it answers and their
-weights would go stale. So on a share of weighted runs for each member
-(`acp_explore_percent`, 2 by default, 0 turns it off) that member is
-asked first, whatever its tier; the rest keep their order behind it. A
+traffic: the group's priority tiers come first, so on weights alone a
+member behind a tier would receive nothing while those before it answer
+and its weight would go stale. So on a share of weighted runs for each
+member (`acp_explore_percent`, 2 by default, 0 turns it off) that
+member is asked first, whatever its tier; the rest keep their order behind it. A
 share too large for the group is cut to an even split, so no member is
 left out. A run also moves to another member when its own fails. A
 reading of arms against each other has to allow for all of this.

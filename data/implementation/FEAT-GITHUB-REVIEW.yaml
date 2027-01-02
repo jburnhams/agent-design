@@ -118,6 +118,6 @@ checked_design:
   data/decisions/DEC-REVIEW-MODEL-POLICY.yaml: eced76e70a4e
   data/decisions/DEC-REVIEW-ON-REQUEST.yaml: 0266b1d380fc
   data/decisions/DEC-REVIEW-SECOND-PASS-MODEL.yaml: 77c96187afae
-  spec/review.md: 5b69f24bcd84
+  spec/review.md: 87af490d414b
   spec/system-prompts.md: 551d8899b851
   spec/tools.md: 2fcf1d92fa84

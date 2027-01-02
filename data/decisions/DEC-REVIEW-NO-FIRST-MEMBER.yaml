@@ -1,0 +1,18 @@
+id: DEC-REVIEW-NO-FIRST-MEMBER
+kind: decision
+title: "No member of a harness group is asked first outside the draw"
+status: accepted
+date: '2027-01-02'
+decided_by: owner
+owner: jburnhams
+chosen: "Every member of a priority tier is drawn by the same weights; none is tried ahead of the draw for having an allowance of its own."
+rejected:
+- option: "Keep trying the members with an allowance of their own first"
+rationale: "The plan the rule served is no longer available, and a member tried ahead takes the work whatever its record."
+basis: "No external evidence; the owner's instruction."
+origin:
+  ref: SRC-KEEL-DECISION-LOG
+  locator: §14a row "No member of a harness group is asked first outside the draw"
+features:
+- FEAT-OPTION-DRAWS
+- FEAT-ACP-MODEL-SOURCE

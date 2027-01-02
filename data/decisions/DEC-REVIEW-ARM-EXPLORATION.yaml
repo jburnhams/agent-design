@@ -9,7 +9,7 @@ chosen: "On a share of weighted runs for each member (acp_explore_percent, 2 by 
 rejected:
 - option: "Rely on the floor of a tenth of the average weight"
 - option: "Drop the priority tiers"
-rationale: "The floor shapes the draw within a tier only, so a member behind a tier, or behind one with its own allowance, is never asked and its score goes stale. Decided by the pass that implemented it."
+rationale: "The floor shapes the draw within a tier only, so a member behind a tier (or, until DEC-REVIEW-NO-FIRST-MEMBER, behind one with its own allowance) is never asked and its score goes stale. Decided by the pass that implemented it."
 basis: "No external evidence. The 2 percent is a judgement; a reading of what explored runs found against their cost would move or remove it."
 origin:
   ref: SRC-KEEL-DECISION-LOG
