@@ -63,5 +63,5 @@ checked_design:
   data/decisions/DEC-REVIEW-LIVE-PROFILES.yaml: 11d6f03afd49
   data/decisions/DEC-REVIEW-TOOL-SURFACE-AND-SHARES.yaml: 249075be074f
   spec/forge-on-keel/README.md: 3eb297606a54
-  spec/keel/triggers-and-runs.md: 671766d302fb
+  spec/keel/triggers-and-runs.md: 643915cc65ec
   spec/review.md: de7aa83b99c2
