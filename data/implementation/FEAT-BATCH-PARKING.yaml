@@ -34,6 +34,6 @@ missing:
 spec:
 - spec/keel/triggers-and-runs.md
 checked_design:
-  data/decisions/DEC-KEEL-PARKED-RUN-BOUNDS.yaml: f77e12e6f08f
+  data/decisions/DEC-KEEL-PARKED-RUN-BOUNDS.yaml: 89f8899bb4df
   data/decisions/DEC-KEEL-PARKED-RUNS.yaml: be63461174f9
   spec/keel/triggers-and-runs.md: 9ea89930c7f1
