@@ -86,4 +86,4 @@ checked_design:
   data/decisions/DEC-REVIEW-NO-FIRST-MEMBER.yaml: f2ab18c5e74e
   spec/eval.md: 3aa189ed009f
   spec/keel/rules.md: caaaff6c8551
-  spec/keel/run-spec.md: 61e71f19aedf
+  spec/keel/run-spec.md: 054ff4388a27
