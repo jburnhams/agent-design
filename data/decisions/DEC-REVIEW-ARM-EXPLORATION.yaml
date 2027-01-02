@@ -1,0 +1,20 @@
+id: DEC-REVIEW-ARM-EXPLORATION
+kind: decision
+title: "Each member of a weighted review group is asked first on a small share of runs"
+status: accepted
+date: '2027-01-02'
+decided_by: weekly-pass
+owner: jburnhams
+chosen: "On a share of weighted runs for each member (acp_explore_percent, 2 by default, 0 turns it off) that member is asked first whatever its tier; the rest keep their order. A share too large for the group is cut to an even split."
+rejected:
+- option: "Rely on the floor of a tenth of the average weight"
+- option: "Drop the priority tiers"
+rationale: "The floor shapes the draw within a tier only, so a member behind a tier, or behind one with its own allowance, is never asked and its score goes stale. Decided by the pass that implemented it."
+basis: "No external evidence. The 2 percent is a judgement; a reading of what explored runs found against their cost would move or remove it."
+evidence: []
+origin:
+  ref: SRC-KEEL-DECISION-LOG
+  locator: §14a row "Each member of a review group asked first on a small share"
+supersedes_note: "Adds to the weighted draw of review.md section 6d; supersedes nothing."
+features:
+- FEAT-OPTION-DRAWS

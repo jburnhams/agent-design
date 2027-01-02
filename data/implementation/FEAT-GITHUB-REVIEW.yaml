@@ -20,6 +20,14 @@ note: >-
   deterministic_pipeline builds context -> direct review -> optional pass2/pass3 -> optional large disjoint-file workers -> pool/merge/post. settings/runtime resolves live small, while the module fallback remains large. Normal is one pass and 15 ordinary slots; extended exactly two pooled passes with no normal cap. Large split_chars=0 with recursive chunk coverage, not 18000. Complete checks anchors, IDs, supported chars/evidence, not semantics. Trusted untrusted-envelope/read-only safe tools/optional checks/partial-skipped-unread reporting remain. `review_profile`, with explicit `review_profile_weights` for a two-profile scope, makes an off-by-default stable normal/extended choice, freezes behavior for that PR, applies a fresh non-routed profile before its first execution, and resumes with the same admission. Ordinary normal-only configured runs preserve explicit models and customized legacy review settings; a selected extended profile supplies its sealed values. Recording gains do not establish review quality, general gate coverage or confirmation of HYP-REVIEW-SINGLE-STAGE. Retryable GitHub posting remains unsettled and usage-incomplete until terminal success, retaining its measured result for exactly that pipeline retry. Sampled reports separate service-failure windows, unresolved/legacy-incomplete results, PR inclusion weights and cluster standard errors from the comparable ordinary first-pass slice. No automatic repo-guide/hints load. Since #216 the reviewer has gained abilities, written into spec/review.md sections 2b and 6d on 2026-12-31 from this code: data queries, locked dependencies, a run box, picture viewing, sibling repositories, findings-weighted model and effort draws, and notes by file kind. Data queries, longer context, locked dependencies, the run box and notes by file kind are off until given a share, so their effect can be read from live reviews; none has been read yet. Picture viewing and sibling repositories go to every review and have no withheld group.
 code:
 - repository: jburnhams/strata-agent
+  revision: de2297305662a2f20cb280723645b88395795279
+  path: src/strataagent/reviewdata/impact.py
+  url: https://github.com/jburnhams/strata-agent/blob/de2297305662a2f20cb280723645b88395795279/src/strataagent/reviewdata/impact.py
+- repository: jburnhams/strata-agent
+  revision: de2297305662a2f20cb280723645b88395795279
+  path: src/strataagent/acp.py
+  url: https://github.com/jburnhams/strata-agent/blob/de2297305662a2f20cb280723645b88395795279/src/strataagent/acp.py
+- repository: jburnhams/strata-agent
   revision: ad81da21dfe99eec79e503c8dbc69d7eab7e5338
   path: src/strataagent/review/pipeline.py
   url: https://github.com/jburnhams/strata-agent/blob/ad81da21dfe99eec79e503c8dbc69d7eab7e5338/src/strataagent/review/pipeline.py
@@ -85,6 +93,7 @@ missing:
   PR-cluster means/standard errors, per-metric Kish effective samples and service-failure windows
   cannot synthesize missing outcome quality or claim ICE confidence from service failure. Sampled
   `implementation_release` stays null because the evaluated rows do not persist a source release.
+- a reading of what each drawn ability changed on live reviews since the report began restricting file-kind notes (the only reading, of 2026-12-31, compared every pull request drawn on with every one drawn off)
 spec:
 - spec/review.md
 - spec/system-prompts.md
@@ -98,6 +107,6 @@ checked_design:
   data/decisions/DEC-REVIEW-MODEL-POLICY.yaml: eced76e70a4e
   data/decisions/DEC-REVIEW-ON-REQUEST.yaml: 0266b1d380fc
   data/decisions/DEC-REVIEW-SECOND-PASS-MODEL.yaml: 77c96187afae
-  spec/review.md: f5efbf6bd74b
+  spec/review.md: b06d92ec56a4
   spec/system-prompts.md: bb0088d590f6
   spec/tools.md: e4bf67b9afe3

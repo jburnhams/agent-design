@@ -17,6 +17,14 @@ note: >-
   written: a search of engine.py found no provisioning or finalizing state.
 code:
 - repository: jburnhams/strata-agent
+  revision: de2297305662a2f20cb280723645b88395795279
+  path: src/strataagent/worker.py
+  url: https://github.com/jburnhams/strata-agent/blob/de2297305662a2f20cb280723645b88395795279/src/strataagent/worker.py
+- repository: jburnhams/strata-agent
+  revision: de2297305662a2f20cb280723645b88395795279
+  path: src/strataagent/llm.py
+  url: https://github.com/jburnhams/strata-agent/blob/de2297305662a2f20cb280723645b88395795279/src/strataagent/llm.py
+- repository: jburnhams/strata-agent
   revision: ad81da21dfe99eec79e503c8dbc69d7eab7e5338
   path: src/strataagent/engine.py
   url: https://github.com/jburnhams/strata-agent/blob/ad81da21dfe99eec79e503c8dbc69d7eab7e5338/src/strataagent/engine.py

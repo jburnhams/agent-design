@@ -10,12 +10,21 @@ decisions:
 - DEC-REVIEW-DRAWN-ABILITIES
 - DEC-REVIEW-ABILITIES-FIRST-READING
 - DEC-REVIEW-ARM-WEIGHT-KEPT
+- DEC-REVIEW-ARM-EXPLORATION
 last_verified: '2027-01-02'
 verified_by: >-
   At strata-agent de229730 on 2027-01-02: read the comparison restricted by reviewdata/impact.py to pull requests an ability could have changed (section 2b) and the exploration share in acp.py (section 6d), the two clauses of spec/review.md changed that day; the rest of the section list was not re-read. Their tests ran and passed on the pull request. Earlier: At strata-agent ad81da21 on 2026-12-31, not executed: read the diffs of choice_protocol.py, review/policy.py, review/choice.py and reviewdata/decomposition.py and evaluation.py since 4048ff7, and review/modelshare.py. Found: effort can be alternatives drawn per pull request (#227); inside an ACP group a member and an effort are drawn together for each run, weighted by acted-on, severity-weighted findings per million tokens since strata-agent#359 (read with its tests at 50098be on 2027-01-01) (#307, armodds.py; strata-agent review odds prints the weights), which is a draw per run and so is not fixed across the reviews of one pull request; the choice record and the sampled report are otherwise as recorded. Earlier: Re-checked against the 2026-12-22 changes to spec/review.md: the second-model share of section 3a is meant to reuse this mechanism and is its own feature, and the settings of section 1 that start large and follow-up reviews are left out of the frozen configuration (review/policy.py, strata-agent#215); neither changes what is built here. Earlier: Read choice_protocol, review policy/runtime/pipeline and sampled decomposition/evaluation at the pinned implementation SHA, including explicit/normal-only compatibility and fresh-extended execution tests. Observed the full checker pass with 1772 unit tests and 95.23% combined line/branch coverage, strict type checks, 14 integration tests, migration and generated-contract checks. No paid models, live allocation or comparison-quality measurements were made.
 note: >-
   Any review option can be written as alternatives `a|b|c` (an empty alternative means the option's default). Existing review/choice.py is unchanged as legacy behavior. Review profiles use the immutable Choice namespace `review-profile`, subject (repository, PR number), ordered options with integer weights, and exact 64-bit sha256 block intervals. Invalid options, weights, namespace draws and unknown assignments fail before admission; the binding result is independent evidence, not a different selected option. A configured normal-only runtime keeps explicitly supplied models and customized legacy settings without being relabelled as canonical profile evidence; a fresh weighted extended choice still supplies the sealed extended profile. Frozen pipeline input retains the choice, exact probability, complete behavior configuration and admission exclusions on the same run. Actual serving models come from AgentRun.resolved_model when observed, never an inferred configured alias. Sampled JSON is report_version 1 with source, sampling_frame, cohorts, evaluated, sampled_attempts, unresolved/legacy-incomplete/excluded attempts and an excluded_note. Cohorts use inverse-probability PR means, approximate design-based PR-cluster standard errors and independent per-metric Kish samples; profile/model/day service failures remain separate from finding metrics. The evaluated comparable slice records configuration_version, choice_namespace and execution_time_window when available, and leaves implementation_release null because no source revision is persisted. Null means remain unknown, never zeros or quality winners. Designed prohibitions remain: no learned size router, paid/synthetic benchmark, or historical-error-as-quality. Sampled statistics are not four-profile probability/ICE/live quality. Default stays normal-only unless explicitly configured otherwise. This implements the mechanism, not a real matured outcome claim. Inside an ACP group, weights can now come from findings recorded so far and the draw is made for each run (#307). spec/review.md section 6d describes this since 2026-12-31; the fixed weights drawn once for each pull request are section 6.
 code:
+- repository: jburnhams/strata-agent
+  revision: de2297305662a2f20cb280723645b88395795279
+  path: src/strataagent/reviewdata/impact.py
+  url: https://github.com/jburnhams/strata-agent/blob/de2297305662a2f20cb280723645b88395795279/src/strataagent/reviewdata/impact.py
+- repository: jburnhams/strata-agent
+  revision: de2297305662a2f20cb280723645b88395795279
+  path: src/strataagent/acp.py
+  url: https://github.com/jburnhams/strata-agent/blob/de2297305662a2f20cb280723645b88395795279/src/strataagent/acp.py
 - repository: jburnhams/strata-agent
   revision: ad81da21dfe99eec79e503c8dbc69d7eab7e5338
   path: src/strataagent/choice_protocol.py
@@ -50,18 +59,19 @@ missing:
   never inferred from requested model names
 - four-profile weights, ICE probability and mature ordinary live review outcome comparisons remain absent;
   individual winning ratios and actionable cohorts must not be aggregated away as an overall review score
-- 'an interval beside each difference in the impact report (reviewdata/impact.py); at strata-agent de229730 it compares only pull requests an ability could have changed, as section 2b asks'
-- 'the findings weight counts findings and does not judge them: section 6d commits to moving it to findings acted on, which is not built'
+- 'an interval beside each difference in the impact report (reviewdata/impact.py); at strata-agent de229730 it restricts only the file-kind notes to pull requests they could have changed'
+- 'a findings weight that judges truth: acted on is only a proxy for a true finding (section 6d)'
 spec:
 - spec/review.md
 - spec/keel/triggers-and-runs.md
 - spec/forge-on-keel/README.md
 checked_design:
   data/decisions/DEC-REVIEW-ABILITIES-FIRST-READING.yaml: e74ec8a2e739
+  data/decisions/DEC-REVIEW-ARM-EXPLORATION.yaml: 7b6baeb0c672
   data/decisions/DEC-REVIEW-ARM-WEIGHT-KEPT.yaml: 7f1e4a705b3d
   data/decisions/DEC-REVIEW-DRAWN-ABILITIES.yaml: cd9f25e6e37e
   data/decisions/DEC-REVIEW-LIVE-PROFILES.yaml: 11d6f03afd49
   data/decisions/DEC-REVIEW-TOOL-SURFACE-AND-SHARES.yaml: 249075be074f
   spec/forge-on-keel/README.md: 3eb297606a54
   spec/keel/triggers-and-runs.md: 9ea89930c7f1
-  spec/review.md: f5efbf6bd74b
+  spec/review.md: b06d92ec56a4

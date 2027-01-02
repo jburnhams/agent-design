@@ -205,7 +205,9 @@ and withheld pull requests, with turns, tokens and cost beside it
 pull requests the ability could have changed: a note by kind of file is
 drawn for every pull request but shown only where such files change,
 so pull requests with no such file are left out of both sides. The
-impact report does this (built 2027-01-02). It still judges nothing and
+impact report does this for the notes by kind of file (built
+2027-01-02); every other ability is still compared over all the pull
+requests that drew it. It still judges nothing and
 gives no interval, so an ability stays a trial and its effect is unknown
 until a reading says otherwise [@HYP-REVIEW-DRAWN-ABILITIES].
 
