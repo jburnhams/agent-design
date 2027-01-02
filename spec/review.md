@@ -523,8 +523,9 @@ When the review tier is served by a group of harness members
 review stage are drawn together, once for each run, and the run keeps
 both for as long as that member answers. This is a draw for each run,
 not for each pull request, so two reviews of one pull request may fall
-to different arms. Other stages, and a tier served by the gateway,
-keep the effort drawn once for each pull request (§6). The chance of
+to different arms. A tier served by
+the gateway keeps the effort drawn once for each pull request (§6).
+Other stages and other callers served by a group are covered below. The chance of
 each (model, effort) arm is weighted by what it has found:
 
 - the weight is the arm's score per effective dollar over the last 14
@@ -534,7 +535,9 @@ each (model, effort) arm is weighted by what it has found:
   without any judged untrue. The effective dollars are what the review's
   runs were worth in money paid: list price over what a dollar of the
   plan buys for that model, read daily from the plans the harnesses are
-  signed in to, keeping the last figures and raising an alert when that
+  signed in to (the worth of a
+  plan's dollar is a third party's estimate, not the vendor's billing
+  data), keeping the last figures and raising an alert when that
   read fails. A review on a free model, or one whose cost cannot be
   worked out, is taken to cost the average of reviews of its size. Only
   reviews of merged pull requests whose findings have matured count, a
@@ -556,9 +559,12 @@ each (model, effort) arm is weighted by what it has found:
 
 **The same weights serve every caller of a harness group** *(asked for
 by Jonathan, 2027-01-02)*, not only the review stage: they are the
-general preference between the models. A request that names no effort
-and no choices has one drawn between the deployment's default review
-efforts by the same weights. This assumes that what reviews well does
+general preference between the models. A request that names an effort
+keeps it, and only the member is drawn. One that names no effort and no
+choices has one drawn with its member, between the deployment's default
+review efforts, by the same weights; a run keeps both for as long as
+that member answers it, and a request outside a run draws each time.
+This assumes that what reviews well does
 other work well, which nothing has measured.
 
 **Every member is asked first now and then** *(2027-01-02)*. The

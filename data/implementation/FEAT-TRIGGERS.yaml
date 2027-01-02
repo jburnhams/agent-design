@@ -31,4 +31,4 @@ checked_design:
   data/decisions/DEC-KEEL-GITHUB-REVIEW.yaml: 37a369a0513f
   data/decisions/DEC-KEEL-REVIEW-RESUME.yaml: 11f46dd96e5c
   spec/keel/triggers-and-runs.md: 9ea89930c7f1
-  spec/review.md: aca1695c0ea9
+  spec/review.md: 5b69f24bcd84

@@ -271,7 +271,9 @@ priority, Keel draws in proportion to what each plan has left
 (the smaller of its windows), so the fullest plan is used first. A
 member whose plan reports nothing takes the average of those that do.
 Where the deployment ranks its models by outcome, that rank multiplies
-the allowance, for every caller (`../review.md` §6d).
+the allowance, for every caller, and a request naming no effort has one
+drawn by it; members whose plan has an allowance of its own are asked
+first, as listed, and are not drawn (`../review.md` §6d).
 The gateway binding serves the tier when it has no members, when
 `requires` or `sources` rules them all out, or under
 `on_unavailable: gateway`.
