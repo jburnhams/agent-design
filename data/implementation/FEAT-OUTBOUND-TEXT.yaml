@@ -5,10 +5,11 @@ design_status: accepted
 implementation: partial
 evidence_level: untested
 decisions: []
-last_verified: '2026-12-31'
-verified_by: read review/outbound.py at strata-agent ad81da21 on 2026-12-31 and searched src for its callers; tests/unit/test_review_outbound.py exists and was not run for this record
+last_verified: '2027-01-02'
+verified_by: >-
+  At strata-agent de229730 on 2027-01-02: read engine.record_outbound_rewrite and its callers for review posts, thread replies, annotations, answers to mentions and gate comments. Its tests ran and passed on the pull request; nothing was run on the deployed service. Earlier: read review/outbound.py at strata-agent ad81da21 on 2026-12-31 and searched src for its callers; tests/unit/test_review_outbound.py exists and was not run for this record
 note: >-
-  Built for text bound for GitHub only. rewrite_outbound breaks mentions outside an allow list, breaks closing keywords that point at another issue, removes CI directives, puts a leading slash command in a code span and places a disclosure line first; each change is returned to the caller. No outbound_rewrite event is written anywhere: the review's post stage keeps the kinds of rewrite in its stage result, and the gate posts and answers to mentions discard them. It is called for review posts and replies, answers to mentions, and gate questions and outcomes posted on a pull request. It is a function the GitHub code calls, not the harness check of tools-and-agents.md §4d that a template cannot remove, and nothing applies it to a sink, because no sink exists (FEAT-SINKS-CONTINUATIONS). No decision record cites it: the adoption is a row in spec/keel/decisions.md §14a only.
+  Built for text bound for GitHub only. rewrite_outbound breaks mentions outside an allow list, breaks closing keywords that point at another issue, removes CI directives, puts a leading slash command in a code span and places a disclosure line first; each change is returned to the caller. Since 2027-01-02 each change to text that was sent is recorded as an outbound_rewrite run event naming the delivery and a count per rule, never the text. It is called for review posts and replies, answers to mentions, and gate questions and outcomes posted on a pull request. It is a function the GitHub code calls, not the harness check of tools-and-agents.md §4d that a template cannot remove, and nothing applies it to a sink, because no sink exists (FEAT-SINKS-CONTINUATIONS). No decision record cites it: the adoption is a row in spec/keel/decisions.md §14a only.
 code:
 - repository: jburnhams/strata-agent
   revision: ad81da21dfe99eec79e503c8dbc69d7eab7e5338
@@ -19,7 +20,6 @@ code:
   path: tests/unit/test_review_outbound.py
   url: https://github.com/jburnhams/strata-agent/blob/ad81da21dfe99eec79e503c8dbc69d7eab7e5338/tests/unit/test_review_outbound.py
 missing:
-- 'an outbound_rewrite event for every rewrite, which tools-and-agents.md section 4d requires: only the helper''s docstring names it'
 - the check as a harness check on every rendered body, which a template can place but not remove
 - any destination other than GitHub
 spec:

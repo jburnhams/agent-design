@@ -18,4 +18,4 @@ checked_design:
   data/decisions/DEC-KEEL-MODEL-SOURCES.yaml: 4d7774c4877d
   data/decisions/DEC-REVIEW-MODEL-POLICY.yaml: eced76e70a4e
   spec/keel/run-spec.md: 90a145ab42a3
-  spec/review.md: de7aa83b99c2
+  spec/review.md: f5efbf6bd74b

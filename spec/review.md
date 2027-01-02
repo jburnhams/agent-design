@@ -204,9 +204,10 @@ and withheld pull requests, with turns, tokens and cost beside it
 (`eval.md` rules 6 and 9). The comparison is made only among
 pull requests the ability could have changed: a note by kind of file is
 drawn for every pull request but shown only where such files change,
-so pull requests with no such file are left out of both sides. *Not
-built: the impact report compares all drawn against all withheld.* Until that reading exists the ability is a
-trial, and its effect is unknown [@HYP-REVIEW-DRAWN-ABILITIES].
+so pull requests with no such file are left out of both sides. The
+impact report does this (built 2027-01-02). It still judges nothing and
+gives no interval, so an ability stays a trial and its effect is unknown
+until a reading says otherwise [@HYP-REVIEW-DRAWN-ABILITIES].
 
 **First reading, 2026-12-31** *(the decisions adopted by Jonathan the
 same day)*. The implementation's impact report was read once on live
@@ -540,12 +541,17 @@ each (model, effort) arm is weighted by what it has found:
 - a member's chance is the mean of its efforts' weights times the
   allowance its plan has left.
 
-**The weights do not decide everything, and the floor does not
-guarantee traffic.** The group's priority tiers come first, and a
-member with an allowance of its own is asked first within its tier, so
-while it answers the other arms of that tier receive nothing and their
-weights go stale. A run also moves to another member when its own
-fails. A reading of arms against each other has to allow for both.
+**Every member is asked first now and then** *(2027-01-02)*. The
+weights do not decide everything, and the floor does not guarantee
+traffic: the group's priority tiers come first, and a member with an
+allowance of its own is asked first within its tier, so on weights
+alone the other arms would receive nothing while it answers and their
+weights would go stale. So on a share of weighted runs for each member
+(`acp_explore_percent`, 2 by default, 0 turns it off) that member is
+asked first, whatever its tier; the rest keep their order behind it. A
+share too large for the group is cut to an even split, so no member is
+left out. A run also moves to another member when its own fails. A
+reading of arms against each other has to allow for all of this.
 
 **This weight follows what was acted on, not what is true.** A changed
 line near a finding counts even if the finding was not the cause, and a
