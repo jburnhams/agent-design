@@ -87,7 +87,7 @@ spec:
 - spec/forge-on-keel/README.md
 checked_design:
   data/decisions/DEC-REVIEW-ABILITIES-FIRST-READING.yaml: e74ec8a2e739
-  data/decisions/DEC-REVIEW-ARM-EXPLORATION.yaml: 93c36a8827e5
+  data/decisions/DEC-REVIEW-ARM-EXPLORATION.yaml: 9fb224e0b8cd
   data/decisions/DEC-REVIEW-ARM-WEIGHT-KEPT.yaml: 7f1e4a705b3d
   data/decisions/DEC-REVIEW-DRAW-EFFECTIVE-COST.yaml: fc62cb42de75
   data/decisions/DEC-REVIEW-DRAWN-ABILITIES.yaml: cd9f25e6e37e
