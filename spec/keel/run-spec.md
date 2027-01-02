@@ -123,7 +123,8 @@ The fields, with the reason each is shaped the way it is:
   say when the check runs. A check only when a call is scheduled lets work
   start after the budget is gone, because calls wait for a slot, a gate or
   a parallel sibling. The harness checks one ledger, shared by the run and
-  all its children, at every **admission point**: before each model
+  all its children (reader runs have their own room in it, `tools-and-agents.md`
+  §4k clause 3), at every **admission point**: before each model
   request, before each tool handler starts (after it has its slot), before
   a request is handed to an MCP server, and before a sub-agent is spawned.
   Then:

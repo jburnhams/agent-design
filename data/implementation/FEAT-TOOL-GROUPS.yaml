@@ -29,6 +29,6 @@ checked_design:
   data/decisions/DEC-KEEL-BATCHED-READS-AND-REPORT-GROUPS.yaml: 8864057cadbb
   data/decisions/DEC-KEEL-PARAMS.yaml: 822c10047740
   data/decisions/DEC-REVIEW-TOOL-SURFACE-AND-SHARES.yaml: 249075be074f
-  spec/keel/run-spec.md: 61e71f19aedf
-  spec/keel/tools-and-agents.md: f13d431db186
+  spec/keel/run-spec.md: 054ff4388a27
+  spec/keel/tools-and-agents.md: ab53fcd2b217
   spec/tools.md: 2fcf1d92fa84
