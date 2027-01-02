@@ -616,8 +616,10 @@ an attempt on a run that merely ran out of context is expensive.
 
 **The two rules interact, and the interaction improves both.** A nudged
 run that has hit an obstacle once has not satisfied the persistence rule
-and cannot honestly report `blocked`; `budget_exhausted` wins, and the
-obstacle goes in the report body (`formats.md` §7). The ledger retries
+and cannot honestly report `blocked` if another approach could get past
+it; it reports `budget_exhausted` and the obstacle goes in the report
+body. One that no budget would get past (missing access, a person's
+decision) is `blocked` at once (`formats.md` §7, 2027-01-02). The ledger retries
 with a raised budget, `outcome.report` reaches the retry's envelope
 verbatim (§2), and an obstacle named there **counts as the first
 occurrence** — so the persistence rule spans *attempts* rather than

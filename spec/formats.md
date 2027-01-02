@@ -1061,7 +1061,8 @@ explicit position on what happens at each:
    the ledger retries with a raised budget
    ([`orchestration.md`](./orchestration.md) §7), the retry receives the
    previous report in its envelope, and the same obstacle there is the
-   second occurrence. If no amount of room would help (missing access, a
+   second occurrence. An obstacle that has already stopped the run twice
+   is `blocked` however much room is left. If no amount of room would help (missing access, a
    decision only a person can make), the status is `blocked` and the
    report says what is needed, so a retry is not spent on it. The steer
    says this, and the harness records the status the model gives.
