@@ -39,5 +39,5 @@ spec:
 checked_design:
   data/decisions/DEC-KEEL-CONTEXT-OVERFLOW.yaml: acb4ee904401
   data/decisions/DEC-KEEL-CONTEXT-POLICY.yaml: 114a2d3c419e
-  spec/review.md: f5efbf6bd74b
+  spec/review.md: b06d92ec56a4
   spec/tools.md: e4bf67b9afe3
