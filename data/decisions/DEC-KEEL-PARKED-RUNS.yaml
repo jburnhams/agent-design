@@ -5,7 +5,7 @@ status: accepted
 date: '2026-12-31'
 decided_by: owner
 owner: jburnhams
-chosen: "A run waits in waiting_llm, waiting_tool or waiting_human holding only its stored state. Priority alone decides whether a model turn parks on a provider batch: low and normal park, high and urgent are answered at once. A job lost to a gateway restart is sent again; one lost any other way is not. Parked time counts toward wall time, and runs parked on a job or a task are advanced before queued runs start; a gate reply requeues its run. A submission carries a key the run already holds, so a stop between the gateway's acceptance and the commit cannot lose the job. Three restart losses in a row fail the run; a gateway that cannot be asked about a job leaves the run parked for up to an hour, or until its time budget runs out."
+chosen: "A run waits in waiting_llm, waiting_tool or waiting_human holding only its stored state. Priority alone decides whether a model turn parks on a provider batch: low and normal park, high and urgent are answered at once. A job lost to a gateway restart is sent again; one lost any other way is not. Parked time counts toward wall time, and runs parked on a job or a task are advanced before queued runs start; a gate reply requeues its run. A submission carries a key the run already holds, so a stop between the gateway's acceptance and the commit cannot lose the job."
 rejected:
 - option: "A flag on the template that turns batching on"
 - option: "Resend any lost job"
@@ -16,6 +16,7 @@ origin:
   ref: SRC-STRATA-AGENT-CODE
   locator: "src/strataagent/engine.py (module docstring, drive_run, resume_waiting_runs) and src/strataagent/llm.py at ad81da21"
 supersedes_note: "New text (spec/keel/triggers-and-runs.md §10b); supersedes nothing."
+amended_by: DEC-KEEL-PARKED-RUN-BOUNDS
 features:
 - FEAT-BATCH-PARKING
 hypotheses:
