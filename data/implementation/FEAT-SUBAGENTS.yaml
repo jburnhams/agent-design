@@ -8,17 +8,19 @@ decisions: []
 last_verified: '2026-12-31'
 verified_by: >-
   At strata-agent ad81da21 on 2026-12-31, not executed: read spawn_subagent in engine.py and SpawnSubagent in builtins.py and searched src for workspace modes, ApplyDiff, a one-writer lease and join rules. Found: isolated and fork modes and a depth limit of 2 as recorded; diagram sections spawn isolated children with a spec override (diagrams/sections.py); a spawn is an admission point of the budget ledger; none of the missing items. Earlier: clause-by-clause audit against the design on 2026-12-18: read strata-agent main at 915ef11 (engine.py, tools.py, store.py, models.py, builtins.py, llm.py) and searched src and tests by name; not executed
-note: Isolated and forked modes with a depth limit; used read-only in the vectorisation harness.
+note: >-
+  Isolated and forked modes with a depth limit; used read-only in the vectorisation harness. Since 846618f0 a report arrives in a nonce-tagged block with a trust value.
 code:
 - repository: jburnhams/strata-agent
-  revision: ad81da21dfe99eec79e503c8dbc69d7eab7e5338
+  revision: 846618f0ee822e41f036ed12778654d19ece0c7e
   path: src/strataagent/builtins.py
-  url: https://github.com/jburnhams/strata-agent/blob/ad81da21dfe99eec79e503c8dbc69d7eab7e5338/src/strataagent/builtins.py
+  url: https://github.com/jburnhams/strata-agent/blob/846618f0ee822e41f036ed12778654d19ece0c7e/src/strataagent/builtins.py
 - repository: jburnhams/strata-agent
-  revision: ad81da21dfe99eec79e503c8dbc69d7eab7e5338
+  revision: 846618f0ee822e41f036ed12778654d19ece0c7e
   path: src/strataagent/engine.py
-  url: https://github.com/jburnhams/strata-agent/blob/ad81da21dfe99eec79e503c8dbc69d7eab7e5338/src/strataagent/engine.py
+  url: https://github.com/jburnhams/strata-agent/blob/846618f0ee822e41f036ed12778654d19ece0c7e/src/strataagent/engine.py
 missing:
+- "the trust value does not count the task text: an isolated child given untrusted text that calls only an ending is labelled generated"
 - "workspace modes inherit, branch and share, the one-writer lease and ApplyDiff (spec/keel/tools-and-agents.md §4g)"
 - join rules on a fan-out (deadline, on_missing) and missing-report delivery
 - only isolated and fork spawn with a depth limit were found

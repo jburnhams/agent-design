@@ -5,7 +5,7 @@ status: accepted
 date: '2026-12-31'
 decided_by: owner
 owner: jburnhams
-chosen: "Size is the largest request the provider reported. At 90 % of the model's trusted limit the run moves to the next model of its tier's ladder, carrying the messages without the earlier model's thinking. With no model above, a template that allows it (budgets.context_restarts, 0 by default, at most 2) continues in a new conversation from a summary listing every check run and every change to something the run did not create; otherwise the final-turn steer ends the run budget_exhausted. A result the model has answered is never stubbed in place: the built compact behaviour and the LongContext ability are retired. The overflow refusal is unchanged. A harness member manages its own context."
+chosen: "Size is the largest request the provider reported. At 90 % of the model's trusted limit the run moves to the next model of its tier's ladder, carrying the messages without the earlier model's thinking. With no model above, a template that allows it (budgets.context_restarts, 0 by default, at most 2) continues in a new conversation from a summary listing every check run and every change to something the run did not create; otherwise the final-turn steer ends the run budget_exhausted, or blocked where more room could not help. A result the model has answered is never stubbed in place: the built compact behaviour and the LongContext ability are retired. The overflow refusal is unchanged. A harness member manages its own context."
 rejected:
 - option: "Stub old results in place, as built"
 - option: "A new conversation from a summary as the default before it is read"

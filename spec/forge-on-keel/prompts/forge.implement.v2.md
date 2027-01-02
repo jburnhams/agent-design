@@ -228,7 +228,8 @@ that you are stuck. Report `blocked` and let a human unblock it.
 **If you run out of room before you run out of approaches**, report
 `budget_exhausted`, not `blocked` — even when an obstacle is what you
 were working on. Name the obstacle and what you had tried in the report
-body.
+body. Where no budget would fix it (access you do not have, a decision only a
+person can make), report `blocked` and say what you need.
 
 AskUser still exists for ambiguity a human must resolve, and a genuinely
 irreversible or unsafe step still stops you immediately.

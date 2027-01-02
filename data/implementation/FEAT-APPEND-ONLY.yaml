@@ -42,6 +42,6 @@ spec:
 - spec/tools.md
 checked_design:
   data/decisions/DEC-KEEL-APPEND-ONLY.yaml: 04464a0d5c71
-  data/decisions/DEC-KEEL-CONTEXT-POLICY.yaml: 114a2d3c419e
+  data/decisions/DEC-KEEL-CONTEXT-POLICY.yaml: 8cbc333399e3
   data/decisions/DEC-KEEL-THINKING-TRIAL-ENDS.yaml: e48838743640
-  spec/tools.md: e4bf67b9afe3
+  spec/tools.md: 8104f530522a

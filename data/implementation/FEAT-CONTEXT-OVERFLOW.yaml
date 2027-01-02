@@ -7,13 +7,13 @@ evidence_level: untested
 decisions:
 - DEC-KEEL-CONTEXT-OVERFLOW
 - DEC-KEEL-CONTEXT-POLICY
-last_verified: '2026-12-31'
+last_verified: '2027-01-02'
 verified_by: >-
-  At strata-agent ad81da21 on 2026-12-31, not executed: read engine.py ContextPolicy and cope_with_context and the function names of review/context.py against the policy adopted that day in spec/tools.md. Found the three cope methods as the note has them (compact at 0.8 of the limit, switch at 0.9, compact+switch), the switch carrying the conversation over as it is and writing a context_switch event, and LongContext doubling the limits. _handle_overflow was not re-read at this revision. Earlier: read the code on strata-agent main at 915ef11 on 2026-12-18; not executed, CI not re-checked
+  At strata-agent 846618f0 on 2027-01-02: re-read _handle_overflow and the final-turn endings in engine.py; unit tests ran and passed on the pull request. The context policy was not re-read. Earlier: At strata-agent ad81da21 on 2026-12-31, not executed: read engine.py ContextPolicy and cope_with_context and the function names of review/context.py against the policy adopted that day in spec/tools.md. Found the three cope methods as the note has them (compact at 0.8 of the limit, switch at 0.9, compact+switch), the switch carrying the conversation over as it is and writing a context_switch event, and LongContext doubling the limits. _handle_overflow was not re-read at this revision. Earlier: read the code on strata-agent main at 915ef11 on 2026-12-18; not executed, CI not re-checked
 note: >-
   Overflow recovery was re-read at 915ef11 (engine.py _handle_overflow): the trailing tool results above a
-  floor are stubbed to artifact references and the turn retried once, then a final-turn steer is sent. It differs
-  from the decision in how it ends (see missing). Since the first read the engine also has a context
+  floor are stubbed to artifact references and the turn retried once, then a final-turn steer is sent. A steered turn that
+  still does not fit ends the run as an infra_failure (re-read at 846618f0). Since the first read the engine also has a context
   policy that acts before overflow (engine.py ContextPolicy, cope_with_context; strata-agent #153): cope is
   compact (old tool results become stubs once a request reaches compact_at of a limit, 0.8 by default, and
   the model can read any back), switch (the rest of the run goes to the next model of a ladder with a larger
@@ -22,11 +22,10 @@ note: >-
   a first reading of the live draw between them was made on 2026-12-31 (spec/review.md section 2c): stubbing in place cost several times what switching did, on unlike pull requests.
 code:
 - repository: jburnhams/strata-agent
-  revision: 915ef116c0238f2d59b933c98320f6917ccb485c
+  revision: 846618f0ee822e41f036ed12778654d19ece0c7e
   path: src/strataagent/engine.py
-  url: https://github.com/jburnhams/strata-agent/blob/915ef116c0238f2d59b933c98320f6917ccb485c/src/strataagent/engine.py
+  url: https://github.com/jburnhams/strata-agent/blob/846618f0ee822e41f036ed12778654d19ece0c7e/src/strataagent/engine.py
 missing:
-- the design ends the run as budget_exhausted after the final-turn steer; engine.py ends it failed with error context_overflow if the steered turn overflows again
 - no run that exercised the recovery is recorded
 - "DEC-KEEL-CONTEXT-POLICY (2026-12-31): the compact and compact+switch methods the decision retires are built and are live arms of the review draw; LongContext, which it retires, is built"
 - "DEC-KEEL-CONTEXT-POLICY: a switch carries the conversation over as it is; leaving out the earlier model's thinking on a switch was not found"
@@ -38,6 +37,6 @@ spec:
 - spec/review.md
 checked_design:
   data/decisions/DEC-KEEL-CONTEXT-OVERFLOW.yaml: acb4ee904401
-  data/decisions/DEC-KEEL-CONTEXT-POLICY.yaml: 114a2d3c419e
+  data/decisions/DEC-KEEL-CONTEXT-POLICY.yaml: 8cbc333399e3
   spec/review.md: b06d92ec56a4
-  spec/tools.md: e4bf67b9afe3
+  spec/tools.md: 8104f530522a

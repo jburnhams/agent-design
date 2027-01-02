@@ -1052,23 +1052,22 @@ explicit position on what happens at each:
    remains. A run that is genuinely stuck still uses `failed`; the
    steer does not launder one into the other.
 
-   **`budget_exhausted` also outranks `blocked` on a nudged turn**, and
-   the consequence is better than the rule looks. The coding prompt's
-   persistence rule (`system-prompts.md` §1) says not to report `blocked`
-   until the same obstacle has stopped the run twice — which a nudged run
-   may not have had room to establish. Rather than let the steer force a
-   premature `blocked`, the status names the proximate cause and the
-   obstacle goes in the report body. The ledger then retries with a raised
-   budget ([`orchestration.md`](./orchestration.md) §7), the retry
-   receives the previous attempt's report in its envelope (§2's task
-   record stores it verbatim, and §1a's `<plan>`-style block carries it),
-   and if it meets the same obstacle *that is the second occurrence*.
-
-   So the persistence rule ends up spanning **attempts** rather than
-   turns, which is where it belonged: the second look at an obstacle gets
-   a fresh context window rather than the exhausted tail of the first
-   one, which is exactly the condition under which a second look is worth
-   anything.
+   **On a nudged turn the reason decides between `budget_exhausted` and
+   `blocked`** *(2027-01-02, owner)*. If more room could get the work
+   further, the status is `budget_exhausted`. That includes an obstacle
+   met once: the coding prompt's persistence rule (`system-prompts.md`
+   §1) asks for a second approach before `blocked`, which a nudged run
+   may not have had room to try. The obstacle goes in the report body,
+   the ledger retries with a raised budget
+   ([`orchestration.md`](./orchestration.md) §7), the retry receives the
+   previous report in its envelope, and the same obstacle there is the
+   second occurrence. An obstacle that has already stopped the run twice
+   is `blocked` however much room is left. If no amount of room would help (missing access, a
+   decision only a person can make), the status is `blocked` and the
+   report says what is needed, so a retry is not spent on it. A template
+   whose statuses have no `blocked` uses `failed` for that case, which
+   also goes to a person and is not retried. The steer
+   says this, and the harness records the status the model gives.
    Grok Build's harder variant — refusing to end a turn at all while
    work is still open — is not adopted here, since it fights the same
    budget this mechanism exists to enforce.
