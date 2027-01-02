@@ -27,4 +27,4 @@ spec:
 checked_design:
   data/decisions/DEC-KEEL-LAYERING.yaml: 91b7216d7b0d
   data/decisions/DEC-KEEL-NO-MODE.yaml: c2b5fe29fdd8
-  spec/keel/run-spec.md: c9947c5e928d
+  spec/keel/run-spec.md: 61e71f19aedf
