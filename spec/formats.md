@@ -1064,7 +1064,9 @@ explicit position on what happens at each:
    second occurrence. An obstacle that has already stopped the run twice
    is `blocked` however much room is left. If no amount of room would help (missing access, a
    decision only a person can make), the status is `blocked` and the
-   report says what is needed, so a retry is not spent on it. The steer
+   report says what is needed, so a retry is not spent on it. A template
+   whose statuses have no `blocked` uses `failed` for that case, which
+   also goes to a person and is not retried. The steer
    says this, and the harness records the status the model gives.
    Grok Build's harder variant — refusing to end a turn at all while
    work is still open — is not adopted here, since it fights the same

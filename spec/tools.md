@@ -870,8 +870,9 @@ cannot be:
    and after (`keel/telemetry.md`). It is the same event as a move
    between harness members (`keel/run-spec.md` §3f), so the earlier
    thinking is gone by the same rule.
-4. **The final-turn steer**, ending `budget_exhausted` with an honest
-   partial report, when a restart is not allowed or did not help.
+4. **The final-turn steer**, ending `budget_exhausted` (or `blocked`
+   where no room would help, `formats.md` §7) with an honest partial
+   report, when a restart is not allowed or did not help.
 
 **Limits on the third answer.** A template allows restarts with
 `budgets.context_restarts`: 0 by default, so a template that says

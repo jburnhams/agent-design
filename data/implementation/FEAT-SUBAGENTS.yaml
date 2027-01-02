@@ -12,14 +12,15 @@ note: >-
   Isolated and forked modes with a depth limit; used read-only in the vectorisation harness. Since 846618f0 a report arrives in a nonce-tagged block with a trust value.
 code:
 - repository: jburnhams/strata-agent
-  revision: ad81da21dfe99eec79e503c8dbc69d7eab7e5338
+  revision: 846618f0ee822e41f036ed12778654d19ece0c7e
   path: src/strataagent/builtins.py
-  url: https://github.com/jburnhams/strata-agent/blob/ad81da21dfe99eec79e503c8dbc69d7eab7e5338/src/strataagent/builtins.py
+  url: https://github.com/jburnhams/strata-agent/blob/846618f0ee822e41f036ed12778654d19ece0c7e/src/strataagent/builtins.py
 - repository: jburnhams/strata-agent
-  revision: ad81da21dfe99eec79e503c8dbc69d7eab7e5338
+  revision: 846618f0ee822e41f036ed12778654d19ece0c7e
   path: src/strataagent/engine.py
-  url: https://github.com/jburnhams/strata-agent/blob/ad81da21dfe99eec79e503c8dbc69d7eab7e5338/src/strataagent/engine.py
+  url: https://github.com/jburnhams/strata-agent/blob/846618f0ee822e41f036ed12778654d19ece0c7e/src/strataagent/engine.py
 missing:
+- "the trust value does not count the task text: an isolated child given untrusted text that calls only an ending is labelled generated"
 - "workspace modes inherit, branch and share, the one-writer lease and ApplyDiff (spec/keel/tools-and-agents.md §4g)"
 - join rules on a fan-out (deadline, on_missing) and missing-report delivery
 - only isolated and fork spawn with a depth limit were found

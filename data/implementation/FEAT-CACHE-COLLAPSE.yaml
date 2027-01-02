@@ -10,7 +10,7 @@ last_verified: '2027-01-02'
 verified_by: >-
   At strata-agent 846618f0 on 2027-01-02: read CacheTracker (llm.py) and _count_usage (engine.py) against the cache_collapse clause of spec/keel/triggers-and-runs.md section 10. Unit tests ran and passed on the pull request; nothing was run on the deployed service.
 note: >-
-  Classifies each collapse and records unexpected and unknown ones, once until a healthy read, against cache_retention windows. The run digest has the counts by reason and the cache read ratio. It caught a real one on 2026-12-02 (EVAL-CACHE-FINAL-TURN).
+  Classifies collapses and records unexpected and unknown ones, once until a healthy read, against cache_retention windows. The run digest has the counts by reason and the cache read ratio. It caught a real one on 2026-12-02 (EVAL-CACHE-FINAL-TURN).
 code:
 - repository: jburnhams/strata-agent
   revision: 846618f0ee822e41f036ed12778654d19ece0c7e
@@ -27,6 +27,7 @@ code:
 hypotheses:
 - HYP-STABLE-PREFIX
 missing:
+- "the unreported class is not recorded: counts a provider leaves out arrive as zero, so after an established prefix they would read as a collapse"
 - 'the key is the model and the vendor behind it, not provider, endpoint and model, and the event names the model without the vendor'
 - 'cache_collapse.min_fraction and min_tokens are fixed defaults in llm.py, not deployment configuration'
 - 'no evaluation report reads the cache read ratio or the collapses by reason; they are in the run digest only'

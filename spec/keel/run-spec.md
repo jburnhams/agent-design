@@ -132,8 +132,9 @@ The fields, with the reason each is shaped the way it is:
     its result is kept.
   - A response whose own bill crossed the budget is kept in the
     transcript, not discarded. It was paid for, and the report needs it.
-  - The run then ends through the final-turn steer with
-    `budget_exhausted` if the steer turn still fits in what remains of the
+  - The run then ends through the final-turn steer, as
+    `budget_exhausted` unless more room could not help
+    (`../formats.md` §7), if the steer turn still fits in what remains of the
     run's wall time. The steer turn is the one model request admitted past
     a token or cost budget, and it allows no tools but the endings;
     otherwise the harness ends it as
