@@ -1926,7 +1926,8 @@ Summarised here so the tool set reads complete in one place:
 > report body; if no budget would (missing access, a person's decision),
 > use `blocked` and say what you need.
 > Use `failed` instead when the run genuinely could not do the work and
-> more room would not have helped.
+> more room would not have helped, and for a blockage where the ending
+> offers no `blocked`.
 >
 > `report.spun_off` is where you record work you found **outside this
 > run's `paths` scope and deliberately did not do**. File it; do not
