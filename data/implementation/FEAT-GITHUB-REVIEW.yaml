@@ -120,4 +120,4 @@ checked_design:
   data/decisions/DEC-REVIEW-SECOND-PASS-MODEL.yaml: 77c96187afae
   spec/review.md: 87af490d414b
   spec/system-prompts.md: 551d8899b851
-  spec/tools.md: 8104f530522a
+  spec/tools.md: 2fcf1d92fa84
