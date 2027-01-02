@@ -270,6 +270,10 @@ none of the earlier ones can take the call. Among members of one
 priority, Keel draws in proportion to what each plan has left
 (the smaller of its windows), so the fullest plan is used first. A
 member whose plan reports nothing takes the average of those that do.
+Where the deployment ranks its models by outcome, that rank multiplies
+the allowance, for every caller, and a request naming no effort has one
+drawn by it; members whose plan has an allowance of its own are asked
+first, as listed, and are not drawn (`../review.md` §6d).
 The gateway binding serves the tier when it has no members, when
 `requires` or `sources` rules them all out, or under
 `on_unavailable: gateway`.
@@ -325,7 +329,10 @@ cost nothing, so:
 **What is recorded per turn**: the tier asked for, the member that
 served it (harness, model and effort), tokens in, out, cache read and
 write, the thinking part of the output, the number of model requests
-the outside harness made inside the turn, and `source: gateway | harness`. A
+the outside harness made inside the turn, the model's own time apart
+from the time its tools took (so that machine load is not read as model
+latency; empty where the source cannot say, as for a batch), and
+`source: gateway | harness`. A
 run's summary carries the source of its first turn and whether it
 restarted.
 

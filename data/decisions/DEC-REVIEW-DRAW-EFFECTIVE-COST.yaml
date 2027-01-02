@@ -1,0 +1,22 @@
+id: DEC-REVIEW-DRAW-EFFECTIVE-COST
+kind: decision
+title: "Models and efforts are drawn by score per effective dollar, for every caller"
+status: accepted
+date: '2027-01-02'
+decided_by: owner
+owner: jburnhams
+chosen: "An arm's weight is its acted-on, severity-weighted findings per dollar actually paid, adjusted for pull request size and date; the same weights draw a member for any caller of a harness group, and an effort for a request that names none."
+rejected:
+- option: "Score per million tokens"
+- option: "Score per list-price dollar"
+- option: "Weights for the review stage only"
+rationale: "Tokens are not comparable between vendors' harnesses and plans discount them differently; money paid is what is spent."
+basis: "No external evidence. Plan figures are a third party's estimate; using review outcomes for other work is an assumption."
+origin:
+  ref: SRC-KEEL-DECISION-LOG
+  locator: §14a row "Model and effort drawn by score per effective dollar, for every caller"
+supersedes_note: "Supersedes the score per million tokens of 2027-01-01 (review.md section 6d)."
+features:
+- FEAT-OPTION-DRAWS
+- FEAT-GITHUB-REVIEW
+- FEAT-ACP-MODEL-SOURCE

@@ -5,6 +5,7 @@ design_status: accepted
 implementation: partial
 evidence_level: exploratory
 decisions:
+- DEC-REVIEW-DRAW-EFFECTIVE-COST
 - DEC-KEEL-GITHUB-REVIEW
 - DEC-REVIEW-MODEL-POLICY
 - DEC-REVIEW-LIVE-PROFILES
@@ -16,9 +17,18 @@ decisions:
 last_verified: '2027-01-02'
 verified_by: >-
   At strata-agent de229730 on 2027-01-02: read the comparison restricted by reviewdata/impact.py to pull requests an ability could have changed (section 2b) and the exploration share in acp.py (section 6d), the two clauses of spec/review.md changed that day; the rest of the section list was not re-read. Their tests ran and passed on the pull request. Earlier: At strata-agent ad81da21 on 2026-12-31, not executed: read the change log entries and diff summaries for review/ since #216 and searched the code for each. Found, each with unit tests named in its change: model turns over ACP and model groups (#221 to #232, FEAT-ACP-MODEL-SOURCE); effort as alternatives drawn once for each pull request (#227); review model alternatives weighted by context size only when review_context_route is on (off by default) and the size of the pull request is known (review/modelshare.py); and, when the review model is an ACP group, a member and an effort drawn together for each run, weighted since strata-agent#359 by acted-on, severity-weighted findings per million tokens (read with its tests at 50098be on 2027-01-01) (#307, armodds.py), which is a draw per run and not per pull request; four abilities on a share of reviews, namely data queries and longer context (#297, review/query.py), locked dependencies (#298, review/dependency.py), tests and code run in a box (#300, review/runbox.py), and viewing changed pictures and reading the owner's other repositories (#304, review/images.py, review/siblings.py), with a list of private repositories a public review may read (#324); big data files left out of the review and of the size limits (#281, #282); notes by file kind under a drawn share (review/kindnotes.py); learned advice in the reviewer prompt (#310); all GitHub requests through one gateway (#305). No second-model check of findings was found (FEAT-REVIEW-SECOND-MODEL-CHECK). Earlier: Read three changes at 504378c9 against spec/review.md sections 1 and 3 and spec/medium.md section 3e: a later pass avoids the models that answered (#214, with strata-models#401), large and follow-up reviews wait for a request (#215), and acted-on is read from the reviewed and merged file (#216), each with unit tests. The rest was not re-read. Earlier: Read the bounded observation, explicit profile rollout, settled usage, resumption and sampled reporting code at 4048ff7a, including the configured-runtime resolution and production extended-execution regressions. The full check passed 1772 unit tests with 95.23% combined line/branch coverage, strict type checks, 14 integration tests, generated contracts and migrations. The complete web coverage gate passed 97 tests with one worker and unchanged test timeouts; all 144 visual tests passed separately. No paid models, live allocation or synthetic benchmark were run.
+  At strata-agent 68ebdf28 on 2027-01-02: read, in armodds.py, acp.py, the draw by findings per effective dollar (section 6d), the clauses changed that day; the rest of the section list was not re-read. Their tests passed on the pull request.
 note: >-
   deterministic_pipeline builds context -> direct review -> optional pass2/pass3 -> optional large disjoint-file workers -> pool/merge/post. settings/runtime resolves live small, while the module fallback remains large. Normal is one pass and 15 ordinary slots; extended exactly two pooled passes with no normal cap. Large split_chars=0 with recursive chunk coverage, not 18000. Complete checks anchors, IDs, supported chars/evidence, not semantics. Trusted untrusted-envelope/read-only safe tools/optional checks/partial-skipped-unread reporting remain. `review_profile`, with explicit `review_profile_weights` for a two-profile scope, makes an off-by-default stable normal/extended choice, freezes behavior for that PR, applies a fresh non-routed profile before its first execution, and resumes with the same admission. Ordinary normal-only configured runs preserve explicit models and customized legacy review settings; a selected extended profile supplies its sealed values. Recording gains do not establish review quality, general gate coverage or confirmation of HYP-REVIEW-SINGLE-STAGE. Retryable GitHub posting remains unsettled and usage-incomplete until terminal success, retaining its measured result for exactly that pipeline retry. Sampled reports separate service-failure windows, unresolved/legacy-incomplete results, PR inclusion weights and cluster standard errors from the comparable ordinary first-pass slice. No automatic repo-guide/hints load. Since #216 the reviewer has gained abilities, written into spec/review.md sections 2b and 6d on 2026-12-31 from this code: data queries, locked dependencies, a run box, picture viewing, sibling repositories, findings-weighted model and effort draws, and notes by file kind. Data queries, longer context, locked dependencies, the run box and notes by file kind are off until given a share, so their effect can be read from live reviews; none has been read yet. Picture viewing and sibling repositories go to every review and have no withheld group.
 code:
+- repository: jburnhams/strata-agent
+  revision: 68ebdf289e3ac6fe0548d8662e3290e2f00cde88
+  path: src/strataagent/armodds.py
+  url: https://github.com/jburnhams/strata-agent/blob/68ebdf289e3ac6fe0548d8662e3290e2f00cde88/src/strataagent/armodds.py
+- repository: jburnhams/strata-agent
+  revision: 68ebdf289e3ac6fe0548d8662e3290e2f00cde88
+  path: src/strataagent/acp.py
+  url: https://github.com/jburnhams/strata-agent/blob/68ebdf289e3ac6fe0548d8662e3290e2f00cde88/src/strataagent/acp.py
 - repository: jburnhams/strata-agent
   revision: de2297305662a2f20cb280723645b88395795279
   path: src/strataagent/reviewdata/impact.py
@@ -102,11 +112,12 @@ checked_design:
   data/decisions/DEC-KEEL-CONTEXT-POLICY.yaml: 8cbc333399e3
   data/decisions/DEC-KEEL-GITHUB-REVIEW.yaml: 37a369a0513f
   data/decisions/DEC-REVIEW-ABILITIES-FIRST-READING.yaml: e74ec8a2e739
+  data/decisions/DEC-REVIEW-DRAW-EFFECTIVE-COST.yaml: fc62cb42de75
   data/decisions/DEC-REVIEW-DRAWN-ABILITIES.yaml: cd9f25e6e37e
   data/decisions/DEC-REVIEW-LIVE-PROFILES.yaml: 11d6f03afd49
   data/decisions/DEC-REVIEW-MODEL-POLICY.yaml: eced76e70a4e
   data/decisions/DEC-REVIEW-ON-REQUEST.yaml: 0266b1d380fc
   data/decisions/DEC-REVIEW-SECOND-PASS-MODEL.yaml: 77c96187afae
-  spec/review.md: b06d92ec56a4
+  spec/review.md: 5b69f24bcd84
   spec/system-prompts.md: 551d8899b851
   spec/tools.md: 8104f530522a

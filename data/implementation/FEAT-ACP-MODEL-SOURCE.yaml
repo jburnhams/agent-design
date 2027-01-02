@@ -5,13 +5,31 @@ design_status: accepted
 implementation: partial
 evidence_level: exploratory
 decisions:
+- DEC-REVIEW-DRAW-EFFECTIVE-COST
 - DEC-KEEL-MODEL-SOURCES
-last_verified: '2026-12-31'
+last_verified: '2027-01-02'
 verified_by: >-
   Read docs/acp.md and docs/thinking.md in full at ad81da21 and searched src/strataagent for each clause of run-spec.md §3f. Found: the engine keeps the loop and an outside harness answers one turn (acp.py); its own tools are denied and the run's tools are offered over MCP, with calls held and answered by the engine; four harnesses are registered (acp_agents.py); named groups with priority tiers draw a member by allowance left, skip one at the reserve and rest one that fails (acp_groups.py, acp_gate.py); a run keeps its member; a transcript restart is taken when a conversation cannot be resumed; the turn timeout is 1800 seconds (acp.py). Searched for and did not find: model.requires, model.sources, no_model_source, a conversation_restart event, stranded, an R23 check, a move to the gateway. Queried the deployed database on 2026-12-30: no ACP-served run has a list cost. The unit tests (tests/unit/test_acp.py, test_acp_groups.py, test_acp_places.py) were not run for this record.
+  At strata-agent 68ebdf28 on 2027-01-02: read, in acp.py, llm.py, engine.py, clients.py, the ranked draw for every caller and model time recorded apart from tool time (run-spec.md section 3f), the clauses changed that day; the rest of the section list was not re-read. Their tests passed on the pull request.
 note: >-
   Built before the design text. The code calls the outside harnesses "agents" and selects them by settings (llm_backend, review_llm_backend, acp_models, acp_groups, acp_concurrency, acp_reserve_percent), not by a Deployment resource. The evidence level is exploratory for one observational reading (EVAL-ACP-SOURCE-OBSERVED).
 code:
+- repository: jburnhams/strata-agent
+  revision: 68ebdf289e3ac6fe0548d8662e3290e2f00cde88
+  path: src/strataagent/acp.py
+  url: https://github.com/jburnhams/strata-agent/blob/68ebdf289e3ac6fe0548d8662e3290e2f00cde88/src/strataagent/acp.py
+- repository: jburnhams/strata-agent
+  revision: 68ebdf289e3ac6fe0548d8662e3290e2f00cde88
+  path: src/strataagent/llm.py
+  url: https://github.com/jburnhams/strata-agent/blob/68ebdf289e3ac6fe0548d8662e3290e2f00cde88/src/strataagent/llm.py
+- repository: jburnhams/strata-agent
+  revision: 68ebdf289e3ac6fe0548d8662e3290e2f00cde88
+  path: src/strataagent/engine.py
+  url: https://github.com/jburnhams/strata-agent/blob/68ebdf289e3ac6fe0548d8662e3290e2f00cde88/src/strataagent/engine.py
+- repository: jburnhams/strata-agent
+  revision: 68ebdf289e3ac6fe0548d8662e3290e2f00cde88
+  path: src/strataagent/clients.py
+  url: https://github.com/jburnhams/strata-agent/blob/68ebdf289e3ac6fe0548d8662e3290e2f00cde88/src/strataagent/clients.py
 - repository: jburnhams/strata-agent
   revision: ad81da21dfe99eec79e503c8dbc69d7eab7e5338
   path: docs/acp.md
@@ -58,6 +76,7 @@ spec:
 - spec/eval.md
 checked_design:
   data/decisions/DEC-KEEL-MODEL-SOURCES.yaml: 4d7774c4877d
+  data/decisions/DEC-REVIEW-DRAW-EFFECTIVE-COST.yaml: fc62cb42de75
   spec/eval.md: 3aa189ed009f
   spec/keel/rules.md: caaaff6c8551
-  spec/keel/run-spec.md: a40d71490e23
+  spec/keel/run-spec.md: c9947c5e928d
